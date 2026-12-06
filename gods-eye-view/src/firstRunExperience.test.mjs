@@ -1056,14 +1056,15 @@ test('the voice TOOL SCHEMA matches the pinned contract — the mission mapping 
   // OSINT Company Emails extends the manifest.
   // OSINT Framework extends the manifest.
   // Public Webcams extends the manifest.
+  // World Monitor extends the manifest.
   // Globe rotation adds one camera motion and its descriptions; Globe View
   // framing/default guidance updates only move_camera and mode descriptions.
   // Radio markup and the complete production-request comparison pin locality.
   // Restore the base camera/Globe View wording with the globe-rotation append.
-  assert.equal(block.length, 31391, 'serialized tool schema length drifted');
+  assert.equal(block.length, 31467, 'serialized tool schema length drifted');
   assert.equal(
     crypto.createHash('sha256').update(block).digest('hex'),
-    '7e9839bdaba67762ee295498d778008992f0ece81e9e8b846960239ba24bbd0c',
+    'f5bccdc81fe8a8834641a8ee67deef6c710a83b5cc5e94c7b9d06d06740a01b4',
     'the first-run missions must ride EXISTING tools: no schema edit, no cache bust',
   );
   const instructions = fs.readFileSync(
