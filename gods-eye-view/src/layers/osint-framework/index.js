@@ -164,7 +164,11 @@ export function createOsintFrameworkLayer({ source } = {}) {
 
     async update() {
       if (!_enabled) return false;
-      return _tree !== null;
+      // Alive means enabled — not "tree loaded yet". The panel is opened
+      // in order to GET the tree; returning false here would make the
+      // lifecycle reject the enable (see lifecycle.js). The panel renders
+      // its own "Loading…" state until load() delivers the tree.
+      return true;
     },
 
     destroy() {
