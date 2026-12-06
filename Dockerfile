@@ -53,11 +53,16 @@ COPY --chown=node:node osint/webcams.json /app/osint/webcams.json
 # host paths and is ~185 MB). Versions pinned to what is verified live:
 # Sherlock 0.16.2, Holehe 1.61. Debian bookworm python3 is 3.11; both tools
 # support it. Smoke-test the tools so a broken install fails the build.
+# NOTE 2026-12-06: holehe 1.61 has NO --version flag (argparse demands an
+# EMAIL positional, exit 2 — this broke the first two Render builds) and
+# its CLI phones home to pypi.org on every run via check_update(), so the
+# smoke test uses `pip show` instead — it proves the pinned package is
+# installed without running the CLI.
 RUN python3 -m venv /app/osint/venv \
   && /app/osint/venv/bin/pip install --no-cache-dir \
     sherlock-project==0.16.2 holehe==1.61 \
   && /app/osint/venv/bin/sherlock --version \
-  && /app/osint/venv/bin/holehe --version \
+  && /app/osint/venv/bin/pip show holehe \
   && exiftool -ver
 
 # Runtime state dirs (ephemeral on Render free tier — jobs vanish on
