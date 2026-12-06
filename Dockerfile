@@ -41,7 +41,7 @@ ENV PUPPETEER_SKIP_DOWNLOAD=1
 # Amass release below. git is NOT needed at runtime.
 RUN apt-get update \
   && apt-get install -y --no-install-recommends \
-    libimage-exiftool-perl python3 python3-venv ca-certificates curl sqlite3 \
+    libimage-exiftool-perl python3 python3-venv ca-certificates curl sqlite3 unzip \
   && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -91,6 +91,19 @@ RUN mkdir -p /app/osint/bin \
   && mv /tmp/amass_linux_amd64/amass /app/osint/bin/amass \
   && rm -rf /tmp/amass.tar.gz /tmp/amass_linux_amd64 \
   && /app/osint/bin/amass -version
+
+# Subfinder 2.17.0 (projectdiscovery, MIT) — official release binary
+# for the subdomain-enumeration provider. Static Go binary, no build
+# step: unzip and place. Same binary as the local install
+# (osint/bin/subfinder, verified 2026-12-06). The provider always
+# passes -duc (disable update check) — see
+# server/providers/osint-subfinder.js.
+RUN curl -fsSL -o /tmp/subfinder.zip \
+    https://github.com/projectdiscovery/subfinder/releases/download/v2.17.0/subfinder_2.17.0_linux_amd64.zip \
+  && unzip -o -q /tmp/subfinder.zip -d /tmp/subfinder \
+  && mv /tmp/subfinder/subfinder /app/osint/bin/subfinder \
+  && rm -rf /tmp/subfinder.zip /tmp/subfinder \
+  && /app/osint/bin/subfinder -version
 
 # Runtime state dirs (ephemeral on Render free tier — jobs vanish on
 # redeploy/spin-down; the Sherlock panel reads a dead job as 'interrupted').
