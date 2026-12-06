@@ -109,3 +109,17 @@ test('the unused Material Icons Round family is not loaded', () => {
     'index.html loads an icon font nothing renders',
   );
 });
+
+test('the Material Symbols sheet requests display=swap', () => {
+  // Without it the icon font blocks first paint (FOIT): every icon is
+  // invisible until the font arrives. display=swap lets the fallback text
+  // show first and swaps in the symbols when the font loads.
+  const html = readFileSync(INDEX_HTML, 'utf8');
+  const match =
+    /Material\+Symbols\+Outlined[^"]*/.exec(html);
+  assert.ok(match, 'index.html must request Material Symbols');
+  assert.ok(
+    match[0].includes('display=swap'),
+    'the Material Symbols sheet must request display=swap: ' + match[0],
+  );
+});
