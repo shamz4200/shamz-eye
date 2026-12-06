@@ -162,5 +162,9 @@
   [
     "osint-maigret",
     "03"
+  ],
+  [
+    "osint-amass",
+    "05"
   ]
 ]
