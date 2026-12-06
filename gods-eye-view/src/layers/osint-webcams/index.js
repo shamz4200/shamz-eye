@@ -139,7 +139,11 @@ export function createOsintWebcamsLayer({ source } = {}) {
 
     async update() {
       if (!_enabled) return false;
-      return _cameras !== null;
+      // Alive means enabled — not "cameras loaded yet". The panel is
+      // opened in order to GET the cameras; returning false here would
+      // make the lifecycle reject the enable (see lifecycle.js). The
+      // panel renders its own "Loading…" state until load() delivers.
+      return true;
     },
 
     destroy() {
