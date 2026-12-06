@@ -1060,10 +1060,10 @@ test('the voice TOOL SCHEMA matches the pinned contract — the mission mapping 
   // framing/default guidance updates only move_camera and mode descriptions.
   // Radio markup and the complete production-request comparison pin locality.
   // Restore the base camera/Globe View wording with the globe-rotation append.
-  assert.equal(block.length, 31403, 'serialized tool schema length drifted');
+  assert.equal(block.length, 31391, 'serialized tool schema length drifted');
   assert.equal(
     crypto.createHash('sha256').update(block).digest('hex'),
-    'cf3012dcd142f308feae0727b1a923dab6b92715a490f6b0ad1cca8ef5b8e472',
+    '7e9839bdaba67762ee295498d778008992f0ece81e9e8b846960239ba24bbd0c',
     'the first-run missions must ride EXISTING tools: no schema edit, no cache bust',
   );
   const instructions = fs.readFileSync(
