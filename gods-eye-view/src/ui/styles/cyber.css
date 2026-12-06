@@ -845,7 +845,7 @@
 }
 
 :root[data-ui-theme='cyber'] #title-bar .title-logo {
-  filter: drop-shadow(0 0 10px rgba(196, 84, 84, 0.24));
+  filter: drop-shadow(0 0 10px rgba(255, 196, 60, 0.35));
 }
 
 :root[data-ui-theme='cyber']
