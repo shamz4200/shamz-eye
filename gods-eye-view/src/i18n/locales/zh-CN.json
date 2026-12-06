@@ -2913,5 +2913,6 @@
   "Webcams provided by windy.com": "网络摄像头由 windy.com 提供",
   "Showing {shown} of {total} cameras": "正在显示 {shown} / {total} 个摄像头",
   "Windy cameras unavailable": "Windy 摄像头不可用",
-  "Reading": "Reading"
+  "Reading": "Reading",
+  "Load more": "加载更多"
 }
