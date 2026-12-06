@@ -445,3 +445,22 @@ test('a parameter replacement during manager enable does not roll the layer back
   assert.equal(layer.getStats().count, 4);
   await manager.destroyAll();
 });
+
+test('a failed GFS fetch keeps the layer enabled with the error in stats', async () => {
+  // Fail-closed lock-in, same class as earthquakes/air-quality: update()
+  // returns true when enabled even when the snapshot fetch rejects, so the
+  // layer stays on and the row reports the failure instead of the toggle
+  // rolling back. (Wind already had this path — the sweep confirmed
+  // "update() returns true on all paths" — this test pins it so a later
+  // refactor cannot silently reintroduce the rollback.)
+  const { layer } = harness({
+    getSnapshot: async () => {
+      throw new Error('Wind HTTP 502');
+    },
+  });
+  const result = await layer.update();
+  assert.equal(result, true);
+  assert.equal(layer.getStats().error, 'Wind HTTP 502');
+  assert.match(layer.getRowControls().info, /Wind HTTP 502/);
+  layer.destroy();
+});
