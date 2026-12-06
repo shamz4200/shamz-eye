@@ -5,6 +5,11 @@ import { StarrySky } from '../sky/starrySky.js';
 const PINCH_ZOOM_MULTIPLIER = 8;
 const MAX_PINCH_PIXEL_DELTA = 120;
 
+/** True on touch-first devices, where the render loop runs capped (mobile Q2). */
+function isCoarsePointer() {
+  return globalThis.matchMedia?.('(pointer: coarse)').matches ?? false;
+}
+
 function boundedPinchDelta(delta) {
   if (!Number.isFinite(delta) || delta === 0) return delta;
   return (
@@ -105,6 +110,11 @@ export function installTrackpadPinchZoom(
 
 /** Cesium.Viewer options of the standard globe viewer. */
 export function applicationViewerOptions(creditContainer) {
+  // Mobile Q2: on coarse pointers the render loop runs capped — 2x MSAA
+  // instead of 4x, and the drawing buffer is not preserved, so the GPU
+  // skips the per-frame buffer copy that is expensive on tiled mobile
+  // GPUs. Desktop (fine pointer) keeps the current values.
+  const coarsePointer = isCoarsePointer();
   return {
     timeline: false,
     animation: false,
@@ -122,8 +132,8 @@ export function applicationViewerOptions(creditContainer) {
     // which would also stop CesiumWidget from creating the Sun and Moon.
     skyBox: new StarrySky(),
     creditContainer,
-    msaaSamples: 4,
-    contextOptions: { webgl: { preserveDrawingBuffer: true } },
+    msaaSamples: coarsePointer ? 2 : 4,
+    contextOptions: { webgl: { preserveDrawingBuffer: !coarsePointer } },
   };
 }
 
@@ -136,12 +146,22 @@ export function createApplicationViewer({ container, creditContainer }) {
     applicationViewerOptions(creditContainer),
   );
   try {
-    viewer.targetFrameRate = 60;
+    // Mobile Q2: on coarse pointers the render loop runs capped — 30 fps
+    // instead of 60, and the canvas renders at most 2x physical pixels,
+    // so a 3x-DPR phone does not draw the globe at 3x device pixels.
+    // Desktop (fine pointer) keeps 60 fps and the uncapped resolution.
+    const coarsePointer = isCoarsePointer();
+    viewer.targetFrameRate = coarsePointer ? 30 : 60;
     // A phone pinch spans fewer screen pixels than desktop zoom gestures.
     // Keep Cesium's distance-aware zoom and collision limits, with less travel
     // required on touch-first screens. Mouse/trackpad sensitivity stays native.
-    if (globalThis.matchMedia?.('(pointer: coarse)').matches)
+    if (coarsePointer) {
       viewer.scene.screenSpaceCameraController.zoomFactor *= 3;
+      viewer.resolutionScale = Math.min(
+        globalThis.devicePixelRatio || 1,
+        2,
+      );
+    }
     // Before any tile builds a draw command: Cesium's per-vertex model
     // atmosphere fails to LINK on Apple's Metal backend and kills the
     // render loop. See app/atmosphereCompat.js.
