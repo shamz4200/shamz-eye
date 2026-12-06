@@ -105,6 +105,29 @@ RUN curl -fsSL -o /tmp/subfinder.zip \
   && rm -rf /tmp/subfinder.zip /tmp/subfinder \
   && /app/osint/bin/subfinder -version
 
+# theHarvester 5.0.0 (laramies/theHarvester, MIT) — domain-intelligence
+# provider. Cloned here at the pinned commit (full SHA below =
+# 6879577, master HEAD verified 2026-12-06); the clone is NOT copied
+# from the host — theHarvester-src is local-only and must never be
+# pushed. The tool requires Python >= 3.14 + uv, so uv is installed
+# from astral's installer and `uv sync` fetches Python 3.14 itself
+# and builds the project venv at theHarvester-src/.venv — the same
+# layout as the local install (see
+# ~/workspace/shamz-eye/theharvester-build/NOTES.md). The provider
+# shells out to .venv/bin/theHarvester directly; never pip install
+# the `theHarvester` package (0.0.1 stub, no binary).
+RUN mkdir -p /app/osint \
+  && curl -fsSL -o /tmp/theharvester.tar.gz \
+    https://codeload.github.com/laramies/theHarvester/tar.gz/68795778ae45529921457023e94c5cc3238abfdf \
+  && tar -xzf /tmp/theharvester.tar.gz -C /tmp \
+  && mv /tmp/theHarvester-68795778ae45529921457023e94c5cc3238abfdf /app/osint/theHarvester-src \
+  && rm -f /tmp/theharvester.tar.gz \
+  && curl -fsSL https://astral.sh/uv/install.sh | sh \
+  && export PATH="$HOME/.local/bin:$PATH" \
+  && cd /app/osint/theHarvester-src && uv sync \
+  && .venv/bin/theHarvester -h > /dev/null \
+  && .venv/bin/python --version
+
 # Runtime state dirs (ephemeral on Render free tier — jobs vanish on
 # redeploy/spin-down; the Sherlock panel reads a dead job as 'interrupted').
 RUN mkdir -p /app/osint/jobs /app/osint/tmp \
