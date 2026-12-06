@@ -1,3 +1,5 @@
+import { statSync } from 'node:fs';
+import { resolve, sep } from 'node:path';
 import { applicationHtmlPlugin } from './application-html.js';
 import cesium from 'vite-plugin-cesium';
 import { DEFAULT_ALLOWED_HOSTS, hostCheckPlugin } from './allowedHosts.js';
@@ -116,6 +118,85 @@ export function apiResponseHeadersPlugin() {
   };
 }
 
+/**
+ * Cache-Control for content-hashed build assets served by the preview
+ * server. Every file Vite emits under /assets/ carries a content hash in
+ * its name, so a new build changes the URL and the old one can be cached
+ * for a year. The preview server otherwise answers `no-cache` for
+ * everything (mobile-audit.md Q4), which makes a returning phone
+ * revalidate the 3.78 MB bundle on every visit. `index.html`, the
+ * unhashed /cesium/ files and the public files at the dist root keep the
+ * preview server's default, so a redeploy is picked up immediately. A
+ * 404 under /assets/ carries the same header; that is harmless because
+ * the URL is content-addressed — a hash that misses in this deploy will
+ * never exist in a later one either.
+ */
+export const IMMUTABLE_ASSET_CACHE_CONTROL =
+  'public, max-age=31536000, immutable';
+
+/**
+ * Whether a request is for a content-hashed build asset: anything under
+ * /assets/ (the query string and fragment are ignored). public/ files
+ * are copied to the dist root, never under /assets/, so everything here
+ * is build output and carries a hash.
+ */
+export function isImmutableAssetPath(url) {
+  const path = String(url || '')
+    .trim()
+    .split(/[?#]/, 1)[0]
+    .replace(/\\/g, '/');
+  return /^\/assets\/.+/.test(path);
+}
+
+/**
+ * Vite plugin that gives hashed /assets/* files immutable caching on the
+ * preview server — the server Render runs (`vite preview`). It runs after
+ * the Host check, so a refused Host never gets a cacheable answer, and
+ * before the static-file middleware: Vite's preview `send` keeps any
+ * Cache-Control already set on the response, so the immutable value
+ * survives instead of the default `no-cache`. The header is set only
+ * when the file actually exists in the preview output directory, so a
+ * missing asset (which the SPA fallback answers with index.html) never
+ * gets cached as an asset. The dev server is untouched (it serves
+ * transformed modules, not the built assets).
+ */
+export function immutableAssetCachePlugin() {
+  const install = (server) => {
+    const assetsDir = resolve(
+      server.config.root,
+      server.config.build.outDir,
+      'assets',
+    );
+    server.middlewares.use((req, res, next) => {
+      if (!isImmutableAssetPath(req.url)) return next();
+      let pathname;
+      try {
+        pathname = decodeURIComponent(
+          String(req.url).trim().split(/[?#]/, 1)[0].replace(/\\/g, '/'),
+        );
+      } catch {
+        return next();
+      }
+      const absolute = resolve(assetsDir, `.${pathname.slice('/assets'.length)}`);
+      if (!absolute.startsWith(`${assetsDir}${sep}`)) return next();
+      let stats;
+      try {
+        stats = statSync(absolute);
+      } catch {
+        return next();
+      }
+      if (!stats.isFile()) return next();
+      res.setHeader('Cache-Control', IMMUTABLE_ASSET_CACHE_CONTROL);
+      next();
+    });
+  };
+  return {
+    name: 'immutable-asset-cache',
+    enforce: 'pre',
+    configurePreviewServer: install,
+  };
+}
+
 /** Build browser assets with explicit inputs; never load environment or providers. */
 export function createBrowserViteConfig({
   plugins = [],
@@ -134,6 +215,9 @@ export function createBrowserViteConfig({
       apiResponseHeadersPlugin(),
       // Next, so no provider route answers a Host the server does not allow.
       hostCheckPlugin(),
+      // Next, so a refused Host never gets a cacheable answer, and the
+      // immutable header is set before the preview static middleware.
+      immutableAssetCachePlugin(),
       cesium(),
       applicationHtmlPlugin(),
       ...plugins,
