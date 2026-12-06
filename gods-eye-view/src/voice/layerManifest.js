@@ -455,6 +455,20 @@ const layers = [
     context: false,
     noQuery: 'link-out panel; no countable analyst records',
   },
+  {
+    id: 'osint-maigret',
+    aliases: ['username dossier'],
+    // NOT voice-toggleable yet: the Realtime prompt budget (52000 chars,
+    // pointAndAsk.test.mjs) had 15 chars of headroom after World Monitor,
+    // and this entry costs 64 (alias hint + two toggle enums) — 52049
+    // with toggle on. The alias stays in the manifest so flipping this
+    // line back on re-enables voice the moment the prompt is dieted or
+    // the budget is revisited by the parent (a test-policy call, not a
+    // pin update). The layer itself works fully from the UI.
+    toggle: false,
+    context: false,
+    noQuery: 'maigret username dossier results; no countable analyst records',
+  },
 ];
 
 /**
