@@ -52,6 +52,7 @@ export const LAYER_NAME_KEYS = Object.freeze({
   'osint-webcams': msg('Public Webcams'),
   'osint-worldmonitor': msg('World Monitor'),
   'osint-maigret': msg('OSINT Username Dossier'),
+  'osint-amass': msg('OSINT Subdomain Enumeration'),
 });
 
 /** The layer panel's own English names, where they differ from the module's. */
