@@ -449,6 +449,12 @@ const layers = [
     context: false,
     noQuery: 'public webcam list; no countable analyst records',
   },
+  {
+    id: 'osint-worldmonitor',
+    aliases: ['world monitor'],
+    context: false,
+    noQuery: 'link-out panel; no countable analyst records',
+  },
 ];
 
 /**
