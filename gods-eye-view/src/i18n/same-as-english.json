@@ -129,7 +129,8 @@
     "TP1 {price} {status} ·",
     "TP2 {price}",
     "stop {price}",
-    "GPS {lat}, {lon}"
+    "GPS {lat}, {lon}",
+    "World Monitor"
   ],
   "ru": [
     "AIS: --",
@@ -153,7 +154,8 @@
     "SHAMZ Market Sessions",
     "TP1 {price} {status} ·",
     "TP2 {price}",
-    "GPS {lat}, {lon}"
+    "GPS {lat}, {lon}",
+    "World Monitor"
   ],
   "zh-CN": [
     "1090 MHz",
@@ -216,6 +218,7 @@
     "SHAMZ Market Sessions",
     "TP1 {price} {status} ·",
     "TP2 {price}",
-    "GPS {lat}, {lon}"
+    "GPS {lat}, {lon}",
+    "World Monitor"
   ]
 }
