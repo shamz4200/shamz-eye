@@ -3039,5 +3039,13 @@
   "Showing first {count} of {total}": "Mostrando los primeros {count} de {total}",
   "Subdomain search unavailable": "Búsqueda de subdominios no disponible",
   "Enter a domain": "Introduce un dominio",
-  "Run": "Ejecutar"
+  "Run": "Ejecutar",
+  "Subfinder Subdomain Enumeration": "Subfinder Subdomain Enumeration",
+  "Passive mode only — Subfinder queries public sources and never probes the target.": "Solo modo pasivo: Subfinder consulta fuentes públicas y nunca sondea el objetivo.",
+  "Subfinder checks public sources — this usually takes under a minute.": "Subfinder revisa fuentes públicas; esto suele tardar menos de un minuto.",
+  "Featured": "Destacadas",
+  "Webcams provided by windy.com": "Webcams proporcionadas por windy.com",
+  "Showing {shown} of {total} cameras": "Mostrando {shown} de {total} cámaras",
+  "Windy cameras unavailable": "Cámaras de Windy no disponibles",
+  "Reading": "Reading"
 }
