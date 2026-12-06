@@ -309,6 +309,13 @@ test('the earthquakes layer installs no per-frame callback and no continuous-ren
 });
 
 test('earthquake refresh reports failure and clears it only after a successful response', async () => {
+  // Fix 4 (2026-12-06 sweep): update() used to return false when the USGS
+  // fetch failed, so the lifecycle rejected the enable
+  // (LifecycleRejectedError) and the toggle rolled back to OFF. Alive means
+  // enabled — a failed refresh now returns true with the error in stats, so
+  // the layer stays on and the failure is reported (and cleared only by a
+  // later successful response) instead of the toggle rolling back. Same
+  // contract as airQuality and wind.
   const originalFetch = globalThis.fetch;
   const dataSources = [];
   const viewer = {
@@ -324,7 +331,7 @@ test('earthquake refresh reports failure and clears it only after a successful r
     layer.init(viewer);
     layer.enable(viewer);
     globalThis.fetch = async () => ({ ok: false, status: 503 });
-    assert.equal(await layer.update(viewer), false);
+    assert.equal(await layer.update(viewer), true);
     assert.equal(layer.getStats().error, 'USGS HTTP 503');
 
     globalThis.fetch = async () => ({
@@ -341,6 +348,11 @@ test('earthquake refresh reports failure and clears it only after a successful r
 });
 
 test('malformed earthquake refresh preserves entities, overlays, count and timestamp', async () => {
+  // Fail-closed (Fix 4, 2026-12-06): a malformed refresh returns true when
+  // enabled (layer stays on, error in stats) — see the comment on the
+  // refresh-failure test above. The preservation assertions below are
+  // unchanged: bad data must never clobber the last good entities, overlay
+  // publications, count or timestamp.
   const originalFetch = globalThis.fetch;
   const dataSources = [];
   const publications = [];
@@ -364,7 +376,7 @@ test('malformed earthquake refresh preserves entities, overlays, count and times
       const bad = { ...good, id: 'bad-properties', properties };
       for (const features of [[bad], [good, bad]]) {
         respond(features);
-        assert.equal(await layer.update(viewer), false);
+        assert.equal(await layer.update(viewer), true);
         assert.equal(dataSources[0].entities.values.length, 1);
         assert.equal(dataSources[0].entities.values[0], entity);
         assert.equal(layer.getStats().count, stats.count);
@@ -381,7 +393,7 @@ test('malformed earthquake refresh preserves entities, overlays, count and times
       { ...good, properties: { mag: '4' } },
       { ...good, properties: { mag: Infinity } }, good]) {
       respond([good, bad]);
-      assert.equal(await layer.update(viewer), false);
+      assert.equal(await layer.update(viewer), true);
       assert.equal(dataSources[0].entities.values.length, 1);
       assert.equal(dataSources[0].entities.values[0], entity);
       assert.equal(layer.getStats().count, stats.count);
