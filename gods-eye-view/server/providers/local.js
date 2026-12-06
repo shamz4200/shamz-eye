@@ -34,6 +34,7 @@ import { osintHoleheProxy } from './osint-holehe.js';
 import { osintHunterProxy } from './osint-hunter.js';
 import { osintFrameworkProxy } from './osint-framework.js';
 import { osintWebcamsProxy } from './osint-webcams.js';
+import { osintMaigretProxy } from './osint-maigret.js';
 import { windProxy } from './wind.js';
 
 /**
@@ -78,6 +79,7 @@ function localProviderPlugins({ realtime, gemini } = {}) {
     osintHunterProxy(),
     osintFrameworkProxy(),
     osintWebcamsProxy(),
+    osintMaigretProxy(),
     keySetupEndpoint(),
   ];
 }
