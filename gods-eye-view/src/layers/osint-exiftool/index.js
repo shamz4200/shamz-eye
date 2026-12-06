@@ -201,7 +201,10 @@ export function createOsintExiftoolLayer({ source } = {}) {
     async update() {
       if (!_enabled || !_dataSource) return false;
       renderPin();
-      return _count > 0;
+      // Alive means enabled with a data source — not "has results yet".
+      // The panel is opened in order to GET results; returning false here
+      // would make the lifecycle reject the enable (see lifecycle.js).
+      return true;
     },
 
     destroy(viewer = _viewer) {
