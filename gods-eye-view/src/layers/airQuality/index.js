@@ -110,11 +110,17 @@ export function createAirQualityLayer({ source, overlayHost } = {}) {
         notify();
         return true;
       } catch (error) {
-        if (request.signal.aborted || _request !== request) return false;
+        if (request.signal.aborted || _request !== request || !_enabled)
+          return false;
         _lastError = error?.message || msg('Air quality request failed');
         console.warn('[Data:AirQuality] Refresh failed:', _lastError);
         notify();
-        return false;
+        // Alive means enabled — not "has results yet". A failed fetch shows
+        // the error in the readout card instead of failing the enable:
+        // returning false here would make the lifecycle reject the enable
+        // and roll the toggle back (same class as the fixed OSINT-enable
+        // bug).
+        return true;
       } finally {
         if (_request === request) _request = null;
       }
