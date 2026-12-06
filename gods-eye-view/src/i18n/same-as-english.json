@@ -131,8 +131,11 @@
     "stop {price}",
     "GPS {lat}, {lon}",
     "World Monitor",
+    "London",
+    "Reading",
     "OSINT Username Dossier",
-    "OSINT Subdomain Enumeration"
+    "OSINT Subdomain Enumeration",
+    "Subfinder Subdomain Enumeration"
   ],
   "ru": [
     "AIS: --",
@@ -158,8 +161,11 @@
     "TP2 {price}",
     "GPS {lat}, {lon}",
     "World Monitor",
+    "London",
+    "Reading",
     "OSINT Username Dossier",
-    "OSINT Subdomain Enumeration"
+    "OSINT Subdomain Enumeration",
+    "Subfinder Subdomain Enumeration"
   ],
   "zh-CN": [
     "1090 MHz",
@@ -224,7 +230,10 @@
     "TP2 {price}",
     "GPS {lat}, {lon}",
     "World Monitor",
+    "London",
+    "Reading",
     "OSINT Username Dossier",
-    "OSINT Subdomain Enumeration"
+    "OSINT Subdomain Enumeration",
+    "Subfinder Subdomain Enumeration"
   ]
 }
