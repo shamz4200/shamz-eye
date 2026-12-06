@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { rm, writeFile } from 'node:fs/promises';
+import { rm, mkdir, writeFile } from 'node:fs/promises';
 import { request } from 'node:http';
 import path from 'node:path';
 import { build, createServer, preview } from 'vite';
@@ -18,13 +18,15 @@ test('explicit build inputs preserve browser-only defines, plugin order and loop
     googleApiKey: 'browser-fixture',
     cesiumToken: 'ion-fixture',
   });
-  // API response headers, then the Host check, run before every other
-  // plugin's middleware.
+  // API response headers, then the Host check, then the immutable-asset
+  // cache headers, run before every other plugin's middleware.
   assert.equal(config.plugins[0].name, 'api-response-headers');
   assert.equal(config.plugins[0].enforce, 'pre');
   assert.equal(config.plugins[1].name, 'host-check');
   assert.equal(config.plugins[1].enforce, 'pre');
-  assert.equal(config.plugins[4], plugin);
+  assert.equal(config.plugins[2].name, 'immutable-asset-cache');
+  assert.equal(config.plugins[2].enforce, 'pre');
+  assert.equal(config.plugins[5], plugin);
   assert.equal(config.server.host, 'localhost');
   assert.equal(config.server.port, 4173);
   assert.deepEqual(config.server.allowedHosts, ['localhost', '127.0.0.1']);
@@ -85,7 +87,7 @@ test('build helper does not discover environment values or construct local provi
     );
     assert.deepEqual(
       config.plugins.slice(4).map((plugin) => plugin.name),
-      ['embed-framing', 'panel-build'],
+      ['application-component-templates', 'embed-framing', 'panel-build'],
     );
   } finally {
     if (before === undefined) delete process.env.GOOGLE_MAPS_API_KEY;
@@ -98,7 +100,7 @@ test('root config retains existing named exports and standalone provider order',
     assert.equal(compatibility[name], value, name);
   const config = standaloneConfig({ mode: 'test' });
   const standaloneProviders = config.plugins
-    .slice(4, -5)
+    .slice(5, -5)
     .map((plugin) => plugin.name);
   assert.equal(
     standaloneProviders.filter((name) => name === 'gemini-live-proxy').length,
@@ -391,4 +393,159 @@ test('every API response carries the API policy and nosniff on real dev and prev
       await server.close();
     }
   }
+});
+
+test('only hashed build assets match the immutable-cache path rule', async () => {
+  const { IMMUTABLE_ASSET_CACHE_CONTROL, isImmutableAssetPath } =
+    await import('../../build/vite.js');
+  assert.equal(
+    IMMUTABLE_ASSET_CACHE_CONTROL,
+    'public, max-age=31536000, immutable',
+  );
+  for (const url of [
+    '/assets/index-BIkpADug.js',
+    '/assets/index-BSYN8Jbv.css',
+    '/assets/names-DA56NpEe.json',
+    '/assets/index-BIkpADug.js?v=1',
+    '/assets/index-BIkpADug.js#frag',
+    '/assets/nested/file-abc123.js',
+  ])
+    assert.equal(isImmutableAssetPath(url), true, url);
+  for (const url of [
+    '/',
+    '/index.html',
+    '/assets',
+    '/assets/',
+    '/assetsx/index-BIkpADug.js',
+    '/cesium/Cesium.js',
+    '/shamz-logo.png',
+    '/api/shamz-markets',
+    '',
+    undefined,
+  ])
+    assert.equal(isImmutableAssetPath(url), false, String(url));
+});
+
+test('hashed preview assets carry immutable caching while documents and unhashed files do not', async (t) => {
+  const { createBrowserViteConfig, immutableAssetCachePlugin } =
+    await import('../../build/vite.js');
+  const root = await makeFixtureRoot('gev-immutable-cache-');
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await writeFile(
+    path.join(root, 'index.html'),
+    '<!doctype html><title>Fixture</title><p>x</p>',
+  );
+  const publicDir = path.join(root, 'public');
+  for (const dir of [
+    path.join(publicDir, 'assets'),
+    path.join(publicDir, 'cesium'),
+  ])
+    await mkdir(dir, { recursive: true });
+  await writeFile(
+    path.join(publicDir, 'assets', 'index-AbC12345.js'),
+    'console.log("fixture");\n',
+  );
+  await writeFile(
+    path.join(publicDir, 'assets', 'style-DeF67890.css'),
+    'p { color: red; }\n',
+  );
+  await writeFile(
+    path.join(publicDir, 'cesium', 'Cesium.js'),
+    '/* unhashed */\n',
+  );
+  await writeFile(path.join(publicDir, 'logo.png'), 'not-a-png');
+  const built = createBrowserViteConfig();
+  const base = {
+    root,
+    configFile: false,
+    envFile: false,
+    publicDir,
+    logLevel: 'silent',
+  };
+  await build(base);
+  const immutable = 'public, max-age=31536000, immutable';
+  for (const isPreview of [false, true]) {
+    const server = await (isPreview ? preview : createServer)({
+      ...base,
+      plugins: [
+        ...built.plugins.filter((plugin) =>
+          ['api-response-headers', 'host-check', 'immutable-asset-cache'].includes(
+            plugin.name,
+          ),
+        ),
+        apiNotFoundPlugin(),
+      ],
+      server: { host: '127.0.0.1', port: 0, hmr: false },
+      preview: { host: '127.0.0.1', port: 0 },
+    });
+    if (!isPreview) await server.listen();
+    const { port } = server.httpServer.address();
+    const mode = isPreview ? 'preview' : 'dev';
+    try {
+      const asset = await rawGet(port, '/assets/index-AbC12345.js');
+      const css = await rawGet(port, '/assets/style-DeF67890.css');
+      const doc = await rawGet(port, '/');
+      const cesium = await rawGet(port, '/cesium/Cesium.js');
+      const logo = await rawGet(port, '/logo.png');
+      const missing = await rawGet(port, '/assets/nope-12345678.js');
+      const label = (target) => `${mode} ${target}`;
+      assert.equal(asset.status, 200, label('/assets/index-AbC12345.js'));
+      assert.equal(css.status, 200, label('/assets/style-DeF67890.css'));
+      assert.equal(doc.status, 200, label('/'));
+      assert.equal(cesium.status, 200, label('/cesium/Cesium.js'));
+      assert.equal(logo.status, 200, label('/logo.png'));
+      if (isPreview) {
+        assert.equal(
+          asset.headers['cache-control'],
+          immutable,
+          label('/assets/index-AbC12345.js'),
+        );
+        assert.equal(
+          css.headers['cache-control'],
+          immutable,
+          label('/assets/style-DeF67890.css'),
+        );
+        // The document stays revalidatable, and unhashed files keep the
+        // preview default, so a redeploy is picked up immediately.
+        assert.equal(doc.headers['cache-control'], 'no-cache', label('/'));
+        assert.equal(
+          cesium.headers['cache-control'],
+          'no-cache',
+          label('/cesium/Cesium.js'),
+        );
+        assert.equal(
+          logo.headers['cache-control'],
+          'no-cache',
+          label('/logo.png'),
+        );
+        // A missing asset is answered by the SPA fallback with the
+        // document, uncached — never as a cacheable asset.
+        assert.equal(missing.status, 200, label('/assets/nope-12345678.js'));
+        assert.equal(
+          missing.headers['cache-control'],
+          'no-cache',
+          label('/assets/nope-12345678.js'),
+        );
+      } else {
+        // Preview-only: the dev server never marks built assets immutable.
+        assert.notEqual(
+          asset.headers['cache-control'],
+          immutable,
+          label('/assets/index-AbC12345.js'),
+        );
+        assert.notEqual(
+          css.headers['cache-control'],
+          immutable,
+          label('/assets/style-DeF67890.css'),
+        );
+      }
+    } finally {
+      await server.close();
+    }
+  }
+  // The plugin installs on the preview server only.
+  const plugin = immutableAssetCachePlugin();
+  assert.equal(plugin.name, 'immutable-asset-cache');
+  assert.equal(plugin.configureServer, undefined);
+  assert.equal(typeof plugin.configurePreviewServer, 'function');
 });
