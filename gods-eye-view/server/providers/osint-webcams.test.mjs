@@ -5,6 +5,7 @@ import {
   mapWindyWebcam,
   mapWindyWebcams,
   osintWebcamsProxy,
+  parseWindyOffset,
 } from './osint-webcams.js';
 
 // A realistic Windy v3 list payload (shape per the v3 client reference:
@@ -109,7 +110,25 @@ async function callHandler(handler, opts) {
 test('Windy regions are London and Reading only, with fixed coordinates', () => {
   assert.deepEqual(Object.keys(WINDY_REGIONS).sort(), ['london', 'reading']);
   assert.deepEqual(WINDY_REGIONS.london, { lat: 51.5074, lon: -0.1278, radius: 50 });
-  assert.deepEqual(WINDY_REGIONS.reading, { lat: 51.4543, lon: -0.9781, radius: 50 });
+  // Reading is 10 km, not 50: at 50 km the circle reached into west
+  // London (27 of the 50 shown "Reading" cameras were in London,
+  // zero in Reading itself — verified live 2026-12-06).
+  assert.deepEqual(WINDY_REGIONS.reading, { lat: 51.4543, lon: -0.9781, radius: 10 });
+});
+
+test('parseWindyOffset accepts 0 and positive integers, rejects the rest', () => {
+  assert.equal(parseWindyOffset(null), 0);
+  assert.equal(parseWindyOffset(undefined), 0);
+  assert.equal(parseWindyOffset(''), 0);
+  assert.equal(parseWindyOffset('0'), 0);
+  assert.equal(parseWindyOffset('50'), 50);
+  assert.equal(parseWindyOffset('10000'), 10000);
+  assert.equal(parseWindyOffset('-1'), null);
+  assert.equal(parseWindyOffset('1.5'), null);
+  assert.equal(parseWindyOffset('abc'), null);
+  assert.equal(parseWindyOffset('50x'), null);
+  assert.equal(parseWindyOffset('10001'), null);
+  assert.equal(parseWindyOffset('99999999999999999999'), null);
 });
 
 test('mapWindyWebcam maps a full entry and falls back to preview image', () => {
@@ -230,13 +249,78 @@ test('webcams provider maps a stubbed Windy response and never leaks the key', a
     assert.equal(res.body.region, 'london');
     assert.equal(res.body.total, 873);
     assert.equal(res.body.shown, 2);
+    assert.equal(res.body.offset, 0);
+    assert.equal(res.body.nextOffset, 50);
     assert.equal(res.body.cameras[0].title, 'London: Trafalgar Square');
     assert.equal(typeof res.body.fetchedAt, 'string');
     assert.ok(seenUrl.includes('nearby=51.5074,-0.1278,50'));
     assert.ok(seenUrl.includes('limit=50'));
+    assert.ok(seenUrl.includes('offset=0'));
     assert.ok(seenUrl.includes('include=location,images,urls'));
     assert.equal(seenHeaders?.['x-windy-api-key'], 'test-key');
     assert.ok(!JSON.stringify(res.body).includes('test-key'));
+  } finally {
+    globalThis.fetch = savedFetch;
+    if (savedKey !== undefined) process.env.WINDY_API_KEY = savedKey;
+    else delete process.env.WINDY_API_KEY;
+  }
+});
+
+test('webcams provider rejects invalid offsets with 400 invalid_offset', async () => {
+  const handler = captureHandler();
+  for (const bad of ['-1', '1.5', 'abc', '10001']) {
+    const res = await callHandler(handler, {
+      url: `/windy?region=london&offset=${bad}`,
+      method: 'GET',
+    });
+    assert.equal(res.status, 400);
+    assert.equal(res.body.error, 'invalid_offset');
+  }
+});
+
+test('webcams provider pages with offset and reports nextOffset', async () => {
+  const handler = captureHandler();
+  const savedKey = process.env.WINDY_API_KEY;
+  const savedFetch = globalThis.fetch;
+  process.env.WINDY_API_KEY = 'test-key';
+  let seenUrl = null;
+  globalThis.fetch = async (url) => {
+    seenUrl = String(url);
+    // Windy returns an empty list past the total; the stub does the same.
+    const offset = Number(new URL(seenUrl).searchParams.get('offset') ?? 0);
+    return {
+      ok: true,
+      json: async () =>
+        offset >= CANNED.total ? { ...CANNED, webcams: [] } : CANNED,
+    };
+  };
+  try {
+    // Mid-list page: offset 50 of total 873 -> next page is 100.
+    const page = await callHandler(handler, {
+      url: '/windy?region=london&offset=50',
+      method: 'GET',
+    });
+    assert.equal(page.status, 200);
+    assert.equal(page.body.offset, 50);
+    assert.equal(page.body.nextOffset, 100);
+    assert.ok(seenUrl.includes('offset=50'));
+    // Last page: offset 850 + 50 >= 873 -> no further page.
+    const last = await callHandler(handler, {
+      url: '/windy?region=london&offset=850',
+      method: 'GET',
+    });
+    assert.equal(last.status, 200);
+    assert.equal(last.body.offset, 850);
+    assert.equal(last.body.nextOffset, null);
+    // Past the total: an empty page, still no further page.
+    const past = await callHandler(handler, {
+      url: '/windy?region=london&offset=900',
+      method: 'GET',
+    });
+    assert.equal(past.status, 200);
+    assert.equal(past.body.offset, 900);
+    assert.equal(past.body.nextOffset, null);
+    assert.deepEqual(past.body.cameras, []);
   } finally {
     globalThis.fetch = savedFetch;
     if (savedKey !== undefined) process.env.WINDY_API_KEY = savedKey;
