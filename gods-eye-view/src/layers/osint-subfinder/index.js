@@ -1,0 +1,248 @@
+import { t } from '../../i18n/index.js';
+
+const esc = (value) =>
+  String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+
+const POLL_MS = 10000;
+const MAX_RESULTS = 50;
+
+/** Own the OSINT subdomain-enumeration panel and its Subfinder job lifecycle. */
+export function createOsintSubfinderLayer({ source } = {}) {
+  if (
+    typeof source?.startSearch !== 'function' ||
+    typeof source?.getJob !== 'function'
+  )
+    throw new TypeError('OSINT Subfinder requires a search source');
+  let _panel = null;
+  let _body = null;
+  let _input = null;
+  let _button = null;
+  let _job = null;
+  let _pollTimer = null;
+  let _request = null;
+  let _count = 0;
+  let _lastUpdate = null;
+  let _lastError = null;
+  let _enabled = false;
+
+  function stopPolling() {
+    if (_pollTimer) {
+      clearInterval(_pollTimer);
+      _pollTimer = null;
+    }
+  }
+
+  function renderResult(result) {
+    const addresses = Array.isArray(result.addresses)
+      ? result.addresses
+      : [];
+    let html = `<div style="color:#cccccc">• ${esc(result.subdomain)}</div>`;
+    if (addresses.length > 0) {
+      html += `<div style="color:#aaaaaa;margin-left:10px">${addresses.map(esc).join(', ')}</div>`;
+    }
+    return html;
+  }
+
+  function render() {
+    if (!_body) return;
+    const job = _job;
+    let lines = `<div style="margin-top:6px;color:#888888">${t('Passive mode only — Subfinder queries public sources and never probes the target.')}</div>`;
+    if (!job) {
+      lines += `<div style="color:#888888;margin-top:6px">${t('Enter a domain to enumerate its subdomains.')}</div>`;
+    } else if (job.status === 'running') {
+      lines += `<div style="margin-top:6px;color:#ffffff">${t('Searching {domain}…', { domain: esc(job.domain) })}</div>`;
+      lines += `<div style="color:#888888">${t('Subfinder checks public sources — this usually takes under a minute.')}</div>`;
+    } else if (job.status === 'done') {
+      const results = Array.isArray(job.results) ? job.results : [];
+      if (results.length === 0) {
+        lines += `<div style="margin-top:6px;color:#ffffff">${t('No subdomains found for {domain}', { domain: esc(job.domain) })}</div>`;
+      } else {
+        lines += `<div style="margin-top:6px;color:#ffffff">${t('Found {count} subdomains', { count: results.length })}</div>`;
+        for (const result of results.slice(0, MAX_RESULTS)) {
+          lines += renderResult(result);
+        }
+        if (results.length > MAX_RESULTS) {
+          lines += `<div style="color:#888888;margin-top:6px">${t('Showing first {count} of {total}', { count: MAX_RESULTS, total: results.length })}</div>`;
+        }
+      }
+    } else if (job.status === 'interrupted') {
+      lines += `<div style="margin-top:6px;color:#ffb020">${t('Search interrupted — start it again')}</div>`;
+    }
+    if (_lastError) {
+      lines += `<div style="color:#ff8080;margin-top:6px">${esc(_lastError)}</div>`;
+    }
+    _body.innerHTML = lines;
+  }
+
+  async function pollJob() {
+    if (!_job || _job.status !== 'running' || !_enabled) {
+      stopPolling();
+      return;
+    }
+    try {
+      const job = await source.getJob(_job.id);
+      if (!_enabled || !_job || _job.id !== job.id) return;
+      _job = job;
+      if (job.status === 'done' || job.status === 'error') {
+        _count = Array.isArray(job.results) ? job.results.length : 0;
+        _lastUpdate = Date.now();
+        _lastError =
+          job.status === 'error'
+            ? t('Subdomain search unavailable')
+            : null;
+        stopPolling();
+      }
+      render();
+    } catch (e) {
+      console.warn('[Data:OsintSubfinder] Poll error:', e);
+    }
+  }
+
+  async function onSearch() {
+    const domain = _input?.value?.trim().toLowerCase() ?? '';
+    if (!domain || !_enabled) return;
+    _request?.abort();
+    const request = new AbortController();
+    _request = request;
+    _lastError = null;
+    stopPolling();
+    render();
+    try {
+      const job = await source.startSearch(domain, {
+        signal: request.signal,
+      });
+      if (request.signal.aborted || _request !== request || !_enabled) return;
+      _job = job;
+      render();
+      if (job.status === 'running') {
+        _pollTimer = setInterval(() => void pollJob(), POLL_MS);
+      } else {
+        _count = Array.isArray(job.results) ? job.results.length : 0;
+        _lastUpdate = Date.now();
+      }
+      console.log('[Data:OsintSubfinder] Search started');
+    } catch (e) {
+      if (request.signal.aborted || _request !== request || !_enabled) return;
+      console.warn('[Data:OsintSubfinder] Search error:', e);
+      if (e?.jobId) {
+        _lastError = t('Another search is already running');
+        _job = { id: e.jobId, domain, status: 'running', results: [] };
+        _pollTimer = setInterval(() => void pollJob(), POLL_MS);
+      } else {
+        _lastError = e?.message || t('Subdomain search unavailable');
+      }
+      render();
+    } finally {
+      if (_request === request) _request = null;
+    }
+  }
+
+  const layer = {
+    id: 'osint-subfinder',
+    name: 'Subfinder Subdomain Enumeration',
+    icon: '◎',
+    source: 'Subfinder · local',
+    updateInterval: 60000,
+
+    init() {
+      if (_panel) throw new Error('OSINT Subfinder layer is already initialized');
+      _panel = document.createElement('div');
+      _panel.id = 'osint-subfinder-panel';
+      _panel.style.cssText =
+        'position:fixed;top:16px;right:3176px;width:300px;max-height:80vh;overflow-y:auto;z-index:50;' +
+        'background:rgba(10,10,12,0.92);border:1px solid #d4af37;border-radius:8px;' +
+        'padding:10px 12px;color:#eeeeee;font-family:monospace;font-size:12px;line-height:1.5;' +
+        'display:none;pointer-events:auto;';
+      const header = document.createElement('div');
+      header.style.cssText = 'cursor:pointer;display:flex;align-items:center;';
+      // This tool's brand-kit variation (gold $shamz mark, Subfinder label).
+      const mark = document.createElement('img');
+      mark.src = '/tool-subfinder.png';
+      mark.alt = '';
+      mark.style.cssText = 'width:20px;height:20px;margin-right:6px;';
+      const title = document.createElement('span');
+      title.textContent = t('Subfinder Subdomain Enumeration');
+      header.append(mark, title);
+      header.addEventListener('click', () => {
+        if (_body)
+          _body.style.display = _body.style.display === 'none' ? '' : 'none';
+      });
+      _input = document.createElement('input');
+      _input.type = 'text';
+      _input.placeholder = t('Enter a domain');
+      _input.setAttribute('aria-label', t('Enter a domain'));
+      _input.style.cssText =
+        'width:100%;box-sizing:border-box;margin-top:6px;background:#111111;color:#eeeeee;border:1px solid #d4af37;border-radius:4px;padding:6px;font-family:monospace;font-size:12px;';
+      _input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') void onSearch();
+      });
+      _button = document.createElement('button');
+      _button.textContent = t('Run');
+      _button.style.cssText =
+        'margin-top:6px;background:#d4af37;color:#111111;border:none;border-radius:4px;padding:6px 12px;font-family:monospace;font-size:12px;cursor:pointer;';
+      _button.addEventListener('click', () => void onSearch());
+      _body = document.createElement('div');
+      _panel.append(header, _input, _button, _body);
+      document.body.append(_panel);
+      _count = 0;
+      _lastUpdate = null;
+      _lastError = null;
+      _enabled = false;
+      render();
+      console.log('[Data:OsintSubfinder] Initialized');
+    },
+
+    enable() {
+      _enabled = true;
+      if (_panel) _panel.style.display = '';
+      if (_job?.status === 'running' && !_pollTimer) {
+        _pollTimer = setInterval(() => void pollJob(), POLL_MS);
+      }
+    },
+
+    disable() {
+      _request?.abort();
+      _request = null;
+      stopPolling();
+      _enabled = false;
+      if (_panel) _panel.style.display = 'none';
+    },
+
+    async update() {
+      if (!_enabled) return false;
+      // Alive means enabled — not "has results yet". The panel is opened
+      // in order to GET results; returning false here would make the
+      // lifecycle reject the enable (see lifecycle.js).
+      return true;
+    },
+
+    destroy() {
+      _request?.abort();
+      _request = null;
+      stopPolling();
+      _enabled = false;
+      _panel?.remove();
+      _panel = null;
+      _body = null;
+      _input = null;
+      _button = null;
+      _job = null;
+      _count = 0;
+      _lastUpdate = null;
+      _lastError = null;
+    },
+
+    getStats() {
+      return {
+        count: _count,
+        lastUpdate: _lastUpdate,
+        error: _lastError,
+      };
+    },
+  };
+  return layer;
+}
