@@ -32,6 +32,7 @@ export const MOBILE_SHEET_PANELS = Object.freeze({
     'osint-webcams-panel',
     'osint-hunter-panel',
     'osint-worldmonitor-panel',
+    'osint-maigret-panel',
     'shamz-markets-panel',
   ]),
   cameras: Object.freeze(['cctv-panel', 'street-level-panel']),
