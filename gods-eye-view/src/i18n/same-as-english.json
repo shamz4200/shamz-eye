@@ -130,7 +130,8 @@
     "TP2 {price}",
     "stop {price}",
     "GPS {lat}, {lon}",
-    "World Monitor"
+    "World Monitor",
+    "OSINT Username Dossier"
   ],
   "ru": [
     "AIS: --",
@@ -155,7 +156,8 @@
     "TP1 {price} {status} ·",
     "TP2 {price}",
     "GPS {lat}, {lon}",
-    "World Monitor"
+    "World Monitor",
+    "OSINT Username Dossier"
   ],
   "zh-CN": [
     "1090 MHz",
@@ -219,6 +221,7 @@
     "TP1 {price} {status} ·",
     "TP2 {price}",
     "GPS {lat}, {lon}",
-    "World Monitor"
+    "World Monitor",
+    "OSINT Username Dossier"
   ]
 }
