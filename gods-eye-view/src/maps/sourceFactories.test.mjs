@@ -310,7 +310,13 @@ test('both Google 3D routes keep tiles drawing while draped imagery loads', asyn
   assert.equal(await createGoogleIonTileset(sdk, 'token'), 'ion');
   assert.deepEqual(calls[0], [
     { key: 'key', onlyUsingWithGoogleGeocoder: true },
-    { asynchronouslyLoadImagery: true },
+    {
+      maximumScreenSpaceError: 16,
+      cacheBytes: 1536 * 1024 * 1024,
+      maximumCacheOverflowBytes: 1024 * 1024 * 1024,
+      enableCollision: true,
+      asynchronouslyLoadImagery: true,
+    },
   ]);
   assert.equal(calls[1][0].id, 2275207);
   assert.equal(calls[1][0].accessToken, 'token');
@@ -326,4 +332,104 @@ test('unreachable keyless terrain falls back to flat terrain marked as a fallbac
   const result = await createKeylessTerrain();
   assert.ok(result.provider instanceof Cesium.EllipsoidTerrainProvider);
   assert.equal(result.fallback, true);
+});
+
+// Mobile Q3: the photorealistic tileset runs capped on coarse pointers and
+// keeps the desktop values on fine pointers, on every route.
+function google3dSdk(calls) {
+  return {
+    GoogleMaps: {
+      mapTilesApiEndpoint: 'https://tile.googleapis.com/',
+      getDefaultCredit: () => undefined,
+    },
+    Resource: class {
+      constructor(options) {
+        Object.assign(this, options);
+      }
+    },
+    createGooglePhotorealistic3DTileset: async (...args) => {
+      calls.push({ route: 'direct', options: args[1] });
+      return 'direct';
+    },
+    IonResource: {
+      fromAssetId: async (id, options) => ({ id, ...options }),
+    },
+    Cesium3DTileset: {
+      fromUrl: async (resource, options) => {
+        calls.push({
+          route: resource.id === 2275207 ? 'ion' : 'token',
+          options,
+        });
+        return 'tileset';
+      },
+    },
+  };
+}
+
+function stubPointer(coarse) {
+  const previousMatchMedia = globalThis.matchMedia;
+  globalThis.matchMedia = (query) => ({
+    matches: query === '(pointer: coarse)' ? coarse : !coarse,
+    media: query,
+  });
+  return () => {
+    if (previousMatchMedia === undefined) delete globalThis.matchMedia;
+    else globalThis.matchMedia = previousMatchMedia;
+  };
+}
+
+async function collectGoogle3dOptions() {
+  const {
+    createGoogleDirectTileset,
+    createGoogleTokenTileset,
+    createGoogleIonTileset,
+  } = await import('./google3d.js');
+  const calls = [];
+  const sdk = google3dSdk(calls);
+  await createGoogleTokenTileset(sdk, {
+    token: async () => 'short-lived',
+  });
+  await createGoogleIonTileset(sdk, 'token');
+  await createGoogleDirectTileset(sdk, 'key');
+  return calls;
+}
+
+test('Google 3D tileset keeps desktop caps on fine pointers (mobile Q3)', async () => {
+  const restore = stubPointer(false);
+  try {
+    const calls = await collectGoogle3dOptions();
+    assert.deepEqual(
+      calls.map(({ route }) => route),
+      ['token', 'ion', 'direct'],
+    );
+    for (const { options } of calls) {
+      assert.equal(options.maximumScreenSpaceError, 16);
+      assert.equal(options.cacheBytes, 1536 * 1024 * 1024);
+      assert.equal(options.maximumCacheOverflowBytes, 1024 * 1024 * 1024);
+      assert.equal(options.enableCollision, true);
+      assert.equal(options.asynchronouslyLoadImagery, true);
+    }
+  } finally {
+    restore();
+  }
+});
+
+test('Google 3D tileset runs capped on coarse pointers (mobile Q3)', async () => {
+  const restore = stubPointer(true);
+  try {
+    const calls = await collectGoogle3dOptions();
+    assert.deepEqual(
+      calls.map(({ route }) => route),
+      ['token', 'ion', 'direct'],
+    );
+    for (const { options } of calls) {
+      assert.equal(options.maximumScreenSpaceError, 32);
+      assert.equal(options.cacheBytes, 256 * 1024 * 1024);
+      assert.equal(options.maximumCacheOverflowBytes, 128 * 1024 * 1024);
+      assert.equal(options.enableCollision, false);
+      assert.equal(options.asynchronouslyLoadImagery, true);
+    }
+  } finally {
+    restore();
+  }
 });
