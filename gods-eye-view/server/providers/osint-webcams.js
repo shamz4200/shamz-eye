@@ -5,8 +5,13 @@
 // anyone can watch on their public pages — no face matching, no
 // private or unsecured cameras (Insecam-style sources are never used).
 import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const LIST_PATH = '/home/hatch/workspace/shamz-eye/osint/webcams.json';
+const LIST_PATH = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../../../osint/webcams.json',
+);
 
 let cached = null;
 

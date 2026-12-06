@@ -55,5 +55,7 @@ services:
       - key: TOMTOM_API_KEY
         sync: false
       # NOTE: Render injects PORT itself — do not set it here.
-      # NOTE: no Hunter.io key is declared: tool 6 is not built yet, and
-      # $shamz's key must never be committed anywhere.
+      # NOTE: no Hunter.io key is declared: tool 6 is built and live,
+      # but $shamz's key must never be committed anywhere — set
+      # HUNTER_API_KEY in the Render dashboard if the Hunter panel
+      # should work on the public site.

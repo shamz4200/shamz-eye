@@ -47,6 +47,7 @@ WORKDIR /app
 COPY --from=build --chown=node:node /build/gods-eye-view /app/gods-eye-view
 # OSINT Framework data file (read-only, served from disk, cached in memory).
 COPY --chown=node:node osint/arf-trimmed.json /app/osint/arf-trimmed.json
+COPY --chown=node:node osint/webcams.json /app/osint/webcams.json
 
 # Rebuild the OSINT venv in the image — never copy the host venv (it embeds
 # host paths and is ~185 MB). Versions pinned to what is verified live:
