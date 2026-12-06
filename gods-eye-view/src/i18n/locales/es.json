@@ -3021,5 +3021,8 @@
   "Hunter search unavailable": "Búsqueda de Hunter no disponible",
   "Each search costs 1 credit on the free plan (50/month).": "Cada búsqueda cuesta 1 crédito en el plan gratuito (50/mes).",
   "Credits remaining: {count}": "Créditos restantes: {count}",
-  "Credits used: {count}": "Créditos usados: {count}"
+  "Credits used: {count}": "Créditos usados: {count}",
+  "World Monitor": "World Monitor",
+  "Open World Monitor": "Abrir World Monitor",
+  "The live dashboard opens at worldmonitor.app. Its live feeds are not built into Shamz Eye.": "El panel en vivo se abre en worldmonitor.app. Sus fuentes en vivo no están integradas en Shamz Eye."
 }
