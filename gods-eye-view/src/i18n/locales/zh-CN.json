@@ -2890,5 +2890,10 @@
   "Credits used: {count}": "已用积分：{count}",
   "World Monitor": "World Monitor",
   "Open World Monitor": "打开 World Monitor",
-  "The live dashboard opens at worldmonitor.app. Its live feeds are not built into Shamz Eye.": "实时仪表板在 worldmonitor.app 上打开。其实时源未内置于 Shamz Eye 中。"
+  "The live dashboard opens at worldmonitor.app. Its live feeds are not built into Shamz Eye.": "实时仪表板在 worldmonitor.app 上打开。其实时源未内置于 Shamz Eye 中。",
+  "OSINT Username Dossier": "OSINT Username Dossier",
+  "Enter a username to check it across thousands of sites.": "输入用户名，即可在数千个网站上进行检查。",
+  "Maigret checks hundreds of sites — this takes several minutes.": "Maigret 会检查数百个网站——这需要几分钟。",
+  "Maigret fetches its live site list on every run — results depend on the current list, not a pinned copy.": "Maigret 每次运行时都会获取最新的网站列表——结果取决于当前列表，而非固定副本。",
+  "Linked usernames: {names}": "关联用户名：{names}"
 }
