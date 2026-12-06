@@ -170,5 +170,9 @@
   [
     "osint-subfinder",
     "06"
+  ],
+  [
+    "osint-theharvester",
+    "08"
   ]
 ]
