@@ -159,7 +159,12 @@ export function createEarthquakesLayer({ source, overlayHost } = {}) {
           return false;
         console.warn('[Data:Earthquakes] Fetch error:', e);
         _lastError = e?.message || msg('Earthquake source unavailable');
-        return false;
+        // Alive means enabled — not "has results yet". A failed fetch shows
+        // the error in stats (the row reports it) instead of failing the
+        // enable: returning false here would make the lifecycle reject the
+        // enable and roll the toggle back (same class as the fixed
+        // OSINT-enable bug).
+        return true;
       } finally {
         if (_request === request) _request = null;
       }
