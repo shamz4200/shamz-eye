@@ -166,5 +166,9 @@
   [
     "osint-amass",
     "05"
+  ],
+  [
+    "osint-subfinder",
+    "06"
   ]
 ]
