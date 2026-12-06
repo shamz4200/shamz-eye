@@ -230,6 +230,42 @@ test('the viewer gets the starry sky as an option, which keeps the Sun and Moon'
   options.skyBox.destroy();
 });
 
+test('viewer options run the full render loop on fine pointers (mobile Q2)', async () => {
+  const { applicationViewerOptions } = await import('./viewer.js');
+  const previousMatchMedia = globalThis.matchMedia;
+  globalThis.matchMedia = (query) => ({
+    matches: query !== '(pointer: coarse)',
+    media: query,
+  });
+  try {
+    const options = applicationViewerOptions({});
+    assert.equal(options.msaaSamples, 4);
+    assert.equal(options.contextOptions.webgl.preserveDrawingBuffer, true);
+    options.skyBox.destroy();
+  } finally {
+    if (previousMatchMedia === undefined) delete globalThis.matchMedia;
+    else globalThis.matchMedia = previousMatchMedia;
+  }
+});
+
+test('viewer options cap the render loop on coarse pointers (mobile Q2)', async () => {
+  const { applicationViewerOptions } = await import('./viewer.js');
+  const previousMatchMedia = globalThis.matchMedia;
+  globalThis.matchMedia = (query) => ({
+    matches: query === '(pointer: coarse)',
+    media: query,
+  });
+  try {
+    const options = applicationViewerOptions({});
+    assert.equal(options.msaaSamples, 2);
+    assert.equal(options.contextOptions.webgl.preserveDrawingBuffer, false);
+    options.skyBox.destroy();
+  } finally {
+    if (previousMatchMedia === undefined) delete globalThis.matchMedia;
+    else globalThis.matchMedia = previousMatchMedia;
+  }
+});
+
 function pinchFixture({ zoomEventTypes } = {}) {
   const handlers = new Set();
   const relayed = [];
