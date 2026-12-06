@@ -1,0 +1,16 @@
+# Never commit host runtime state or keys.
+osint/venv/
+osint/jobs/
+osint/tmp/
+osint/theHarvester-src/
+osint/arf.json
+osint/exiftool-test/
+osint/*.txt
+.env
+.env.*
+!.env.example
+**/node_modules/
+**/dist/
+**/.gev-cache/
+**/.gev-logs/
+**/*.log

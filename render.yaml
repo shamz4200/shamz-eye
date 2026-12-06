@@ -1,0 +1,59 @@
+# Shamz Eye — Render Blueprint (DRAFT, 2026-12-05, not deployed).
+# Deploy route: push the repo (see deploy/README.md for the required
+# layout) to GitHub, then in the Render dashboard: New > Blueprint,
+# connect the repo, apply. Render reads this file at the repo root.
+# No sign-in or deploy has been done from this machine.
+services:
+  - type: web
+    name: shamz-eye
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    # Proves the API layer is up, not just static files.
+    healthCheckPath: /api/shamz-markets
+    autoDeployTrigger: commit
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: NODE_ENV
+        value: production
+      # Host allowlist: Render serves the app at <service>.onrender.com.
+      # If the service name changes, update this to match or every
+      # request gets 403 "Blocked request. This host is not allowed."
+      # (verified locally: allowed host 200, random host 403).
+      - key: GEV_ALLOWED_HOSTS
+        value: shamz-eye.onrender.com
+      # Provider Settings refuses remote key saves on a shared instance.
+      - key: GEV_KEY_SETUP_TRUSTED_PEERS
+        value: none
+      # --- Secrets: sync: false means "set in the Render dashboard" ---
+      # All optional — the globe starts without them (keyless Esri imagery
+      # + OSM fallback). Set only what $shamz wants live. Client-exposed
+      # keys (Google, Cesium, Mapillary) must be restricted in their own
+      # consoles (referrer / URL restrictions), not just kept secret.
+      - key: GOOGLE_MAPS_API_KEY
+        sync: false
+      - key: GOOGLE_MAPS_SERVER_API_KEY
+        sync: false
+      - key: CESIUM_ION_TOKEN
+        sync: false
+      - key: MAPILLARY_CLIENT_TOKEN
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: FIRMS_MAP_KEY
+        sync: false
+      - key: OPENSKY_CLIENT_ID
+        sync: false
+      - key: OPENSKY_CLIENT_SECRET
+        sync: false
+      - key: TOMTOM_API_KEY
+        sync: false
+      # NOTE: Render injects PORT itself — do not set it here.
+      # NOTE: no Hunter.io key is declared: tool 6 is not built yet, and
+      # $shamz's key must never be committed anywhere.

@@ -1,0 +1,88 @@
+# Shamz Eye — production image for Render (DRAFT, 2026-12-05, not deployed).
+#
+# BUILD CONTEXT: the repo root, which must contain:
+#   gods-eye-view/   (the fork — package.json, server/, src/, config/)
+#   osint/arf-trimmed.json   (OSINT Framework data, 112 KB)
+#   Dockerfile, render.yaml (this file's siblings)
+# Do NOT put osint/venv, osint/jobs, osint/tmp or osint/theHarvester-src
+# in the repo — the venv is rebuilt here, jobs/tmp are runtime state,
+# and theHarvester-src must never be copied anywhere.
+#
+# The app is one process: `vite preview` serves the built frontend AND
+# runs every /api/* provider as middleware (verified locally 2026-12-05:
+# root 200, /api/shamz-markets live, /api/osint/framework live,
+# /api/osint/sherlock list 200, unknown /api route 404).
+# Same Node as upstream (package.json engines, upstream Dockerfile),
+# pinned by digest.
+#
+# --- Stage 1: build the frontend -------------------------------------------
+FROM node:24.14.0-slim@sha256:d8e448a56fc63242f70026718378bd4b00f8c82e78d20eefb199224a4d8e33d8 AS build
+
+ENV PUPPETEER_SKIP_DOWNLOAD=1
+
+WORKDIR /build/gods-eye-view
+COPY gods-eye-view/package.json gods-eye-view/package-lock.json ./
+RUN npm ci
+COPY gods-eye-view/. ./
+# Do NOT cap the heap here: the 512 MB cap aborts the Rollup build
+# (learned 2026-12-05). Default heap on the build machine is fine.
+RUN npm run build
+
+# --- Stage 2: runtime -------------------------------------------------------
+FROM node:24.14.0-slim@sha256:d8e448a56fc63242f70026718378bd4b00f8c82e78d20eefb199224a4d8e33d8
+
+ENV PUPPETEER_SKIP_DOWNLOAD=1
+
+# exiftool for the photo-metadata tool; Python for the OSINT venv
+# (Sherlock + Holehe). git is NOT needed at runtime.
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends \
+    libimage-exiftool-perl python3 python3-venv ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Copy the built app (dist/ + server/ + src/ + config/ + node_modules)
+# from the build stage.
+COPY --from=build --chown=node:node /build/gods-eye-view /app/gods-eye-view
+# OSINT Framework data file (read-only, served from disk, cached in memory).
+COPY --chown=node:node osint/arf-trimmed.json /app/osint/arf-trimmed.json
+
+# Rebuild the OSINT venv in the image — never copy the host venv (it embeds
+# host paths and is ~185 MB). Versions pinned to what is verified live:
+# Sherlock 0.16.2, Holehe 1.61. Debian bookworm python3 is 3.11; both tools
+# support it. Smoke-test the tools so a broken install fails the build.
+RUN python3 -m venv /app/osint/venv \
+  && /app/osint/venv/bin/pip install --no-cache-dir \
+    sherlock-project==0.16.2 holehe==1.61 \
+  && /app/osint/venv/bin/sherlock --version \
+  && /app/osint/venv/bin/holehe --version \
+  && exiftool -ver
+
+# Runtime state dirs (ephemeral on Render free tier — jobs vanish on
+# redeploy/spin-down; the Sherlock panel reads a dead job as 'interrupted').
+RUN mkdir -p /app/osint/jobs /app/osint/tmp \
+  /app/gods-eye-view/.gev-cache /app/gods-eye-view/.gev-logs \
+  && chown -R node:node /app
+
+# Path fix applied 2026-12-06 (clean fix, $shamz's call): the two OSINT
+# providers that hardcoded /home/hatch/... paths (osint-holehe.js,
+# osint-framework.js) now use relative paths like Sherlock does, so no
+# symlinks are needed here. The old symlink workaround was removed
+# with the fix.
+
+USER node
+
+# Bind all interfaces — Render routes to the container on $PORT (typically
+# 10000). This does NOT widen the Host allowlist: only localhost, IPs and
+# names in GEV_ALLOWED_HOSTS are accepted (build/allowedHosts.js).
+ENV HOST=0.0.0.0
+ENV NODE_ENV=production
+# Provider Settings refuses remote key saves on a shared instance: keys
+# come from Render env vars only (see render.yaml, sync: false entries).
+ENV GEV_KEY_SETUP_TRUSTED_PEERS=none
+
+# Render injects $PORT. vite preview does NOT read $PORT from the vite
+# config (only server.port does), so pass it explicitly. --host 0.0.0.0
+# is required: the default bind is localhost, which Render cannot reach.
+CMD ["sh", "-c", "cd /app/gods-eye-view && exec npx vite preview --port \"${PORT:-4173}\" --host 0.0.0.0"]

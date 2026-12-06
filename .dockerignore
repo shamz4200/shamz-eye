@@ -1,0 +1,21 @@
+# Build context is the repo root (gods-eye-view/ + osint/ + Dockerfile).
+# Keep the host venv, job state, temp files and theHarvester clone OUT
+# of the image. node_modules and dist/ are rebuilt in the image.
+**/node_modules
+**/dist
+**/.git
+**/.env
+**/.env.*
+**/.gev-cache
+**/.gev-logs
+**/test-logs
+osint/venv
+osint/jobs
+osint/tmp
+osint/theHarvester-src
+osint/arf.json
+osint/exiftool-test
+osint/*.txt
+**/layerState2.log
+**/layerState3.log
+**/layerState4.log
