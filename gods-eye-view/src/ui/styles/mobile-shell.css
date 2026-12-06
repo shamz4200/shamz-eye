@@ -206,6 +206,7 @@ body.mobile-shell[data-mobile-sheet='layers']
     #osint-framework-panel,
     #osint-webcams-panel,
     #osint-hunter-panel,
+    #osint-worldmonitor-panel,
     #shamz-markets-panel
   ) {
   position: relative !important;
