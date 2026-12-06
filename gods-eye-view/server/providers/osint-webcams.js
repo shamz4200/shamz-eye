@@ -5,16 +5,19 @@
 // anyone can watch on their public pages — no face matching, no
 // private or unsecured cameras (Insecam-style sources are never used).
 //
-// Windy regions (added 2026-12-06, CCTV rolling programme step 1):
-// GET /api/osint/webcams/windy?region=london|reading proxies the
-// Windy Webcams API v3 server-side. The key lives in the server env
-// (WINDY_API_KEY) and never leaves the server: it is sent only as
-// the x-windy-api-key header to api.windy.com, never in a response,
-// error, or log. Free-tier image URLs are tokenised and expire after
-// 10 minutes, so the provider never caches a Windy response — every
-// request re-calls the API and returns fresh URLs with a fetchedAt
-// stamp. Attribution "Webcams provided by windy.com" is required by
-// Windy's terms and is rendered by the panel, not the provider.
+// Windy regions (added 2026-12-06, CCTV rolling programme step 1;
+// extended worldwide 2026-12-06 — $shamz: "camera access for the
+// entire world"):
+// GET /api/osint/webcams/windy?region=london|reading|birmingham|...
+// proxies the Windy Webcams API v3 server-side. The key lives in the
+// server env (WINDY_API_KEY) and never leaves the server: it is sent
+// only as the x-windy-api-key header to api.windy.com, never in a
+// response, error, or log. Free-tier image URLs are tokenised and
+// expire after 10 minutes, so the provider never caches a Windy
+// response — every request re-calls the API and returns fresh URLs
+// with a fetchedAt stamp. Attribution "Webcams provided by windy.com"
+// is required by Windy's terms and is rendered by the panel, not the
+// provider.
 //
 // Paging (added 2026-12-06, load-more): `offset` (default 0) pages
 // through a region 50 at a time — `limit=50&offset=N` to Windy.
@@ -37,15 +40,30 @@ const LIST_PATH = path.resolve(
 // Lat/lon/radius are constants here, never client-controlled, so the
 // endpoint cannot be turned into an open proxy (no SSRF).
 //
-// Reading's radius is 10 km, not 50: at 50 km the circle reached
-// into west London (verified live 2026-12-06: 27 of the 50 shown
-// "Reading" cameras were in London, zero in Reading itself).
-// Reading's built-up area is ~5-8 km across, so 10 km keeps the
-// results in Reading while allowing its immediate surroundings.
-// London stays at 50 km — no evidence it is wrong the same way.
+// Reading is back at 50 km (2026-12-06): the 10 km radius made the
+// region empty (0 cameras — verified live; the nearest Windy camera
+// is 15.1 km out at White Waltham) and $shamz's order is comprehensive,
+// not narrower. At 50 km the circle covers Reading and its real
+// neighbours (White Waltham, Maidenhead, Basingstoke) and reaches
+// west London at the far edge — every row is labelled with its city
+// so the user can see where each camera is. The full 79-camera list
+// is in ~/workspace/shamz-eye/reading-cameras-all.md.
+// Every region is radius 50 km: the same honest circle everywhere.
 export const WINDY_REGIONS = Object.freeze({
   london: Object.freeze({ lat: 51.5074, lon: -0.1278, radius: 50 }),
-  reading: Object.freeze({ lat: 51.4543, lon: -0.9781, radius: 10 }),
+  reading: Object.freeze({ lat: 51.4543, lon: -0.9781, radius: 50 }),
+  birmingham: Object.freeze({ lat: 52.4862, lon: -1.8904, radius: 50 }),
+  manchester: Object.freeze({ lat: 53.4808, lon: -2.2426, radius: 50 }),
+  paris: Object.freeze({ lat: 48.8566, lon: 2.3522, radius: 50 }),
+  berlin: Object.freeze({ lat: 52.52, lon: 13.405, radius: 50 }),
+  amsterdam: Object.freeze({ lat: 52.3676, lon: 4.9041, radius: 50 }),
+  newyork: Object.freeze({ lat: 40.7128, lon: -74.006, radius: 50 }),
+  losangeles: Object.freeze({ lat: 34.0522, lon: -118.2437, radius: 50 }),
+  toronto: Object.freeze({ lat: 43.6532, lon: -79.3832, radius: 50 }),
+  tokyo: Object.freeze({ lat: 35.6762, lon: 139.6503, radius: 50 }),
+  sydney: Object.freeze({ lat: -33.8688, lon: 151.2093, radius: 50 }),
+  singapore: Object.freeze({ lat: 1.3521, lon: 103.8198, radius: 50 }),
+  dubai: Object.freeze({ lat: 25.2048, lon: 55.2708, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
