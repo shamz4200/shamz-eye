@@ -18,11 +18,13 @@ export function createOsintWebcamsSource({
      * Fetch fresh Windy cameras for one region (london|reading).
      * Every call re-hits the Windy API server-side — free-tier image
      * URLs expire after 10 minutes, so nothing here is cached.
+     * `offset` pages through the region 50 at a time (default 0);
+     * the response carries `nextOffset` (null on the last page).
      */
-    async getWindyCameras(region, { signal } = {}) {
+    async getWindyCameras(region, { signal, offset = 0 } = {}) {
       signal?.throwIfAborted();
       const response = await fetchImpl(
-        `/api/osint/webcams/windy?region=${encodeURIComponent(region)}`,
+        `/api/osint/webcams/windy?region=${encodeURIComponent(region)}&offset=${encodeURIComponent(offset)}`,
         { signal },
       );
       const payload = await response.json().catch(() => null);
