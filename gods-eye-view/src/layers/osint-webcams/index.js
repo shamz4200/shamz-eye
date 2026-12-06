@@ -1,4 +1,5 @@
 import * as Cesium from 'cesium';
+import { bindOsintPanelLayout, placeOsintPanel } from '../osint-panel-layout.js';
 import { t } from '../../i18n/index.js';
 import {
   clearOverlaySource,
@@ -434,6 +435,10 @@ export function createOsintWebcamsLayer({ source } = {}) {
       });
       _panel.append(header, _selector, _extras, _body);
       document.body.append(_panel);
+      // Desktop grid slot (Fix 2): the shared layout keeps every OSINT
+      // panel inside the viewport at 1440px and 1920px.
+      placeOsintPanel(_panel, 4);
+      bindOsintPanelLayout();
       _lastError = null;
       _enabled = false;
       render();
