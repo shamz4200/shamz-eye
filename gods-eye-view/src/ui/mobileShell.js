@@ -23,7 +23,16 @@ export const MOBILE_SHEET_ATTR = 'data-mobile-sheet';
  * collapsed (Scenes under Layers), per styles/mobile-shell.css.
  */
 export const MOBILE_SHEET_PANELS = Object.freeze({
-  layers: Object.freeze(['data-panel']),
+  layers: Object.freeze([
+    'data-panel',
+    'osint-exiftool-panel',
+    'osint-sherlock-panel',
+    'osint-holehe-panel',
+    'osint-framework-panel',
+    'osint-webcams-panel',
+    'osint-hunter-panel',
+    'shamz-markets-panel',
+  ]),
   cameras: Object.freeze(['cctv-panel', 'street-level-panel']),
   context: Object.freeze(['global-context-panel']),
   search: Object.freeze(['location-bar']),
@@ -51,6 +60,17 @@ const SHEET_BLOCKING_CLASSES = Object.freeze(
 const BORROWED_PANELS = Object.freeze([
   ...new Set(Object.values(MOBILE_SHEET_PANELS).flat()),
 ]);
+
+/**
+ * Layers-sheet panels that live on <body> on desktop: their layers append
+ * them there with fixed desktop geometry (right: 332–1912px). The rail is a
+ * positioned stacking context, so a permanent move would repaint them above
+ * the header actions on desktop; the Layers sheet borrows them into the
+ * left rail while it is open and puts them back on close instead.
+ */
+const BODY_PANELS = Object.freeze(
+  MOBILE_SHEET_PANELS.layers.filter((id) => id !== 'data-panel'),
+);
 
 const BORROW_OPTIONS = Object.freeze({ persist: false, syncShare: false });
 
@@ -243,6 +263,29 @@ export function initMobileShell({
     measureSheet();
   };
 
+  // Body-mounted tool panels, borrowed into the left rail while the Layers
+  // sheet is open and put back exactly where they were on close. The move
+  // keeps each panel's own show/hide state: a disabled layer's inline
+  // display:none still hides its panel inside the sheet.
+  const bodyPanelParents = new Map();
+  const placeBodyPanels = (inSheet) => {
+    const rail = element('left-panel-stack');
+    for (const panelId of BODY_PANELS) {
+      const panel = element(panelId);
+      if (!panel) continue;
+      if (inSheet) {
+        if (rail && panel.parentElement !== rail) {
+          bodyPanelParents.set(panelId, panel.parentElement);
+          rail.append(panel);
+        }
+      } else if (bodyPanelParents.has(panelId)) {
+        const parent = bodyPanelParents.get(panelId);
+        bodyPanelParents.delete(panelId);
+        if (parent && panel.parentElement !== parent) parent.append(panel);
+      }
+    }
+  };
+
   /** The first visible control of the sheet's first panel, for focus on open. */
   const sheetFocusTarget = (sheet) => {
     if (sheet === 'search') return element('location-search');
@@ -276,6 +319,7 @@ export function initMobileShell({
       restoreBorrowed();
     }
     present(sheet);
+    placeBodyPanels(sheet === 'layers');
     if (!sheet) {
       borrowed = null;
       onSheetsClosed();
@@ -485,8 +529,16 @@ export function initMobileShell({
   if (typeof MutationObserverImpl === 'function') {
     const observer = new MutationObserverImpl(() => {
       if (currentSheetOf(body) && sheetBlocked(body)) setSheet(null);
+      // Layers initialise lazily on first enable, so a tool panel can be
+      // created while the Layers sheet is already open; pull it into the
+      // rail then too. placeBodyPanels is a no-op for panels already there.
+      else if (currentSheetOf(body) === 'layers') placeBodyPanels(true);
     });
-    observer.observe(body, { attributes: true, attributeFilter: ['class'] });
+    observer.observe(body, {
+      attributes: true,
+      attributeFilter: ['class'],
+      childList: true,
+    });
     removers.push(() => observer.disconnect());
   }
 
