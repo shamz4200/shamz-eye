@@ -3106,5 +3106,13 @@
   "Showing first {count} of {total}": "Показаны первые {count} из {total}",
   "Subdomain search unavailable": "Поиск поддоменов недоступен",
   "Enter a domain": "Введите домен",
-  "Run": "Запустить"
+  "Run": "Запустить",
+  "Subfinder Subdomain Enumeration": "Subfinder Subdomain Enumeration",
+  "Passive mode only — Subfinder queries public sources and never probes the target.": "Только пассивный режим — Subfinder опрашивает публичные источники и никогда не зондирует цель.",
+  "Subfinder checks public sources — this usually takes under a minute.": "Subfinder проверяет публичные источники — обычно это занимает меньше минуты.",
+  "Featured": "Избранное",
+  "Webcams provided by windy.com": "Веб-камеры предоставлены windy.com",
+  "Showing {shown} of {total} cameras": "Показано {shown} из {total} камер",
+  "Windy cameras unavailable": "Камеры Windy недоступны",
+  "Reading": "Reading"
 }
