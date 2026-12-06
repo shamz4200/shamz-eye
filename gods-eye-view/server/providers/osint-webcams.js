@@ -15,6 +15,15 @@
 // request re-calls the API and returns fresh URLs with a fetchedAt
 // stamp. Attribution "Webcams provided by windy.com" is required by
 // Windy's terms and is rendered by the panel, not the provider.
+//
+// Paging (added 2026-12-06, load-more): `offset` (default 0) pages
+// through a region 50 at a time — `limit=50&offset=N` to Windy.
+// offset must be a non-negative integer no greater than
+// WINDY_MAX_OFFSET; anything else is 400 `invalid_offset`. The
+// response carries `nextOffset` (null when there is no further page),
+// so the client never has to guess the page size. The region total
+// bounds what can actually be shown: offset >= total returns an
+// empty page with nextOffset null.
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -27,13 +36,24 @@ const LIST_PATH = path.resolve(
 // Server-side region table — the only regions the endpoint serves.
 // Lat/lon/radius are constants here, never client-controlled, so the
 // endpoint cannot be turned into an open proxy (no SSRF).
+//
+// Reading's radius is 10 km, not 50: at 50 km the circle reached
+// into west London (verified live 2026-12-06: 27 of the 50 shown
+// "Reading" cameras were in London, zero in Reading itself).
+// Reading's built-up area is ~5-8 km across, so 10 km keeps the
+// results in Reading while allowing its immediate surroundings.
+// London stays at 50 km — no evidence it is wrong the same way.
 export const WINDY_REGIONS = Object.freeze({
   london: Object.freeze({ lat: 51.5074, lon: -0.1278, radius: 50 }),
-  reading: Object.freeze({ lat: 51.4543, lon: -0.9781, radius: 50 }),
+  reading: Object.freeze({ lat: 51.4543, lon: -0.9781, radius: 10 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
 const WINDY_LIMIT = 50; // API maximum per page; also the pin/list cap.
+// Hard cap on paging: offset must be <= this. It is far above any
+// current region total (London ~874), so a real user paging through
+// a region never hits it — it only stops absurd values.
+const WINDY_MAX_OFFSET = 10000;
 const WINDY_TIMEOUT_MS = 15000;
 
 let cached = null;
@@ -97,13 +117,13 @@ export function mapWindyWebcams(payload) {
   return { total, cameras };
 }
 
-async function fetchWindyRegion(regionKey) {
+async function fetchWindyRegion(regionKey, offset) {
   const key = process.env.WINDY_API_KEY;
   if (!key) return { error: 'windy_unavailable' };
   const region = WINDY_REGIONS[regionKey];
   const url =
     `${WINDY_API_URL}?nearby=${region.lat},${region.lon},${region.radius}` +
-    `&limit=${WINDY_LIMIT}&lang=en&include=location,images,urls`;
+    `&limit=${WINDY_LIMIT}&offset=${offset}&lang=en&include=location,images,urls`;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), WINDY_TIMEOUT_MS);
   try {
@@ -116,12 +136,31 @@ async function fetchWindyRegion(regionKey) {
     if (!payload || typeof payload !== 'object') {
       return { error: 'windy_unavailable' };
     }
-    return mapWindyWebcams(payload);
+    const mapped = mapWindyWebcams(payload);
+    // nextOffset is null on the last page (or when offset is already
+    // past the total): the client uses it, not the camera count, to
+    // decide whether more pages exist — mapping can drop entries, so
+    // the shown count alone can never reach the total.
+    const nextOffset =
+      offset + WINDY_LIMIT < mapped.total ? offset + WINDY_LIMIT : null;
+    return { ...mapped, offset, nextOffset };
   } catch {
     return { error: 'windy_unavailable' };
   } finally {
     clearTimeout(timer);
   }
+}
+
+/**
+ * Parse the `offset` query param: a non-negative integer no greater
+ * than WINDY_MAX_OFFSET. Absent means 0. Returns null when invalid.
+ */
+export function parseWindyOffset(raw) {
+  if (raw === null || raw === undefined || raw === '') return 0;
+  if (!/^\d+$/.test(raw)) return null;
+  const offset = Number(raw);
+  if (!Number.isSafeInteger(offset) || offset > WINDY_MAX_OFFSET) return null;
+  return offset;
 }
 
 export function osintWebcamsProxy() {
@@ -151,12 +190,18 @@ export function osintWebcamsProxy() {
       if (!region || !Object.hasOwn(WINDY_REGIONS, region)) {
         return json(400, { error: 'invalid_region' });
       }
-      const result = await fetchWindyRegion(region);
+      const offset = parseWindyOffset(url.searchParams.get('offset'));
+      if (offset === null) {
+        return json(400, { error: 'invalid_offset' });
+      }
+      const result = await fetchWindyRegion(region, offset);
       if (result.error) return json(503, { error: result.error });
       return json(200, {
         region,
         total: result.total,
         shown: result.cameras.length,
+        offset: result.offset,
+        nextOffset: result.nextOffset,
         cameras: result.cameras,
         fetchedAt: new Date().toISOString(),
       });
