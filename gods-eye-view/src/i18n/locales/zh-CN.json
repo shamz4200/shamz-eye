@@ -2895,5 +2895,15 @@
   "Enter a username to check it across thousands of sites.": "输入用户名，即可在数千个网站上进行检查。",
   "Maigret checks hundreds of sites — this takes several minutes.": "Maigret 会检查数百个网站——这需要几分钟。",
   "Maigret fetches its live site list on every run — results depend on the current list, not a pinned copy.": "Maigret 每次运行时都会获取最新的网站列表——结果取决于当前列表，而非固定副本。",
-  "Linked usernames: {names}": "关联用户名：{names}"
+  "Linked usernames: {names}": "关联用户名：{names}",
+  "OSINT Subdomain Enumeration": "OSINT Subdomain Enumeration",
+  "Passive mode only — Amass queries public sources and never probes the target.": "仅被动模式——Amass 只查询公开来源，绝不主动探测目标。",
+  "Enter a domain to enumerate its subdomains.": "输入域名以枚举其子域名。",
+  "Amass checks public sources — this takes several minutes.": "Amass 会检查公开来源——这需要几分钟。",
+  "No subdomains found for {domain}": "未找到 {domain} 的子域名",
+  "Found {count} subdomains": "找到 {count} 个子域名",
+  "Showing first {count} of {total}": "显示前 {count} 个，共 {total} 个",
+  "Subdomain search unavailable": "子域名搜索不可用",
+  "Enter a domain": "输入域名",
+  "Run": "运行"
 }
