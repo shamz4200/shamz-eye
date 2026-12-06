@@ -1,4 +1,4 @@
-# Translating God's Eye View
+# Translating $shamz Eye
 
 Shipped languages: **English** (source and fallback), **Spanish** (`es`), **Russian** (`ru`) and **Simplified Chinese** (`zh-CN`).
 
