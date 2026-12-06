@@ -3029,5 +3029,15 @@
   "Enter a username to check it across thousands of sites.": "Introduce un nombre de usuario para comprobarlo en miles de sitios.",
   "Maigret checks hundreds of sites — this takes several minutes.": "Maigret revisa cientos de sitios; esto tarda varios minutos.",
   "Maigret fetches its live site list on every run — results depend on the current list, not a pinned copy.": "Maigret descarga su lista actual de sitios en cada ejecución; los resultados dependen de la lista actual, no de una copia fija.",
-  "Linked usernames: {names}": "Nombres de usuario vinculados: {names}"
+  "Linked usernames: {names}": "Nombres de usuario vinculados: {names}",
+  "OSINT Subdomain Enumeration": "OSINT Subdomain Enumeration",
+  "Passive mode only — Amass queries public sources and never probes the target.": "Solo modo pasivo: Amass consulta fuentes públicas y nunca sondea el objetivo.",
+  "Enter a domain to enumerate its subdomains.": "Introduce un dominio para enumerar sus subdominios.",
+  "Amass checks public sources — this takes several minutes.": "Amass revisa fuentes públicas; esto tarda varios minutos.",
+  "No subdomains found for {domain}": "No se encontraron subdominios para {domain}",
+  "Found {count} subdomains": "Se encontraron {count} subdominios",
+  "Showing first {count} of {total}": "Mostrando los primeros {count} de {total}",
+  "Subdomain search unavailable": "Búsqueda de subdominios no disponible",
+  "Enter a domain": "Introduce un dominio",
+  "Run": "Ejecutar"
 }
