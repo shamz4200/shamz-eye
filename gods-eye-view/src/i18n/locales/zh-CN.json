@@ -2887,5 +2887,8 @@
   "Hunter search unavailable": "Hunter 搜索不可用",
   "Each search costs 1 credit on the free plan (50/month).": "免费套餐下每次搜索消耗 1 个积分（每月 50 个）。",
   "Credits remaining: {count}": "剩余积分：{count}",
-  "Credits used: {count}": "已用积分：{count}"
+  "Credits used: {count}": "已用积分：{count}",
+  "World Monitor": "World Monitor",
+  "Open World Monitor": "打开 World Monitor",
+  "The live dashboard opens at worldmonitor.app. Its live feeds are not built into Shamz Eye.": "实时仪表板在 worldmonitor.app 上打开。其实时源未内置于 Shamz Eye 中。"
 }
