@@ -15,7 +15,9 @@ export function createOsintWebcamsSource({
     },
 
     /**
-     * Fetch fresh Windy cameras for one region (london|reading).
+     * Fetch fresh Windy cameras for one region (london, reading,
+     * birmingham, manchester, paris, berlin, amsterdam, newyork,
+     * losangeles, toronto, tokyo, sydney, singapore, dubai).
      * Every call re-hits the Windy API server-side — free-tier image
      * URLs expire after 10 minutes, so nothing here is cached.
      * `offset` pages through the region 50 at a time (default 0);
