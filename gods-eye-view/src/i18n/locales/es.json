@@ -3024,5 +3024,10 @@
   "Credits used: {count}": "Créditos usados: {count}",
   "World Monitor": "World Monitor",
   "Open World Monitor": "Abrir World Monitor",
-  "The live dashboard opens at worldmonitor.app. Its live feeds are not built into Shamz Eye.": "El panel en vivo se abre en worldmonitor.app. Sus fuentes en vivo no están integradas en Shamz Eye."
+  "The live dashboard opens at worldmonitor.app. Its live feeds are not built into Shamz Eye.": "El panel en vivo se abre en worldmonitor.app. Sus fuentes en vivo no están integradas en Shamz Eye.",
+  "OSINT Username Dossier": "OSINT Username Dossier",
+  "Enter a username to check it across thousands of sites.": "Introduce un nombre de usuario para comprobarlo en miles de sitios.",
+  "Maigret checks hundreds of sites — this takes several minutes.": "Maigret revisa cientos de sitios; esto tarda varios minutos.",
+  "Maigret fetches its live site list on every run — results depend on the current list, not a pinned copy.": "Maigret descarga su lista actual de sitios en cada ejecución; los resultados dependen de la lista actual, no de una copia fija.",
+  "Linked usernames: {names}": "Nombres de usuario vinculados: {names}"
 }
