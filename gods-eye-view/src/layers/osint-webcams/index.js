@@ -32,6 +32,8 @@ export function createOsintWebcamsLayer({ source } = {}) {
   let _selector = null;
   let _cameras = null;
   let _windy = null;
+  let _windyNextOffset = null; // null = no further Windy page (or none loaded)
+  let _windyLoadingMore = false;
   let _region = 'featured';
   let _request = null;
   let _lastError = null;
@@ -80,6 +82,15 @@ export function createOsintWebcamsLayer({ source } = {}) {
             lines += `<br><a href="${esc(cam.pageUrl)}" target="_blank" rel="noopener" style="color:#e8c15a">${t('Watch live')}</a>`;
           }
           lines += `</div>`;
+        }
+        // Load more: shown only while the server says another page
+        // exists (nextOffset !== null). It appends the next 50 rows
+        // and pins; it hides itself on the last page.
+        if (_windyNextOffset !== null) {
+          lines +=
+            `<button data-load-more ${_windyLoadingMore ? 'disabled' : ''} style="display:block;margin:10px 0 0;padding:5px 10px;cursor:pointer;border:1px solid #d4af37;border-radius:4px;font-family:monospace;font-size:12px;background:transparent;color:#e8c15a;` +
+            (_windyLoadingMore ? 'opacity:0.5;cursor:default;' : '') +
+            `">${esc(t('Load more'))}</button>`;
         }
       }
     } else if (!_cameras && !_lastError) {
@@ -159,22 +170,49 @@ export function createOsintWebcamsLayer({ source } = {}) {
     }
   }
 
-  async function loadWindy(region) {
+  async function loadWindy(region, { append = false } = {}) {
     if (!_enabled) return;
+    // Append only makes sense with a loaded page and another page
+    // to fetch; the button is disabled while one is in flight.
+    if (append && (!_windy || _windyNextOffset === null || _windyLoadingMore)) {
+      return;
+    }
     // Windy is always a fresh call: free-tier image URLs expire after
     // 10 minutes, so a cached payload would serve dead thumbnails.
     _request?.abort();
     const request = new AbortController();
     _request = request;
-    _lastError = null;
+    if (append) {
+      _windyLoadingMore = true;
+    } else {
+      _lastError = null;
+      _windyNextOffset = null;
+    }
     render();
     try {
       const payload = await source.getWindyCameras(region, {
         signal: request.signal,
+        offset: append ? _windyNextOffset : 0,
       });
       if (request.signal.aborted || _request !== request || !_enabled) return;
       if (_region !== region) return;
-      _windy = payload;
+      if (append) {
+        // Append rows and keep the accumulated list — the pins and
+        // the "Showing X of Y" line both read _windy.cameras.
+        // _windyNextOffset is the single source of truth for whether
+        // the button shows, so it moves with the payload.
+        _windy = {
+          ..._windy,
+          cameras: [..._windy.cameras, ...payload.cameras],
+          total: payload.total,
+          nextOffset: payload.nextOffset ?? null,
+        };
+        _windyNextOffset = payload.nextOffset ?? null;
+        _windyLoadingMore = false;
+      } else {
+        _windy = payload;
+        _windyNextOffset = payload.nextOffset ?? null;
+      }
       render();
       showPins();
     } catch (e) {
@@ -182,10 +220,20 @@ export function createOsintWebcamsLayer({ source } = {}) {
       if (_region !== region) return;
       console.warn('[Data:OsintWebcams] Windy load error:', e);
       _lastError = e?.message || t('Windy cameras unavailable');
+      // A failed append keeps the cameras already shown and re-enables
+      // the button so the user can retry; a failed fresh load shows
+      // the error line only (as before).
+      _windyLoadingMore = false;
       render();
     } finally {
       if (_request === request) _request = null;
     }
+  }
+
+  function loadMoreWindy() {
+    if (!_enabled || !isWindyRegion() || !_windy) return;
+    if (_windyNextOffset === null || _windyLoadingMore) return;
+    void loadWindy(_region, { append: true });
   }
 
   function load() {
@@ -197,10 +245,13 @@ export function createOsintWebcamsLayer({ source } = {}) {
   function selectRegion(region) {
     if (!REGIONS.includes(region) || region === _region) return;
     // Switching region unloads the old one: abort its request, drop
-    // its pins and its data, then load the new region fresh.
+    // its pins and its data, reset the paging state, then load the
+    // new region fresh.
     _request?.abort();
     _request = null;
     _windy = null;
+    _windyNextOffset = null;
+    _windyLoadingMore = false;
     hidePins();
     _region = region;
     _lastError = null;
@@ -237,6 +288,10 @@ export function createOsintWebcamsLayer({ source } = {}) {
         if (button) selectRegion(button.dataset.region);
       });
       _body = document.createElement('div');
+      _body.addEventListener('click', (event) => {
+        const button = event.target?.closest?.('button[data-load-more]');
+        if (button) loadMoreWindy();
+      });
       _panel.append(header, _selector, _body);
       document.body.append(_panel);
       _lastError = null;
@@ -279,6 +334,8 @@ export function createOsintWebcamsLayer({ source } = {}) {
       _request = null;
       _cameras = null;
       _windy = null;
+      _windyNextOffset = null;
+      _windyLoadingMore = false;
       _region = 'featured';
       hidePins();
       _panel?.remove();
