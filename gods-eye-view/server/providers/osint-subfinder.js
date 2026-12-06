@@ -196,6 +196,7 @@ export function osintSubfinderProxy() {
     const id = randomUUID();
     const job = {
       id,
+      tool: 'subfinder',
       domain,
       status: 'running',
       startedAt: new Date().toISOString(),
@@ -316,11 +317,16 @@ export function osintSubfinderProxy() {
       if (req.method === 'GET' && parts.length === 0) {
         const ids = await readdir(JOBS_DIR).catch(() => []);
         const jobs = [];
-        for (const id of ids.sort().reverse().slice(0, 10)) {
+        for (const id of ids) {
           const job = await readJob(id);
-          if (job) jobs.push(job);
+          // Per-tool lists: the shared jobs dir holds every tool's jobs;
+          // only this tool's own jobs are listed (theHarvester pattern).
+          if (job && job.tool === 'subfinder') jobs.push(job);
         }
-        return json(200, { jobs });
+        jobs.sort((a, b) =>
+          String(b.startedAt ?? '').localeCompare(String(a.startedAt ?? '')),
+        );
+        return json(200, { jobs: jobs.slice(0, 10) });
       }
       return json(404, { error: 'not_found' });
     } catch {
