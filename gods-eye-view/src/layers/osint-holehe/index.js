@@ -150,7 +150,10 @@ export function createOsintHoleheLayer({ source } = {}) {
 
     async update() {
       if (!_enabled) return false;
-      return _count > 0;
+      // Alive means enabled — not "has results yet". The panel is opened
+      // in order to GET results; returning false here would make the
+      // lifecycle reject the enable (see lifecycle.js).
+      return true;
     },
 
     destroy() {
