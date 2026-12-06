@@ -8,6 +8,12 @@ import {
 
 const OVERLAY_SOURCE_ID = 'osint-webcams';
 
+// Regions the panel serves. 'featured' is the curated EarthCam list
+// (the original layer); 'london' and 'reading' are Windy Webcams API
+// regions — fresh server-side calls every time, because free-tier
+// image URLs expire after 10 minutes.
+const REGIONS = ['featured', 'london', 'reading'];
+
 const esc = (value) =>
   String(value ?? '')
     .replaceAll('&', '&amp;')
@@ -19,22 +25,68 @@ const esc = (value) =>
 export function createOsintWebcamsLayer({ source } = {}) {
   if (typeof source?.getCameras !== 'function')
     throw new TypeError('Public webcams require a camera source');
+  if (typeof source?.getWindyCameras !== 'function')
+    throw new TypeError('Public webcams require a Windy camera source');
   let _panel = null;
   let _body = null;
+  let _selector = null;
   let _cameras = null;
+  let _windy = null;
+  let _region = 'featured';
   let _request = null;
   let _lastError = null;
   let _enabled = false;
+
+  function isWindyRegion() {
+    return _region === 'london' || _region === 'reading';
+  }
+
+  function regionLabel(region) {
+    if (region === 'featured') return t('Featured');
+    if (region === 'london') return t('London');
+    return t('Reading');
+  }
 
   function render() {
     if (!_body) return;
     let lines = `<div style="color:#e8c15a;font-weight:bold">${t('Public Webcams')}</div>`;
     lines += `<div style="color:#aaaaaa;margin-top:4px">${t('Open cameras anyone can watch — no face matching.')}</div>`;
-    if (!_cameras) {
+    if (_selector) {
+      const buttons = REGIONS.map(
+        (region) =>
+          `<button data-region="${region}" style="margin:6px 4px 0 0;padding:3px 8px;cursor:pointer;border:1px solid #d4af37;border-radius:4px;font-family:monospace;font-size:12px;` +
+          (_region === region
+            ? 'background:#d4af37;color:#111111;font-weight:bold;'
+            : 'background:transparent;color:#e8c15a;') +
+          `">${esc(regionLabel(region))}</button>`,
+      ).join('');
+      _selector.innerHTML = buttons;
+    }
+    if (isWindyRegion()) {
+      lines += `<div style="color:#aaaaaa;margin-top:6px">${t('Webcams provided by windy.com')}</div>`;
+      if (!_windy && !_lastError) {
+        lines += `<div style="color:#888888;margin-top:6px">${t('Loading cameras…')}</div>`;
+      } else if (_windy && _windy.cameras.length === 0) {
+        lines += `<div style="margin-top:6px;color:#ffffff">${t('No cameras available')}</div>`;
+      } else if (_windy) {
+        lines += `<div style="color:#888888;margin-top:6px">${t('Showing {shown} of {total} cameras', { shown: _windy.cameras.length, total: _windy.total })}</div>`;
+        for (const cam of _windy.cameras) {
+          lines += `<div style="margin-top:8px;color:#ffffff">`;
+          if (cam.imageUrl) {
+            lines += `<img src="${esc(cam.imageUrl)}" alt="${esc(cam.title)}" loading="lazy" style="display:block;width:100%;max-height:90px;object-fit:cover;border-radius:4px;margin-bottom:4px">`;
+          }
+          lines += `${esc(cam.title)} <span style="color:#888888">(${esc(cam.city)})</span>`;
+          if (cam.pageUrl) {
+            lines += `<br><a href="${esc(cam.pageUrl)}" target="_blank" rel="noopener" style="color:#e8c15a">${t('Watch live')}</a>`;
+          }
+          lines += `</div>`;
+        }
+      }
+    } else if (!_cameras && !_lastError) {
       lines += `<div style="color:#888888;margin-top:6px">${t('Loading cameras…')}</div>`;
-    } else if (_cameras.length === 0) {
+    } else if (_cameras && _cameras.length === 0) {
       lines += `<div style="margin-top:6px;color:#ffffff">${t('No cameras available')}</div>`;
-    } else {
+    } else if (_cameras) {
       for (const cam of _cameras) {
         lines += `<div style="margin-top:6px;color:#ffffff">${esc(cam.name)} <span style="color:#888888">(${esc(cam.city)})</span><br><a href="${esc(cam.url)}" target="_blank" rel="noopener" style="color:#e8c15a">${t('Watch live')}</a></div>`;
       }
@@ -46,6 +98,23 @@ export function createOsintWebcamsLayer({ source } = {}) {
   }
 
   function showPins() {
+    if (isWindyRegion()) {
+      if (!_windy) return;
+      setOverlayEntries(
+        OVERLAY_SOURCE_ID,
+        _windy.cameras.map((cam) => ({
+          id: `osint-webcams:windy:${_region}:${cam.id}`,
+          position: Cesium.Cartesian3.fromDegrees(cam.lon, cam.lat),
+          variant: 'label',
+          title: cam.title,
+          details: [],
+          accent: '#ffd76a',
+          horizonCull: true,
+        })),
+      );
+      setOverlaySourceVisible(OVERLAY_SOURCE_ID, true);
+      return;
+    }
     if (!_cameras) return;
     setOverlayEntries(
       OVERLAY_SOURCE_ID,
@@ -67,7 +136,7 @@ export function createOsintWebcamsLayer({ source } = {}) {
     clearOverlaySource(OVERLAY_SOURCE_ID);
   }
 
-  async function load() {
+  async function loadFeatured() {
     if (_cameras || !_enabled) return;
     _request?.abort();
     const request = new AbortController();
@@ -90,11 +159,60 @@ export function createOsintWebcamsLayer({ source } = {}) {
     }
   }
 
+  async function loadWindy(region) {
+    if (!_enabled) return;
+    // Windy is always a fresh call: free-tier image URLs expire after
+    // 10 minutes, so a cached payload would serve dead thumbnails.
+    _request?.abort();
+    const request = new AbortController();
+    _request = request;
+    _lastError = null;
+    render();
+    try {
+      const payload = await source.getWindyCameras(region, {
+        signal: request.signal,
+      });
+      if (request.signal.aborted || _request !== request || !_enabled) return;
+      if (_region !== region) return;
+      _windy = payload;
+      render();
+      showPins();
+    } catch (e) {
+      if (request.signal.aborted || _request !== request || !_enabled) return;
+      if (_region !== region) return;
+      console.warn('[Data:OsintWebcams] Windy load error:', e);
+      _lastError = e?.message || t('Windy cameras unavailable');
+      render();
+    } finally {
+      if (_request === request) _request = null;
+    }
+  }
+
+  function load() {
+    if (!_enabled) return;
+    if (isWindyRegion()) void loadWindy(_region);
+    else void loadFeatured();
+  }
+
+  function selectRegion(region) {
+    if (!REGIONS.includes(region) || region === _region) return;
+    // Switching region unloads the old one: abort its request, drop
+    // its pins and its data, then load the new region fresh.
+    _request?.abort();
+    _request = null;
+    _windy = null;
+    hidePins();
+    _region = region;
+    _lastError = null;
+    render();
+    load();
+  }
+
   const layer = {
     id: 'osint-webcams',
     name: 'Public Webcams',
     icon: '◉',
-    source: 'EarthCam · local',
+    source: 'EarthCam · Windy',
     updateInterval: 60000,
 
     init() {
@@ -113,8 +231,13 @@ export function createOsintWebcamsLayer({ source } = {}) {
         if (_body)
           _body.style.display = _body.style.display === 'none' ? '' : 'none';
       });
+      _selector = document.createElement('div');
+      _selector.addEventListener('click', (event) => {
+        const button = event.target?.closest?.('button[data-region]');
+        if (button) selectRegion(button.dataset.region);
+      });
       _body = document.createElement('div');
-      _panel.append(header, _body);
+      _panel.append(header, _selector, _body);
       document.body.append(_panel);
       _lastError = null;
       _enabled = false;
@@ -125,8 +248,13 @@ export function createOsintWebcamsLayer({ source } = {}) {
     enable() {
       _enabled = true;
       if (_panel) _panel.style.display = '';
-      void load();
-      if (_cameras) showPins();
+      // A Windy region always reloads on open — its image tokens
+      // expire after 10 minutes. Featured keeps its cached list.
+      if (isWindyRegion()) void loadWindy(_region);
+      else {
+        void loadFeatured();
+        if (_cameras) showPins();
+      }
     },
 
     disable() {
@@ -150,9 +278,12 @@ export function createOsintWebcamsLayer({ source } = {}) {
       _request?.abort();
       _request = null;
       _cameras = null;
+      _windy = null;
+      _region = 'featured';
       hidePins();
       _panel?.remove();
       _panel = null;
+      _selector = null;
       _body = null;
       _enabled = false;
     },
