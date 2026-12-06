@@ -1,4 +1,5 @@
 import { t } from '../../i18n/index.js';
+import { bindOsintPanelLayout, placeOsintPanel } from '../osint-panel-layout.js';
 
 /**
  * Own the World Monitor link-out panel. Panel-only: there is no data
@@ -52,6 +53,10 @@ export function createWorldMonitorLayer() {
       _body = document.createElement('div');
       _panel.append(header, _body);
       document.body.append(_panel);
+      // Desktop grid slot (Fix 2): the shared layout keeps every OSINT
+      // panel inside the viewport at 1440px and 1920px.
+      placeOsintPanel(_panel, 6);
+      bindOsintPanelLayout();
       _enabled = false;
       render();
       console.log('[Data:WorldMonitor] Initialized');
