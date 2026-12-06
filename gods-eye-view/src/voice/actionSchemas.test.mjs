@@ -49,7 +49,9 @@ test('the complete Realtime tool payload pins the manifest-generated layer relea
     // Globe rotation adds one motion; visual keyhole fit and explicit
     // reset guidance/defaults update only move_camera and mode descriptions.
     // Restore base descriptions; append only globe-rotation defaults and fit guidance.
-    '91c07306a8861e1cc40f9775263c0e971bcdb0f84e27e020387d0b5e4adc9df0',
+    // $shamz Eye brand rename (2026-12-06): "God's Eye View" -> "$shamz Eye"
+    // in fly_to_location, set_layer_visibility and set_visual_style descriptions.
+    'd4bafe8f9103c93c9247ed5ec748ac349feeb5d3e010537cddfb774a92029ed8',
   );
 });
 
