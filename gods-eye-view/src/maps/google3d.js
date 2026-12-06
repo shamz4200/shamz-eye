@@ -1,5 +1,30 @@
 const clean = (value) => String(value || '').trim();
 
+/** True on touch-first devices, where the tileset runs capped (mobile Q3). */
+function isCoarsePointer() {
+  return globalThis.matchMedia?.('(pointer: coarse)').matches ?? false;
+}
+
+/**
+ * Photorealistic 3D tileset options, shared by all three routes so no route
+ * escapes the cap. On coarse pointers (mobile Q3) the tileset refines half
+ * as far (SSE 32 vs the Cesium default 16), keeps a 256 MB cache instead of
+ * 1.5 GB with a 128 MB overflow instead of 1 GB, and skips camera
+ * collision — a phone with ~1 GB free RAM cannot carry the desktop
+ * defaults. Desktop (fine pointer) keeps the current values.
+ */
+function photorealisticTilesetOptions() {
+  const coarsePointer = isCoarsePointer();
+  return {
+    maximumScreenSpaceError: coarsePointer ? 32 : 16,
+    cacheBytes: (coarsePointer ? 256 : 1536) * 1024 * 1024,
+    maximumCacheOverflowBytes: (coarsePointer ? 128 : 1024) * 1024 * 1024,
+    enableCollision: !coarsePointer,
+    // Tiles keep drawing their own texture while draped weather loads.
+    asynchronouslyLoadImagery: true,
+  };
+}
+
 /**
  * Decide which map provider can deliver the best startup experience.
  * @param {{googleApiKey?: string, cesiumToken?: string}} credentials
@@ -69,7 +94,7 @@ export function createGoogleDirectTileset(Cesium, key) {
   // Tiles keep drawing their own texture while draped weather loads.
   return Cesium.createGooglePhotorealistic3DTileset(
     { key, onlyUsingWithGoogleGeocoder: true },
-    { asynchronouslyLoadImagery: true },
+    photorealisticTilesetOptions(),
   );
 }
 
@@ -97,13 +122,10 @@ export async function createGoogleTokenTileset(Cesium, tokens) {
     },
   });
   // The settings Cesium's Google helper applies to the key route.
-  return Cesium.Cesium3DTileset.fromUrl(resource, {
-    cacheBytes: 1536 * 1024 * 1024,
-    maximumCacheOverflowBytes: 1024 * 1024 * 1024,
-    enableCollision: true,
-    // Tiles keep drawing their own texture while draped weather loads.
-    asynchronouslyLoadImagery: true,
-  });
+  return Cesium.Cesium3DTileset.fromUrl(
+    resource,
+    photorealisticTilesetOptions(),
+  );
 }
 
 export async function createGoogleIonTileset(
@@ -120,11 +142,8 @@ export async function createGoogleIonTileset(
   });
   signal?.throwIfAborted();
   // Match the installed SDK's Google helper rendering/cache defaults.
-  return Cesium.Cesium3DTileset.fromUrl(resource, {
-    cacheBytes: 1536 * 1024 * 1024,
-    maximumCacheOverflowBytes: 1024 * 1024 * 1024,
-    enableCollision: true,
-    // Tiles keep drawing their own texture while draped weather loads.
-    asynchronouslyLoadImagery: true,
-  });
+  return Cesium.Cesium3DTileset.fromUrl(
+    resource,
+    photorealisticTilesetOptions(),
+  );
 }
