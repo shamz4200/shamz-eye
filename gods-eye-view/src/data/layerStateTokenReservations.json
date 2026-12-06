@@ -1,41 +1,162 @@
 [
-  ["air-quality", "4"],
-  ["ais-live-vessels", "a"],
-  ["alpr-cameras", "p"],
-  ["bhote-koshi-2026", "h"],
-  ["bhote-koshi-locator", "z"],
-  ["bikeshare", "b"],
-  ["cctv", "c"],
-  ["directions", "n"],
-  ["earthquakes", "e"],
-  ["fire-perimeters", "2"],
-  ["flights", "f"],
-  ["gnss-integrity", "3"],
-  ["local-dams", "q"],
-  ["local-datacenters", "d"],
-  ["local-firms", "w"],
-  ["military", "m"],
-  ["military-awareness", "g"],
-  ["military-installations", "i"],
-  ["osint-exiftool", "7"],
-  ["osint-sherlock", "8"],
-  ["osint-webcams", "01"],
-  ["osint-framework", "00"],
-  ["osint-holehe", "9"],
-  ["osint-hunter", "02"],
-  ["radio", "r"],
-  ["recent-imagery", "1"],
-  ["rocket-launches", "x"],
-  ["satellites", "s"],
-  ["shamz-markets", "5"],
-  ["shamz-sessions", "6"],
-  ["street-level", "0"],
-  ["telegeography-submarine-cables", "u"],
-  ["traffic", "t"],
-  ["transit", "j"],
-  ["weather-cyclones", "y"],
-  ["weather-lightning", "l"],
-  ["weather-radar", "v"],
-  ["weather-satellite", "o"],
-  ["wind", "k"]
+  [
+    "air-quality",
+    "4"
+  ],
+  [
+    "ais-live-vessels",
+    "a"
+  ],
+  [
+    "alpr-cameras",
+    "p"
+  ],
+  [
+    "bhote-koshi-2026",
+    "h"
+  ],
+  [
+    "bhote-koshi-locator",
+    "z"
+  ],
+  [
+    "bikeshare",
+    "b"
+  ],
+  [
+    "cctv",
+    "c"
+  ],
+  [
+    "directions",
+    "n"
+  ],
+  [
+    "earthquakes",
+    "e"
+  ],
+  [
+    "fire-perimeters",
+    "2"
+  ],
+  [
+    "flights",
+    "f"
+  ],
+  [
+    "gnss-integrity",
+    "3"
+  ],
+  [
+    "local-dams",
+    "q"
+  ],
+  [
+    "local-datacenters",
+    "d"
+  ],
+  [
+    "local-firms",
+    "w"
+  ],
+  [
+    "military",
+    "m"
+  ],
+  [
+    "military-awareness",
+    "g"
+  ],
+  [
+    "military-installations",
+    "i"
+  ],
+  [
+    "osint-exiftool",
+    "7"
+  ],
+  [
+    "osint-sherlock",
+    "8"
+  ],
+  [
+    "osint-webcams",
+    "01"
+  ],
+  [
+    "osint-framework",
+    "00"
+  ],
+  [
+    "osint-holehe",
+    "9"
+  ],
+  [
+    "osint-hunter",
+    "02"
+  ],
+  [
+    "radio",
+    "r"
+  ],
+  [
+    "recent-imagery",
+    "1"
+  ],
+  [
+    "rocket-launches",
+    "x"
+  ],
+  [
+    "satellites",
+    "s"
+  ],
+  [
+    "shamz-markets",
+    "5"
+  ],
+  [
+    "shamz-sessions",
+    "6"
+  ],
+  [
+    "street-level",
+    "0"
+  ],
+  [
+    "telegeography-submarine-cables",
+    "u"
+  ],
+  [
+    "traffic",
+    "t"
+  ],
+  [
+    "transit",
+    "j"
+  ],
+  [
+    "weather-cyclones",
+    "y"
+  ],
+  [
+    "weather-lightning",
+    "l"
+  ],
+  [
+    "weather-radar",
+    "v"
+  ],
+  [
+    "weather-satellite",
+    "o"
+  ],
+  [
+    "wind",
+    "k"
+  ],
+  [
+    "osint-worldmonitor",
+    "07"
+  ]
 ]
