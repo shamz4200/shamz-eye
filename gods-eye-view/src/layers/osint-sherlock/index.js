@@ -1,4 +1,5 @@
 import { t } from '../../i18n/index.js';
+import { bindOsintPanelLayout, placeOsintPanel } from '../osint-panel-layout.js';
 
 const esc = (value) =>
   String(value ?? '')
@@ -166,6 +167,10 @@ export function createOsintSherlockLayer({ source } = {}) {
       _body = document.createElement('div');
       _panel.append(header, _input, _button, _body);
       document.body.append(_panel);
+      // Desktop grid slot (Fix 2): the shared layout keeps every OSINT
+      // panel inside the viewport at 1440px and 1920px.
+      placeOsintPanel(_panel, 1);
+      bindOsintPanelLayout();
       _count = 0;
       _lastUpdate = null;
       _lastError = null;
