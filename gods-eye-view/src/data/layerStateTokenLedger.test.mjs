@@ -128,7 +128,7 @@ test('reservation ledger is complete, pinned, and rejects duplicate or malformed
     { ...parseLayerStateTokenReservations(reservationRows) },
     { ...LAYER_STATE_TOKEN_RESERVATIONS },
   );
-  assert.equal(Object.keys(LAYER_STATE_TOKEN_RESERVATIONS).length, 41);
+  assert.equal(Object.keys(LAYER_STATE_TOKEN_RESERVATIONS).length, 42);
   assert.deepEqual(
     { ...LAYER_STATE_TOKEN_RESERVATIONS },
     {
@@ -146,6 +146,7 @@ test('reservation ledger is complete, pinned, and rejects duplicate or malformed
       'osint-hunter': '02',
       'osint-worldmonitor': '07',
       'osint-maigret': '03',
+      'osint-amass': '05',
     },
   );
   assert.throws(
@@ -194,11 +195,11 @@ test('published retired digits and competing PRs advance the merge-time allocati
     { rows: [...reservationRows, ['retired-layer', '04']] },
     (cwd) => {
       const published = readPublishedLayerStateReservations('HEAD', cwd);
-      assert.equal(nextLayerStateToken(published), '05');
+      assert.equal(nextLayerStateToken(published), '06');
       assert.equal(
         validateLayerStateAllocations(published, {
           ...published,
-          newcomer: '05',
+          newcomer: '06',
         }),
         true,
       );
@@ -208,7 +209,7 @@ test('published retired digits and competing PRs advance the merge-time allocati
             ...published,
             competing: '04',
           }),
-        /next free token 05/,
+        /next free token 06/,
       );
       assert.throws(
         () =>
@@ -264,7 +265,7 @@ test('PR B manually replaces provisional 02 with 04 after PR A publishes 02', ()
     assert.match(staleRebase.stderr, /Duplicate layer-state token reservation/);
 
     const published = readPublishedLayerStateReservations('HEAD', cwd);
-    assert.equal(nextLayerStateToken(published), '05');
+    assert.equal(nextLayerStateToken(published), '06');
     const validBaselineRows = [...reservationRows, ['pr-a', '04']];
     writeCodecFixture(cwd, validBaselineRows, [{ id: 'pr-a', token: '04' }]);
     const helper = spawnSync(
@@ -273,7 +274,7 @@ test('PR B manually replaces provisional 02 with 04 after PR A publishes 02', ()
       { cwd, encoding: 'utf8' },
     );
     assert.equal(helper.status, 0, helper.stderr);
-    assert.match(helper.stdout, /pr-b: 05/);
+    assert.match(helper.stdout, /pr-b: 06/);
     assert.deepEqual(
       JSON.parse(readFileSync(path.join(cwd, LEDGER_PATH), 'utf8')),
       validBaselineRows,
@@ -281,15 +282,15 @@ test('PR B manually replaces provisional 02 with 04 after PR A publishes 02', ()
     );
     writeCodecFixture(
       cwd,
-      [...reservationRows, ['pr-a', '04'], ['pr-b', '05']],
+      [...reservationRows, ['pr-a', '04'], ['pr-b', '06']],
       [
         { id: 'pr-a', token: '04' },
-        { id: 'pr-b', token: '05' },
+        { id: 'pr-b', token: '06' },
       ],
     );
     const corrected = runCheck();
     assert.equal(corrected.status, 0, corrected.stderr);
-    assert.match(corrected.stdout, /42 published, 1 new/);
+    assert.match(corrected.stdout, /43 published, 1 new/);
   });
 });
 
@@ -344,7 +345,7 @@ test('allocation batches cross the last digit and base-36 pair boundaries in ord
 test('an isolated valid two-character fixture round-trips an l field beyond the old 64-character cap', async () => {
   const cwd = mkdtempSync(path.join(tmpdir(), 'gev-layer-token-width-'));
   try {
-    const fixtureLayers = ['04', '05', '06', '08'].map((token) => ({
+    const fixtureLayers = ['04', '06', '08', '09'].map((token) => ({
       id: `qa-layer-${token}`,
       token,
     }));
@@ -376,7 +377,7 @@ test('an isolated valid two-character fixture round-trips an l field beyond the 
     const params = new URLSearchParams([['v', '2']]);
     codec.encodeLayerStateParams(params, state);
     assert.ok(params.get('l').length > 64, 'fixture must cross the old cap');
-    assert.equal(params.get('l').length, 98);
+    assert.equal(params.get('l').length, 101);
     const restored = codec.decodeLayerStateParams(params);
     assert.deepEqual(restored?.enabledLayerIds, expectedLayerIds);
     assert.deepEqual(restored?.options, state.options);
@@ -394,7 +395,7 @@ test('checker reads a complete future base ledger and rejects retired-token reus
     },
     (cwd) => {
       const published = readPublishedLayerStateReservations('HEAD', cwd);
-      assert.equal(Object.keys(published).length, 42);
+      assert.equal(Object.keys(published).length, 43);
       assert.equal(published['retired-layer'], '04');
       assert.throws(
         () =>
