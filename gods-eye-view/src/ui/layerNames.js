@@ -50,6 +50,7 @@ export const LAYER_NAME_KEYS = Object.freeze({
   'osint-hunter': msg('OSINT Company Emails'),
   'osint-framework': msg('OSINT Framework'),
   'osint-webcams': msg('Public Webcams'),
+  'osint-worldmonitor': msg('World Monitor'),
 });
 
 /** The layer panel's own English names, where they differ from the module's. */
