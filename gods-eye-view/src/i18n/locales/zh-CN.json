@@ -2905,5 +2905,13 @@
   "Showing first {count} of {total}": "显示前 {count} 个，共 {total} 个",
   "Subdomain search unavailable": "子域名搜索不可用",
   "Enter a domain": "输入域名",
-  "Run": "运行"
+  "Run": "运行",
+  "Subfinder Subdomain Enumeration": "Subfinder Subdomain Enumeration",
+  "Passive mode only — Subfinder queries public sources and never probes the target.": "仅被动模式——Subfinder 只查询公开来源，绝不主动探测目标。",
+  "Subfinder checks public sources — this usually takes under a minute.": "Subfinder 会检查公开来源——通常不到一分钟。",
+  "Featured": "精选",
+  "Webcams provided by windy.com": "网络摄像头由 windy.com 提供",
+  "Showing {shown} of {total} cameras": "正在显示 {shown} / {total} 个摄像头",
+  "Windy cameras unavailable": "Windy 摄像头不可用",
+  "Reading": "Reading"
 }
