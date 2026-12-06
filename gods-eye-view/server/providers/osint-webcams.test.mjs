@@ -107,13 +107,38 @@ async function callHandler(handler, opts) {
   return { status: res.status, body: res.body ? JSON.parse(res.body) : null };
 }
 
-test('Windy regions are London and Reading only, with fixed coordinates', () => {
-  assert.deepEqual(Object.keys(WINDY_REGIONS).sort(), ['london', 'reading']);
+test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', () => {
+  assert.deepEqual(Object.keys(WINDY_REGIONS).sort(), [
+    'amsterdam',
+    'berlin',
+    'birmingham',
+    'dubai',
+    'london',
+    'losangeles',
+    'manchester',
+    'newyork',
+    'paris',
+    'reading',
+    'singapore',
+    'sydney',
+    'tokyo',
+    'toronto',
+  ]);
   assert.deepEqual(WINDY_REGIONS.london, { lat: 51.5074, lon: -0.1278, radius: 50 });
-  // Reading is 10 km, not 50: at 50 km the circle reached into west
-  // London (27 of the 50 shown "Reading" cameras were in London,
-  // zero in Reading itself — verified live 2026-12-06).
-  assert.deepEqual(WINDY_REGIONS.reading, { lat: 51.4543, lon: -0.9781, radius: 10 });
+  // Reading is back at 50 km (2026-12-06): the 10 km radius made the
+  // region empty (0 cameras — the nearest Windy camera is 15.1 km out
+  // at White Waltham) and the order is comprehensive, not narrower.
+  // At 50 km the circle covers Reading and its real neighbours; every
+  // row is labelled with its city.
+  assert.deepEqual(WINDY_REGIONS.reading, { lat: 51.4543, lon: -0.9781, radius: 50 });
+  assert.deepEqual(WINDY_REGIONS.newyork, { lat: 40.7128, lon: -74.006, radius: 50 });
+  assert.deepEqual(WINDY_REGIONS.tokyo, { lat: 35.6762, lon: 139.6503, radius: 50 });
+  // Every region is a fixed 50 km circle with finite coordinates.
+  for (const [key, region] of Object.entries(WINDY_REGIONS)) {
+    assert.equal(Number.isFinite(region.lat), true, `${key} lat`);
+    assert.equal(Number.isFinite(region.lon), true, `${key} lon`);
+    assert.equal(region.radius, 50, `${key} radius`);
+  }
 });
 
 test('parseWindyOffset accepts 0 and positive integers, rejects the rest', () => {
@@ -193,7 +218,7 @@ test('webcams provider rejects bad regions and wrong methods', async () => {
   assert.equal(missing.status, 400);
   assert.equal(missing.body.error, 'invalid_region');
   const unknown = await callHandler(handler, {
-    url: '/windy?region=paris',
+    url: '/windy?region=nowhere',
     method: 'GET',
   });
   assert.equal(unknown.status, 400);
@@ -258,6 +283,35 @@ test('webcams provider maps a stubbed Windy response and never leaks the key', a
     assert.ok(seenUrl.includes('offset=0'));
     assert.ok(seenUrl.includes('include=location,images,urls'));
     assert.equal(seenHeaders?.['x-windy-api-key'], 'test-key');
+    assert.ok(!JSON.stringify(res.body).includes('test-key'));
+  } finally {
+    globalThis.fetch = savedFetch;
+    if (savedKey !== undefined) process.env.WINDY_API_KEY = savedKey;
+    else delete process.env.WINDY_API_KEY;
+  }
+});
+
+test('webcams provider serves a world region through the same stubbed path', async () => {
+  const handler = captureHandler();
+  const savedKey = process.env.WINDY_API_KEY;
+  const savedFetch = globalThis.fetch;
+  process.env.WINDY_API_KEY = 'test-key';
+  let seenUrl = null;
+  globalThis.fetch = async (url) => {
+    seenUrl = String(url);
+    return {
+      ok: true,
+      json: async () => CANNED,
+    };
+  };
+  try {
+    const res = await callHandler(handler, {
+      url: '/windy?region=tokyo',
+      method: 'GET',
+    });
+    assert.equal(res.status, 200);
+    assert.equal(res.body.region, 'tokyo');
+    assert.ok(seenUrl.includes('nearby=35.6762,139.6503,50'));
     assert.ok(!JSON.stringify(res.body).includes('test-key'));
   } finally {
     globalThis.fetch = savedFetch;
