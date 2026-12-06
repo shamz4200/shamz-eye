@@ -135,7 +135,12 @@
     "Reading",
     "OSINT Username Dossier",
     "OSINT Subdomain Enumeration",
-    "Subfinder Subdomain Enumeration"
+    "Subfinder Subdomain Enumeration",
+    "theHarvester Domain Intelligence",
+    "Hosts",
+    "Birmingham",
+    "Toronto",
+    "River Thames, Caversham Wharf"
   ],
   "ru": [
     "AIS: --",
@@ -165,7 +170,9 @@
     "Reading",
     "OSINT Username Dossier",
     "OSINT Subdomain Enumeration",
-    "Subfinder Subdomain Enumeration"
+    "Subfinder Subdomain Enumeration",
+    "theHarvester Domain Intelligence",
+    "River Thames, Caversham Wharf"
   ],
   "zh-CN": [
     "1090 MHz",
@@ -234,6 +241,8 @@
     "Reading",
     "OSINT Username Dossier",
     "OSINT Subdomain Enumeration",
-    "Subfinder Subdomain Enumeration"
+    "Subfinder Subdomain Enumeration",
+    "theHarvester Domain Intelligence",
+    "River Thames, Caversham Wharf"
   ]
 }
