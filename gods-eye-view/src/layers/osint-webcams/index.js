@@ -9,10 +9,126 @@ import {
 const OVERLAY_SOURCE_ID = 'osint-webcams';
 
 // Regions the panel serves. 'featured' is the curated EarthCam list
-// (the original layer); 'london' and 'reading' are Windy Webcams API
-// regions — fresh server-side calls every time, because free-tier
-// image URLs expire after 10 minutes.
-const REGIONS = ['featured', 'london', 'reading'];
+// (the original layer); the rest are Windy Webcams API regions —
+// fresh server-side calls every time, because free-tier image URLs
+// expire after 10 minutes. Grouped for the selector: UK first, then
+// the world — one region at a time, switching unloads the old one
+// (the confirmed performance design: only the selected area loads).
+const REGION_GROUPS = [
+  { group: null, regions: ['featured'] },
+  { group: 'UK', regions: ['london', 'reading', 'birmingham', 'manchester'] },
+  { group: 'Europe', regions: ['paris', 'berlin', 'amsterdam'] },
+  { group: 'Americas', regions: ['newyork', 'losangeles', 'toronto'] },
+  { group: 'Asia-Pacific', regions: ['tokyo', 'sydney', 'singapore'] },
+  { group: 'Middle East & Africa', regions: ['dubai'] },
+];
+const REGIONS = REGION_GROUPS.flatMap(({ regions }) => regions);
+
+// Label maps are functions returning fresh t() calls (literal
+// arguments) so the i18n extractor sees every string AND the labels
+// follow the active locale at render time. A data map of plain
+// English strings passed through t(variable) would do neither:
+// extractMessages only reads literal t() arguments.
+function regionLabel(region) {
+  const labels = {
+    featured: t('Featured'),
+    london: t('London'),
+    reading: t('Reading'),
+    birmingham: t('Birmingham'),
+    manchester: t('Manchester'),
+    paris: t('Paris'),
+    berlin: t('Berlin'),
+    amsterdam: t('Amsterdam'),
+    newyork: t('New York'),
+    losangeles: t('Los Angeles'),
+    toronto: t('Toronto'),
+    tokyo: t('Tokyo'),
+    sydney: t('Sydney'),
+    singapore: t('Singapore'),
+    dubai: t('Dubai'),
+  };
+  return labels[region] ?? region;
+}
+
+function groupLabel(group) {
+  const labels = {
+    UK: t('UK'),
+    Europe: t('Europe'),
+    Americas: t('Americas'),
+    'Asia-Pacific': t('Asia-Pacific'),
+    'Middle East & Africa': t('Middle East & Africa'),
+  };
+  return labels[group] ?? group;
+}
+
+// Reading extras (2026-12-06): cameras Windy does not carry. The
+// Caversham Wharf Thames stream is the one camera genuinely inside
+// Reading — a public YouTube live stream from WebcamTaxi (channel
+// UCXrm54CbMQFZz9HbfuFfZ-A, verified on webcamtaxi.com 2026-12-06:
+// their own page embeds this channel's live_stream), so it is
+// embedded via the channel's live_stream player. The COUNCIL cameras
+// are EMBEDDED too (ordered by $shamz 2026-12-06 19:02 GMT): the
+// pictures belong to the council and their terms ban reproduction
+// without written permission — he chose to embed anyway. Worst case
+// they ask us to take them down and we remove them. No stable direct
+// image URL could be found for the council cameras (their TR Live
+// page is JS-driven; the 2004 CCTV .aspx paths are 404; Wayback is
+// 403), so the council section embeds their live-traffic-cameras
+// page itself in an iframe — the framing check in
+// cctv-worldwide-build/verify-worldwide.mjs reports whether the
+// page allows framing. Oscura and the M4 cameras stay LINK-OUTS
+// (no reuse licence / licence application pending).
+// See ~/workspace/shamz-eye/cctv-uk-research.md.
+const READING_EXTRAS = Object.freeze({
+  live: Object.freeze({
+    name: 'River Thames, Caversham Wharf',
+    embed:
+      'https://www.youtube.com/embed/live_stream?channel=UCXrm54CbMQFZz9HbfuFfZ-A&rel=0',
+  }),
+  council: Object.freeze({
+    page: 'https://reading-travelinfo.co.uk/live-traffic-cameras',
+  }),
+  links: Object.freeze([
+    Object.freeze({ key: 'oscura', url: 'https://www.oscura.co.uk/readingcam.php' }),
+    Object.freeze({ key: 'm4', url: 'https://www.motorwaycameras.co.uk/' }),
+  ]),
+});
+
+// Same literal-t() rule as regionLabel: the extractor only sees
+// literal arguments, so the extras strings live in this map.
+function readingExtrasText() {
+  return {
+    liveTitle: t('River Thames, Caversham Wharf'),
+    liveLine: t('Live stream · WebcamTaxi'),
+    councilTitle: t('Reading Borough Council traffic cameras'),
+    councilNote: t('Images: Reading Borough Council'),
+    alsoHeading: t('Also in Reading'),
+    oscura: t('Oscura town centre webcam'),
+    m4: t('M4 motorway cameras (J10–J12)'),
+  };
+}
+
+/**
+ * Static HTML for the Reading extras. Built once at init into its own
+ * element (not on every render) so the embedded live players are never
+ * re-created — rebuilding an iframe would restart the stream.
+ */
+function readingExtrasHtml() {
+  const text = readingExtrasText();
+  const live = READING_EXTRAS.live;
+  let html = `<div style="margin-top:8px;color:#ffffff">${esc(text.liveTitle)}</div>`;
+  html += `<div style="color:#aaaaaa">${esc(text.liveLine)}</div>`;
+  html += `<iframe src="${esc(live.embed)}" title="${esc(text.liveTitle)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:4px;margin:6px 0 4px"></iframe>`;
+  html += `<div style="margin-top:8px;color:#ffffff">${esc(text.councilTitle)}</div>`;
+  html += `<div style="color:#aaaaaa">${esc(text.councilNote)}</div>`;
+  html += `<iframe src="${esc(READING_EXTRAS.council.page)}" title="${esc(text.councilTitle)}" loading="lazy" style="display:block;width:100%;height:420px;border:0;border-radius:4px;margin:6px 0 4px"></iframe>`;
+  html += `<div style="margin-top:2px"><a href="${esc(READING_EXTRAS.council.page)}" target="_blank" rel="noopener" style="color:#e8c15a">${esc(t('Watch live'))}</a></div>`;
+  html += `<div style="color:#aaaaaa;margin-top:8px">${esc(text.alsoHeading)}</div>`;
+  for (const link of READING_EXTRAS.links) {
+    html += `<div style="margin-top:6px;color:#ffffff">${esc(text[link.key])}<br><a href="${esc(link.url)}" target="_blank" rel="noopener" style="color:#e8c15a">${esc(t('Watch live'))}</a></div>`;
+  }
+  return html;
+}
 
 const esc = (value) =>
   String(value ?? '')
@@ -30,6 +146,7 @@ export function createOsintWebcamsLayer({ source } = {}) {
   let _panel = null;
   let _body = null;
   let _selector = null;
+  let _extras = null;
   let _cameras = null;
   let _windy = null;
   let _windyNextOffset = null; // null = no further Windy page (or none loaded)
@@ -40,36 +157,51 @@ export function createOsintWebcamsLayer({ source } = {}) {
   let _enabled = false;
 
   function isWindyRegion() {
-    return _region === 'london' || _region === 'reading';
+    return _region !== 'featured';
   }
 
-  function regionLabel(region) {
-    if (region === 'featured') return t('Featured');
-    if (region === 'london') return t('London');
-    return t('Reading');
+  function hasExtras(region) {
+    return region === 'reading';
   }
 
   function render() {
     if (!_body) return;
+    if (_extras) _extras.style.display = hasExtras(_region) ? '' : 'none';
     let lines = `<div style="color:#e8c15a;font-weight:bold">${t('Public Webcams')}</div>`;
     lines += `<div style="color:#aaaaaa;margin-top:4px">${t('Open cameras anyone can watch — no face matching.')}</div>`;
     if (_selector) {
-      const buttons = REGIONS.map(
-        (region) =>
-          `<button data-region="${region}" style="margin:6px 4px 0 0;padding:3px 8px;cursor:pointer;border:1px solid #d4af37;border-radius:4px;font-family:monospace;font-size:12px;` +
-          (_region === region
-            ? 'background:#d4af37;color:#111111;font-weight:bold;'
-            : 'background:transparent;color:#e8c15a;') +
-          `">${esc(regionLabel(region))}</button>`,
-      ).join('');
-      _selector.innerHTML = buttons;
+      // The selector wraps: 15 regions can never fit one row, and a
+      // single unbreakable row is what clipped on a 390px phone (the
+      // panel is fixed-width, so the row must wrap inside it, not
+      // widen it). Group headings break the rows by continent.
+      let html = '';
+      for (const { group, regions } of REGION_GROUPS) {
+        if (group) {
+          html += `<div style="flex:0 0 100%;color:#888888;font-size:11px;margin-top:6px">${esc(groupLabel(group))}</div>`;
+        }
+        for (const region of regions) {
+          html +=
+            `<button data-region="${region}" style="padding:3px 8px;cursor:pointer;border:1px solid #d4af37;border-radius:4px;font-family:monospace;font-size:12px;` +
+            (_region === region
+              ? 'background:#d4af37;color:#111111;font-weight:bold;'
+              : 'background:transparent;color:#e8c15a;') +
+            `">${esc(regionLabel(region))}</button>`;
+        }
+      }
+      _selector.innerHTML = html;
     }
     if (isWindyRegion()) {
       lines += `<div style="color:#aaaaaa;margin-top:6px">${t('Webcams provided by windy.com')}</div>`;
       if (!_windy && !_lastError) {
         lines += `<div style="color:#888888;margin-top:6px">${t('Loading cameras…')}</div>`;
       } else if (_windy && _windy.cameras.length === 0) {
-        lines += `<div style="margin-top:6px;color:#ffffff">${t('No cameras available')}</div>`;
+        // "No cameras available" only when the region truly has
+        // nothing — not when the extras above it are showing.
+        if (hasExtras(_region)) {
+          lines += `<div style="color:#888888;margin-top:6px">${t('No Windy cameras in this region')}</div>`;
+        } else {
+          lines += `<div style="margin-top:6px;color:#ffffff">${t('No cameras available')}</div>`;
+        }
       } else if (_windy) {
         lines += `<div style="color:#888888;margin-top:6px">${t('Showing {shown} of {total} cameras', { shown: _windy.cameras.length, total: _windy.total })}</div>`;
         for (const cam of _windy.cameras) {
@@ -283,16 +415,24 @@ export function createOsintWebcamsLayer({ source } = {}) {
           _body.style.display = _body.style.display === 'none' ? '' : 'none';
       });
       _selector = document.createElement('div');
+      // Flex + wrap + gap: the selector must wrap inside the panel's
+      // fixed width (300px desktop, full sheet width on a phone), never
+      // overflow it. The old single-row buttons had no wrap point and
+      // clipped off the right edge on mobile.
+      _selector.style.cssText =
+        'display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;';
       _selector.addEventListener('click', (event) => {
         const button = event.target?.closest?.('button[data-region]');
         if (button) selectRegion(button.dataset.region);
       });
+      _extras = document.createElement('div');
+      _extras.innerHTML = readingExtrasHtml();
       _body = document.createElement('div');
       _body.addEventListener('click', (event) => {
         const button = event.target?.closest?.('button[data-load-more]');
         if (button) loadMoreWindy();
       });
-      _panel.append(header, _selector, _body);
+      _panel.append(header, _selector, _extras, _body);
       document.body.append(_panel);
       _lastError = null;
       _enabled = false;
@@ -341,6 +481,7 @@ export function createOsintWebcamsLayer({ source } = {}) {
       _panel?.remove();
       _panel = null;
       _selector = null;
+      _extras = null;
       _body = null;
       _enabled = false;
     },
