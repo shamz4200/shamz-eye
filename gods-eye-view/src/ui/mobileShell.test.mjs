@@ -151,11 +151,15 @@ function fixture({
     panel.append(toggle, collapse, element('button', document));
     const root =
       id === 'data-panel'
-        ? 'left-panel-stack'
+        ? rails['left-panel-stack']
         : ['location-bar', 'control-panel'].includes(id)
-          ? 'command-dock'
-          : 'right-context-rail';
-    rails[root].append(panel);
+          ? rails['command-dock']
+          : // The tool panels live on <body> on desktop (their layers append
+            // them there); the Layers sheet borrows them into the rail.
+            MOBILE_SHEET_PANELS.layers.includes(id)
+            ? document.body
+            : rails['right-context-rail'];
+    root.append(panel);
   }
 
   const media = new EventTarget();
@@ -286,6 +290,33 @@ test('sheets borrow panels and put them back exactly as they were', () => {
   }
   // Already-open panels are not touched.
   assert.ok(!calls.some(({ panelId }) => kept.includes(panelId)));
+});
+
+test('the Layers sheet borrows body-mounted tool panels into the rail and puts them back', () => {
+  const { document, shell, press } = fixture();
+  const rail = document.getElementById('left-panel-stack');
+  const panel = document.getElementById('osint-sherlock-panel');
+  const markets = document.getElementById('shamz-markets-panel');
+  assert.equal(panel.parentElement, document.body);
+  assert.equal(markets.parentElement, document.body);
+  press('layers');
+  assert.equal(panel.parentElement, rail);
+  assert.equal(markets.parentElement, rail);
+  assert.equal(rail.contains(panel), true);
+  // Switching sheets puts them back; reopening borrows them again.
+  press('cameras');
+  assert.equal(panel.parentElement, document.body);
+  assert.equal(markets.parentElement, document.body);
+  press('layers');
+  assert.equal(panel.parentElement, rail);
+  // Closing puts them back, and destroying does too.
+  press('layers');
+  assert.equal(panel.parentElement, document.body);
+  press('layers');
+  assert.equal(panel.parentElement, rail);
+  shell.destroy();
+  assert.equal(panel.parentElement, document.body);
+  assert.equal(markets.parentElement, document.body);
 });
 
 test('a panel the user changes inside a sheet stays as they left it', () => {
