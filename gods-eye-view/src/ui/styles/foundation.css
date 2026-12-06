@@ -238,6 +238,26 @@ body.cockpit-mode #cockpit-cloud-effects.active {
   will-change: width, height;
 }
 
+/* Material Symbols icon font (2026-12-06): every `.material-symbols-outlined`
+   span renders its glyph name as a ligature, so the icon font must be the
+   computed font-family. Only scoped rules assigned it before
+   (.celestial-marker below, .pp-icon in controls.css), so the other icons
+   inherited Arial and rendered their literal glyph names as text.
+   Family name and variation axes match the Google Fonts sheet in
+   index.html (Material Symbols Outlined, opsz 20, wght 400, FILL 0,
+   GRAD 0). More specific rules may still override the variation
+   settings (e.g. the filled/heavy cockpit rim pointer). */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 20;
+}
+
 .celestial-marker {
   position: absolute;
   z-index: 2;
