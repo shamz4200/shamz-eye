@@ -192,6 +192,33 @@ body.mobile-shell[data-mobile-sheet='more'] #right-context-rail > #pp-toggles {
   transform: none;
 }
 
+/* The tool panels carry their desktop geometry inline (position:fixed with a
+   fixed right offset), so the sheet geometry must win with !important — the
+   same pattern the dock and credit rules below already use. display stays
+   non-important: a disabled layer's inline display:none must still hide it.
+   box-sizing keeps the panels' 10px 12px padding inside the full width. */
+body.mobile-shell[data-mobile-sheet='layers']
+  #left-panel-stack
+  > :is(
+    #osint-exiftool-panel,
+    #osint-sherlock-panel,
+    #osint-holehe-panel,
+    #osint-framework-panel,
+    #osint-webcams-panel,
+    #osint-hunter-panel,
+    #shamz-markets-panel
+  ) {
+  position: relative !important;
+  inset: auto !important;
+  display: block;
+  width: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  box-sizing: border-box !important;
+  margin: 0;
+  transform: none;
+}
+
 /* ── Dock: voice floats above the tab bar; search and presets are sheets ─ */
 body.mobile-shell #command-dock {
   /* The dock's tray rules size voice by this basis; a column makes it a height. */
