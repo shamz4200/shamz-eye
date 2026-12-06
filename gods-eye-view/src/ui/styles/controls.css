@@ -278,28 +278,32 @@ html:not([lang='en']) .panel-collapse-btn {
   width: 128px;
   height: auto;
   margin: 0 auto 24px;
-  filter: drop-shadow(0 0 24px rgba(0, 246, 255, 0.42));
+  filter: drop-shadow(0 0 24px rgba(255, 196, 60, 0.45));
   animation: logo-pulse 2s ease-in-out infinite;
 }
 
-/* $shamz Eye splash logo (2026-12-06): the $SHAMZ EYE VIEW wordmark is
-   baked into the image, so the splash mark is shown wide enough to read
-   instead of the 128px upstream eye mark. Aspect matches the cropped
-   image (1230x800) so the .brand-logo img fill does not distort it. */
+/* $shamz Eye loading logo (2026-12-06): the transparent PNG mark
+   (public/shamz-logo.png, real alpha) — never the black-background JPG,
+   so no black box can show against the loading screen. The "$shamz Eye
+   View" wordmark is gold HTML text below the mark, not baked into an
+   image. Square mark, so aspect is 1/1. */
 #loading-screen .loader-logo {
   width: min(360px, 76vw);
   aspect-ratio: 1 / 1;
 }
 
+/* Transparent $shamz mark only — soft gold glow + scale pulse. The PNG
+   has real alpha, so nothing behind the mark ever pulses: no box, no
+   pulsing square. The wordmark text and status line are not pulsed. */
 @keyframes logo-pulse {
   0%,
   100% {
-    opacity: 0.72;
     transform: scale(0.98);
+    filter: drop-shadow(0 0 18px rgba(255, 196, 60, 0.35));
   }
   50% {
-    opacity: 1;
     transform: scale(1.02);
+    filter: drop-shadow(0 0 36px rgba(255, 196, 60, 0.6));
   }
 }
 
@@ -310,6 +314,12 @@ html:not([lang='en']) .panel-collapse-btn {
   letter-spacing: 6px;
   color: var(--text-primary);
   margin-bottom: 12px;
+}
+
+/* Loading wordmark is gold brand text, not an image — it must never
+   come back as a JPG. */
+.loader-content .loader-wordmark {
+  color: #e8c15a;
 }
 
 .loader-status {
