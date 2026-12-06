@@ -4,9 +4,10 @@
 #   gods-eye-view/   (the fork — package.json, server/, src/, config/)
 #   osint/arf-trimmed.json   (OSINT Framework data, 112 KB)
 #   Dockerfile, render.yaml (this file's siblings)
-# Do NOT put osint/venv, osint/jobs, osint/tmp or osint/theHarvester-src
-# in the repo — the venv is rebuilt here, jobs/tmp are runtime state,
-# and theHarvester-src must never be copied anywhere.
+# Do NOT put osint/venv, osint/venv-maigret, osint/jobs, osint/tmp or
+# osint/theHarvester-src in the repo — the venvs are rebuilt here,
+# jobs/tmp are runtime state, and theHarvester-src must never be copied
+# anywhere.
 #
 # The app is one process: `vite preview` serves the built frontend AND
 # runs every /api/* provider as middleware (verified locally 2026-12-05:
@@ -33,8 +34,9 @@ FROM node:24.14.0-slim@sha256:d8e448a56fc63242f70026718378bd4b00f8c82e78d20eefb1
 
 ENV PUPPETEER_SKIP_DOWNLOAD=1
 
-# exiftool for the photo-metadata tool; Python for the OSINT venv
-# (Sherlock + Holehe). git is NOT needed at runtime.
+# exiftool for the photo-metadata tool; Python for the OSINT venvs
+# (Sherlock + Holehe, and Maigret in its own venv). git is NOT needed
+# at runtime.
 RUN apt-get update \
   && apt-get install -y --no-install-recommends \
     libimage-exiftool-perl python3 python3-venv ca-certificates \
@@ -64,6 +66,14 @@ RUN python3 -m venv /app/osint/venv \
   && /app/osint/venv/bin/sherlock --version \
   && /app/osint/venv/bin/pip show holehe \
   && exiftool -ver
+
+# Maigret lives in its OWN venv (maigret 0.6.7, verified 2026-12-06) —
+# separate from the Sherlock/Holehe venv to avoid dependency conflicts.
+# Same rule as above: rebuild here, never copy the host venv.
+RUN python3 -m venv /app/osint/venv-maigret \
+  && /app/osint/venv-maigret/bin/pip install --no-cache-dir \
+    maigret==0.6.7 \
+  && /app/osint/venv-maigret/bin/maigret --version
 
 # Runtime state dirs (ephemeral on Render free tier — jobs vanish on
 # redeploy/spin-down; the Sherlock panel reads a dead job as 'interrupted').
