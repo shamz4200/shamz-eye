@@ -282,6 +282,15 @@ html:not([lang='en']) .panel-collapse-btn {
   animation: logo-pulse 2s ease-in-out infinite;
 }
 
+/* $shamz Eye splash logo (2026-12-06): the $SHAMZ EYE VIEW wordmark is
+   baked into the image, so the splash mark is shown wide enough to read
+   instead of the 128px upstream eye mark. Aspect matches the cropped
+   image (1230x800) so the .brand-logo img fill does not distort it. */
+#loading-screen .loader-logo {
+  width: min(360px, 76vw);
+  aspect-ratio: 1 / 1;
+}
+
 @keyframes logo-pulse {
   0%,
   100% {
