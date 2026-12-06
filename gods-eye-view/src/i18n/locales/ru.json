@@ -3088,5 +3088,8 @@
   "Hunter search unavailable": "Поиск Hunter недоступен",
   "Each search costs 1 credit on the free plan (50/month).": "Каждый поиск стоит 1 кредит на бесплатном тарифе (50/мес.).",
   "Credits remaining: {count}": "Осталось кредитов: {count}",
-  "Credits used: {count}": "Использовано кредитов: {count}"
+  "Credits used: {count}": "Использовано кредитов: {count}",
+  "World Monitor": "World Monitor",
+  "Open World Monitor": "Открыть World Monitor",
+  "The live dashboard opens at worldmonitor.app. Its live feeds are not built into Shamz Eye.": "Живая панель открывается на сайте worldmonitor.app. Её живые ленты не встроены в Shamz Eye."
 }
