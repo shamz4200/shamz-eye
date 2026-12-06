@@ -3096,5 +3096,15 @@
   "Enter a username to check it across thousands of sites.": "Введите имя пользователя, чтобы проверить его на тысячах сайтов.",
   "Maigret checks hundreds of sites — this takes several minutes.": "Maigret проверяет сотни сайтов — это занимает несколько минут.",
   "Maigret fetches its live site list on every run — results depend on the current list, not a pinned copy.": "Maigret при каждом запуске загружает актуальный список сайтов — результаты зависят от текущего списка, а не от сохранённой копии.",
-  "Linked usernames: {names}": "Связанные имена пользователей: {names}"
+  "Linked usernames: {names}": "Связанные имена пользователей: {names}",
+  "OSINT Subdomain Enumeration": "OSINT Subdomain Enumeration",
+  "Passive mode only — Amass queries public sources and never probes the target.": "Только пассивный режим — Amass опрашивает публичные источники и никогда не зондирует цель.",
+  "Enter a domain to enumerate its subdomains.": "Введите домен, чтобы перечислить его поддомены.",
+  "Amass checks public sources — this takes several minutes.": "Amass проверяет публичные источники — это занимает несколько минут.",
+  "No subdomains found for {domain}": "Поддомены для {domain} не найдены",
+  "Found {count} subdomains": "Найдено поддоменов: {count}",
+  "Showing first {count} of {total}": "Показаны первые {count} из {total}",
+  "Subdomain search unavailable": "Поиск поддоменов недоступен",
+  "Enter a domain": "Введите домен",
+  "Run": "Запустить"
 }
