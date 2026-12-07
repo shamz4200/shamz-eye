@@ -402,6 +402,14 @@ export const LAYER_DESCRIPTORS = Object.freeze([
     showInTogglePanel: true,
     requiresKeyId: null,
   }),
+  Object.freeze({
+    id: 'osint-reverse-image',
+    name: 'Reverse Image Search',
+    icon: '◎',
+    source: 'Google Vision · SauceNAO',
+    showInTogglePanel: true,
+    requiresKeyId: null,
+  }),
 ]);
 
 const DESCRIPTOR_BY_ID = new Map(
