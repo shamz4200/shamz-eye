@@ -212,6 +212,7 @@ body.mobile-shell[data-mobile-sheet='layers']
     #osint-subfinder-panel,
     #osint-theharvester-panel,
     #osint-voter-records-panel,
+    #osint-spiderfoot-panel,
     #shamz-markets-panel
   ) {
   position: relative !important;
