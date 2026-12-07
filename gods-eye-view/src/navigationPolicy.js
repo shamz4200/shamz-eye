@@ -23,6 +23,10 @@ const COCKPIT_REFUSALS = Object.freeze({
   target: msg('Exit cockpit to fly to a target'),
   vessel: msg('Exit cockpit to fly to a vessel'),
   fire: msg('Exit cockpit to fly to a fire'),
+  // Webcam region select / camera row click (Fix 5): the world-focus
+  // kinds fly through the same explicit navigation as vessel/fire.
+  'webcam-region': msg('Exit cockpit to fly to a webcam region'),
+  'webcam-camera': msg('Exit cockpit to fly to a webcam'),
   route: msg('Exit cockpit to fly to a route'),
   file: msg('Exit cockpit to fly to a file'),
   scene: msg('Exit cockpit to fly to a scene'),
