@@ -3157,5 +3157,11 @@
   "North Carolina voter lookup": "Поиск избирателей Северной Каролины",
   "Ohio voter lookup": "Поиск избирателей Огайо",
   "There is no national voter file — 51 separate state files. Most states sell the file or restrict who may get it, and several states bar publishing voter records online.": "Единого национального файла избирателей не существует — есть 51 отдельный файл штатов. Большинство штатов продают файл или ограничивают доступ к нему, а несколько штатов запрещают публиковать записи избирателей в интернете.",
-  "Shamz Eye stores no voter data — these links open the public lookup sites.": "Shamz Eye не хранит данные избирателей — эти ссылки открывают публичные сайты поиска."
+  "Shamz Eye stores no voter data — these links open the public lookup sites.": "Shamz Eye не хранит данные избирателей — эти ссылки открывают публичные сайты поиска.",
+  "Passive mode only — SpiderFoot queries public sources and never probes the target.": "Только пассивный режим — SpiderFoot опрашивает публичные источники и никогда не зондирует цель.",
+  "Enter a domain to scan it with SpiderFoot.": "Введите домен, чтобы просканировать его с помощью SpiderFoot.",
+  "Scanning {domain}…": "Сканирование {domain}…",
+  "A SpiderFoot scan takes minutes — the panel updates when it finishes.": "Сканирование SpiderFoot занимает минуты — панель обновится, когда оно завершится.",
+  "Events by type: {summary}": "События по типам: {summary}",
+  "SpiderFoot Domain Intelligence": "SpiderFoot Domain Intelligence"
 }
