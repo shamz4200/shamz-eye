@@ -57,6 +57,7 @@ export const LAYER_NAME_KEYS = Object.freeze({
   'osint-theharvester': msg('theHarvester Domain Intelligence'),
   'osint-voter-records': msg('Voter Records'),
   'osint-spiderfoot': msg('SpiderFoot Domain Intelligence'),
+  'osint-reverse-image': msg('Reverse Image Search'),
 });
 
 /** The layer panel's own English names, where they differ from the module's. */
