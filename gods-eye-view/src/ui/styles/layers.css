@@ -124,6 +124,16 @@
   border-top: 0;
 }
 
+/* S2: one line at the top of the Layers sheet when a mobile restore held
+   heavy layers back. Only ever rendered when the gate fired, so no media
+   query is needed — on a fine pointer this element does not exist. */
+.data-mobile-held-back-note {
+  margin: 0 10px 8px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
 .data-toggle-row {
   padding: 8px 10px 6px;
   border-radius: 8px;
