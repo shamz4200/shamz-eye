@@ -3090,5 +3090,11 @@
   "North Carolina voter lookup": "Búsqueda de votantes de Carolina del Norte",
   "Ohio voter lookup": "Búsqueda de votantes de Ohio",
   "There is no national voter file — 51 separate state files. Most states sell the file or restrict who may get it, and several states bar publishing voter records online.": "No existe un archivo nacional de votantes: son 51 archivos estatales separados. La mayoría de los estados vende el archivo o restringe quién puede obtenerlo, y varios estados prohíben publicar los registros de votantes en internet.",
-  "Shamz Eye stores no voter data — these links open the public lookup sites.": "Shamz Eye no almacena datos de votantes: estos enlaces abren los sitios públicos de búsqueda."
+  "Shamz Eye stores no voter data — these links open the public lookup sites.": "Shamz Eye no almacena datos de votantes: estos enlaces abren los sitios públicos de búsqueda.",
+  "Passive mode only — SpiderFoot queries public sources and never probes the target.": "Solo modo pasivo: SpiderFoot consulta fuentes públicas y nunca sondea el objetivo.",
+  "Enter a domain to scan it with SpiderFoot.": "Introduce un dominio para escanearlo con SpiderFoot.",
+  "Scanning {domain}…": "Escaneando {domain}…",
+  "A SpiderFoot scan takes minutes — the panel updates when it finishes.": "Un escaneo de SpiderFoot tarda minutos: el panel se actualizará cuando termine.",
+  "Events by type: {summary}": "Eventos por tipo: {summary}",
+  "SpiderFoot Domain Intelligence": "SpiderFoot Domain Intelligence"
 }
