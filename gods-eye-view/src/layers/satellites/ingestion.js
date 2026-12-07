@@ -2,7 +2,13 @@ import { twoline2satrec } from 'satellite.js';
 import * as Cesium from 'cesium';
 import { msg } from '../../i18n/index.js';
 import { noradIdFromSatnum } from '../../sources/tle.js';
-import { CATALOG_GROUPS, ISS_NORAD, POINT_STYLES } from './policy.js';
+import {
+  ISS_NORAD,
+  MAX_PICKER_SATELLITES,
+  PICKER_GROUPS,
+  POINT_STYLES,
+  selectedGroups,
+} from './policy.js';
 
 export function createIngestion({
   state: layerState,
@@ -25,10 +31,14 @@ export function createIngestion({
         : resourceController.signal;
       try {
         updateSignal.throwIfAborted();
-        // Load all core groups in parallel; a failed/empty group degrades
-        // gracefully (parseTLE of an upstream error body yields []).
+        // Load the picked groups in parallel, in picker order; a failed/empty
+        // group degrades gracefully (parseTLE of an upstream error body
+        // yields []). Unpicked groups are never fetched — they load nothing.
+        const groupsToLoad = PICKER_GROUPS.filter((groupDef) =>
+          selectedGroups(layerState._params).includes(groupDef.tag),
+        );
         const results = await Promise.all(
-          CATALOG_GROUPS.map(async (groupDef) => {
+          groupsToLoad.map(async (groupDef) => {
             try {
               const res = await source.readGroup(groupDef.path, {
                 signal: updateSignal,
@@ -60,6 +70,29 @@ export function createIngestion({
         console.log(
           `[Data:Satellites] Loaded ${results.map((r) => `${r.tag}:${r.entries.length}`).join(' ')}`,
         );
+
+        // LOD cap (mobile guard): the full picker set is ~3,500 satellites,
+        // so this only bites if CelesTrak grows a group past it. Truncate in
+        // picker order — the default six are first, so they are never the
+        // ones cut — and record which groups were cut for the picker.
+        let cappedGroups = [];
+        let cappedEntries = results;
+        const totalEntries = results.reduce(
+          (sum, r) => sum + r.entries.length,
+          0,
+        );
+        if (totalEntries > MAX_PICKER_SATELLITES) {
+          let remaining = MAX_PICKER_SATELLITES;
+          cappedEntries = results.map((r) => {
+            const take = Math.max(0, Math.min(r.entries.length, remaining));
+            remaining -= take;
+            if (take < r.entries.length) cappedGroups.push(r.tag);
+            return { ...r, entries: r.entries.slice(0, take) };
+          });
+          console.warn(
+            `[Data:Satellites] Picker catalog capped at ${MAX_PICKER_SATELLITES} satellites (${totalEntries} fetched); cut short: ${cappedGroups.join(', ')}`,
+          );
+        }
 
         // CelesTrak outage guard (H3): if EVERY group failed, bail BEFORE clearing.
         // Wiping the collection + catalog here would blank all 838 satellites while
@@ -105,9 +138,9 @@ export function createIngestion({
 
         const now = new Date();
 
-        // Process all TLE entries in CATALOG_GROUPS order
+        // Process all TLE entries in PICKER_GROUPS order
         const allEntries = [];
-        for (const r of results) {
+        for (const r of cappedEntries) {
           for (const e of r.entries)
             allEntries.push({ ...e, group: r.tag, stale: r.stale });
         }
@@ -115,6 +148,11 @@ export function createIngestion({
         // Deduplicate by NORAD ID — first (most specific) group tag wins
         const seen = new Set();
         let coreStale = false;
+        // Every fetched group gets a count entry up front (0 if none of its
+        // satellites propagated) so the picker can tell "loaded, 0 on screen"
+        // from "never loaded".
+        const groupCounts = {};
+        for (const r of cappedEntries) groupCounts[r.tag] = 0;
 
         for (const entry of allEntries) {
           const satrec = twoline2satrec(entry.line1, entry.line2);
@@ -156,6 +194,7 @@ export function createIngestion({
           });
 
           layerState._points.set(noradId, point);
+          groupCounts[entry.group] = (groupCounts[entry.group] || 0) + 1;
         }
 
         // Show ISS orbital path by default
@@ -168,6 +207,8 @@ export function createIngestion({
         }
 
         layerState._coreStale = coreStale;
+        layerState._groupCounts = groupCounts;
+        layerState._pickerCappedGroups = cappedGroups;
         layerState._count = layerState._points.size;
         layerState._catalogRevision++;
         layerState._lastUpdate = Date.now();
@@ -180,6 +221,9 @@ export function createIngestion({
         console.log(
           `[Data:Satellites] ${layerState._count} satellites active, ISS path shown`,
         );
+        // The picker shows per-group counts, so a rebuild pushes a row
+        // re-render — otherwise the counts sit stale until the next refresh.
+        parts.controls._notifyRowControls?.();
 
         // Re-apply dense mode after a full catalog rebuild (fire-and-forget —
         // _loadDenseCatalog handles its own errors and token invalidation).
