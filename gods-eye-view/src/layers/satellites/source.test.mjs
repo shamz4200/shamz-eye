@@ -4,6 +4,52 @@ import { twoline2satrec } from 'satellite.js';
 import { createSatelliteSource } from './source.js';
 import { createSatellitesLayer } from './index.js';
 
+test('satellite sources admit the full picker set and reject names CelesTrak never published', async () => {
+  const requested = [];
+  const source = createSatelliteSource({
+    fetchImpl: async (url) => {
+      requested.push(url);
+      return { ok: true, status: 200, text: async () => '' };
+    },
+  });
+  // Every picker group plus the dense shell's starlink.
+  for (const group of [
+    'weather',
+    'goes',
+    'resource',
+    'sarsat',
+    'dmc',
+    'tdrss',
+    'argos',
+    'planet',
+    'spire',
+    'science',
+    'analyst',
+    'intelsat',
+    'ses',
+    'iridium-NEXT',
+    'oneweb',
+    'orbcomm',
+    'globalstar',
+    'amateur',
+    'satnogs',
+    'cubesat',
+    'beidou',
+    'sbas',
+    'starlink',
+  ]) {
+    await source.readGroup(group);
+  }
+  assert.equal(requested.length, 23);
+  assert.ok(requested.every((url) => url.startsWith('/api/celestrak/')));
+  // CelesTrak answers "GROUP=… not found" for these — they must never be
+  // requested, and a traversal must never reach the fetch.
+  for (const group of ['noaa', 'iridium', 'cubesats', 'last-30-days', '../active']) {
+    await assert.rejects(source.readGroup(group), /Unknown satellite group/);
+  }
+  assert.equal(requested.length, 23, 'rejected groups never reach the fetch');
+});
+
 test('satellite sources confine catalog groups and reject a cancelled body', async () => {
   const controller = new AbortController();
   let requests = 0;
