@@ -9,6 +9,18 @@ export const WORLD_CLICK_FOCUS_DURATION_SEC = 1.9;
 export const WORLD_FOCUS_FRAMING = Object.freeze({
   vessel: Object.freeze({ radiusM: 150, rangeM: 1200, pitchDeg: -30 }),
   fire: Object.freeze({ radiusM: 400, rangeM: 3000, pitchDeg: -35 }),
+  // Webcam region: a Windy region is a 50 km-radius circle of cameras
+  // (server/providers/osint-webcams.js WINDY_REGIONS), so the framing
+  // must stand off far enough to hold the whole 100 km circle and its
+  // pins in view — a close-in vessel/fire standoff would show one
+  // street, not the region. 200 km at -45 deg frames the circle.
+  'webcam-region': Object.freeze({
+    radiusM: 50000,
+    rangeM: 200000,
+    pitchDeg: -45,
+  }),
+  // One webcam: a point target, framed like a vessel.
+  'webcam-camera': Object.freeze({ radiusM: 150, rangeM: 1200, pitchDeg: -30 }),
 });
 
 /** Validate a layer-owned focus target before camera policy can release tracking. */
