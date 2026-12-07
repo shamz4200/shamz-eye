@@ -2962,5 +2962,6 @@
   "Scanning {domain}…": "正在扫描 {domain}…",
   "A SpiderFoot scan takes minutes — the panel updates when it finishes.": "SpiderFoot 扫描需要几分钟——完成后面板会自动更新。",
   "Events by type: {summary}": "按类型的事件：{summary}",
-  "SpiderFoot Domain Intelligence": "SpiderFoot Domain Intelligence"
+  "SpiderFoot Domain Intelligence": "SpiderFoot Domain Intelligence",
+  "Heavy layers held back on mobile — enable them below when you need them.": "移动设备上已暂缓加载重型图层——需要时可在下方开启。"
 }
