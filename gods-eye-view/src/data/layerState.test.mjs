@@ -2587,7 +2587,7 @@ test('observed weather round trips product and presets without persisting histor
   const state = normalizeLayerState({
     enabledLayerIds: ['weather-radar', 'weather-satellite'],
     options: {
-      'weather-radar': { opacity: 'light', play: true },
+      'weather-radar': { opacity: 'light', play: true, source: 'rainviewer' },
       'weather-satellite': {
         product: 'clouds',
         opacity: 'light',
@@ -2599,6 +2599,7 @@ test('observed weather round trips product and presets without persisting histor
   const params = new URLSearchParams(encode(state));
   const decoded = decodeLayerStateParams(params);
   assert.deepEqual(decoded, state);
+  assert.equal(state.options['weather-radar'].source, 'rainviewer');
   assert.equal(state.options['weather-satellite'].product, 'clouds');
   assert.equal(state.options['weather-satellite'].opacity, 'light');
   assert.equal(state.options['weather-satellite'].infrared, 100);
