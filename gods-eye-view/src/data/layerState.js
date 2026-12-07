@@ -305,6 +305,12 @@ const OPTION_GROUPS = Object.freeze({
       hybrid: 'h',
     }),
   ]),
+  'weather-cyclones': Object.freeze([
+    enumOption('source', 's', 'nhc', ['nhc', 'jtwc'], {
+      nhc: 'n',
+      jtwc: 'j',
+    }),
+  ]),
   'weather-lightning': Object.freeze([
     enumOption('opacity', 'o', 'strong', ['light', 'strong'], {
       light: 'l',
@@ -766,7 +772,8 @@ export const LAYER_STATE_REGISTRY = Object.freeze([
   Object.freeze({
     id: 'weather-cyclones',
     token: 'y',
-    disposition: 'enabled-only',
+    disposition: 'enabled+options',
+    optionOwner: 'weather-cyclones',
   }),
   Object.freeze({
     id: 'weather-lightning',
