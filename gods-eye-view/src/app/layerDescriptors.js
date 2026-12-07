@@ -246,7 +246,7 @@ export const LAYER_DESCRIPTORS = Object.freeze([
     id: 'weather-cyclones',
     name: 'Cyclone advisories',
     icon: '◉',
-    source: 'NOAA NHC / CPHC',
+    source: 'NOAA NHC / CPHC · JTWC',
     showInTogglePanel: true,
     requiresKeyId: null,
   }),
