@@ -141,7 +141,10 @@
     "Hosts",
     "Birmingham",
     "Toronto",
-    "River Thames, Caversham Wharf"
+    "River Thames, Caversham Wharf",
+    "NHC",
+    "JTWC",
+    "NOAA NHC / CPHC · JTWC"
   ],
   "ru": [
     "AIS: --",
@@ -174,7 +177,10 @@
     "Subfinder Subdomain Enumeration",
     "theHarvester Domain Intelligence",
     "SpiderFoot Domain Intelligence",
-    "River Thames, Caversham Wharf"
+    "River Thames, Caversham Wharf",
+    "NHC",
+    "JTWC",
+    "NOAA NHC / CPHC · JTWC"
   ],
   "zh-CN": [
     "1090 MHz",
@@ -246,6 +252,9 @@
     "Subfinder Subdomain Enumeration",
     "theHarvester Domain Intelligence",
     "SpiderFoot Domain Intelligence",
-    "River Thames, Caversham Wharf"
+    "River Thames, Caversham Wharf",
+    "NHC",
+    "JTWC",
+    "NOAA NHC / CPHC · JTWC"
   ]
 }
