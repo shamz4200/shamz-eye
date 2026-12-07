@@ -357,3 +357,154 @@ test('the Weather readout receives enabled air-quality alongside weather layers'
     ],
   );
 });
+
+test('the Layers sheet notes when a mobile restore held heavy layers back', async () => {
+  const { LayerPanel } = await import('./layerPanel.js');
+  const { railFixture } = await import('./railTestFixture.mjs');
+  const { setMobileHeldBackLayerIds } =
+    await import('../data/mobileLayerRestore.js');
+  const f = railFixture();
+  const previousDocument = globalThis.document;
+  globalThis.document = f.document;
+  const layers = [
+    {
+      id: 'satellites',
+      name: 'Satellites',
+      icon: '*',
+      source: 'Source',
+      enabled: true,
+      showInTogglePanel: true,
+      stats: {},
+    },
+    {
+      id: 'flights',
+      name: 'Flights',
+      icon: '*',
+      source: 'Source',
+      enabled: false,
+      showInTogglePanel: true,
+      stats: {},
+    },
+  ];
+  const panel = new LayerPanel({
+    getLayers: () => layers,
+    isEnabled: (id) => id === 'satellites',
+    setEnabled: () => {},
+    setLayerParams: () => {},
+    hasRowControls: () => false,
+    subscribeRowControls: () => () => {},
+    getRowControls: () => null,
+  });
+  try {
+    setMobileHeldBackLayerIds(['flights', 'cctv']);
+    panel.mount(f.container);
+    const note = f.find((n) => n.className === 'data-mobile-held-back-note');
+    assert.ok(note);
+    assert.equal(note.tagName, 'P');
+    assert.equal(
+      note.textContent,
+      'Heavy layers held back on mobile — enable them below when you need them.',
+    );
+    // The note sits above the first group heading.
+    assert.equal(f.container.children[0], note);
+  } finally {
+    panel.destroy();
+    setMobileHeldBackLayerIds([]);
+    globalThis.document = previousDocument;
+  }
+});
+
+test('the Layers sheet shows no held-back note when nothing was held back', async () => {
+  const { LayerPanel } = await import('./layerPanel.js');
+  const { railFixture } = await import('./railTestFixture.mjs');
+  const { setMobileHeldBackLayerIds } =
+    await import('../data/mobileLayerRestore.js');
+  const f = railFixture();
+  const previousDocument = globalThis.document;
+  globalThis.document = f.document;
+  const layers = [
+    {
+      id: 'satellites',
+      name: 'Satellites',
+      icon: '*',
+      source: 'Source',
+      enabled: true,
+      showInTogglePanel: true,
+      stats: {},
+    },
+  ];
+  const panel = new LayerPanel({
+    getLayers: () => layers,
+    isEnabled: () => true,
+    setEnabled: () => {},
+    setLayerParams: () => {},
+    hasRowControls: () => false,
+    subscribeRowControls: () => () => {},
+    getRowControls: () => null,
+  });
+  try {
+    setMobileHeldBackLayerIds([]);
+    panel.mount(f.container);
+    assert.equal(
+      f.find((n) => n.className === 'data-mobile-held-back-note'),
+      null,
+    );
+  } finally {
+    panel.destroy();
+    setMobileHeldBackLayerIds([]);
+    globalThis.document = previousDocument;
+  }
+});
+
+test('the held-back note appears when the restore lands after the panel mounts', async () => {
+  const { LayerPanel } = await import('./layerPanel.js');
+  const { railFixture } = await import('./railTestFixture.mjs');
+  const { MOBILE_LAYERS_HELD_BACK_EVENT, setMobileHeldBackLayerIds } =
+    await import('../data/mobileLayerRestore.js');
+  const f = railFixture();
+  const previousDocument = globalThis.document;
+  const previousWindow = globalThis.window;
+  globalThis.document = f.document;
+  globalThis.window = new EventTarget();
+  const layers = [
+    {
+      id: 'satellites',
+      name: 'Satellites',
+      icon: '*',
+      source: 'Source',
+      enabled: true,
+      showInTogglePanel: true,
+      stats: {},
+    },
+  ];
+  const panel = new LayerPanel({
+    getLayers: () => layers,
+    isEnabled: () => true,
+    setEnabled: () => {},
+    setLayerParams: () => {},
+    hasRowControls: () => false,
+    subscribeRowControls: () => () => {},
+    getRowControls: () => null,
+  });
+  try {
+    setMobileHeldBackLayerIds([]);
+    panel.mount(f.container);
+    assert.equal(
+      f.find((n) => n.className === 'data-mobile-held-back-note'),
+      null,
+    );
+    setMobileHeldBackLayerIds(['flights']);
+    globalThis.window.dispatchEvent(
+      new CustomEvent(MOBILE_LAYERS_HELD_BACK_EVENT, {
+        detail: { layerIds: ['flights'] },
+      }),
+    );
+    assert.ok(f.find((n) => n.className === 'data-mobile-held-back-note'));
+  } finally {
+    panel.destroy();
+    setMobileHeldBackLayerIds([]);
+    globalThis.document = previousDocument;
+    if (previousWindow === undefined) delete globalThis.window;
+    else globalThis.window = previousWindow;
+  }
+});
