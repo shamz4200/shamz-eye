@@ -3097,5 +3097,19 @@
   "A SpiderFoot scan takes minutes — the panel updates when it finishes.": "Un escaneo de SpiderFoot tarda minutos: el panel se actualizará cuando termine.",
   "Events by type: {summary}": "Eventos por tipo: {summary}",
   "SpiderFoot Domain Intelligence": "SpiderFoot Domain Intelligence",
-  "Heavy layers held back on mobile — enable them below when you need them.": "Capas pesadas retenidas en el móvil: actívalas abajo cuando las necesites."
+  "Heavy layers held back on mobile — enable them below when you need them.": "Capas pesadas retenidas en el móvil: actívalas abajo cuando las necesites.",
+  "Reverse Image Search": "Búsqueda inversa de imágenes",
+  "Choose an image or paste an image URL": "Elige una imagen o pega la URL de una imagen",
+  "Live search needs a Google Vision key — free 1,000/month": "La búsqueda en vivo necesita una clave de Google Vision: 1.000 gratis al mes",
+  "Free monthly searches used — resets on the 1st": "Búsquedas gratuitas del mes agotadas: se restablecen el día 1",
+  "Google Vision unavailable — SauceNAO results only": "Google Vision no disponible: solo resultados de SauceNAO",
+  "SauceNAO searches image URLs only, so uploads skip it.": "SauceNAO solo busca por URL de imagen, así que las subidas lo omiten.",
+  "Searching for this image…": "Buscando esta imagen…",
+  "No matches found for this image": "No se encontraron coincidencias para esta imagen",
+  "Found {count} matches": "Se encontraron {count} coincidencias",
+  "Reverse image search unavailable": "Búsqueda inversa de imágenes no disponible",
+  "Paste an image URL": "Pega la URL de una imagen",
+  "Upload an image": "Sube una imagen",
+  "{remaining} / 1,000 free searches left this month": "Quedan {remaining} / 1.000 búsquedas gratuitas este mes",
+  "{similarity}% match": "{similarity}% de coincidencia"
 }
