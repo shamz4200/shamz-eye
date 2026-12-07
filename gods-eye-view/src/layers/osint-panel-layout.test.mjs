@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  OSINT_PANEL_BOTTOM_RESERVE_PX,
   OSINT_PANEL_ORDER,
   osintPanelColumns,
   osintPanelSlot,
@@ -8,7 +9,8 @@ import {
 
 // Every slot must be fully inside the viewport: the panel is 300px wide,
 // the grid reserves the markets column at right:16px, and each row is
-// capped so its bottom stays 16px above the viewport bottom.
+// capped so its bottom stays OSINT_PANEL_BOTTOM_RESERVE_PX above the
+// viewport bottom, clearing the persistent command dock (Fix 6).
 function assertAllSlotsInside(viewportWidth, viewportHeight) {
   for (let index = 0; index < OSINT_PANEL_ORDER.length; index += 1) {
     const slot = osintPanelSlot(index, viewportWidth, viewportHeight);
@@ -23,10 +25,17 @@ function assertAllSlotsInside(viewportWidth, viewportHeight) {
     );
     assert.ok(slot.top >= 16, `panel ${index} top ${slot.top} < 16`);
     assert.ok(
-      slot.top + slot.maxHeight <= viewportHeight - 16,
-      `panel ${index} bottom ${slot.top + slot.maxHeight} exceeds ${viewportHeight - 16}`,
+      slot.top + slot.maxHeight <=
+        viewportHeight - OSINT_PANEL_BOTTOM_RESERVE_PX,
+      `panel ${index} bottom ${slot.top + slot.maxHeight} exceeds ${viewportHeight - OSINT_PANEL_BOTTOM_RESERVE_PX}`,
     );
-    assert.ok(slot.maxHeight > 100, `panel ${index} row too short to use`);
+    // Rows stay tall enough to use: 80px shows a panel header plus
+    // content, and every panel scrolls internally. At the smallest
+    // desktop viewport (1024x768, 6 rows) the Fix 6 dock reserve costs
+    // ~14px a row versus the pre-fix layout, so the old 100px floor
+    // no longer holds there — dock clearance is the correctness
+    // property; this floor only guards against degenerate rows.
+    assert.ok(slot.maxHeight >= 80, `panel ${index} row too short to use`);
   }
 }
 
@@ -61,4 +70,57 @@ test('desktop OSINT grid fits short and narrow desktop viewports', () => {
   assertAllSlotsInside(1440, 600);
   assertAllSlotsInside(1280, 800);
   assertAllSlotsInside(1024, 768);
+});
+
+test('the bottom row clears the collapsed command dock (Fix 6)', () => {
+  // Collapsed dock geometry measured live 2026-12-07 (probe log):
+  // 62px tall, bottom offset 2vh — dock top = H - 0.02H - 62. The
+  // grid must stop at least 16px above it, or the last row's content
+  // (e.g. the voter-records Ohio link at 1536x784) sits under the dock
+  // and cannot be clicked.
+  const dockTop = (viewportHeight) =>
+    viewportHeight - Math.round(0.02 * viewportHeight) - 62;
+  for (const [width, height] of [
+    [1440, 900],
+    [1536, 784],
+    [1920, 1080],
+    [1920, 900],
+    [1280, 800],
+  ]) {
+    const bottom = Math.max(
+      ...OSINT_PANEL_ORDER.map(
+        (_, i) => osintPanelSlot(i, width, height).top + osintPanelSlot(i, width, height).maxHeight,
+      ),
+    );
+    assert.ok(
+      bottom <= dockTop(height) - 16,
+      `grid bottom ${bottom} clears dock top ${dockTop(height)} by <16px at ${width}x${height}`,
+    );
+  }
+});
+
+test('the webcams slot never meets the title bar or the collapsed sheets (Fix 6)', () => {
+  // Title bar rect and collapsed DATA LAYERS / SCENES rects measured
+  // live 2026-12-07 (probe log): title 36..455 x 32..105; the sheets
+  // are 176px wide at left 52..228. The webcams slot (index 4) must
+  // not intersect either, at either desktop width.
+  const webcams = OSINT_PANEL_ORDER.indexOf('osint-webcams-panel');
+  const title = { left: 36, top: 32, right: 455, bottom: 105 };
+  const sheets = { left: 52, right: 228, top: 266, bottom: 800 };
+  const intersects = (a, b) =>
+    a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+  for (const [width, height] of [
+    [1440, 900],
+    [1920, 1080],
+  ]) {
+    const slot = osintPanelSlot(webcams, width, height);
+    const rect = {
+      left: width - slot.right - 300,
+      right: width - slot.right,
+      top: slot.top,
+      bottom: slot.top + slot.maxHeight,
+    };
+    assert.equal(intersects(rect, title), false, `webcams slot meets title at ${width}x${height}`);
+    assert.equal(intersects(rect, sheets), false, `webcams slot meets sheets at ${width}x${height}`);
+  }
 });
