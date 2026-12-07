@@ -674,6 +674,11 @@ export const LAYER_STATE_REGISTRY = Object.freeze([
     disposition: 'enabled-only',
   }),
   Object.freeze({
+    id: 'osint-spiderfoot',
+    token: '09',
+    disposition: 'enabled-only',
+  }),
+  Object.freeze({
     id: 'osint-subfinder',
     token: '06',
     disposition: 'enabled-only',
