@@ -89,9 +89,13 @@ function createGlobeRendering({
       ? cesium.Rectangle.intersection(bounds, view)
       : bounds;
     if (!coverage) return [];
-    const scheme = new cesium.GeographicTilingScheme();
+    const scheme =
+      snapshot.tilingScheme === 'mercator'
+        ? new cesium.WebMercatorTilingScheme()
+        : new cesium.GeographicTilingScheme();
     const template = weatherTileUrl(snapshot.product, time, {
       size: profile(snapshot.product).tileSize,
+      source: snapshot.sourceKey,
     });
     const urls = [];
     for (let z = 0; z <= 1; z++) {
@@ -328,20 +332,26 @@ function createGlobeRendering({
           viewer.scene.requestRender();
           return;
         }
-        const tilingScheme = new cesium.GeographicTilingScheme(
-          global
-            ? {
-                rectangle,
-                numberOfLevelZeroTilesX: 2,
-                numberOfLevelZeroTilesY: 1,
-              }
-            : undefined,
-        );
+        // RainViewer tiles are slippy-map Mercator; nowCOAST is geographic.
+        // A Mercator scheme only spans ~±85.05° latitude, so the provider
+        // rectangle is the scheme's own extent, not the manifest bounds.
+        const mercator = snapshot.tilingScheme === 'mercator';
+        const tilingScheme = global
+          ? new cesium.GeographicTilingScheme({
+              rectangle,
+              numberOfLevelZeroTilesX: 2,
+              numberOfLevelZeroTilesY: 1,
+            })
+          : mercator
+            ? new cesium.WebMercatorTilingScheme()
+            : new cesium.GeographicTilingScheme();
         const credit = new cesium.Credit(
           snapshot.product === 'lightning'
             ? 'NOAA/NWS lightning density · derived from Vaisala NLDN/GLD360'
             : snapshot.product === 'radar'
-              ? 'NOAA nowCOAST · NWS/OAR MRMS'
+              ? snapshot.sourceKey === 'rainviewer'
+                ? 'Weather data by RainViewer'
+                : 'NOAA nowCOAST · NWS/OAR MRMS'
               : 'NOAA nowCOAST · NESDIS GOES / global satellite partners',
           false,
         );
@@ -359,9 +369,10 @@ function createGlobeRendering({
           : new cesium.UrlTemplateImageryProvider({
               url: weatherTileUrl(snapshot.product, time, {
                 size: nextProfile.tileSize,
+                source: snapshot.sourceKey,
               }),
               tilingScheme,
-              rectangle,
+              rectangle: mercator ? tilingScheme.rectangle : rectangle,
               tileWidth: nextProfile.tileSize,
               tileHeight: nextProfile.tileSize,
               maximumLevel: nextProfile.maximumLevel,
