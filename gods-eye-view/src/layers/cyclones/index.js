@@ -32,10 +32,23 @@ const utc = (value) =>
 const COVERAGE = msg(
   'Atlantic and eastern/central North Pacific; not worldwide cyclone coverage.',
 );
+const COVERAGE_JTWC = msg(
+  'Western Pacific, Indian Ocean and Southern Hemisphere; JTWC warnings, no uncertainty cone.',
+);
 // The server sends the same English coverage (server/providers/cyclones.js);
 // data stays English and is translated here, where it is shown.
 const coverageText = (coverage) =>
-  !coverage || coverage === COVERAGE ? t(COVERAGE) : translateKnown(coverage);
+  !coverage || coverage === COVERAGE
+    ? t(COVERAGE)
+    : coverage === COVERAGE_JTWC
+      ? t(COVERAGE_JTWC)
+      : translateKnown(coverage);
+const INFO_TITLE_NHC = msg(
+  'Select a storm on the map, or choose a storm in the list to select it and move the camera. Click empty map space to clear the selection. NOAA NHC/CPHC advisory context. The cone describes forecast center-track uncertainty, not storm size or the full hazard area. Forecast point labels are source lead hours, not times computed from advisory issuance. Geometry follows the surface; height is not weather altitude. Consult the official advisory.',
+);
+const INFO_TITLE_JTWC = msg(
+  'Select a storm on the map, or choose a storm in the list to select it and move the camera. Click empty map space to clear the selection. JTWC advisory context. JTWC warnings carry forecast positions but no uncertainty cone. Forecast point labels are source lead hours, not times computed from advisory issuance. Geometry follows the surface; height is not weather altitude. Consult the official advisory.',
+);
 const ADVISORIES_UNAVAILABLE = msg('Cyclone advisories unavailable');
 // Reason the server gives with an unavailable snapshot, translated when shown.
 const SERVER_REASONS = new Set([msg('Cyclone data unavailable')]);
@@ -47,6 +60,8 @@ const CLASSIFICATION_NAMES = Object.freeze({
   PC: msg('Potential tropical cyclone'),
   PTC: msg('Post-tropical cyclone'),
   HU: msg('Hurricane'),
+  TY: msg('Typhoon'),
+  TC: msg('Tropical cyclone'),
   TS: msg('Tropical storm'),
   TD: msg('Tropical depression'),
   STS: msg('Subtropical storm'),
@@ -81,7 +96,8 @@ export function createCyclonesLayer({
     navigationGeneration = 0,
     clickHandler = null,
     removeClickCapture = null;
-  let enabled = false,
+  let source = 'nhc',
+    enabled = false,
     loading = false,
     error = null,
     destroyed = false,
@@ -198,7 +214,7 @@ export function createCyclonesLayer({
     id: 'weather-cyclones',
     name: 'Cyclone advisories',
     icon: '◉',
-    source: 'NOAA NHC / CPHC',
+    source: 'NOAA NHC / CPHC · JTWC',
     updateInterval: 300_000,
     init(nextViewer) {
       viewer = nextViewer;
@@ -247,7 +263,10 @@ export function createCyclonesLayer({
       notify();
       try {
         signal?.throwIfAborted();
-        const next = await feed.getSnapshot({ signal: controller.signal });
+        const next = await feed.getSnapshot({
+          source,
+          signal: controller.signal,
+        });
         if (!enabled || controller.signal.aborted || request !== controller)
           return false;
         if (next.unavailable) {
@@ -299,6 +318,23 @@ export function createCyclonesLayer({
     },
     setParams(params = {}) {
       if (!enabled || destroyed) return;
+      if (
+        ['nhc', 'jtwc'].includes(params.source) &&
+        params.source !== source
+      ) {
+        source = params.source;
+        ++navigationGeneration;
+        request?.abort();
+        request = null;
+        snapshot = null;
+        selectedId = null;
+        selectionIntent = 'auto';
+        error = null;
+        loading = false;
+        rendering?.clear();
+        if (enabled) void layer.update(viewer);
+        notify();
+      }
       if (params.clear === true || params.stormId === null) {
         selectionIntent = 'cleared';
         select(null);
@@ -336,6 +372,9 @@ export function createCyclonesLayer({
       if (params.advisory === true && storm?.advisoryUrl)
         openLink(storm.advisoryUrl);
     },
+    getParams() {
+      return { source };
+    },
     getRowControls() {
       const storm = selected();
       const empty =
@@ -343,7 +382,9 @@ export function createCyclonesLayer({
       const geometry =
         storm &&
         (coherentCycloneGeometry(storm)
-          ? t('Track and cone match this advisory')
+          ? storm.cone
+            ? t('Track and cone match this advisory')
+            : t('Forecast track matches this advisory')
           : storm.geometryStatus === 'pending'
             ? t('Track/cone awaiting advisory {number}', {
                 number: storm.advisoryNumber,
@@ -381,17 +422,40 @@ export function createCyclonesLayer({
             time: utc(storm.issuedAt),
           })
         : empty
-          ? t('No active NHC/CPHC systems')
+          ? source === 'jtwc'
+            ? t('No active JTWC systems')
+            : t('No active NHC/CPHC systems')
           : stormCount
             ? activeStorms
             : loading
               ? t('Loading advisories…')
               : t('Advisories unavailable');
+      const jtwc = source === 'jtwc';
+      const sourceChips = [
+        {
+          id: 'source-nhc',
+          label: t('NHC'),
+          active: source === 'nhc',
+          params: { source: 'nhc' },
+          title: t('NOAA NHC/CPHC advisories; Atlantic + E/C Pacific'),
+        },
+        {
+          id: 'source-jtwc',
+          label: t('JTWC'),
+          active: source === 'jtwc',
+          params: { source: 'jtwc' },
+          title: t(
+            'JTWC worldwide advisories; W. Pacific + Indian Ocean + S. Hemisphere',
+          ),
+        },
+      ];
       const controls = {
         readout: true,
         summary: {
-          label: t('Cyclones · NHC / CPHC'),
-          coverage: t('Atlantic · E/C Pacific'),
+          label: jtwc ? t('Cyclones · JTWC') : t('Cyclones · NHC / CPHC'),
+          coverage: jtwc
+            ? t('W. Pacific · Indian Ocean · S. Hemisphere')
+            : t('Atlantic · E/C Pacific'),
           compact: stormCount
             ? storm
               ? t('{storms} · {name} selected', {
@@ -409,7 +473,13 @@ export function createCyclonesLayer({
                 },
               ]
             : [],
-          settings: [],
+          settings: [
+            {
+              id: 'source',
+              label: t('SOURCE'),
+              chips: sourceChips,
+            },
+          ],
           lines: storm
             ? [
                 {
@@ -429,7 +499,9 @@ export function createCyclonesLayer({
           units: 'kt',
         },
         list: {
-          ariaLabel: t('Active NHC and CPHC cyclone advisories'),
+          ariaLabel: jtwc
+            ? t('Active JTWC cyclone advisories')
+            : t('Active NHC and CPHC cyclone advisories'),
           items: (snapshot?.storms || []).map((item, index) => ({
             id: item.id,
             ordinal: index + 1,
@@ -439,7 +511,7 @@ export function createCyclonesLayer({
             params: { stormId: item.id, focus: true },
           })),
         },
-        chips: [],
+        chips: sourceChips,
         legendCategorical: true,
         legend: storm
           ? [
@@ -447,18 +519,20 @@ export function createCyclonesLayer({
                 label: t('Advisory center / forecast track'),
                 color: '#7fe6ed',
               },
-              {
-                label: t('Center-track uncertainty cone'),
-                color: '#7fe6ed44',
-              },
+              ...(storm.cone
+                ? [
+                    {
+                      label: t('Center-track uncertainty cone'),
+                      color: '#7fe6ed44',
+                    },
+                  ]
+                : []),
             ]
           : [],
         info: storm
           ? `${detail}\n${position}\n${intensity}\n${geometry}${status && status !== geometry ? '\n' + status : ''}\n${coverageText(snapshot.coverage)}`
           : `${detail}${status ? '\n' + status : ''}\n${coverageText(snapshot?.coverage)}`,
-        infoTitle: t(
-          'Select a storm on the map, or choose a storm in the list to select it and move the camera. Click empty map space to clear the selection. NOAA NHC/CPHC advisory context. The cone describes forecast center-track uncertainty, not storm size or the full hazard area. Forecast point labels are source lead hours, not times computed from advisory issuance. Geometry follows the surface; height is not weather altitude. Consult the official advisory.',
-        ),
+        infoTitle: t(jtwc ? INFO_TITLE_JTWC : INFO_TITLE_NHC),
       };
       return controls;
     },
@@ -504,7 +578,7 @@ export function createCyclonesLayer({
         loading,
         error,
         stale: Boolean(snapshot?.stale),
-        source: 'NOAA NHC / CPHC',
+        source: source === 'jtwc' ? 'JTWC' : 'NOAA NHC / CPHC',
         advisoryAt: storm?.issuedAt || null,
         empty: Boolean(
           snapshot && !snapshot.unavailable && !snapshot.storms.length,
