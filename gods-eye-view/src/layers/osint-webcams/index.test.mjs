@@ -1,0 +1,298 @@
+// Fix 5 (fly-to-region / fly-to-camera) and the Reading 47-vs-48 minor:
+// the panel must render every camera the API returns, and selecting a
+// region or clicking a camera row must announce a world-focus request.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import * as Cesium from 'cesium';
+import {
+  REGION_COORDS,
+  createOsintWebcamsLayer,
+  webcamCameraFocusTarget,
+  webcamRegionFocusTarget,
+} from './index.js';
+import { WORLD_FOCUS_REQUEST_EVENT } from '../../worldFocus.js';
+
+// Server-published region centres (server/providers/osint-webcams.js
+// WINDY_REGIONS, pinned again by server/providers/osint-webcams.test.mjs).
+// The client table must match them exactly, or the camera flies to the
+// wrong place while the pins sit somewhere else.
+const SERVER_REGION_COORDS = Object.freeze({
+  london: { lat: 51.5074, lon: -0.1278 },
+  reading: { lat: 51.4543, lon: -0.9781 },
+  birmingham: { lat: 52.4862, lon: -1.8904 },
+  manchester: { lat: 53.4808, lon: -2.2426 },
+  paris: { lat: 48.8566, lon: 2.3522 },
+  berlin: { lat: 52.52, lon: 13.405 },
+  amsterdam: { lat: 52.3676, lon: 4.9041 },
+  newyork: { lat: 40.7128, lon: -74.006 },
+  losangeles: { lat: 34.0522, lon: -118.2437 },
+  toronto: { lat: 43.6532, lon: -79.3832 },
+  tokyo: { lat: 35.6762, lon: 139.6503 },
+  sydney: { lat: -33.8688, lon: 151.2093 },
+  singapore: { lat: 1.3521, lon: 103.8198 },
+  dubai: { lat: 25.2048, lon: 55.2708 },
+});
+
+function cartographicOf(position) {
+  const carto = Cesium.Cartographic.fromCartesian(position);
+  return {
+    lat: Cesium.Math.toDegrees(carto.latitude),
+    lon: Cesium.Math.toDegrees(carto.longitude),
+  };
+}
+
+test('region centres mirror the server-side Windy table exactly', () => {
+  assert.deepEqual(Object.keys(REGION_COORDS).sort(), Object.keys(SERVER_REGION_COORDS).sort());
+  for (const [region, coords] of Object.entries(SERVER_REGION_COORDS)) {
+    assert.deepEqual({ ...REGION_COORDS[region] }, coords, region);
+  }
+  // Featured is a worldwide list with no centre — it must never fly.
+  assert.equal(Object.hasOwn(REGION_COORDS, 'featured'), false);
+});
+
+test('a region focus target carries the region centre to the shared pipeline', () => {
+  const target = webcamRegionFocusTarget('tokyo');
+  assert.equal(target.kind, 'webcam-region');
+  assert.equal(target.id, 'osint-webcams:region:tokyo');
+  const { lat, lon } = cartographicOf(target.position);
+  assert.ok(Math.abs(lat - 35.6762) < 1e-6, `lat ${lat}`);
+  assert.ok(Math.abs(lon - 139.6503) < 1e-6, `lon ${lon}`);
+  assert.equal(webcamRegionFocusTarget('featured'), null);
+  assert.equal(webcamRegionFocusTarget('nowhere'), null);
+});
+
+test('a camera focus target carries that camera, and nothing without a position', () => {
+  const target = webcamCameraFocusTarget({
+    id: '1564386315',
+    lat: 51.50133,
+    lon: -0.76449,
+  });
+  assert.equal(target.kind, 'webcam-camera');
+  assert.equal(target.id, 'osint-webcams:camera:1564386315');
+  const { lat, lon } = cartographicOf(target.position);
+  assert.ok(Math.abs(lat - 51.50133) < 1e-6, `lat ${lat}`);
+  assert.ok(Math.abs(lon - -0.76449) < 1e-6, `lon ${lon}`);
+  assert.equal(webcamCameraFocusTarget({ id: '1' }), null);
+  assert.equal(webcamCameraFocusTarget({ id: '1', lat: Number.NaN, lon: 0 }), null);
+  assert.equal(webcamCameraFocusTarget(null), null);
+});
+
+// --- Fake DOM: just enough for the layer's init/render/click paths. ---
+function fakeElement(tag = 'div') {
+  const listeners = new Map();
+  const el = {
+    tagName: tag.toUpperCase(),
+    children: [],
+    style: {},
+    _attrs: new Map(),
+    _html: '',
+    textContent: '',
+    get innerHTML() {
+      return this._html;
+    },
+    set innerHTML(value) {
+      this._html = String(value);
+    },
+    addEventListener(type, fn) {
+      if (!listeners.has(type)) listeners.set(type, []);
+      listeners.get(type).push(fn);
+    },
+    removeEventListener() {},
+    append(...kids) {
+      this.children.push(...kids);
+    },
+    remove() {},
+    getAttribute(name) {
+      return this._attrs.get(name) ?? null;
+    },
+    setAttribute(name, value) {
+      this._attrs.set(name, String(value));
+    },
+    closest() {
+      return null;
+    },
+    _listeners: listeners,
+    _fire(type, event) {
+      for (const fn of listeners.get(type) ?? []) fn(event);
+    },
+  };
+  return el;
+}
+
+function installFakes() {
+  const created = [];
+  const body = fakeElement('body');
+  const doc = {
+    createElement: (tag) => {
+      const el = fakeElement(tag);
+      created.push(el);
+      return el;
+    },
+    body,
+  };
+  const win = new EventTarget();
+  win.innerWidth = 1440;
+  win.innerHeight = 900;
+  const prevWindow = globalThis.window;
+  const prevDocument = globalThis.document;
+  globalThis.window = win;
+  globalThis.document = doc;
+  const seenFocus = [];
+  win.addEventListener(WORLD_FOCUS_REQUEST_EVENT, (event) =>
+    seenFocus.push(event.detail),
+  );
+  return {
+    created,
+    seenFocus,
+    // init() creates panel, header, selector, extras, body — in order.
+    selector: () => created[2],
+    bodyEl: () => created[4],
+    restore() {
+      if (prevWindow === undefined) delete globalThis.window;
+      else globalThis.window = prevWindow;
+      if (prevDocument === undefined) delete globalThis.document;
+      else globalThis.document = prevDocument;
+    },
+  };
+}
+
+function readingPayload() {
+  const cameras = [];
+  for (let i = 0; i < 48; i += 1) {
+    cameras.push({
+      id: `cam-${i}`,
+      title: `Reading Cam ${String(i).padStart(2, '0')}`,
+      city: 'Reading',
+      country: 'United Kingdom',
+      lat: 51.45 + i * 0.001,
+      lon: -0.97 + i * 0.001,
+      // One camera has no thumbnail: it must still render and count.
+      imageUrl: i === 5 ? null : `https://example.invalid/thumb-${i}.jpg`,
+      pageUrl: `https://example.invalid/cam-${i}`,
+    });
+  }
+  return { region: 'reading', total: 79, cameras, nextOffset: 50 };
+}
+
+const tick = (ms = 50) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function clickRegion(fakes, region) {
+  fakes.selector()._fire('click', {
+    target: {
+      closest: (sel) =>
+        sel === 'button[data-region]' ? { dataset: { region } } : null,
+    },
+  });
+}
+
+test('selecting Reading renders all 48 cameras the API returned (47-vs-48 minor)', async () => {
+  const fakes = installFakes();
+  const payload = readingPayload();
+  const layer = createOsintWebcamsLayer({
+    source: {
+      getCameras: async () => ({ cameras: [] }),
+      getWindyCameras: async () => payload,
+    },
+  });
+  try {
+    layer.init();
+    layer.enable();
+    await tick();
+    clickRegion(fakes, 'reading');
+    await tick();
+    // Fix 5: the region select announces the flight before the load.
+    assert.equal(fakes.seenFocus.length, 1);
+    assert.equal(fakes.seenFocus[0].kind, 'webcam-region');
+    assert.equal(fakes.seenFocus[0].id, 'osint-webcams:region:reading');
+    // Minor: nothing is dropped between the response and the render —
+    // the count line and the row count both read the full payload.
+    const html = fakes.bodyEl().innerHTML;
+    assert.ok(html.includes('Showing 48 of 79'), html.slice(0, 200));
+    // One row div per camera (titles also appear in img alt text, so
+    // the row divs — not the title strings — are the row count).
+    const rows = html.match(/data-cam-id="cam-\d+"/g) ?? [];
+    assert.equal(rows.length, 48);
+    assert.ok(html.includes('Reading Cam 05'), 'camera without a thumbnail still renders');
+  } finally {
+    layer.destroy();
+    fakes.restore();
+  }
+});
+
+test('clicking a camera row flies to that camera; clicking its link does not', async () => {
+  const fakes = installFakes();
+  const payload = readingPayload();
+  const layer = createOsintWebcamsLayer({
+    source: {
+      getCameras: async () => ({ cameras: [] }),
+      getWindyCameras: async () => payload,
+    },
+  });
+  try {
+    layer.init();
+    layer.enable();
+    await tick();
+    clickRegion(fakes, 'reading');
+    await tick();
+    assert.equal(fakes.seenFocus.length, 1, 'only the region flight so far');
+    const row = fakeElement('div');
+    row.setAttribute('data-cam-id', 'cam-7');
+    row.setAttribute('data-cam-lat', '51.457');
+    row.setAttribute('data-cam-lon', '-0.963');
+    fakes.bodyEl()._fire('click', {
+      target: {
+        closest: (sel) => {
+          if (sel === 'button[data-load-more]') return null;
+          if (sel === 'a, button') return null;
+          if (sel === '[data-cam-lat]') return row;
+          return null;
+        },
+      },
+    });
+    assert.equal(fakes.seenFocus.length, 2);
+    assert.equal(fakes.seenFocus[1].kind, 'webcam-camera');
+    assert.equal(fakes.seenFocus[1].id, 'osint-webcams:camera:cam-7');
+    const { lat, lon } = cartographicOf(fakes.seenFocus[1].position);
+    assert.ok(Math.abs(lat - 51.457) < 1e-6, `lat ${lat}`);
+    assert.ok(Math.abs(lon - -0.963) < 1e-6, `lon ${lon}`);
+    // The Watch live link keeps its own behaviour: no flight.
+    fakes.bodyEl()._fire('click', {
+      target: {
+        closest: (sel) => {
+          if (sel === 'button[data-load-more]') return null;
+          if (sel === 'a, button') return fakeElement('a');
+          if (sel === '[data-cam-lat]') return row;
+          return null;
+        },
+      },
+    });
+    assert.equal(fakes.seenFocus.length, 2, 'a link click must not fly');
+  } finally {
+    layer.destroy();
+    fakes.restore();
+  }
+});
+
+test('returning to Featured never flies (no single centre)', async () => {
+  const fakes = installFakes();
+  const layer = createOsintWebcamsLayer({
+    source: {
+      getCameras: async () => ({ cameras: [] }),
+      getWindyCameras: async () => readingPayload(),
+    },
+  });
+  try {
+    layer.init();
+    layer.enable();
+    await tick();
+    clickRegion(fakes, 'reading');
+    await tick();
+    assert.equal(fakes.seenFocus.length, 1);
+    clickRegion(fakes, 'featured');
+    await tick();
+    assert.equal(fakes.seenFocus.length, 1, 'featured must not add a flight');
+  } finally {
+    layer.destroy();
+    fakes.restore();
+  }
+});
