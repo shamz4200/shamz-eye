@@ -167,6 +167,7 @@ function renderingHarness(options = {}) {
     Color,
     UrlTemplateImageryProvider: Provider,
     GeographicTilingScheme,
+    WebMercatorTilingScheme: Cesium.WebMercatorTilingScheme,
     Event: Cesium.Event,
     Credit: Cesium.Credit,
     Rectangle: Cesium.Rectangle,
@@ -1798,7 +1799,7 @@ test('one row steps every registered observation; missing frames hide and latest
   });
   assert.deepEqual(
     radar.layer.getParams(),
-    { opacity: 'strong' },
+    { opacity: 'strong', source: 'nowcoast' },
     'history is never serialized',
   );
   satellite.layer.disable();
@@ -1945,7 +1946,11 @@ test('observed descriptors keep configuration only and label satellite clouds by
     assert.equal(controls.summary.sections, undefined);
     assert.deepEqual(
       controls.summary.settings.map(({ label }) => label),
-      id === 'weather-satellite' ? ['REGION', 'IMAGE', 'OPACITY'] : ['OPACITY'],
+      id === 'weather-satellite'
+        ? ['REGION', 'IMAGE', 'OPACITY']
+        : id === 'weather-radar'
+          ? ['SOURCE', 'OPACITY']
+          : ['OPACITY'],
     );
     assert.deepEqual(
       controls.summary.settings.flatMap(({ chips }) => chips),
@@ -2355,4 +2360,105 @@ test('disabled weather releases its camera listener and re-enabling binds only o
   assert.equal(h.moveEnd.size, 1);
   h.layer.destroy();
   assert.equal(h.moveEnd.size, 0);
+});
+
+test('radar source chips switch between nowCOAST US and RainViewer worldwide', async () => {
+  const seen = [];
+  const rainviewerSnapshot = {
+    ...snapshot,
+    sourceKey: 'rainviewer',
+    tilingScheme: 'mercator',
+    bounds: { west: -180, south: -90, east: 180, north: 90 },
+  };
+  const h = layerHarness({
+    id: 'weather-radar',
+    feed: {
+      getSnapshot: async (options) => {
+        seen.push(options);
+        return options.source === 'rainviewer'
+          ? rainviewerSnapshot
+          : { ...snapshot, sourceKey: 'nowcoast', tilingScheme: 'geographic' };
+      },
+    },
+  });
+  const update = h.layer.update();
+  await flush();
+  h.stages[0].finish();
+  await update;
+  assert.equal(seen[0].product, 'radar');
+  assert.equal(seen[0].source, 'nowcoast');
+  assert.equal(h.layer.getParams().source, 'nowcoast');
+  assert.equal(h.layer.getRowControls().summary.coverage, 'CONUS');
+  assert.equal(h.layer.getRowControls().summary.label, 'Rain radar · US');
+  assert.equal(h.layer.getStats().source, 'NOAA nowCOAST');
+  assert.deepEqual(
+    h.layer
+      .getRowControls()
+      .chips.filter(({ params }) => params.source)
+      .map(({ id, active }) => ({ id, active })),
+    [
+      { id: 'source-nowcoast', active: true },
+      { id: 'source-rainviewer', active: false },
+    ],
+  );
+  h.layer.setParams({ source: 'rainviewer' });
+  await flush();
+  assert.equal(seen.length, 2);
+  assert.equal(seen[1].source, 'rainviewer');
+  h.stages[1].finish();
+  await flush();
+  assert.equal(h.layer.getParams().source, 'rainviewer');
+  assert.equal(h.layer.getRowControls().summary.coverage, 'Worldwide');
+  assert.equal(
+    h.layer.getRowControls().summary.label,
+    'Rain radar · Worldwide',
+  );
+  assert.equal(h.layer.getStats().source, 'RainViewer');
+  assert.equal(
+    h.layer
+      .getRowControls()
+      .chips.find(({ id }) => id === 'source-rainviewer').active,
+    true,
+  );
+  assert.match(h.layer.getRowControls().info, /Worldwide · 1200\+ radars/);
+  assert.match(
+    h.layer.getRowControls().infoTitle,
+    /Weather data by RainViewer/,
+  );
+  // An unknown source is ignored: no new acquisition, no state change.
+  h.layer.setParams({ source: 'other' });
+  await flush();
+  assert.equal(seen.length, 2);
+  assert.equal(h.layer.getParams().source, 'rainviewer');
+  h.layer.destroy();
+});
+
+test('rainviewer radar stages mercator tiles through the same-origin tile route', async () => {
+  let now = 0;
+  const h = renderingHarness({ now: () => now });
+  const rainviewer = {
+    product: 'radar',
+    sourceKey: 'rainviewer',
+    tilingScheme: 'mercator',
+    times,
+    latest: times[2],
+    bounds: { west: -180, south: -90, east: 180, north: 90 },
+  };
+  const loaded = h.rendering.setFrame(rainviewer, times[0]);
+  h.settle();
+  const provider = h.providers[0];
+  assert.match(provider.options.url, /source=rainviewer/);
+  assert.equal(
+    provider.options.tilingScheme instanceof Cesium.WebMercatorTilingScheme,
+    true,
+  );
+  const tile = deferred();
+  provider.response = tile;
+  const request = provider.requestImage(0, 0, 0, {});
+  tile.resolve({});
+  await request;
+  now = 500;
+  h.settle();
+  assert.equal(await loaded, true);
+  h.rendering.clear();
 });
