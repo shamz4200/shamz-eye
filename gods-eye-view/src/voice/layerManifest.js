@@ -534,6 +534,20 @@ const layers = [
     context: false,
     noQuery: 'spiderfoot domain results; no countable analyst records',
   },
+  {
+    id: 'osint-reverse-image',
+    aliases: ['reverse image search'],
+    // NOT voice-toggleable yet: same Realtime prompt budget (52000 chars)
+    // as Maigret/Amass/Subfinder/theHarvester/voter-records/SpiderFoot
+    // above — a toggleable entry costs ~64 chars and there is no
+    // headroom. The alias stays in the manifest so flipping this line
+    // back on re-enables voice the moment the prompt is dieted or the
+    // budget is revisited by the parent. The layer itself works fully
+    // from the UI.
+    toggle: false,
+    context: false,
+    noQuery: 'reverse image results; no countable analyst records',
+  },
 ];
 
 /**
