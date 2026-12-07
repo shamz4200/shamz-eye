@@ -4,6 +4,11 @@
  */
 
 import {
+  filterMobileRestoreLayerIds,
+  isCoarsePointerDevice,
+  publishMobileHeldBackLayerIds,
+} from './mobileLayerRestore.js';
+import {
   LAYER_RESTORE_ORIGINS,
   LAYER_STATE_REGISTRY,
   LAYER_STATE_STORAGE_KEY,
@@ -63,6 +68,9 @@ export class LayerStateCoordinator {
       // without sleeping out a 90 s expiry.
       setTimer = (fn, ms) => setTimeout(fn, ms),
       clearTimer = (handle) => clearTimeout(handle),
+      // Injectable so the mobile restore gate is deterministically testable
+      // without a coarse-pointer device.
+      isCoarsePointer = isCoarsePointerDevice,
     } = {},
   ) {
     if (!dataManager?.registrationsFinalized) {
@@ -79,7 +87,9 @@ export class LayerStateCoordinator {
     this.now = now;
     this.setTimer = setTimer;
     this.clearTimer = clearTimer;
+    this.isCoarsePointer = isCoarsePointer;
     this._durableState = createDefaultLayerState();
+    this._heldBackLayerIds = [];
     this._source = 'defaults';
     this._destroyed = false;
     this._restoreControllers = new Map();
@@ -154,6 +164,11 @@ export class LayerStateCoordinator {
 
   getDurableState() {
     return cloneLayerState(this._durableState);
+  }
+
+  /** Layer ids the last restore held back on a coarse-pointer device. */
+  get heldBackLayerIds() {
+    return [...this._heldBackLayerIds];
   }
 
   _notifyDurableState() {
@@ -318,6 +333,21 @@ export class LayerStateCoordinator {
     try {
       await this._waitForRestoreGate();
       const enabled = new Set(this._durableState.enabledLayerIds);
+      // S2 mobile gate: a returning phone restores only the light
+      // allow-list from LOCAL state. Heavy layers stay off until the user
+      // enables them explicitly; the durable state is NOT rewritten, so the
+      // same stored session still restores in full on a fine pointer. A
+      // SHARE restore is deliberate intent to view those layers, so it is
+      // never gated.
+      let heldBack = [];
+      if (origin === LAYER_RESTORE_ORIGINS.local && this.isCoarsePointer()) {
+        const filtered = filterMobileRestoreLayerIds(enabled);
+        enabled.clear();
+        for (const layerId of filtered.restored) enabled.add(layerId);
+        heldBack = filtered.heldBack;
+      }
+      this._heldBackLayerIds = heldBack;
+      if (heldBack.length > 0) publishMobileHeldBackLayerIds(heldBack);
       const settled = await Promise.allSettled(
         LAYER_STATE_REGISTRY.map(async (entry) => {
           const controller = this._restoreControllers.get(entry.id);
