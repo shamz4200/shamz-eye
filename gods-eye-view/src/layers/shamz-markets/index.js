@@ -13,6 +13,16 @@ const money = (value) =>
     maximumFractionDigits: 2,
   }).format(value);
 
+// Sub-dollar coins need more decimals to read at all (DOGE $0.05 at 2dp
+// hides the price); $1+ coins stay at 2dp, exactly as before.
+const moneyFor = (value) => {
+  const digits = value >= 1 ? 2 : value >= 0.01 ? 4 : 6;
+  return new Intl.NumberFormat('en-US', {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(value);
+};
+
 /** Own the SHAMZ markets panel and its refresh lifecycle. */
 export function createShamzMarketsLayer({ source } = {}) {
   if (typeof source?.getSnapshot !== 'function')
@@ -30,8 +40,7 @@ export function createShamzMarketsLayer({ source } = {}) {
     if (!_body) return;
     const snapshot = _snapshot;
     if (!snapshot) {
-      _body.innerHTML =
-        `<div style="color:#e8c15a">${t('SHAMZ markets feed unavailable — retrying…')}</div>`;
+      _body.innerHTML = `<div style="color:#e8c15a">${t('SHAMZ markets feed unavailable — retrying…')}</div>`;
       return;
     }
     const bySymbol = new Map(
@@ -39,12 +48,30 @@ export function createShamzMarketsLayer({ source } = {}) {
     );
     const btc = bySymbol.get('BTC');
     const sol = bySymbol.get('SOL');
+    const eth = bySymbol.get('ETH');
+    const xrp = bySymbol.get('XRP');
+    const doge = bySymbol.get('DOGE');
     const levels = snapshot.levels ?? {};
     const btcLevels = levels.btc ?? {};
     const solLevels = levels.sol ?? {};
     const badge = snapshot.stale
       ? `<span style="color:#ffb020">${t('STALE')}</span>`
       : `<span style="color:#7dd87d">${t('LIVE')}</span>`;
+    // One coin row: symbol, gold price, 24h change chip, Kraken tag.
+    // Missing change (no open in the feed) shows no chip, never a guess.
+    // Callers pass t('BTC') etc. literally so the i18n scanner sees them.
+    const coinRow = (label, asset) => {
+      const change =
+        asset && Number.isFinite(asset.change24hPct)
+          ? `<span style="color:${asset.change24hPct >= 0 ? '#7dd87d' : '#ff7070'}">${t('24h {change}', { change: `${asset.change24hPct >= 0 ? '+' : ''}${asset.change24hPct.toFixed(2)}%` })}</span> `
+          : '';
+      return (
+        `<div style="margin-top:8px"><span style="color:#ffffff">${label}</span> ` +
+        `<span style="color:#e8c15a;font-weight:bold">$${asset ? moneyFor(asset.price) : '—'}</span> ` +
+        change +
+        `<span style="color:#888888">${t('OBSERVED · Kraken')}</span></div>`
+      );
+    };
     const vsFloor =
       btc && Number.isFinite(btcLevels.floor)
         ? btc.price - btcLevels.floor
@@ -52,9 +79,7 @@ export function createShamzMarketsLayer({ source } = {}) {
     _body.innerHTML =
       `<div style="display:flex;justify-content:space-between;align-items:center">` +
       `<span style="color:#e8c15a;font-weight:bold">${t('◆ SHAMZ MARKETS')}</span><span>${badge}</span></div>` +
-      `<div style="margin-top:8px"><span style="color:#ffffff">${t('BTC')}</span> ` +
-      `<span style="color:#e8c15a;font-weight:bold">$${btc ? money(btc.price) : '—'}</span> ` +
-      `<span style="color:#888888">${t('OBSERVED · Kraken')}</span></div>` +
+      coinRow(t('BTC'), btc) +
       (Number.isFinite(btcLevels.floor)
         ? `<div style="color:#cccccc">` +
           (vsFloor === null
@@ -74,9 +99,7 @@ export function createShamzMarketsLayer({ source } = {}) {
       (Number.isFinite(btcLevels.lastClose)
         ? `<div style="color:#888888">${t('Last close {price}', { price: `$${money(btcLevels.lastClose)}` })}</div>`
         : '') +
-      `<div style="margin-top:8px"><span style="color:#ffffff">${t('SOL')}</span> ` +
-      `<span style="color:#e8c15a;font-weight:bold">$${sol ? money(sol.price) : '—'}</span> ` +
-      `<span style="color:#888888">${t('OBSERVED · Kraken')}</span></div>` +
+      coinRow(t('SOL'), sol) +
       (solLevels.setup
         ? `<div style="color:#cccccc">${esc(solLevels.setup)}` +
           (Number.isFinite(solLevels.entryRef)
@@ -106,6 +129,12 @@ export function createShamzMarketsLayer({ source } = {}) {
       (Number.isFinite(solLevels.lastClose)
         ? `<div style="color:#888888">${t('Last close {price}', { price: `$${money(solLevels.lastClose)}` })}</div>`
         : '') +
+      // New coins carry no levels: there is no levels source for them,
+      // so the panel says so instead of inventing any.
+      coinRow(t('ETH'), eth) +
+      coinRow(t('XRP'), xrp) +
+      coinRow(t('DOGE'), doge) +
+      `<div style="color:#888888">${t('ETH · XRP · DOGE — prices only, no levels recorded')}</div>` +
       `<div style="margin-top:8px;color:#888888;font-size:11px">${t('Levels as of {label} ·', { label: esc(levels.asOfLabel ?? 'recorded scan') })} ` +
       `${t('Prices live, levels are recorded calls, not live signals.')}</div>`;
   }
