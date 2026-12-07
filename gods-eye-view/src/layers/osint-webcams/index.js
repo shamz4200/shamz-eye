@@ -1,6 +1,7 @@
 import * as Cesium from 'cesium';
 import { bindOsintPanelLayout, placeOsintPanel } from '../osint-panel-layout.js';
 import { t } from '../../i18n/index.js';
+import { requestWorldFocus } from '../../worldFocus.js';
 import {
   clearOverlaySource,
   setOverlayEntries,
@@ -24,6 +25,58 @@ const REGION_GROUPS = [
   { group: 'Middle East & Africa', regions: ['dubai'] },
 ];
 const REGIONS = REGION_GROUPS.flatMap(({ regions }) => regions);
+
+// Region centres — a client-side mirror of the server-side table in
+// server/providers/osint-webcams.js (WINDY_REGIONS). The endpoint never
+// returns its own centre, and the panel needs it to fly the camera, so
+// the two tables must stay in sync: the layer test pins every value to
+// the server table's published lat/lon. 'featured' has no centre (a
+// worldwide curated list), so it is deliberately absent here.
+export const REGION_COORDS = Object.freeze({
+  london: Object.freeze({ lat: 51.5074, lon: -0.1278 }),
+  reading: Object.freeze({ lat: 51.4543, lon: -0.9781 }),
+  birmingham: Object.freeze({ lat: 52.4862, lon: -1.8904 }),
+  manchester: Object.freeze({ lat: 53.4808, lon: -2.2426 }),
+  paris: Object.freeze({ lat: 48.8566, lon: 2.3522 }),
+  berlin: Object.freeze({ lat: 52.52, lon: 13.405 }),
+  amsterdam: Object.freeze({ lat: 52.3676, lon: 4.9041 }),
+  newyork: Object.freeze({ lat: 40.7128, lon: -74.006 }),
+  losangeles: Object.freeze({ lat: 34.0522, lon: -118.2437 }),
+  toronto: Object.freeze({ lat: 43.6532, lon: -79.3832 }),
+  tokyo: Object.freeze({ lat: 35.6762, lon: 139.6503 }),
+  sydney: Object.freeze({ lat: -33.8688, lon: 151.2093 }),
+  singapore: Object.freeze({ lat: 1.3521, lon: 103.8198 }),
+  dubai: Object.freeze({ lat: 25.2048, lon: 55.2708 }),
+});
+
+/**
+ * Focus request that flies the camera to a region's centre (Fix 5).
+ * Returns null for 'featured' and unknown regions — there is no single
+ * place to fly to, so the camera stays where it is.
+ */
+export function webcamRegionFocusTarget(region) {
+  const coords = REGION_COORDS[region];
+  if (!coords) return null;
+  return {
+    kind: 'webcam-region',
+    id: `osint-webcams:region:${region}`,
+    position: Cesium.Cartesian3.fromDegrees(coords.lon, coords.lat),
+  };
+}
+
+/**
+ * Focus request that flies the camera to one camera (Fix 5, row click).
+ * Returns null when the camera has no usable position.
+ */
+export function webcamCameraFocusTarget(cam) {
+  if (!cam || !Number.isFinite(cam?.lat) || !Number.isFinite(cam?.lon))
+    return null;
+  return {
+    kind: 'webcam-camera',
+    id: `osint-webcams:camera:${cam.id ?? 'unknown'}`,
+    position: Cesium.Cartesian3.fromDegrees(cam.lon, cam.lat),
+  };
+}
 
 // Label maps are functions returning fresh t() calls (literal
 // arguments) so the i18n extractor sees every string AND the labels
@@ -206,7 +259,10 @@ export function createOsintWebcamsLayer({ source } = {}) {
       } else if (_windy) {
         lines += `<div style="color:#888888;margin-top:6px">${t('Showing {shown} of {total} cameras', { shown: _windy.cameras.length, total: _windy.total })}</div>`;
         for (const cam of _windy.cameras) {
-          lines += `<div style="margin-top:8px;color:#ffffff">`;
+          // data-cam-* marks the row clickable: clicking the title flies
+          // the camera to that camera (Fix 5). The Watch live link
+          // inside keeps its own behaviour — see the _body handler.
+          lines += `<div data-cam-id="${esc(cam.id)}" data-cam-lat="${cam.lat}" data-cam-lon="${cam.lon}" style="margin-top:8px;color:#ffffff;cursor:pointer">`;
           if (cam.imageUrl) {
             lines += `<img src="${esc(cam.imageUrl)}" alt="${esc(cam.title)}" loading="lazy" style="display:block;width:100%;max-height:90px;object-fit:cover;border-radius:4px;margin-bottom:4px">`;
           }
@@ -232,7 +288,7 @@ export function createOsintWebcamsLayer({ source } = {}) {
       lines += `<div style="margin-top:6px;color:#ffffff">${t('No cameras available')}</div>`;
     } else if (_cameras) {
       for (const cam of _cameras) {
-        lines += `<div style="margin-top:6px;color:#ffffff">${esc(cam.name)} <span style="color:#888888">(${esc(cam.city)})</span><br><a href="${esc(cam.url)}" target="_blank" rel="noopener" style="color:#e8c15a">${t('Watch live')}</a></div>`;
+        lines += `<div data-cam-id="${esc(cam.id)}" data-cam-lat="${cam.lat}" data-cam-lon="${cam.lon}" style="margin-top:6px;color:#ffffff;cursor:pointer">${esc(cam.name)} <span style="color:#888888">(${esc(cam.city)})</span><br><a href="${esc(cam.url)}" target="_blank" rel="noopener" style="color:#e8c15a">${t('Watch live')}</a></div>`;
       }
     }
     if (_lastError) {
@@ -389,6 +445,13 @@ export function createOsintWebcamsLayer({ source } = {}) {
     _region = region;
     _lastError = null;
     render();
+    // Fix 5: fly the camera to the new region's centre BEFORE loading —
+    // the pins are placed at the region's coordinates, so without the
+    // flight they stay off-screen. The flight must not wait on the
+    // Windy fetch (seconds on live, unavailable on a dev server with
+    // no Windy egress). Featured has no centre and never flies.
+    const target = webcamRegionFocusTarget(region);
+    if (target) requestWorldFocus(target);
     load();
   }
 
@@ -431,7 +494,23 @@ export function createOsintWebcamsLayer({ source } = {}) {
       _body = document.createElement('div');
       _body.addEventListener('click', (event) => {
         const button = event.target?.closest?.('button[data-load-more]');
-        if (button) loadMoreWindy();
+        if (button) {
+          loadMoreWindy();
+          return;
+        }
+        // Fix 5: clicking a camera row title flies the camera to that
+        // camera. Links ("Watch live") and buttons keep their own
+        // behaviour — the click must not yank the camera when the user
+        // only opens a stream.
+        if (event.target?.closest?.('a, button')) return;
+        const row = event.target?.closest?.('[data-cam-lat]');
+        if (!row?.getAttribute) return;
+        const target = webcamCameraFocusTarget({
+          id: row.getAttribute('data-cam-id'),
+          lat: Number.parseFloat(row.getAttribute('data-cam-lat')),
+          lon: Number.parseFloat(row.getAttribute('data-cam-lon')),
+        });
+        if (target) requestWorldFocus(target);
       });
       _panel.append(header, _selector, _extras, _body);
       document.body.append(_panel);
