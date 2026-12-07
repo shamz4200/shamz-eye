@@ -44,13 +44,21 @@ const position = (value) => {
 function officialLink(value, outlook = false) {
   if (value === null) return null;
   const url = new URL(text(value, 256));
-  if (
-    url.origin !== 'https://www.nhc.noaa.gov' ||
-    url.username ||
-    url.password ||
-    url.hash
-  )
-    throw malformed();
+  if (url.username || url.password || url.hash) throw malformed();
+  if (url.origin === 'https://tgftp.nws.noaa.gov') {
+    // JTWC warnings are served by the NWS Telecommunication Gateway mirror;
+    // outlook is NHC-only, so a TGFTP link is never an outlook link.
+    if (
+      outlook ||
+      url.search ||
+      !/^\/data\/raw\/wt\/wt(?:pn|io|ps|xs)(?:3[1-9])\.pgtw\.\.txt$/.test(
+        url.pathname,
+      )
+    )
+      throw malformed();
+    return url.href;
+  }
+  if (url.origin !== 'https://www.nhc.noaa.gov') throw malformed();
   if (
     outlook
       ? !/^\/gtwo\.php\?basin=(?:atlc|epac|cpac)&fdays=7$/.test(
@@ -119,9 +127,13 @@ export function validateCycloneSnapshot(value) {
     budget = { coordinates: 0, points: 0 };
   const storms = value.storms.map((raw) => {
     if (
-      !/^(?:al|ep|cp)\d{6}$/.test(raw?.id) ||
+      // NHC/CPHC ids are al/ep/cp + number + year; JTWC ids are the ATCF
+      // basin (wp/io/sh) + number + year, e.g. sh052026 for 05S BERTRAND.
+      !/^(?:al|ep|cp|wp|io|sh)\d{6}$/.test(raw?.id) ||
       seen.has(raw.id) ||
-      !['current', 'pending', 'unavailable'].includes(raw.geometryStatus)
+      !['current', 'track', 'pending', 'unavailable'].includes(
+        raw.geometryStatus,
+      )
     )
       throw malformed();
     seen.add(raw.id);
@@ -131,7 +143,8 @@ export function validateCycloneSnapshot(value) {
         ? null
         : advisory(raw.geometryAdvisoryNumber);
     if (
-      raw.geometryStatus === 'current' &&
+      (raw.geometryStatus === 'current' ||
+        raw.geometryStatus === 'track') &&
       geometryAdvisoryNumber !== advisoryNumber
     )
       throw malformed();
@@ -155,9 +168,17 @@ export function validateCycloneSnapshot(value) {
     });
     const track = geometry(raw.track, 'track', budget),
       cone = geometry(raw.cone, 'cone', budget);
+    // JTWC warnings carry forecast positions but no uncertainty cone: a
+    // 'track' storm keeps its track and forecast points with cone null.
     if (
-      raw.geometryStatus !== 'current' &&
+      (raw.geometryStatus === 'pending' ||
+        raw.geometryStatus === 'unavailable') &&
       (track || cone || forecastPoints.length)
+    )
+      throw malformed();
+    if (
+      raw.geometryStatus === 'track' &&
+      (!track || cone || !forecastPoints.length)
     )
       throw malformed();
     if (
@@ -210,7 +231,9 @@ export function createCycloneSource({
   timeoutMs = 15_000,
 } = {}) {
   return {
-    async getSnapshot({ signal } = {}) {
+    async getSnapshot({ source = 'nhc', signal } = {}) {
+      if (source !== 'nhc' && source !== 'jtwc')
+        throw new Error('Unknown cyclone source');
       const controller = new AbortController();
       const abort = () => controller.abort(signal.reason);
       signal?.addEventListener('abort', abort, { once: true });
@@ -220,11 +243,14 @@ export function createCycloneSource({
       );
       try {
         signal?.throwIfAborted();
-        const response = await fetchImpl('/api/cyclones', {
-          signal: controller.signal,
-          cache: 'no-store',
-          redirect: 'error',
-        });
+        const response = await fetchImpl(
+          source === 'jtwc' ? '/api/cyclones?source=jtwc' : '/api/cyclones',
+          {
+            signal: controller.signal,
+            cache: 'no-store',
+            redirect: 'error',
+          },
+        );
         if (!response.ok) {
           await response.body?.cancel();
           throw new Error(`Cyclone HTTP ${response.status}`);
