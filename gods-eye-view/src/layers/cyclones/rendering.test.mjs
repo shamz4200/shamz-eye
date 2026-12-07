@@ -559,6 +559,44 @@ test('pending or mismatched advisory geometry never renders even when supplied',
     h.rendering.destroy();
   }
 });
+test('JTWC track-only geometry renders the forecast track and points with no cone', async () => {
+  const jtwc = {
+    ...storm(),
+    id: 'sh052026',
+    name: 'BERTRAND',
+    geometryStatus: 'track',
+    geometryAdvisoryNumber: '10',
+    track: {
+      type: 'LineString',
+      coordinates: [
+        [83.3, -4.6],
+        [82.7, -5.2],
+      ],
+    },
+    cone: null,
+  };
+  const h = harness();
+  await h.rendering.setSnapshot({ storms: [jtwc] });
+  assert.equal(h.sources[0].entities.values.length, 3);
+  assert.deepEqual(h.rendering.getDiagnostics(), {
+    storms: 1,
+    tracks: 1,
+    cones: 0,
+    forecastPoints: 1,
+    dataSources: 1,
+    entities: 3,
+    selectedId: null,
+    timerActive: false,
+  });
+  h.rendering.destroy();
+  const mismatched = harness();
+  await mismatched.rendering.setSnapshot({
+    storms: [{ ...jtwc, geometryAdvisoryNumber: '9' }],
+  });
+  assert.equal(mismatched.sources[0].entities.values.length, 1);
+  assert.equal(mismatched.rendering.getDiagnostics().tracks, 0);
+  mismatched.rendering.destroy();
+});
 test('a data-source add settling after disable is removed, without a new owner', async () => {
   const h = harness({ deferred: true });
   const pending = h.rendering.setSnapshot({ storms: [storm()] });
