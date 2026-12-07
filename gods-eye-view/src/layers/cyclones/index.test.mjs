@@ -516,6 +516,8 @@ test('classification display expands known codes without altering the source or 
     ['PC', 'Potential tropical cyclone'],
     ['PTC', 'Post-tropical cyclone'],
     ['HU', 'Hurricane'],
+    ['TY', 'Typhoon'],
+    ['TC', 'Tropical cyclone'],
     ['TS', 'Tropical storm'],
     ['TD', 'Tropical depression'],
     ['STS', 'Subtropical storm'],
@@ -547,11 +549,38 @@ test('advisory selection uses accessible row descriptors and shared camera hando
   assert.equal(await h.layer.update(), true);
   const controls = h.layer.getRowControls();
   assert.equal(controls.readout, true);
-  assert.deepEqual(controls.chips, []);
+  assert.deepEqual(
+    controls.chips.map(({ id, label, active, params }) => ({
+      id,
+      label,
+      active,
+      params,
+    })),
+    [
+      {
+        id: 'source-nhc',
+        label: 'NHC',
+        active: true,
+        params: { source: 'nhc' },
+      },
+      {
+        id: 'source-jtwc',
+        label: 'JTWC',
+        active: false,
+        params: { source: 'jtwc' },
+      },
+    ],
+  );
   assert.equal(controls.summary.coverage, 'Atlantic · E/C Pacific');
   assert.equal(controls.summary.actions[0].href, storm().advisoryUrl);
   assert.equal(controls.summary.lines.length, 3);
-  assert.deepEqual(controls.summary.settings, []);
+  assert.equal(controls.summary.settings.length, 1);
+  assert.equal(controls.summary.settings[0].id, 'source');
+  assert.equal(controls.summary.settings[0].label, 'SOURCE');
+  assert.deepEqual(
+    controls.summary.settings[0].chips.map(({ id }) => id),
+    ['source-nhc', 'source-jtwc'],
+  );
   assert.deepEqual(controls.summary.actions, [
     { id: 'advisory', label: 'Official advisory ↗', href: storm().advisoryUrl },
   ]);
@@ -672,5 +701,114 @@ test('external cancellation and acquisition failure cannot install or retain unl
   assert.equal(h.layer.getStats().count, 0);
   assert.match(h.layer.getStats().error, /Network/);
   assert.ok(h.cleared > 0);
+  h.layer.destroy();
+});
+
+test('source switch refetches per source and re-labels the panel for JTWC', async () => {
+  const calls = [];
+  let jtwcStorms = 'storms';
+  const bertrand = {
+    ...storm('sh052026'),
+    name: 'BERTRAND',
+    classification: 'TC',
+    basin: 'SH',
+    position: { longitude: 83.3, latitude: -4.6 },
+    windKt: 110,
+    pressureHpa: 948,
+    geometryStatus: 'track',
+    geometryAdvisoryNumber: '10',
+    forecastPoints: [
+      {
+        position: { longitude: 82.7, latitude: -5.2 },
+        tauHours: 12,
+        windKt: 110,
+        gustKt: 135,
+      },
+    ],
+    track: {
+      type: 'LineString',
+      coordinates: [
+        [83.3, -4.6],
+        [82.7, -5.2],
+      ],
+    },
+    cone: null,
+    advisoryUrl:
+      'https://tgftp.nws.noaa.gov/data/raw/wt/wtxs31.pgtw..txt',
+  };
+  const feed = {
+    getSnapshot: async ({ source } = {}) => {
+      calls.push(source || 'nhc');
+      return snapshot(
+        source === 'jtwc'
+          ? jtwcStorms === 'storms'
+            ? [bertrand]
+            : []
+          : [storm()],
+      );
+    },
+  };
+  const h = harness(feed);
+  h.layer.enable();
+  await h.layer.update();
+  assert.equal(calls[0], 'nhc');
+  assert.equal(h.layer.getParams().source, 'nhc');
+  assert.equal(h.layer.getStats().source, 'NOAA NHC / CPHC');
+  assert.equal(
+    h.layer.getRowControls().summary.label,
+    'Cyclones · NHC / CPHC',
+  );
+  h.layer.setParams({ source: 'jtwc' });
+  await new Promise((resolve) => setTimeout(resolve, 10));
+  assert.equal(calls[1], 'jtwc');
+  assert.equal(h.layer.getParams().source, 'jtwc');
+  assert.equal(h.layer.getStats().source, 'JTWC');
+  const controls = h.layer.getRowControls();
+  assert.equal(controls.summary.label, 'Cyclones · JTWC');
+  assert.equal(
+    controls.summary.coverage,
+    'W. Pacific · Indian Ocean · S. Hemisphere',
+  );
+  assert.match(
+    controls.summary.detail,
+    /BERTRAND · Tropical cyclone · Advisory 10/,
+  );
+  assert.equal(
+    controls.summary.lines[2].text,
+    'Forecast track matches this advisory',
+  );
+  assert.equal(
+    controls.legend.length,
+    1,
+    'JTWC has a forecast track and no cone',
+  );
+  assert.equal(
+    controls.chips.find((chip) => chip.id === 'source-jtwc').active,
+    true,
+  );
+  assert.match(controls.list.ariaLabel, /JTWC/);
+  assert.match(controls.infoTitle, /no uncertainty cone/);
+  assert.equal(controls.summary.actions[0].href, bertrand.advisoryUrl);
+  // Unknown sources are ignored; switching back restores the NHC panel.
+  h.layer.setParams({ source: 'jma' });
+  await new Promise((resolve) => setTimeout(resolve, 10));
+  assert.equal(calls.length, 2);
+  assert.equal(h.layer.getParams().source, 'jtwc');
+  h.layer.setParams({ source: 'nhc' });
+  await new Promise((resolve) => setTimeout(resolve, 10));
+  assert.equal(calls[2], 'nhc');
+  assert.equal(
+    h.layer.getRowControls().summary.label,
+    'Cyclones · NHC / CPHC',
+  );
+  // An empty JTWC ocean is an honest empty state, not an error.
+  jtwcStorms = 'empty';
+  h.layer.setParams({ source: 'jtwc' });
+  await new Promise((resolve) => setTimeout(resolve, 10));
+  assert.match(
+    h.layer.getRowControls().summary.detail,
+    /No active JTWC systems/,
+  );
+  assert.equal(h.layer.getStats().empty, true);
   h.layer.destroy();
 });
