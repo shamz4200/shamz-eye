@@ -413,57 +413,90 @@ export class LayerPanel {
       row.appendChild(topRow);
       row.appendChild(bottomRow);
 
-      // Optional per-layer sub-controls (chips + color legend). The click
-      // listener is delegated and attached once here, so it survives
-      // _refreshTogglePanel — which only rewrites the container's contents.
-      if (this.hasRowControls(layer.id)) {
-        // A layer whose controls settle asynchronously (a chunked catalog load
-        // that can also fail) pushes a re-render through this; nothing else
-        // would repaint the row before its next scheduled refresh.
-        const unsubscribe = this.subscribeRowControls(layer.id, () =>
-          this._scheduleRowControlsRefresh(),
-        );
-        if (unsubscribe) this._removers.push(unsubscribe);
-        if (!readout) {
-          const controls = document.createElement('div');
-          controls.className = 'data-toggle-controls';
-          this._bind(controls, 'click', (event) => {
-            const button = event.target?.closest?.('.data-toggle-chip');
-            if (!button || button.disabled) return;
-            // Re-read the live descriptor rather than trusting the rendered
-            // chip, so a stale row can never apply an inverted toggle.
-            const chip = this._rowControlsFor(layer.id)?.chips?.find(
-              (entry) => entry.id === button.dataset.chipId,
-            );
-            if (!chip || chip.disabled || !this.isEnabled(layer.id)) return;
-            if (typeof chip.onClick === 'function') chip.onClick();
-            else if (chip.params)
-              this.setLayerParams(layer.id, chip.params, { origin: 'user' });
-          });
-          row.appendChild(controls);
-          // An ordered list below the chips, for a layer whose row carries a
-          // sequence (turn-by-turn directions). Its own delegated listener, its
-          // own container — the chip row stays a chip row.
-          const list = document.createElement('ol');
-          list.className = 'data-row-list';
-          list.hidden = true;
-          this._bind(list, 'click', (event) => {
-            const button = event.target?.closest?.('.data-row-list-item');
-            if (!button || button.disabled) return;
-            const item = this._rowControlsFor(layer.id)?.list?.items?.find(
-              (entry) => entry.id === button.dataset.listItemId,
-            );
-            if (item?.params)
-              this.setLayerParams(layer.id, item.params, { origin: 'user' });
-          });
-          row.appendChild(list);
-          this._syncRowControls(controls, layer, list);
-        }
-      }
+      // Optional per-layer sub-controls (chips + color legend). Built by
+      // _ensureRowControls, which also adds them on a later refresh when a
+      // lazy layer materializes after mount.
+      this._ensureRowControls(row, layer, readout);
 
       this._toggleContainer.appendChild(row);
     }
     this._refreshWeatherPanel();
+  }
+
+  /**
+   * Give a row its sub-controls (chips + color legend + ordered list) the
+   * first time its layer reports them.
+   *
+   * A lazy layer has no `getRowControls` at mount, so `_renderToggles`
+   * builds its row without a `.data-toggle-controls` div — and a refresh
+   * only syncs nodes that already exist. An enable awaits the chunk load,
+   * so the status refresh that follows it sees the real module; the refresh
+   * calls this and the row gains its controls then — the div, the list, the
+   * delegated listeners and the row-controls subscription, exactly as a row
+   * built with controls at mount has them. A readout row gains no div (its
+   * card owns the display) and is marked so a later refresh does not
+   * re-probe it; `readout: true` is static in every layer that returns it.
+   * @param {HTMLElement} row The row for `layer`.
+   * @param {object} layer Registered layer entry.
+   * @param {boolean} [readout] Whether the layer's controls are a readout;
+   *   re-read from the live descriptor when omitted.
+   */
+  _ensureRowControls(row, layer, readout) {
+    if (
+      !row ||
+      row.querySelector('.data-toggle-controls') ||
+      row.dataset.rowControlsAttached ||
+      !this.hasRowControls(layer.id)
+    )
+      return;
+    // A layer whose controls settle asynchronously (a chunked catalog load
+    // that can also fail) pushes a re-render through this; nothing else
+    // would repaint the row before its next scheduled refresh.
+    const unsubscribe = this.subscribeRowControls(layer.id, () =>
+      this._scheduleRowControlsRefresh(),
+    );
+    if (unsubscribe) this._removers.push(unsubscribe);
+    if (readout ?? Boolean(this._rowControlsFor(layer.id)?.readout)) {
+      row.dataset.rowControlsAttached = 'readout';
+      return;
+    }
+    // Optional per-layer sub-controls (chips + color legend). The click
+    // listener is delegated and attached once here, so it survives
+    // _refreshTogglePanel — which only rewrites the container's contents.
+    const controls = document.createElement('div');
+    controls.className = 'data-toggle-controls';
+    this._bind(controls, 'click', (event) => {
+      const button = event.target?.closest?.('.data-toggle-chip');
+      if (!button || button.disabled) return;
+      // Re-read the live descriptor rather than trusting the rendered
+      // chip, so a stale row can never apply an inverted toggle.
+      const chip = this._rowControlsFor(layer.id)?.chips?.find(
+        (entry) => entry.id === button.dataset.chipId,
+      );
+      if (!chip || chip.disabled || !this.isEnabled(layer.id)) return;
+      if (typeof chip.onClick === 'function') chip.onClick();
+      else if (chip.params)
+        this.setLayerParams(layer.id, chip.params, { origin: 'user' });
+    });
+    row.appendChild(controls);
+    // An ordered list below the chips, for a layer whose row carries a
+    // sequence (turn-by-turn directions). Its own delegated listener, its
+    // own container — the chip row stays a chip row.
+    const list = document.createElement('ol');
+    list.className = 'data-row-list';
+    list.hidden = true;
+    this._bind(list, 'click', (event) => {
+      const button = event.target?.closest?.('.data-row-list-item');
+      if (!button || button.disabled) return;
+      const item = this._rowControlsFor(layer.id)?.list?.items?.find(
+        (entry) => entry.id === button.dataset.listItemId,
+      );
+      if (item?.params)
+        this.setLayerParams(layer.id, item.params, { origin: 'user' });
+    });
+    row.appendChild(list);
+    row.dataset.rowControlsAttached = 'true';
+    this._syncRowControls(controls, layer, list);
   }
 
   _scheduleRowControlsRefresh() {
@@ -659,6 +692,10 @@ export class LayerPanel {
       if (meta) {
         setRowText(meta, this._buildMetaText(layer));
       }
+
+      // A lazy layer materializes after mount; its row gains its controls
+      // div on the first refresh that sees them (see _ensureRowControls).
+      this._ensureRowControls(row, layer);
 
       this._syncRowControls(
         row.querySelector('.data-toggle-controls'),
