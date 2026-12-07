@@ -3206,5 +3206,9 @@
   "ETH · XRP · DOGE — prices only, no levels recorded": "ETH · XRP · DOGE — только цены, уровни не записаны",
   "ETH": "ETH",
   "XRP": "XRP",
-  "DOGE": "DOGE"
+  "DOGE": "DOGE",
+  "Opens in {time}": "Откроется через {time}",
+  "Closes in {time}": "Закроется через {time}",
+  "Typical {hours} UTC": "Обычно {hours} UTC",
+  "Overlap · {cities}": "Пересечение · {cities}"
 }
