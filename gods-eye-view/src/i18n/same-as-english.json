@@ -144,7 +144,10 @@
     "River Thames, Caversham Wharf",
     "NHC",
     "JTWC",
-    "NOAA NHC / CPHC · JTWC"
+    "NOAA NHC / CPHC · JTWC",
+    "ETH",
+    "XRP",
+    "DOGE"
   ],
   "ru": [
     "AIS: --",
@@ -180,7 +183,10 @@
     "River Thames, Caversham Wharf",
     "NHC",
     "JTWC",
-    "NOAA NHC / CPHC · JTWC"
+    "NOAA NHC / CPHC · JTWC",
+    "ETH",
+    "XRP",
+    "DOGE"
   ],
   "zh-CN": [
     "1090 MHz",
@@ -255,6 +261,9 @@
     "River Thames, Caversham Wharf",
     "NHC",
     "JTWC",
-    "NOAA NHC / CPHC · JTWC"
+    "NOAA NHC / CPHC · JTWC",
+    "ETH",
+    "XRP",
+    "DOGE"
   ]
 }
