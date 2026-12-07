@@ -1,6 +1,6 @@
 // Desktop layout for the OSINT tool panels (Fix 2, layer-test sweep 2026-12-06).
 //
-// The 12 OSINT panels used to sit on a fixed +316px `right:` grid
+// The 13 OSINT panels used to sit on a fixed +316px `right:` grid
 // (332–3808px), so at 1440px only three were fully on-screen and at 1920px
 // six were off-screen entirely. This module lays them out in a grid that
 // always fits the viewport: as many 300px columns as fit, wrapping into
@@ -45,6 +45,7 @@ export const OSINT_PANEL_ORDER = Object.freeze([
   'osint-subfinder-panel',
   'osint-theharvester-panel',
   'osint-voter-records-panel',
+  'osint-spiderfoot-panel',
 ]);
 
 export function osintPanelColumns(viewportWidth) {
