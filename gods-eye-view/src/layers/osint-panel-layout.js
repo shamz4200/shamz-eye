@@ -46,6 +46,7 @@ export const OSINT_PANEL_ORDER = Object.freeze([
   'osint-theharvester-panel',
   'osint-voter-records-panel',
   'osint-spiderfoot-panel',
+  'osint-reverse-image-panel',
 ]);
 
 export function osintPanelColumns(viewportWidth) {
