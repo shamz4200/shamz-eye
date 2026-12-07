@@ -684,6 +684,11 @@ export const LAYER_STATE_REGISTRY = Object.freeze([
     disposition: 'enabled-only',
   }),
   Object.freeze({
+    id: 'osint-voter-records',
+    token: '04',
+    disposition: 'enabled-only',
+  }),
+  Object.freeze({
     id: 'osint-webcams',
     token: '01',
     disposition: 'enabled-only',
