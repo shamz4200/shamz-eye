@@ -41,3 +41,12 @@
   2026-09-25. Each record names its XYZ tile and expected traffic eligibility.
   Modified, test-only OpenStreetMap data; same ODbL attribution and database
   share-alike terms as the OpenFreeMap fixtures above.
+- `jtwc-bertrand-05s.txt` — verbatim JTWC warning WTXS31 PGTW 070900 for
+  Tropical Cyclone 05S (BERTRAND), 110 kt in the South Indian Ocean,
+  fetched live 2026-12-07 from the NWS Telecommunication Gateway mirror
+  (`tgftp.nws.noaa.gov/data/raw/wt/wtxs31.pgtw..txt`). Used by the JTWC
+  parser and handler tests; never loaded at runtime.
+- `jtwc-xavier-06p-final.txt` — verbatim JTWC final warning WTPS31 PGTW
+  050300 for Tropical Cyclone 06P (XAVIER), fetched live 2026-12-07 from
+  the same mirror. The JTWC parser must reject it: a final warning is not
+  an active cyclone.
