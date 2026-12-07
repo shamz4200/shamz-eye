@@ -5,10 +5,11 @@ import {
   createCycloneLabels,
 } from './labels.js';
 
-/** Only geometry from the displayed status advisory is eligible for rendering. */
+/** Only geometry from the displayed status advisory is eligible for rendering. JTWC warnings carry a forecast track but no cone. */
 export function coherentCycloneGeometry(storm) {
   return (
-    storm.geometryStatus === 'current' &&
+    (storm.geometryStatus === 'current' ||
+      storm.geometryStatus === 'track') &&
     storm.geometryAdvisoryNumber === storm.advisoryNumber
   );
 }
