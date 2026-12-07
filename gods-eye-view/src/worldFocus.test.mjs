@@ -141,7 +141,12 @@ test('fires frame wider than vessels — a fire is read by its surroundings', ()
 
 test('every framing is a real oblique standoff, not a nadir or an inside-out sphere', () => {
   const kinds = Object.keys(WORLD_FOCUS_FRAMING);
-  assert.deepEqual(kinds.sort(), ['fire', 'vessel']);
+  assert.deepEqual(kinds.sort(), [
+    'fire',
+    'vessel',
+    'webcam-camera',
+    'webcam-region',
+  ]);
   for (const kind of kinds) {
     const framing = WORLD_FOCUS_FRAMING[kind];
     // Looking DOWN at the target, but obliquely — a nadir drop reads as a map.
@@ -153,11 +158,53 @@ test('every framing is a real oblique standoff, not a nadir or an inside-out sph
       framing.rangeM > framing.radiusM,
       `${kind}: range ${framing.rangeM} must stand off outside radius ${framing.radiusM}`,
     );
-    assert.ok(framing.rangeM <= 10000, `${kind}: range must stay close-in, got ${framing.rangeM}`);
+    // Close-in targets stay close-in; a whole webcam region legitimately
+    // stands off at 200 km to hold its 100 km circle in view (see below).
+    if (kind !== 'webcam-region') {
+      assert.ok(framing.rangeM <= 10000, `${kind}: range must stay close-in, got ${framing.rangeM}`);
+    }
   }
   // Exact shipped values — a silent retune must show up as a failing test.
   assert.deepEqual({ ...WORLD_FOCUS_FRAMING.vessel }, { radiusM: 150, rangeM: 1200, pitchDeg: -30 });
   assert.deepEqual({ ...WORLD_FOCUS_FRAMING.fire }, { radiusM: 400, rangeM: 3000, pitchDeg: -35 });
+  assert.deepEqual(
+    { ...WORLD_FOCUS_FRAMING['webcam-region'] },
+    { radiusM: 50000, rangeM: 200000, pitchDeg: -45 },
+  );
+  assert.deepEqual(
+    { ...WORLD_FOCUS_FRAMING['webcam-camera'] },
+    { radiusM: 150, rangeM: 1200, pitchDeg: -30 },
+  );
+});
+
+test('a webcam region framing holds the whole 50 km Windy circle', () => {
+  const framing = WORLD_FOCUS_FRAMING['webcam-region'];
+  // The framed sphere must be at least the region circle itself, or the
+  // outer pins sit outside the flight's own bounding sphere.
+  assert.ok(framing.radiusM >= 50000, `region radius ${framing.radiusM} < 50000`);
+  // Standoff is a small multiple of the radius — far enough to see the
+  // circle, close enough that the pins are not dots.
+  assert.ok(framing.rangeM >= 3 * framing.radiusM);
+  assert.ok(framing.rangeM <= 5 * framing.radiusM);
+});
+
+test('webcam region and camera requests fly through the shared pipeline', () => {
+  const camera = stubCamera();
+  assert.equal(
+    flyToWorldTarget({ camera }, { kind: 'webcam-region', id: 'osint-webcams:region:tokyo', position: POSITION }),
+    true,
+  );
+  assert.equal(camera.calls.flights.length, 1);
+  assert.equal(camera.calls.flights[0].sphere.radius, 50000);
+  assert.equal(camera.calls.flights[0].options.offset.range, 200000);
+  assert.equal(
+    flyToWorldTarget({ camera }, { kind: 'webcam-camera', id: 'osint-webcams:camera:1', position: POSITION }),
+    true,
+  );
+  assert.equal(camera.calls.flights.length, 2);
+  assert.equal(camera.calls.flights[1].sphere.radius, 150);
+  assert.equal(isValidWorldFocusTarget({ kind: 'webcam-region', id: 'osint-webcams:region:tokyo', position: POSITION }), true);
+  assert.equal(isValidWorldFocusTarget({ kind: 'webcam-camera', id: 'osint-webcams:camera:1', position: POSITION }), true);
 });
 
 test('unknown kinds and missing viewers issue no flight', () => {
