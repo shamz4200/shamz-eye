@@ -1,7 +1,7 @@
 // Desktop layout for the OSINT tool panels (Fix 2, layer-test sweep 2026-12-06).
 //
-// The 11 OSINT panels used to sit on a fixed +316px `right:` grid
-// (332–3492px), so at 1440px only three were fully on-screen and at 1920px
+// The 12 OSINT panels used to sit on a fixed +316px `right:` grid
+// (332–3808px), so at 1440px only three were fully on-screen and at 1920px
 // six were off-screen entirely. This module lays them out in a grid that
 // always fits the viewport: as many 300px columns as fit, wrapping into
 // rows, each row capped so its bottom stays inside the viewport.
@@ -21,7 +21,7 @@ export const OSINT_PANEL_FIRST_RIGHT = 332;
 // Above the mobile-shell media query (max-width: 720px).
 export const OSINT_PANEL_DESKTOP_MIN_WIDTH = 721;
 
-// Left-to-right order of the old fixed grid (right: 332 → 3492px).
+// Left-to-right order of the old fixed grid (right: 332 → 3808px).
 export const OSINT_PANEL_ORDER = Object.freeze([
   'osint-exiftool-panel',
   'osint-sherlock-panel',
@@ -34,6 +34,7 @@ export const OSINT_PANEL_ORDER = Object.freeze([
   'osint-amass-panel',
   'osint-subfinder-panel',
   'osint-theharvester-panel',
+  'osint-voter-records-panel',
 ]);
 
 export function osintPanelColumns(viewportWidth) {
