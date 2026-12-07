@@ -1,3 +1,9 @@
+import { CITY_BY_ID } from './registry.js';
+import {
+  STATION_SEARCH_LIMIT,
+  STATION_SEARCH_MAX_QUERY,
+} from './policy.js';
+
 export function createQueries({ state: layerState, services, parts, source }) {
   /**
    * Build a compact HUD detection ID string for a station.
@@ -71,5 +77,62 @@ export function createQueries({ state: layerState, services, parts, source }) {
 
     return result;
   }
-  return { buildDetectionId, collectDetectableStations };
+
+  /**
+   * Search loaded stations by name for the Bikeshare row list.
+   *
+   * Matches a case-insensitive substring of the station name or of the
+   * city display name, so "london" lists the loaded London stations and
+   * "kings cross" finds the station itself. An empty query returns the
+   * first stations alphabetically, so an opened list is browsable before
+   * the user types. Results are sorted by station name, then city, and
+   * capped — the list is a picker, not a dump of every loaded station.
+   * Only stations currently rendered (in camera range) are searchable;
+   * a station whose city has not loaded yet cannot match.
+   * @param {string} [query=''] - Substring to match.
+   * @param {Object} [options]
+   * @param {number} [options.maxResults] - Maximum matches to return.
+   * @returns {Array<{ key: string, stationId: string, cityId: string, stationName: string, cityName: string, bikesAvailable: number|null, docksAvailable: number|null, capacity: number|null, isSelected: boolean }>}
+   */
+  function searchStations(query = '', { maxResults = STATION_SEARCH_LIMIT } = {}) {
+    const needle = String(query ?? '')
+      .trim()
+      .toLowerCase()
+      .slice(0, STATION_SEARCH_MAX_QUERY);
+    const limit = Number.isFinite(maxResults)
+      ? Math.max(1, Math.floor(maxResults))
+      : STATION_SEARCH_LIMIT;
+    const matches = [];
+    for (const record of layerState._stationRenderMap.values()) {
+      const stationName = String(record.stationName || '').trim();
+      const cityName = CITY_BY_ID.get(record.cityId)?.city || record.cityId || '';
+      if (needle) {
+        const haystack = `${stationName}\n${cityName}`.toLowerCase();
+        if (!haystack.includes(needle)) continue;
+      }
+      matches.push({
+        key: record.key,
+        stationId: record.stationId,
+        cityId: record.cityId,
+        stationName: stationName || `Dock ${record.stationId}`,
+        cityName,
+        bikesAvailable: Number.isFinite(record.bikesAvailable)
+          ? record.bikesAvailable
+          : null,
+        docksAvailable: Number.isFinite(record.docksAvailable)
+          ? record.docksAvailable
+          : null,
+        capacity: Number.isFinite(record.capacity) ? record.capacity : null,
+        isSelected: record.key === layerState._selectedKey,
+      });
+    }
+    matches.sort((a, b) =>
+      a.stationName.localeCompare(b.stationName, 'en', {
+        sensitivity: 'base',
+      }) || a.cityName.localeCompare(b.cityName, 'en', { sensitivity: 'base' }),
+    );
+    return matches.slice(0, limit);
+  }
+
+  return { buildDetectionId, collectDetectableStations, searchStations };
 }
