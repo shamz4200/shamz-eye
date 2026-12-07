@@ -39,6 +39,7 @@ import { osintAmassProxy } from './osint-amass.js';
 import { osintSubfinderProxy } from './osint-subfinder.js';
 import { osintTheharvesterProxy } from './osint-theharvester.js';
 import { osintSpiderfootProxy } from './osint-spiderfoot.js';
+import { osintReverseImageProxy } from './osint-reverse-image.js';
 import { windProxy } from './wind.js';
 
 /**
@@ -88,6 +89,7 @@ function localProviderPlugins({ realtime, gemini } = {}) {
     osintSubfinderProxy(),
     osintTheharvesterProxy(),
     osintSpiderfootProxy(),
+    osintReverseImageProxy(),
     keySetupEndpoint(),
   ];
 }
