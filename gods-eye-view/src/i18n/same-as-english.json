@@ -137,6 +137,7 @@
     "OSINT Subdomain Enumeration",
     "Subfinder Subdomain Enumeration",
     "theHarvester Domain Intelligence",
+    "SpiderFoot Domain Intelligence",
     "Hosts",
     "Birmingham",
     "Toronto",
@@ -172,6 +173,7 @@
     "OSINT Subdomain Enumeration",
     "Subfinder Subdomain Enumeration",
     "theHarvester Domain Intelligence",
+    "SpiderFoot Domain Intelligence",
     "River Thames, Caversham Wharf"
   ],
   "zh-CN": [
@@ -243,6 +245,7 @@
     "OSINT Subdomain Enumeration",
     "Subfinder Subdomain Enumeration",
     "theHarvester Domain Intelligence",
+    "SpiderFoot Domain Intelligence",
     "River Thames, Caversham Wharf"
   ]
 }
