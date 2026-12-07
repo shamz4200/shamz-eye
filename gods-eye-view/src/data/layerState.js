@@ -312,6 +312,10 @@ const OPTION_GROUPS = Object.freeze({
     }),
   ]),
   'weather-radar': Object.freeze([
+    enumOption('source', 's', 'nowcoast', ['nowcoast', 'rainviewer'], {
+      nowcoast: 'n',
+      rainviewer: 'r',
+    }),
     enumOption('opacity', 'o', 'strong', ['light', 'strong'], {
       light: 'l',
       strong: 's',
