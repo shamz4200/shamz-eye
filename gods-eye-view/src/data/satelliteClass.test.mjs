@@ -14,6 +14,7 @@ import satellitesLayer, {
   _clearDenseCatalogStateForTest,
   _setDenseCatalogStateForTest,
 } from './satellites.js';
+import { PICKER_GROUPS } from '../layers/satellites/policy.js';
 
 /**
  * A real, parseable TLE under an arbitrary 5-digit catalog number, so the dense
@@ -42,11 +43,14 @@ async function settleChip(maxTicks = 50) {
   return satellitesLayer.getRowControls().chips[0];
 }
 
-/** Every CelesTrak group the catalog ingests, plus the dense-mode tag. */
-const INGESTED_GROUPS = ['stations', 'visual', 'gps-ops', 'glonass', 'galileo', 'geo', 'dense'];
+/** Every CelesTrak group the picker can load, plus the dense-mode tag. */
+const INGESTED_GROUPS = [
+  ...PICKER_GROUPS.map((group) => group.tag),
+  'dense',
+];
 
 test('every ingested CelesTrak group resolves to a real class', () => {
-  // Guards against drift: adding a group to CATALOG_GROUPS without classifying
+  // Guards against drift: adding a group to PICKER_GROUPS without classifying
   // it would silently dump those satellites into the catch-all bucket.
   for (const group of INGESTED_GROUPS) {
     const { klass } = satelliteClassOf(group);
@@ -55,15 +59,55 @@ test('every ingested CelesTrak group resolves to a real class', () => {
   }
 });
 
-test('the three GNSS constellations share one NAV color and split by subtype', () => {
-  const navGroups = ['gps-ops', 'glonass', 'galileo'];
+test('the GNSS constellations share one NAV color and split by subtype', () => {
+  const navGroups = ['gps-ops', 'glonass', 'galileo', 'beidou', 'sbas'];
   const colors = new Set(navGroups.map(satelliteClassColor));
-  assert.equal(colors.size, 1, 'GPS, GLONASS and Galileo must read as one NAV family');
+  assert.equal(colors.size, 1, 'GPS, GLONASS, Galileo, BeiDou and SBAS must read as one NAV family');
   assert.equal([...colors][0], SATELLITE_CLASSES.nav.color);
 
   assert.equal(satelliteClassLabel('gps-ops'), 'NAV · GPS');
   assert.equal(satelliteClassLabel('glonass'), 'NAV · GLONASS');
   assert.equal(satelliteClassLabel('galileo'), 'NAV · GALILEO');
+  assert.equal(satelliteClassLabel('beidou'), 'NAV · BEIDOU');
+  assert.equal(satelliteClassLabel('sbas'), 'NAV · SBAS');
+});
+
+test('the weather family has its own class, and GOES names itself', () => {
+  assert.equal(satelliteClassOf('weather').klass, 'weather');
+  assert.equal(satelliteClassLabel('weather'), 'WEATHER');
+  assert.equal(satelliteClassLabel('goes'), 'WEATHER · GOES');
+  assert.equal(satelliteClassColor('weather'), SATELLITE_CLASSES.weather.color);
+  const legend = satelliteClassLegend(
+    tallySatelliteClasses(['geo', 'weather', 'stations']),
+  );
+  assert.deepEqual(
+    legend.map((row) => row.klass),
+    ['station', 'geo', 'weather'],
+    'weather sits after geo in legend order',
+  );
+});
+
+test('the comms constellations share one COMMS color and split by subtype', () => {
+  const commsGroups = [
+    'intelsat',
+    'ses',
+    'iridium-NEXT',
+    'oneweb',
+    'orbcomm',
+    'globalstar',
+  ];
+  const colors = new Set(commsGroups.map(satelliteClassColor));
+  assert.equal(colors.size, 1, 'the comms constellations must read as one family');
+  assert.equal([...colors][0], SATELLITE_CLASSES.comms.color);
+
+  assert.equal(satelliteClassLabel('intelsat'), 'COMMS · INTELSAT');
+  assert.equal(satelliteClassLabel('ses'), 'COMMS · SES');
+  assert.equal(satelliteClassLabel('iridium-NEXT'), 'COMMS · IRIDIUM NEXT');
+  assert.equal(satelliteClassLabel('oneweb'), 'COMMS · ONEWEB');
+  assert.equal(satelliteClassLabel('orbcomm'), 'COMMS · ORBCOMM');
+  assert.equal(satelliteClassLabel('globalstar'), 'COMMS · GLOBALSTAR');
+  // The dense shell is the same family — Starlink is just its biggest member.
+  assert.equal(satelliteClassLabel('dense'), 'COMMS · STARLINK');
 });
 
 test('class labels name the type, and the ISS names itself', () => {
@@ -87,7 +131,9 @@ test('the ISS is a STATION whichever group a partial outage ingested it from', (
 });
 
 test('an unknown group falls back to the neutral bucket instead of vanishing', () => {
-  assert.equal(satelliteClassOf('weather').klass, 'visual');
+  // `resource` is a real picker group with no class of its own — it files
+  // under the documented catch-all, as do groups CelesTrak adds later.
+  assert.equal(satelliteClassOf('resource').klass, 'visual');
   assert.equal(satelliteClassOf(undefined).klass, 'visual');
   assert.equal(satelliteClassColor(null), SATELLITE_CLASSES.visual.color);
   assert.equal(satelliteClassLabel('some-new-celestrak-group'), 'VISUAL');
@@ -451,7 +497,7 @@ test('a catalog rebuild refreshes the detection overlay class strings', async ()
 test('a dependency owner hiding the points surrenders the whole row', async () => {
   try {
     _setDenseCatalogStateForTest({});
-    assert.equal(satellitesLayer.getRowControls().chips.length, 1);
+    assert.equal(satellitesLayer.getRowControls().chips.length, 2);
 
     // Space Missions borrows this layer for TLE lookup with showPoints:false.
     satellitesLayer.setParams({ showPoints: false });
@@ -460,7 +506,7 @@ test('a dependency owner hiding the points surrenders the whole row', async () =
     assert.deepEqual(owned.legend, [], 'no legend describing an empty sky');
 
     satellitesLayer.setParams({ showPoints: true });
-    assert.equal(satellitesLayer.getRowControls().chips.length, 1, 'released on restore');
+    assert.equal(satellitesLayer.getRowControls().chips.length, 2, 'released on restore');
   } finally {
     _clearDenseCatalogStateForTest();
   }
