@@ -49,16 +49,26 @@ test('catalogs construct distinct layers and classification from their supplied 
   );
   assert.notEqual(first.weatherClock, second.weatherClock);
   await first.weatherClock.setTarget('2026-09-21T12:00:00.000Z');
+  // S1: row controls and diagnostics live in the layer chunk; load it
+  // before reading them. The assertions themselves are unchanged.
+  await first.get('wind').ensureLoaded();
+  await second.get('wind').ensureLoaded();
   assert.match(
     first.get('wind').getRowControls().info,
     /Forecast · does not follow history/,
   );
   assert.equal(second.get('wind').getRowControls().summary.status, null);
-  for (const id of ['weather-radar', 'weather-satellite', 'weather-lightning'])
+  for (const id of [
+    'weather-radar',
+    'weather-satellite',
+    'weather-lightning',
+  ]) {
+    await first.get(id).ensureLoaded();
     assert.equal(
       first.get(id).getDiagnostics().clock.target,
       '2026-09-21T12:00:00.000Z',
     );
+  }
   assert.ok(first.get('fire-perimeters'));
   assert.ok(first.get('gnss-integrity'));
   assert.ok(first.get('transit'));
@@ -143,7 +153,7 @@ function fixtureSurface(signal) {
   });
 }
 
-test('Mapillary can be omitted or replaced without changing catalog membership', (t) => {
+test('Mapillary can be omitted or replaced without changing catalog membership', async (t) => {
   const lifetime = new AbortController();
   t.after(() => lifetime.abort());
   const sources = fixtureSources([], []);
@@ -160,6 +170,8 @@ test('Mapillary can be omitted or replaced without changing catalog membership',
     catalogControlServices(catalog).streetLevelLayer,
     catalog.get('street-level'),
   );
+  // S1: the street-level chunk loads on first use.
+  await catalog.get('street-level').ensureLoaded();
   assert.match(
     catalog.get('street-level').getUIState().coverage.hint,
     /No street-level imagery providers/,
@@ -183,12 +195,14 @@ test('Mapillary can be omitted or replaced without changing catalog membership',
     }).get('street-level').providerIds,
     [],
   );
-  assert.throws(
-    () =>
-      createApplicationCatalog({
-        ...options,
-        sources: { ...sources, mapillary: {} },
-      }),
+  // S1: the street-level chunk loads on first use, so an invalid Mapillary
+  // source is rejected when the layer loads, not at catalog construction.
+  const invalidMapillary = createApplicationCatalog({
+    ...options,
+    sources: { ...sources, mapillary: {} },
+  });
+  await assert.rejects(
+    invalidMapillary.get('street-level').ensureLoaded(),
     /Mapillary source/,
   );
 });
