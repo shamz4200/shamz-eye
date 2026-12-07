@@ -3187,5 +3187,19 @@
   "Paste an image URL": "Вставьте URL изображения",
   "Upload an image": "Загрузите изображение",
   "{remaining} / 1,000 free searches left this month": "Осталось бесплатных поисков в этом месяце: {remaining} / 1 000",
-  "{similarity}% match": "Совпадение {similarity}%"
+  "{similarity}% match": "Совпадение {similarity}%",
+  "Cyclones · JTWC": "Циклоны · JTWC",
+  "W. Pacific · Indian Ocean · S. Hemisphere": "Зап. Тихий океан · Индийский океан · Южное полушарие",
+  "No active JTWC systems": "Нет активных систем JTWC",
+  "Active JTWC cyclone advisories": "Действующие предупреждения JTWC о циклонах",
+  "Forecast track matches this advisory": "Прогнозная траектория соответствует этому предупреждению",
+  "NOAA NHC/CPHC advisories; Atlantic + E/C Pacific": "Предупреждения NOAA NHC/CPHC; Атлантика и В./Ц. часть Тихого океана",
+  "JTWC worldwide advisories; W. Pacific + Indian Ocean + S. Hemisphere": "Мировые предупреждения JTWC; Зап. Тихий океан + Индийский океан + Южное полушарие",
+  "Typhoon": "Тайфун",
+  "Tropical cyclone": "Тропический циклон",
+  "Select a storm on the map, or choose a storm in the list to select it and move the camera. Click empty map space to clear the selection. JTWC advisory context. JTWC warnings carry forecast positions but no uncertainty cone. Forecast point labels are source lead hours, not times computed from advisory issuance. Geometry follows the surface; height is not weather altitude. Consult the official advisory.": "Выберите шторм на карте или в списке, чтобы выбрать его и переместить камеру. Нажмите на пустое место карты, чтобы снять выбор. Контекст предупреждений JTWC. Предупреждения JTWC содержат прогнозные позиции, но не конус неопределённости. Подписи прогнозных точек — это заблаговременность источника, а не время, вычисленное от выпуска предупреждения. Геометрия следует поверхности; высота — не метеорологическая. Смотрите официальное предупреждение.",
+  "Western Pacific, Indian Ocean and Southern Hemisphere; JTWC warnings, no uncertainty cone.": "Западная часть Тихого океана, Индийский океан и Южное полушарие; предупреждения JTWC, без конуса неопределённости.",
+  "NHC": "NHC",
+  "JTWC": "JTWC",
+  "NOAA NHC / CPHC · JTWC": "NOAA NHC / CPHC · JTWC"
 }
