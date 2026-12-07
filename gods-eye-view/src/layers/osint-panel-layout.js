@@ -16,6 +16,16 @@
 export const OSINT_PANEL_WIDTH = 300;
 export const OSINT_PANEL_GAP = 16;
 export const OSINT_PANEL_TOP = 16;
+// Reserve above the viewport bottom for the persistent bottom-centre
+// command dock (Fix 6): the collapsed dock is ~62px tall, sits 2vh
+// above the bottom, and the grid must clear it by a 16px gap, so the
+// grid's bottom edge stops 100px above the viewport bottom. Without
+// this the last grid row ran underneath the dock — at 1440x900 and
+// 1536x784 the voter-records panel's Ohio row was covered by the dock
+// and unclickable (probe 2026-12-07 01:49 GMT). The reserve holds for
+// viewports up to 1900px tall (2vh stays under 38px); taller viewports
+// still clear the dock, with a shrinking gap.
+export const OSINT_PANEL_BOTTOM_RESERVE_PX = 100;
 // First OSINT column: one panel width + gap past the markets column.
 export const OSINT_PANEL_FIRST_RIGHT = 332;
 // Above the mobile-shell media query (max-width: 720px).
@@ -48,7 +58,8 @@ export function osintPanelColumns(viewportWidth) {
 /**
  * Grid slot for one OSINT panel. Every returned slot is fully inside the
  * viewport: right >= 16, right + 300 <= viewportWidth, top >= 16 and
- * top + maxHeight <= viewportHeight - 16.
+ * top + maxHeight <= viewportHeight - OSINT_PANEL_BOTTOM_RESERVE_PX, so
+ * the bottom row clears the persistent command dock (Fix 6).
  */
 export function osintPanelSlot(index, viewportWidth, viewportHeight) {
   const columns = osintPanelColumns(viewportWidth);
@@ -59,7 +70,10 @@ export function osintPanelSlot(index, viewportWidth, viewportHeight) {
     OSINT_PANEL_FIRST_RIGHT +
     (columns - 1 - column) * (OSINT_PANEL_WIDTH + OSINT_PANEL_GAP);
   const rowHeight =
-    (viewportHeight - 2 * OSINT_PANEL_TOP - (rows - 1) * OSINT_PANEL_GAP) /
+    (viewportHeight -
+      OSINT_PANEL_TOP -
+      OSINT_PANEL_BOTTOM_RESERVE_PX -
+      (rows - 1) * OSINT_PANEL_GAP) /
     rows;
   const top = OSINT_PANEL_TOP + row * (rowHeight + OSINT_PANEL_GAP);
   return {
