@@ -206,8 +206,8 @@ function encode(state) {
 
 test('production registry is exact, canonical, and rejects incomplete contracts', async () => {
   assert.equal(validateLayerStateRegistry(), true);
-  assert.equal(REGISTERED_LAYER_IDS.length, 46);
-  assert.equal(new Set(REGISTERED_LAYER_IDS).size, 46);
+  assert.equal(REGISTERED_LAYER_IDS.length, 47);
+  assert.equal(new Set(REGISTERED_LAYER_IDS).size, 47);
   assert.ok(REGISTERED_LAYER_IDS.includes('transit'));
   assert.deepEqual(REGISTERED_LAYER_IDS, [...REGISTERED_LAYER_IDS].sort());
   assert.deepEqual(LEGACY_LAYER_STATE_TOKENS, {
@@ -246,14 +246,14 @@ test('production registry is exact, canonical, and rejects incomplete contracts'
   for (const [id, token] of Object.entries(LEGACY_LAYER_STATE_TOKENS)) {
     assert.equal(LAYER_STATE_TOKEN_RESERVATIONS[id], token);
   }
-  assert.equal(nextLayerStateToken(), '0a');
+  assert.equal(nextLayerStateToken(), '0b');
   assert.equal(
     nextLayerStateToken({
       ...LAYER_STATE_TOKEN_RESERVATIONS,
       alpha: '5',
       bravo: '6',
     }),
-    '0a',
+    '0b',
   );
   const digitsExhausted = {
     ...LAYER_STATE_TOKEN_RESERVATIONS,
@@ -261,10 +261,10 @@ test('production registry is exact, canonical, and rejects incomplete contracts'
       [...'56789'].map((digit) => [`prior-${digit}`, digit]),
     ),
   };
-  assert.equal(nextLayerStateToken(digitsExhausted), '0a');
+  assert.equal(nextLayerStateToken(digitsExhausted), '0b');
   assert.equal(
     nextLayerStateToken({ ...digitsExhausted, retired: '02', used: '03' }),
-    '0a',
+    '0b',
   );
   assert.equal(
     nextLayerStateToken({
@@ -311,8 +311,8 @@ test('production registry is exact, canonical, and rejects incomplete contracts'
   assert.equal(
     validateLayerStateAllocations(LAYER_STATE_TOKEN_RESERVATIONS, {
       ...LAYER_STATE_TOKEN_RESERVATIONS,
-      future: '0a',
-      next: '0b',
+      future: '0b',
+      next: '0c',
     }),
     true,
   );
@@ -322,7 +322,7 @@ test('production registry is exact, canonical, and rejects incomplete contracts'
         ...LAYER_STATE_TOKEN_RESERVATIONS,
         future: '05',
       }),
-    /next free token 0a/,
+    /next free token 0b/,
   );
   const beforeLastDigit = { ...digitsExhausted };
   delete beforeLastDigit['prior-9'];
@@ -340,8 +340,8 @@ test('production registry is exact, canonical, and rejects incomplete contracts'
   assert.equal(
     validateLayerStateAllocations(digitsExhausted, {
       ...digitsExhausted,
-      pairB: '0b',
-      pairA: '0a',
+      pairB: '0c',
+      pairA: '0b',
     }),
     true,
   );
@@ -351,7 +351,7 @@ test('production registry is exact, canonical, and rejects incomplete contracts'
         { ...LAYER_STATE_TOKEN_RESERVATIONS, merged: '5' },
         { ...LAYER_STATE_TOKEN_RESERVATIONS, merged: '5', competing: '5' },
       ),
-    /next free token 0a/,
+    /next free token 0b/,
   );
   assert.throws(
     () => validateLayerStateAllocations({ future: '02' }, { future: '03' }),
@@ -507,7 +507,7 @@ test('unknown enabled-layer tokens reject the payload instead of becoming an emp
 });
 
 test('malformed enabled-layer lists reject the entire payload', () => {
-  for (const value of ['.c', 'c.', 'c..e', 'c.c', '0a', 'c.0a']) {
+  for (const value of ['.c', 'c.', 'c..e', 'c.c', '0b', 'c.0b']) {
     assert.equal(
       decodeLayerStateParams(new URLSearchParams(`v=2&l=${value}`)),
       null,
