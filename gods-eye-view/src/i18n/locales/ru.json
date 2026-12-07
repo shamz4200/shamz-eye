@@ -3249,5 +3249,12 @@
   "SatNOGS": "SatNOGS",
   "CubeSats": "CubeSats",
   "BeiDou": "BeiDou",
-  "SBAS": "SBAS"
+  "SBAS": "SBAS",
+  "STATIONS": "СТАНЦИИ",
+  "Search stations by name": "Искать станции по названию",
+  "Search stations…": "Поиск станций…",
+  "Matching stations": "Подходящие станции",
+  "No stations match \"{query}\"": "Нет станций, совпадающих с \"{query}\"",
+  "No stations loaded yet. Move the camera over a bikeshare city.": "Станции ещё не загружены. Наведите камеру на город с велопрокатом.",
+  "Showing the first {count} matches. Narrow the search to see more.": "Показаны первые {count} совпадений. Уточните поиск, чтобы увидеть больше."
 }
