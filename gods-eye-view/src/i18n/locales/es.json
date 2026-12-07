@@ -3120,5 +3120,19 @@
   "Paste an image URL": "Pega la URL de una imagen",
   "Upload an image": "Sube una imagen",
   "{remaining} / 1,000 free searches left this month": "Quedan {remaining} / 1.000 búsquedas gratuitas este mes",
-  "{similarity}% match": "{similarity}% de coincidencia"
+  "{similarity}% match": "{similarity}% de coincidencia",
+  "Cyclones · JTWC": "Ciclones · JTWC",
+  "W. Pacific · Indian Ocean · S. Hemisphere": "Pacífico O. · Índico · Hemisferio S.",
+  "No active JTWC systems": "No hay sistemas activos del JTWC",
+  "Active JTWC cyclone advisories": "Avisos activos de ciclones del JTWC",
+  "Forecast track matches this advisory": "La trayectoria prevista coincide con este aviso",
+  "NOAA NHC/CPHC advisories; Atlantic + E/C Pacific": "Avisos de NOAA NHC/CPHC; Atlántico + Pacífico E/C",
+  "JTWC worldwide advisories; W. Pacific + Indian Ocean + S. Hemisphere": "Avisos mundiales del JTWC; Pacífico O. + Índico + Hemisferio S.",
+  "Typhoon": "Tifón",
+  "Tropical cyclone": "Ciclón tropical",
+  "Select a storm on the map, or choose a storm in the list to select it and move the camera. Click empty map space to clear the selection. JTWC advisory context. JTWC warnings carry forecast positions but no uncertainty cone. Forecast point labels are source lead hours, not times computed from advisory issuance. Geometry follows the surface; height is not weather altitude. Consult the official advisory.": "Selecciona una tormenta en el mapa o elige una tormenta en la lista para seleccionarla y mover la cámara. Haz clic en un espacio vacío del mapa para borrar la selección. Contexto de avisos del JTWC. Los avisos del JTWC incluyen posiciones previstas, pero no cono de incertidumbre. Las etiquetas de los puntos previstos son horas de antelación de la fuente, no horas calculadas a partir de la emisión del aviso. La geometría sigue la superficie; la altura no es altitud meteorológica. Consulta el aviso oficial.",
+  "Western Pacific, Indian Ocean and Southern Hemisphere; JTWC warnings, no uncertainty cone.": "Pacífico occidental, Índico y Hemisferio Sur; avisos del JTWC, sin cono de incertidumbre.",
+  "NHC": "NHC",
+  "JTWC": "JTWC",
+  "NOAA NHC / CPHC · JTWC": "NOAA NHC / CPHC · JTWC"
 }
