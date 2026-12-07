@@ -129,6 +129,7 @@ const SOURCE_LABEL_KEYS = new Map(
     msg('OpenStreetMap + optional Google Maps Places'),
     msg('GFS / ECMWF IFS · FORECAST'),
     msg('NOAA nowCOAST · OBSERVED'),
+    msg('NOAA nowCOAST · RainViewer · OBSERVED'),
     msg('NASA FIRMS · LIVE'),
     msg('OSM routing'),
     msg('Mapped camera locations'),
