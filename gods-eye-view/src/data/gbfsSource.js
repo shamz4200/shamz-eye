@@ -12,6 +12,25 @@ const GBFS_ALLOWED_HOSTS = new Set([
   'gbfs.urbansharing.com',
   'api.entur.io',
   'api.cyclocity.fr',
+  // GBFS top-100 expansion (2026-12-07): every host below serves a wired
+  // registry entry whose feed was verified live in the catalogue scan.
+  'stables.donkey.bike',
+  'gbfs.partners.fifteen.eu',
+  'gbfs.kappa.fifteen.eu',
+  'gbfs.omega.fifteen.eu',
+  'gbfs.theta.fifteen.eu',
+  'gbfs.smartbike.com',
+  'gbfs.velobixi.com',
+  'gbfs.mex.lyftbikes.com',
+  'beryl-gbfs-production.web.app',
+  'velib-metropole-opendata.smovengo.cloud',
+  'media.ilevia.fr',
+  'api.delijn.be',
+  'api.mobidata-bw.de',
+  'api-public.odpt.org',
+  'api.saint-etienne-metropole.fr',
+  'app.linkalock.com',
+  'www.sharedmobility.ch',
 ]);
 
 /**
@@ -22,6 +41,13 @@ const GBFS_ALLOWED_HOSTS = new Set([
 const GBFS_HOST_PATH_PREFIXES = new Map([
   ['api.entur.io', '/mobility/v2/gbfs/'],
   ['api.cyclocity.fr', '/contracts/'],
+  ['api.delijn.be', '/gbfs/'],
+  ['api.mobidata-bw.de', '/sharing/gbfs/'],
+  ['api-public.odpt.org', '/api/v4/gbfs/'],
+  ['api.saint-etienne-metropole.fr', '/velivert/api/'],
+  ['app.linkalock.com', '/api/gbfs/'],
+  ['media.ilevia.fr', '/opendata/'],
+  ['velib-metropole-opendata.smovengo.cloud', '/opendata/'],
 ]);
 
 /**
