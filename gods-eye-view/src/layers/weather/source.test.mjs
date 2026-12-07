@@ -163,6 +163,67 @@ test('detail-window image URLs carry the bbox and omit the default detail size',
   );
 });
 
+test('rainviewer tile URLs carry the source and refuse other products', () => {
+  assert.equal(
+    weatherTileUrl('radar', time, { source: 'rainviewer' }),
+    `/api/weather/tile?product=radar&time=${encodeURIComponent(time)}&z={z}&x={x}&y={y}&source=rainviewer`,
+  );
+  assert.equal(
+    weatherTileUrl('radar', time, { source: 'nowcoast' }),
+    weatherTileUrl('radar', time),
+  );
+  assert.equal(
+    weatherTileUrl('radar', time, { size: 512, source: 'rainviewer' }),
+    `/api/weather/tile?product=radar&time=${encodeURIComponent(time)}&z={z}&x={x}&y={y}&size=512&source=rainviewer`,
+  );
+  for (const bad of [
+    () => weatherTileUrl('clouds', time, { source: 'rainviewer' }),
+    () => weatherTileUrl('radar', time, { source: 'other' }),
+  ])
+    assert.throws(bad, /source/);
+});
+
+test('rainviewer manifests are fetched by source and mercator snapshots validate', async () => {
+  const calls = [];
+  const source = createWeatherSource({
+    fetchImpl: async (url) => {
+      calls.push(url);
+      return Response.json({
+        ...snapshot(),
+        source: 'RainViewer',
+        sourceKey: 'rainviewer',
+        tilingScheme: 'mercator',
+        bounds: { west: -180, south: -90, east: 180, north: 90 },
+      });
+    },
+  });
+  const result = await source.getSnapshot({
+    product: 'radar',
+    source: 'rainviewer',
+  });
+  assert.equal(calls[0], '/api/weather/manifest?product=radar&source=rainviewer');
+  assert.equal(result.sourceKey, 'rainviewer');
+  assert.equal(result.tilingScheme, 'mercator');
+  await assert.rejects(
+    source.getSnapshot({ product: 'clouds', source: 'rainviewer' }),
+    /source/,
+  );
+  for (const bad of [
+    { ...snapshot(), tilingScheme: 'mercator' },
+    { ...snapshot(), tilingScheme: 'mercator', sourceKey: 'nowcoast' },
+    { ...snapshot(), sourceKey: 'other' },
+    { ...snapshot(), tilingScheme: 'web-mercator' },
+  ])
+    assert.throws(() => validateWeatherSnapshot(bad, 'radar'), /Malformed/);
+  assert.equal(
+    validateWeatherSnapshot(
+      { ...snapshot(), tilingScheme: 'mercator', sourceKey: 'rainviewer' },
+      'radar',
+    ).sourceKey,
+    'rainviewer',
+  );
+});
+
 test('image frames are read through the bounded image route', async () => {
   const png = Uint8Array.from([0x89, 0x50, 0x4e, 0x47]);
   const requested = [];
