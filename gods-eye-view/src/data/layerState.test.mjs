@@ -25,6 +25,10 @@ import {
   validateLayerStateRegistry,
 } from './layerState.js';
 import { LayerStateCoordinator } from './layerStateCoordinator.js';
+import {
+  getMobileHeldBackLayerIds,
+  setMobileHeldBackLayerIds,
+} from './mobileLayerRestore.js';
 import radioLayer from './radio.js';
 import { stampInitialShareGesture } from '../navigationPolicy.js';
 import { MAX_SINCE_DAYS } from '../layers/streetLevel/policy.js';
@@ -1277,6 +1281,160 @@ test('absent share payload restores local state without rewriting it', async () 
   );
   assert.deepEqual(storage.writes, []);
   coordinator.destroy();
+});
+
+test('coarse-pointer local restore keeps only the mobile allow-list and leaves durable state untouched', async () => {
+  // S2 (mobile audit): a returning phone must not re-enable the whole
+  // heavy desktop session at once. The stored session itself is untouched.
+  const stored = createDefaultLayerState();
+  stored.enabledLayerIds = [
+    'satellites',
+    'flights',
+    'ais-live-vessels',
+    'weather-radar',
+    'cctv',
+    'transit',
+    'earthquakes',
+  ];
+  const storage = memoryStorage(serializeStoredLayerState(stored));
+  const manager = productionManager();
+  const coordinator = new LayerStateCoordinator(manager, shareSink(), {
+    storage,
+    isCoarsePointer: () => true,
+  });
+  try {
+    const results = await coordinator.start();
+    assert.equal(coordinator.source, 'local');
+    assert.deepEqual([...manager.getEnabledLayerIds()].sort(), [
+      'earthquakes',
+      'satellites',
+    ]);
+    assert.equal(manager.isEnabled('flights'), false);
+    assert.equal(manager.isEnabled('cctv'), false);
+    assert.deepEqual(coordinator.heldBackLayerIds, [
+      'ais-live-vessels',
+      'cctv',
+      'flights',
+      'transit',
+      'weather-radar',
+    ]);
+    assert.deepEqual(
+      getMobileHeldBackLayerIds(),
+      coordinator.heldBackLayerIds,
+    );
+    // The stored desktop session is untouched: durable state still lists
+    // the heavy layers, nothing was rewritten to storage, and the restore
+    // results report no persistence write.
+    assert.deepEqual(coordinator.getDurableState().enabledLayerIds, [
+      'ais-live-vessels',
+      'cctv',
+      'earthquakes',
+      'flights',
+      'satellites',
+      'transit',
+      'weather-radar',
+    ]);
+    assert.deepEqual(storage.writes, []);
+    assert.equal(
+      results.every((result) => result.persistenceWrite === false),
+      true,
+    );
+  } finally {
+    coordinator.destroy();
+    setMobileHeldBackLayerIds([]);
+  }
+});
+
+test('fine-pointer local restore restores the whole stored set', async () => {
+  const stored = createDefaultLayerState();
+  stored.enabledLayerIds = [
+    'satellites',
+    'flights',
+    'ais-live-vessels',
+    'weather-radar',
+    'cctv',
+    'transit',
+    'earthquakes',
+  ];
+  const storage = memoryStorage(serializeStoredLayerState(stored));
+  const manager = productionManager();
+  const coordinator = new LayerStateCoordinator(manager, shareSink(), {
+    storage,
+    isCoarsePointer: () => false,
+  });
+  try {
+    await coordinator.start();
+    assert.equal(coordinator.source, 'local');
+    assert.deepEqual([...manager.getEnabledLayerIds()].sort(), [
+      'ais-live-vessels',
+      'cctv',
+      'earthquakes',
+      'flights',
+      'satellites',
+      'transit',
+      'weather-radar',
+    ]);
+    assert.deepEqual(coordinator.heldBackLayerIds, []);
+    assert.deepEqual(getMobileHeldBackLayerIds(), []);
+    assert.deepEqual(storage.writes, []);
+  } finally {
+    coordinator.destroy();
+    setMobileHeldBackLayerIds([]);
+  }
+});
+
+test('coarse-pointer share restore keeps the shared set exact', async () => {
+  // A share link is deliberate intent to view those layers, not a stale
+  // desktop preference, so the mobile gate never applies to it.
+  const share = createDefaultLayerState();
+  share.enabledLayerIds = ['flights', 'cctv', 'satellites'];
+  const manager = productionManager();
+  const coordinator = new LayerStateCoordinator(manager, shareSink(), {
+    storage: memoryStorage(),
+    isCoarsePointer: () => true,
+  });
+  try {
+    await coordinator.start({ shareLayerState: share });
+    assert.equal(coordinator.source, 'share');
+    assert.deepEqual([...manager.getEnabledLayerIds()].sort(), [
+      'cctv',
+      'flights',
+      'satellites',
+    ]);
+    assert.deepEqual(coordinator.heldBackLayerIds, []);
+    assert.deepEqual(getMobileHeldBackLayerIds(), []);
+  } finally {
+    coordinator.destroy();
+    setMobileHeldBackLayerIds([]);
+  }
+});
+
+test('a phone user can still enable a held-back layer, and explicit intent still persists', async () => {
+  const stored = createDefaultLayerState();
+  stored.enabledLayerIds = ['satellites', 'flights', 'earthquakes'];
+  const storage = memoryStorage(serializeStoredLayerState(stored));
+  const manager = productionManager();
+  const coordinator = new LayerStateCoordinator(manager, shareSink(), {
+    storage,
+    isCoarsePointer: () => true,
+  });
+  try {
+    await coordinator.start();
+    assert.equal(manager.isEnabled('flights'), false);
+    await manager.setEnabled('flights', true, { origin: 'user' });
+    assert.equal(manager.isEnabled('flights'), true);
+    // Explicitly turning a layer OFF is newer intent and does persist, even
+    // though the gate left the durable set itself untouched.
+    await manager.setEnabled('satellites', false, { origin: 'user' });
+    assert.equal(storage.writes.length, 1);
+    assert.deepEqual(
+      parseStoredLayerState(storage.writes[0][1]).enabledLayerIds,
+      ['earthquakes', 'flights'],
+    );
+  } finally {
+    coordinator.destroy();
+    setMobileHeldBackLayerIds([]);
+  }
 });
 
 test('historical share payload suppresses unrelated local layer preferences', async () => {
