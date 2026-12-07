@@ -3045,5 +3045,12 @@
   "SatNOGS": "SatNOGS",
   "CubeSats": "CubeSats",
   "BeiDou": "BeiDou",
-  "SBAS": "SBAS"
+  "SBAS": "SBAS",
+  "STATIONS": "站点",
+  "Search stations by name": "按名称搜索站点",
+  "Search stations…": "搜索站点…",
+  "Matching stations": "匹配的站点",
+  "No stations match \"{query}\"": "没有与\"{query}\"匹配的站点",
+  "No stations loaded yet. Move the camera over a bikeshare city.": "尚未加载站点。请将镜头移到有共享单车的城市上。",
+  "Showing the first {count} matches. Narrow the search to see more.": "仅显示前 {count} 个匹配结果。缩小搜索范围以查看更多。"
 }
