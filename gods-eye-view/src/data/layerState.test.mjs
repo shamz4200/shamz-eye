@@ -2606,6 +2606,38 @@ test('observed weather round trips product and presets without persisting histor
   assert.equal(Object.hasOwn(state.options['weather-radar'], 'play'), false);
 });
 
+test('cyclone source round-trips through a v2 share URL; the NHC default stays out of the URL', () => {
+  const entry = LAYER_STATE_REGISTRY.find(
+    (row) => row.id === 'weather-cyclones',
+  );
+  assert.deepEqual(
+    [entry.token, entry.disposition, entry.optionOwner],
+    ['y', 'enabled+options', 'weather-cyclones'],
+  );
+  assert.deepEqual(createDefaultLayerState().options['weather-cyclones'], {
+    source: 'nhc',
+  });
+  const state = normalizeLayerState({
+    enabledLayerIds: ['weather-cyclones'],
+    options: { 'weather-cyclones': { source: 'jtwc' } },
+  });
+  const params = new URLSearchParams(encode(state));
+  const decoded = decodeLayerStateParams(params);
+  assert.deepEqual(decoded, state);
+  assert.equal(state.options['weather-cyclones'].source, 'jtwc');
+  const bare = createDefaultLayerState();
+  bare.enabledLayerIds = ['weather-cyclones'];
+  assert.doesNotMatch(
+    new URLSearchParams(encode(bare)).get('lo') || '',
+    /(^|_)y\./,
+  );
+  const invalid = normalizeLayerState({
+    enabledLayerIds: ['weather-cyclones'],
+    options: { 'weather-cyclones': { source: 'jma' } },
+  });
+  assert.equal(invalid.options['weather-cyclones'].source, 'nhc');
+});
+
 test('satellite filter strength percentages round-trip and legacy mode codes remain readable', () => {
   const state = normalizeLayerState({
     enabledLayerIds: ['weather-satellite'],
