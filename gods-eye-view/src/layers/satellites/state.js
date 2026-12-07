@@ -1,4 +1,5 @@
 import * as Cesium from 'cesium';
+import { CATALOG_GROUPS } from './policy.js';
 
 export function createState({ services }) {
   const { setOverlayEntries, setOverlaySourceVisible, clearOverlaySource } =
@@ -91,9 +92,24 @@ export function createState({ services }) {
   state._trackedEntityChangedRemove = null;
 
   // Runtime params (DataLayerManager.setLayerParams path)
+  // groups: the picked CelesTrak groups (default: the six core groups —
+  // existing behaviour). pickerOpen: whether the group picker list is shown
+  // in the layer row.
 
-  state._params = { catalog: 'core', showPoints: true, showOrbits: true };
+  state._params = {
+    catalog: 'core',
+    showPoints: true,
+    showOrbits: true,
+    groups: CATALOG_GROUPS.map((group) => group.tag),
+    pickerOpen: false,
+  };
   // 'core' | 'dense'
+
+  /** @type {Record<string, number>} Satellites contributed per group tag by the last rebuild (dedupe winners only). */
+  state._groupCounts = {};
+
+  /** @type {Array<string>} Group tags cut short by the MAX_PICKER_SATELLITES cap on the last rebuild. */
+  state._pickerCappedGroups = [];
 
   state._denseIds = [];
   // norad ids of dense extras, round-robin order
