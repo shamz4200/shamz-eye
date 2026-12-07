@@ -390,6 +390,11 @@ export function createApplicationCatalog({
             await import('./layers/osintSpiderfoot.js');
           return createApplicationOsintSpiderfoot();
         }),
+        lazy('osint-reverse-image', async () => {
+          const { createApplicationOsintReverseImage } =
+            await import('./layers/osintReverseImage.js');
+          return createApplicationOsintReverseImage();
+        }),
       ],
       metadata,
     );
