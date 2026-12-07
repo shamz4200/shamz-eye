@@ -3096,5 +3096,6 @@
   "Scanning {domain}…": "Escaneando {domain}…",
   "A SpiderFoot scan takes minutes — the panel updates when it finishes.": "Un escaneo de SpiderFoot tarda minutos: el panel se actualizará cuando termine.",
   "Events by type: {summary}": "Eventos por tipo: {summary}",
-  "SpiderFoot Domain Intelligence": "SpiderFoot Domain Intelligence"
+  "SpiderFoot Domain Intelligence": "SpiderFoot Domain Intelligence",
+  "Heavy layers held back on mobile — enable them below when you need them.": "Capas pesadas retenidas en el móvil: actívalas abajo cuando las necesites."
 }
