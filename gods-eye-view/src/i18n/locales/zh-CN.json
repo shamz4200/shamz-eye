@@ -2963,5 +2963,19 @@
   "A SpiderFoot scan takes minutes — the panel updates when it finishes.": "SpiderFoot 扫描需要几分钟——完成后面板会自动更新。",
   "Events by type: {summary}": "按类型的事件：{summary}",
   "SpiderFoot Domain Intelligence": "SpiderFoot Domain Intelligence",
-  "Heavy layers held back on mobile — enable them below when you need them.": "移动设备上已暂缓加载重型图层——需要时可在下方开启。"
+  "Heavy layers held back on mobile — enable them below when you need them.": "移动设备上已暂缓加载重型图层——需要时可在下方开启。",
+  "Reverse Image Search": "以图搜图",
+  "Choose an image or paste an image URL": "选择图片或粘贴图片网址",
+  "Live search needs a Google Vision key — free 1,000/month": "实时搜索需要 Google Vision 密钥——每月免费 1,000 次",
+  "Free monthly searches used — resets on the 1st": "本月免费搜索已用完——每月 1 号重置",
+  "Google Vision unavailable — SauceNAO results only": "Google Vision 不可用——仅显示 SauceNAO 结果",
+  "SauceNAO searches image URLs only, so uploads skip it.": "SauceNAO 仅支持图片网址搜索，因此上传会跳过它。",
+  "Searching for this image…": "正在搜索这张图片…",
+  "No matches found for this image": "未找到这张图片的匹配结果",
+  "Found {count} matches": "找到 {count} 个匹配结果",
+  "Reverse image search unavailable": "以图搜图不可用",
+  "Paste an image URL": "粘贴图片网址",
+  "Upload an image": "上传图片",
+  "{remaining} / 1,000 free searches left this month": "本月剩余免费搜索：{remaining} / 1,000 次",
+  "{similarity}% match": "匹配度 {similarity}%"
 }
