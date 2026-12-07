@@ -4,10 +4,11 @@
 #   gods-eye-view/   (the fork — package.json, server/, src/, config/)
 #   osint/arf-trimmed.json   (OSINT Framework data, 112 KB)
 #   Dockerfile, render.yaml (this file's siblings)
-# Do NOT put osint/venv, osint/venv-maigret, osint/bin, osint/jobs,
-# osint/tmp or osint/theHarvester-src in the repo — the venvs and the
-# Amass binary are rebuilt/fetched here, jobs/tmp are runtime state,
-# and theHarvester-src must never be copied anywhere.
+# Do NOT put osint/venv, osint/venv-maigret, osint/venv-spiderfoot,
+# osint/bin, osint/jobs, osint/tmp or osint/theHarvester-src in the
+# repo — the venvs and the Amass binary are rebuilt/fetched here,
+# jobs/tmp are runtime state, and theHarvester-src must never be
+# copied anywhere.
 #
 # The app is one process: `vite preview` serves the built frontend AND
 # runs every /api/* provider as middleware (verified locally 2026-12-05:
@@ -145,6 +146,25 @@ RUN mkdir -p /app/osint \
   && echo "venv python: $(readlink .venv/bin/python)" \
   && readlink .venv/bin/python | grep -q '^/app/osint/uv-python/' \
   && runuser -u node -- /app/osint/theHarvester-src/.venv/bin/theHarvester -h > /dev/null
+
+# SpiderFoot 4.4.10 (smicallef/spiderfoot, MIT) — domain-intelligence
+# provider. Installed from PyPI as `spiderfoot-ng` into its OWN venv
+# (Maigret pattern — separate venv to avoid dependency conflicts;
+# requires Python >= 3.10, Debian bookworm python3 is 3.11). NEVER
+# `pip install spiderfoot` — that PyPI name is a quarantined
+# placeholder (Sep 2026). The console script is `spiderfoot-ng`
+# (entry point sf:cli_main); there is no `spiderfoot` binary. The
+# provider shells out to the venv binary with a curated passive
+# module set (see server/providers/osint-spiderfoot.js) and runs each
+# job with HOME=<jobdir> so SpiderFoot's scan DB stays inside the job
+# dir. The runuser smoke test proves user node can actually execute
+# the tool — the theHarvester live fix (above) proved a root-only
+# smoke test cannot catch a node-permission failure.
+RUN python3 -m venv /app/osint/venv-spiderfoot \
+  && /app/osint/venv-spiderfoot/bin/pip install --no-cache-dir \
+    spiderfoot-ng==4.4.10 \
+  && /app/osint/venv-spiderfoot/bin/spiderfoot-ng -V \
+  && runuser -u node -- /app/osint/venv-spiderfoot/bin/spiderfoot-ng -V
 
 # Runtime state dirs (ephemeral on Render free tier — jobs vanish on
 # redeploy/spin-down; the Sherlock panel reads a dead job as 'interrupted').
