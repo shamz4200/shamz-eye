@@ -294,7 +294,7 @@ export const LAYER_DESCRIPTORS = Object.freeze([
     id: 'shamz-sessions',
     name: 'SHAMZ Market Sessions',
     icon: '◐',
-    source: 'Session clock · UTC',
+    source: 'Typical session hours · UTC clock',
     showInTogglePanel: true,
     requiresKeyId: null,
   }),
