@@ -2,6 +2,10 @@ import { syncChipGroup } from './chipGroup.js';
 import { syncRowList } from './rowList.js';
 import { layerFeedState } from '../data/feedState.js';
 export { layerFeedState } from '../data/feedState.js';
+import {
+  MOBILE_LAYERS_HELD_BACK_EVENT,
+  getMobileHeldBackLayerIds,
+} from '../data/mobileLayerRestore.js';
 import { GUIDANCE_STATUSES } from '../loadingFeedback.js';
 import { keyGuidanceText, keyRequirementText } from './keyGuidance.js';
 import {
@@ -135,6 +139,13 @@ export function layerKeyRequirementTooltip(layer = {}) {
 
 const ROW_TEXT_SEPARATOR = ' · ';
 
+// S2 mobile gate: when a coarse-pointer restore held heavy layers back,
+// the sheet says so in one line. The text is static — the held-back set is
+// the restore's business; the sheet only reports that it happened.
+const MOBILE_HELD_BACK_NOTE = msg(
+  'Heavy layers held back on mobile — enable them below when you need them.',
+);
+
 // A short Latin code joined by hyphens. Longer runs (a URL, a token in an
 // error) keep their break opportunities so they cannot overflow the rail.
 const HYPHENATED_CODE = /[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g;
@@ -220,6 +231,22 @@ export class LayerPanel {
     this._cancelRowControlsRefresh = null;
     this._recentImageryFactory = null;
     this._recentImageryPanel = null;
+    // A gated restore usually finishes before this panel mounts, so the
+    // render reads the store directly; the event only covers a restore that
+    // lands while the panel is already mounted. Kept off _removers: those
+    // are released on every re-render, and this listener must survive one.
+    this._onMobileLayersHeldBack = () => {
+      if (this._destroyed || !this._toggleContainer) return;
+      this._renderToggles();
+    };
+    this._mobileHeldBackTarget =
+      typeof globalThis.window?.addEventListener === 'function'
+        ? globalThis.window
+        : null;
+    this._mobileHeldBackTarget?.addEventListener(
+      MOBILE_LAYERS_HELD_BACK_EVENT,
+      this._onMobileLayersHeldBack,
+    );
   }
   mount(container) {
     if (this._destroyed) return;
@@ -268,6 +295,11 @@ export class LayerPanel {
   destroy() {
     if (this._destroyed) return;
     this._destroyed = true;
+    this._mobileHeldBackTarget?.removeEventListener(
+      MOBILE_LAYERS_HELD_BACK_EVENT,
+      this._onMobileLayersHeldBack,
+    );
+    this._mobileHeldBackTarget = null;
     this._releaseBindings();
     this._weatherPanel?.destroy();
     this._weatherPanel = null;
@@ -280,6 +312,15 @@ export class LayerPanel {
     if (this._destroyed || !this._toggleContainer) return;
     this._releaseBindings();
     this._toggleContainer.innerHTML = '';
+
+    // S2: a coarse-pointer restore that held heavy layers back says so at
+    // the top of the sheet, so the missing layers read as a choice, not a bug.
+    if (getMobileHeldBackLayerIds().length > 0) {
+      const note = document.createElement('p');
+      note.className = 'data-mobile-held-back-note';
+      note.textContent = t(MOBILE_HELD_BACK_NOTE);
+      this._toggleContainer.appendChild(note);
+    }
 
     const generation = this._generation;
     const layers = this.getAll()
