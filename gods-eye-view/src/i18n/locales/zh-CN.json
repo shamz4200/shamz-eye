@@ -2986,5 +2986,19 @@
   "Paste an image URL": "粘贴图片网址",
   "Upload an image": "上传图片",
   "{remaining} / 1,000 free searches left this month": "本月剩余免费搜索：{remaining} / 1,000 次",
-  "{similarity}% match": "匹配度 {similarity}%"
+  "{similarity}% match": "匹配度 {similarity}%",
+  "Cyclones · JTWC": "气旋 · JTWC",
+  "W. Pacific · Indian Ocean · S. Hemisphere": "西太平洋 · 印度洋 · 南半球",
+  "No active JTWC systems": "JTWC 当前无活跃系统",
+  "Active JTWC cyclone advisories": "JTWC 活跃气旋警报",
+  "Forecast track matches this advisory": "预报路径与本警报一致",
+  "NOAA NHC/CPHC advisories; Atlantic + E/C Pacific": "NOAA NHC/CPHC 警报；大西洋与东/中太平洋",
+  "JTWC worldwide advisories; W. Pacific + Indian Ocean + S. Hemisphere": "JTWC 全球警报；西太平洋 + 印度洋 + 南半球",
+  "Typhoon": "台风",
+  "Tropical cyclone": "热带气旋",
+  "Select a storm on the map, or choose a storm in the list to select it and move the camera. Click empty map space to clear the selection. JTWC advisory context. JTWC warnings carry forecast positions but no uncertainty cone. Forecast point labels are source lead hours, not times computed from advisory issuance. Geometry follows the surface; height is not weather altitude. Consult the official advisory.": "在地图上选择一个风暴，或在列表中选择一个风暴以选中它并移动相机。点击地图空白处可清除选择。JTWC 警报背景。JTWC 警报包含预报位置，但没有不确定性锥体。预报点标签是来源的提前小时数，而非根据警报发布时间计算的时间。几何图形贴合地表；高度不是气象高度。请查阅官方警报。",
+  "Western Pacific, Indian Ocean and Southern Hemisphere; JTWC warnings, no uncertainty cone.": "西太平洋、印度洋和南半球；JTWC 警报，无不确定性锥体。",
+  "NHC": "NHC",
+  "JTWC": "JTWC",
+  "NOAA NHC / CPHC · JTWC": "NOAA NHC / CPHC · JTWC"
 }
