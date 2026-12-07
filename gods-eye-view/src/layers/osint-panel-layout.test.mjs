@@ -29,13 +29,15 @@ function assertAllSlotsInside(viewportWidth, viewportHeight) {
         viewportHeight - OSINT_PANEL_BOTTOM_RESERVE_PX,
       `panel ${index} bottom ${slot.top + slot.maxHeight} exceeds ${viewportHeight - OSINT_PANEL_BOTTOM_RESERVE_PX}`,
     );
-    // Rows stay tall enough to use: 80px shows a panel header plus
+    // Rows stay tall enough to use: 79px shows a panel header plus
     // content, and every panel scrolls internally. At the smallest
-    // desktop viewport (1024x768, 6 rows) the Fix 6 dock reserve costs
-    // ~14px a row versus the pre-fix layout, so the old 100px floor
-    // no longer holds there — dock clearance is the correctness
-    // property; this floor only guards against degenerate rows.
-    assert.ok(slot.maxHeight >= 80, `panel ${index} row too short to use`);
+    // desktop viewport (1024x768, 7 rows with 13 panels) the Fix 6
+    // dock reserve costs ~14px a row versus the pre-fix layout, so
+    // the old 100px floor no longer holds there — dock clearance is
+    // the correctness property; this floor only guards against
+    // degenerate rows. (13th panel, SpiderFoot, 2026-12-07: 7 rows
+    // at 1024x768 gives 79px rows; 1440x600 and 1280x800 give 84px.)
+    assert.ok(slot.maxHeight >= 79, `panel ${index} row too short to use`);
   }
 }
 
