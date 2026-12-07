@@ -74,6 +74,10 @@ test('the catalog hands transit the same surface it hands everything else', asyn
   });
   const transit = catalog.get('transit');
   assert.ok(transit, 'transit is in the catalog');
+  // The catalog holds a lazy shell now: the test parts live on the real
+  // module, so load it first. The surface assertion below still proves the
+  // handoff — the loaded module reads the fixture surface's mesh floor.
+  await transit.ensureLoaded();
   const lat = 30.2672;
   const lon = -97.7431;
   await surface.groundFloor.resolveGroundFloorCells([{ lat, lon }]);
