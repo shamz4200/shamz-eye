@@ -11,6 +11,10 @@ const WEATHER_PRODUCTS = Object.freeze([
   'lightning',
 ]);
 
+/** Radar imagery sources: NOAA nowCOAST (CONUS, geographic tiles) and
+ * RainViewer (worldwide, Mercator tiles). Only radar has a second source. */
+const WEATHER_SOURCES = Object.freeze(['nowcoast', 'rainviewer']);
+
 /** Only bounded, explicit observations may become imagery requests. */
 export function validateWeatherSnapshot(value, product) {
   if (!value || value.schemaVersion !== 1 || value.product !== product)
@@ -42,7 +46,13 @@ export function validateWeatherSnapshot(value, product) {
     value.latest !== times.at(-1) ||
     value.tileSize !== 256 ||
     value.maxLevel !== 6 ||
-    value.tilingScheme !== 'geographic'
+    !['geographic', 'mercator'].includes(value.tilingScheme)
+  )
+    throw new Error(msg('Malformed weather manifest'));
+  if (
+    (value.sourceKey !== undefined &&
+      !WEATHER_SOURCES.includes(value.sourceKey)) ||
+    (value.tilingScheme === 'mercator' && value.sourceKey !== 'rainviewer')
   )
     throw new Error(msg('Malformed weather manifest'));
   return value;
@@ -95,13 +105,17 @@ export function weatherImageUrl(
   return `/api/weather/image?product=${product}&time=${encodeURIComponent(time)}${box}${size}`;
 }
 
-export function weatherTileUrl(product, time, { size } = {}) {
+export function weatherTileUrl(product, time, { size, source } = {}) {
   if (!WEATHER_PRODUCTS.includes(product) || !Number.isFinite(Date.parse(time)))
     throw new Error('Invalid weather frame');
   if (size !== undefined && ![256, 512, 1024].includes(size))
     throw new Error('Invalid weather tile size');
+  if (source !== undefined && !WEATHER_SOURCES.includes(source))
+    throw new Error('Invalid weather source');
+  if (source === 'rainviewer' && product !== 'radar')
+    throw new Error('Invalid weather source');
   // Construct locally; never accept a manifest-provided host or template.
-  return `/api/weather/tile?product=${product}&time=${encodeURIComponent(time)}&z={z}&x={x}&y={y}${size === undefined ? '' : `&size=${size}`}`;
+  return `/api/weather/tile?product=${product}&time=${encodeURIComponent(time)}&z={z}&x={x}&y={y}${size === undefined ? '' : `&size=${size}`}${source === 'rainviewer' ? '&source=rainviewer' : ''}`;
 }
 
 /** Acquisition is lazy and shares the application's existing source contract. */
@@ -110,9 +124,13 @@ export function createWeatherSource({
   timeoutMs = 15_000,
 } = {}) {
   return {
-    async getSnapshot({ product = 'radar', signal } = {}) {
+    async getSnapshot({ product = 'radar', source = 'nowcoast', signal } = {}) {
       if (!WEATHER_PRODUCTS.includes(product))
         throw new Error('Unknown weather product');
+      if (!WEATHER_SOURCES.includes(source))
+        throw new Error('Unknown weather source');
+      if (source === 'rainviewer' && product !== 'radar')
+        throw new Error('Unknown weather source');
       const controller = new AbortController();
       const abort = () => controller.abort(signal.reason);
       signal?.addEventListener('abort', abort, { once: true });
@@ -123,7 +141,7 @@ export function createWeatherSource({
       try {
         signal?.throwIfAborted();
         const response = await fetchImpl(
-          `/api/weather/manifest?product=${product}`,
+          `/api/weather/manifest?product=${product}${source === 'rainviewer' ? '&source=rainviewer' : ''}`,
           { signal: controller.signal, cache: 'no-store', redirect: 'error' },
         );
         if (!response.ok) throw new Error(`Weather HTTP ${response.status}`);
