@@ -38,10 +38,11 @@ ENV PUPPETEER_SKIP_DOWNLOAD=1
 # (Sherlock + Holehe, and Maigret in its own venv). sqlite3 for the
 # Amass provider (it reads subdomain names from the asset DB with the
 # sqlite3 CLI — see server/providers/osint-amass.js). curl fetches the
-# Amass release below. git is NOT needed at runtime.
+# Amass release below. util-linux provides runuser for the as-node
+# smoke test on theHarvester (see below). git is NOT needed at runtime.
 RUN apt-get update \
   && apt-get install -y --no-install-recommends \
-    libimage-exiftool-perl python3 python3-venv ca-certificates curl sqlite3 unzip \
+    libimage-exiftool-perl python3 python3-venv ca-certificates curl sqlite3 unzip util-linux \
   && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -116,6 +117,20 @@ RUN curl -fsSL -o /tmp/subfinder.zip \
 # ~/workspace/shamz-eye/theharvester-build/NOTES.md). The provider
 # shells out to .venv/bin/theHarvester directly; never pip install
 # the `theHarvester` package (0.0.1 stub, no binary).
+#
+# LIVE FIX 2026-12-07 (jobs failed on Render, panel showed
+# "OSINT domain search unavailable"): uv's DEFAULT managed-Python
+# dir is under the build user's home (/root/.local/share/uv/python),
+# so the venv's python symlink pointed outside /app into /root,
+# which is mode 700 — the runtime user `node` could not traverse
+# it and every spawn failed, although the root smoke test passed.
+# UV_PYTHON_INSTALL_DIR (below) forces uv to install Python 3.14
+# under /app, which is chowned to node later in this file, so the
+# venv's python stays reachable at runtime. The readlink check
+# fails the build if the symlink ever points outside /app again,
+# and the runuser smoke test proves user node can actually execute
+# the tool — the root-only smoke test could not catch this bug.
+ENV UV_PYTHON_INSTALL_DIR=/app/osint/uv-python
 RUN mkdir -p /app/osint \
   && curl -fsSL -o /tmp/theharvester.tar.gz \
     https://codeload.github.com/laramies/theHarvester/tar.gz/68795778ae45529921457023e94c5cc3238abfdf \
@@ -126,7 +141,10 @@ RUN mkdir -p /app/osint \
   && export PATH="$HOME/.local/bin:$PATH" \
   && cd /app/osint/theHarvester-src && uv sync \
   && .venv/bin/theHarvester -h > /dev/null \
-  && .venv/bin/python --version
+  && .venv/bin/python --version \
+  && echo "venv python: $(readlink .venv/bin/python)" \
+  && readlink .venv/bin/python | grep -q '^/app/osint/uv-python/' \
+  && runuser -u node -- /app/osint/theHarvester-src/.venv/bin/theHarvester -h > /dev/null
 
 # Runtime state dirs (ephemeral on Render free tier — jobs vanish on
 # redeploy/spin-down; the Sherlock panel reads a dead job as 'interrupted').
