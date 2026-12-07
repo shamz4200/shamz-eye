@@ -2956,5 +2956,11 @@
   "North Carolina voter lookup": "北卡罗来纳州选民查询",
   "Ohio voter lookup": "俄亥俄州选民查询",
   "There is no national voter file — 51 separate state files. Most states sell the file or restrict who may get it, and several states bar publishing voter records online.": "不存在全国选民档案——只有 51 个州各自的档案。大多数州出售档案或限制获取资格，多个州禁止在网上发布选民记录。",
-  "Shamz Eye stores no voter data — these links open the public lookup sites.": "Shamz Eye 不存储任何选民数据——这些链接将打开公开查询网站。"
+  "Shamz Eye stores no voter data — these links open the public lookup sites.": "Shamz Eye 不存储任何选民数据——这些链接将打开公开查询网站。",
+  "Passive mode only — SpiderFoot queries public sources and never probes the target.": "仅被动模式——SpiderFoot 只查询公开来源，绝不主动探测目标。",
+  "Enter a domain to scan it with SpiderFoot.": "输入域名以使用 SpiderFoot 进行扫描。",
+  "Scanning {domain}…": "正在扫描 {domain}…",
+  "A SpiderFoot scan takes minutes — the panel updates when it finishes.": "SpiderFoot 扫描需要几分钟——完成后面板会自动更新。",
+  "Events by type: {summary}": "按类型的事件：{summary}",
+  "SpiderFoot Domain Intelligence": "SpiderFoot Domain Intelligence"
 }
