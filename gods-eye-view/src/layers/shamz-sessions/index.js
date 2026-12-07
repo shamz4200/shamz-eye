@@ -1,5 +1,6 @@
 import * as Cesium from 'cesium';
 import { t } from '../../i18n/index.js';
+import { formatCountdownMinutes, formatWindow } from './source.js';
 import {
   clearOverlaySource,
   setOverlayEntries,
@@ -23,11 +24,12 @@ export function createShamzSessionsLayer({ source } = {}) {
     id: 'shamz-sessions',
     name: 'SHAMZ Market Sessions',
     icon: '◐',
-    source: 'Session clock · UTC',
+    source: 'Typical session hours · UTC clock',
     updateInterval: 60000,
 
     init(viewer) {
-      if (_viewer) throw new Error('SHAMZ sessions layer is already initialized');
+      if (_viewer)
+        throw new Error('SHAMZ sessions layer is already initialized');
       _viewer = viewer;
       _dataSource = new Cesium.CustomDataSource('shamz-sessions');
       _dataSource.show = false;
@@ -60,9 +62,15 @@ export function createShamzSessionsLayer({ source } = {}) {
         const nextEntities = [];
         const overlayEntries = [];
         for (const row of rows) {
-          const color = row.open
-            ? Cesium.Color.fromCssColorString('#d4af37')
-            : Cesium.Color.fromCssColorString('#666666');
+          // An open session that overlaps another open session gets the
+          // brighter gold treatment: brighter disc, thicker outline, and a
+          // brighter label accent, plus an overlap line naming the others.
+          const overlapping = row.open && row.overlap === true;
+          const color = overlapping
+            ? Cesium.Color.fromCssColorString('#ffd700')
+            : row.open
+              ? Cesium.Color.fromCssColorString('#d4af37')
+              : Cesium.Color.fromCssColorString('#666666');
           nextEntities.push(
             new Cesium.Entity({
               id: `shamz-session:${row.id}`,
@@ -71,28 +79,50 @@ export function createShamzSessionsLayer({ source } = {}) {
                 semiMajorAxis: 400000,
                 semiMinorAxis: 400000,
                 material: new Cesium.ColorMaterialProperty(
-                  color.withAlpha(row.open ? 0.35 : 0.15),
+                  color.withAlpha(overlapping ? 0.5 : row.open ? 0.35 : 0.15),
                 ),
                 outline: true,
                 outlineColor: color.withAlpha(0.9),
-                outlineWidth: row.open ? 3 : 1,
+                outlineWidth: overlapping ? 4 : row.open ? 3 : 1,
                 heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
               },
               properties: {
                 city: row.city,
                 open: row.open,
+                overlap: overlapping,
               },
             }),
           );
           // Runtime world text goes through the shared world-overlay host,
           // never a raw Cesium label (see noCesiumLabels guard).
+          const countdown =
+            row.nextEvent === 'close'
+              ? t('Closes in {time}', {
+                  time: formatCountdownMinutes(row.minutesToEvent),
+                })
+              : t('Opens in {time}', {
+                  time: formatCountdownMinutes(row.minutesToEvent),
+                });
+          const details = [
+            countdown,
+            t('Typical {hours} UTC', {
+              hours: formatWindow(row.openMin, row.closeMin),
+            }),
+          ];
+          if (overlapping) {
+            details.push(
+              t('Overlap · {cities}', {
+                cities: row.overlapWith.join(', '),
+              }),
+            );
+          }
           overlayEntries.push({
             id: `shamz-session:${row.id}`,
             position: Cesium.Cartesian3.fromDegrees(row.lon, row.lat),
             variant: 'label',
             title: `${row.city.toUpperCase()} · ${row.open ? t('OPEN') : t('CLOSED')}`,
-            details: [],
-            accent: row.open ? '#ffd76a' : '#aaaaaa',
+            details,
+            accent: overlapping ? '#ffe98a' : row.open ? '#ffd76a' : '#aaaaaa',
             horizonCull: true,
           });
         }
