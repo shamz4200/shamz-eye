@@ -33,6 +33,14 @@ export const CITY_RANGE_BASE_KM = 100;
 
 export const STATUS_POLL_MS = 60000;
 
+/** Maximum station-name search results shown in the Bikeshare row list. */
+
+export const STATION_SEARCH_LIMIT = 30;
+
+/** Maximum station-name search query length (characters). */
+
+export const STATION_SEARCH_MAX_QUERY = 64;
+
 // --- Point rendering constants ---
 /** Minimum rendered point size in pixels. */
 
