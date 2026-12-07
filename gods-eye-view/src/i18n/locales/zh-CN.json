@@ -1286,6 +1286,8 @@
   "Exit cockpit to fly to a target": "请先退出座舱，再飞往目标",
   "Exit cockpit to fly to a vessel": "请先退出座舱，再飞往船舶",
   "Exit cockpit to fly to a fire": "请先退出座舱，再飞往火点",
+  "Exit cockpit to fly to a webcam region": "请先退出座舱，再飞往网络摄像头区域",
+  "Exit cockpit to fly to a webcam": "请先退出座舱，再飞往网络摄像头",
   "Exit cockpit to fly to a route": "请先退出座舱，再飞往路线",
   "Exit cockpit to fly to a file": "请先退出座舱，再飞往文件位置",
   "Exit cockpit to fly to a scene": "请先退出座舱，再飞往场景",
