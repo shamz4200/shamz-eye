@@ -130,6 +130,7 @@ const SOURCE_LABEL_KEYS = new Map(
     msg('GFS / ECMWF IFS · FORECAST'),
     msg('NOAA nowCOAST · OBSERVED'),
     msg('NOAA nowCOAST · RainViewer · OBSERVED'),
+    msg('NOAA NHC / CPHC · JTWC'),
     msg('NASA FIRMS · LIVE'),
     msg('OSM routing'),
     msg('Mapped camera locations'),
