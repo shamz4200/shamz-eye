@@ -4,8 +4,13 @@ import {
   satelliteClassLegend,
 } from '../../data/satelliteClass.js';
 import * as Cesium from 'cesium';
-import { t } from '../../i18n/index.js';
-import { ISS_NORAD, POINT_STYLES } from './policy.js';
+import { t, tn } from '../../i18n/index.js';
+import {
+  ISS_NORAD,
+  PICKER_GROUPS,
+  POINT_STYLES,
+  selectedGroups,
+} from './policy.js';
 
 export function createControls({ state: layerState, services, parts, source }) {
   const { isExplicitLayerStateOrigin } = services.layerState;
@@ -59,6 +64,46 @@ export function createControls({ state: layerState, services, parts, source }) {
       counts,
     };
     return counts;
+  }
+
+  /**
+   * Group-picker rows for the layer row list: one per CelesTrak group, in
+   * picker order. Clicking a row toggles that group (the row declares the
+   * whole new selection, so the panel stays stateless like the DENSE chip).
+   * The last picked group is disabled — unpicking it would leave the layer
+   * with nothing to load. Counts come from the last rebuild (dedupe winners
+   * only); a group with no count has not loaded yet.
+   * @returns {Array<object>} Row-list items for the picker.
+   */
+
+  function _groupPickerItems() {
+    const selected = selectedGroups(layerState._params);
+    return PICKER_GROUPS.map((group) => {
+      const isPicked = selected.includes(group.tag);
+      const count = layerState._groupCounts?.[group.tag];
+      const capped = layerState._pickerCappedGroups?.includes(group.tag);
+      let text;
+      if (typeof count === 'number') {
+        text = tn(count, '{count} satellite', '{count} satellites', {
+          count,
+        });
+        if (capped) text += ` · ${t('capped')}`;
+      } else {
+        text = t('Not loaded');
+      }
+      return {
+        id: `group-${group.tag}`,
+        lead: t(group.label),
+        text,
+        active: isPicked,
+        disabled: isPicked && selected.length === 1,
+        params: {
+          groups: isPicked
+            ? selected.filter((tag) => tag !== group.tag)
+            : [...selected, group.tag],
+        },
+      };
+    });
   }
 
   /**
@@ -418,6 +463,26 @@ export function createControls({ state: layerState, services, parts, source }) {
           );
         parts.labels._syncIssOverlay();
       }
+      // Group picker: replace the selection (unknown tags dropped, order
+      // normalised to picker order) and reload the catalog from the picked
+      // groups. A selection naming no known group at all is rejected — the
+      // layer must always have something to load.
+      let groupsChanged = false;
+      if (params.groups !== undefined) {
+        if (!Array.isArray(params.groups)) return false;
+        const namesKnownGroup = params.groups.some((tag) =>
+          PICKER_GROUPS.some((group) => group.tag === tag),
+        );
+        if (!namesKnownGroup) return false;
+        const selected = selectedGroups({ groups: params.groups });
+        groupsChanged =
+          selected.join(',') !==
+          selectedGroups(layerState._params).join(',');
+        if (groupsChanged) layerState._params.groups = selected;
+      }
+      if (params.pickerOpen !== undefined) {
+        layerState._params.pickerOpen = params.pickerOpen === true;
+      }
       if (catalogChanged && catalog === 'dense') {
         layerState._denseLoadPromise = parts.catalog._loadDenseCatalog();
       } else if (catalog === 'core') {
@@ -431,6 +496,25 @@ export function createControls({ state: layerState, services, parts, source }) {
       }
       if (catalogChanged)
         console.log(`[Data:Satellites] Catalog mode: ${catalog}`);
+      if (groupsChanged) {
+        // The picker must repaint at once (its rows now show the new
+        // selection); the rebuild pushes another refresh when it lands with
+        // fresh counts. Reload only when the layer is live — a cold layer
+        // picks the groups up at its next update() instead.
+        _notifyRowControls();
+        if (
+          layerState._viewer &&
+          layerState._enabled &&
+          layerState._pointCollection &&
+          typeof parts.ingestion?.methods?.update === 'function'
+        ) {
+          void parts.ingestion.methods
+            .update(layerState._viewer)
+            .catch(() => {});
+        }
+      } else if (params.pickerOpen !== undefined) {
+        _notifyRowControls();
+      }
       if (Object.hasOwn(params, 'selectedSatTrackingId')) {
         const requested = parts.tracking._normalizeTrackedNorad(
           params.selectedSatTrackingId,
@@ -456,31 +540,35 @@ export function createControls({ state: layerState, services, parts, source }) {
       return true;
     },
 
-    /** @returns {{ catalog: string }} Current runtime params. */
+    /** @returns {{ catalog: string, groups: Array<string>, pickerOpen: boolean }} Current runtime params. */
     getParams() {
       return {
         catalog: layerState._params.catalog,
         showPoints: layerState._params.showPoints,
         showOrbits: layerState._params.showOrbits,
         selectedSatTrackingId: layerState._trackedNorad,
+        groups: [...selectedGroups(layerState._params)],
+        pickerOpen: layerState._params.pickerOpen === true,
       };
     },
 
     /**
      * Layer-row sub-controls (DataLayerManager row-controls contract): the DENSE
-     * catalog chip plus a class legend so the point colors are learnable without
-     * a new panel.
+     * catalog chip, the GROUPS picker chip + list, and a class legend so the
+     * point colors are learnable without a new panel.
      *
-     * The chip is stateless — it declares the params to apply and the manager
+     * The chips are stateless — they declare the params to apply and the manager
      * owns the write, so the Space Missions snapshot/restore path (which drives
-     * the same `catalog` param) stays the single source of truth and the chip
-     * always renders whatever the layer actually has.
+     * the same params) stays the single source of truth and the chips always
+     * render whatever the layer actually has.
      *
-     * The chip reports the dense LOAD state, not the catalog param: the param
-     * flips synchronously while the Starlink shell takes seconds to arrive and
-     * frequently 502s, so ACTIVE means "dense points are on screen" and nothing
-     * less. The legend tally is cached against the catalog revision.
-     * @returns {{ chips: Array<object>, legend: Array<object> }} Row controls.
+     * The DENSE chip reports the dense LOAD state, not the catalog param: the
+     * param flips synchronously while the Starlink shell takes seconds to arrive
+     * and frequently 502s, so ACTIVE means "dense points are on screen" and
+     * nothing less. The legend tally is cached against the catalog revision.
+     * The picker list only renders while the GROUPS chip is open, so the row
+     * stays compact by default.
+     * @returns {{ chips: Array<object>, legend: Array<object>, list: object|null }} Row controls.
      */
     getRowControls() {
       // A dependency owner (Space Missions) borrows this layer for TLE lookup
@@ -489,6 +577,7 @@ export function createControls({ state: layerState, services, parts, source }) {
       // restore. Surrender the row rather than lie about it.
       if (!layerState._params.showPoints) return { chips: [], legend: [] };
 
+      const pickerOpen = layerState._params.pickerOpen === true;
       const loading = layerState._denseStatus === 'loading';
       const failed = layerState._denseStatus === 'failed';
       const active =
@@ -528,8 +617,21 @@ export function createControls({ state: layerState, services, parts, source }) {
             title,
             params: { catalog: active ? 'core' : 'dense' },
           },
+          {
+            id: 'groups',
+            label: t('GROUPS'),
+            active: pickerOpen,
+            title: t('Choose which CelesTrak groups are shown'),
+            params: { pickerOpen: !pickerOpen },
+          },
         ],
         legend: satelliteClassLegend(_classTally()),
+        list: pickerOpen
+          ? {
+              ariaLabel: t('Satellite groups'),
+              items: _groupPickerItems(),
+            }
+          : null,
       };
     },
 
