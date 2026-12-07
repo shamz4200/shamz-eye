@@ -38,6 +38,7 @@ import { osintMaigretProxy } from './osint-maigret.js';
 import { osintAmassProxy } from './osint-amass.js';
 import { osintSubfinderProxy } from './osint-subfinder.js';
 import { osintTheharvesterProxy } from './osint-theharvester.js';
+import { osintSpiderfootProxy } from './osint-spiderfoot.js';
 import { windProxy } from './wind.js';
 
 /**
@@ -86,6 +87,7 @@ function localProviderPlugins({ realtime, gemini } = {}) {
     osintAmassProxy(),
     osintSubfinderProxy(),
     osintTheharvesterProxy(),
+    osintSpiderfootProxy(),
     keySetupEndpoint(),
   ];
 }
