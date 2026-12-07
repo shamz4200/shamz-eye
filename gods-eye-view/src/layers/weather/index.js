@@ -68,6 +68,9 @@ export function createWeatherLayer({
   const lightning = id === 'weather-lightning';
   const satellite = !radar && !lightning;
   let product = radar ? 'radar' : lightning ? 'lightning' : 'clouds-regional';
+  // Radar only: NOAA nowCOAST (CONUS) or RainViewer (worldwide). Default
+  // stays nowCOAST; the Worldwide chip switches to RainViewer.
+  let source = 'nowcoast';
   let opacity = 'strong';
   let infrared = 100;
   let viewer = null,
@@ -276,7 +279,9 @@ export function createWeatherLayer({
         ? 'Lightning density'
         : 'Satellite clouds',
     icon: radar ? '◉' : lightning ? 'ϟ' : '☁',
-    source: 'NOAA nowCOAST · OBSERVED',
+    source: radar
+      ? 'NOAA nowCOAST · RainViewer · OBSERVED'
+      : 'NOAA nowCOAST · OBSERVED',
     updateInterval: lightning ? 600_000 : 120_000,
     init(nextViewer) {
       viewer = nextViewer;
@@ -358,6 +363,7 @@ export function createWeatherLayer({
         signal?.throwIfAborted();
         const snapshot = await feed.getSnapshot({
           product,
+          source,
           signal: controller.signal,
         });
         if (!enabled || controller.signal.aborted || request !== controller)
@@ -455,6 +461,27 @@ export function createWeatherLayer({
         if (clock) void clock.refresh();
         if (enabled) void layer.update(viewer);
       }
+      if (
+        radar &&
+        ['nowcoast', 'rainviewer'].includes(params.source) &&
+        params.source !== source
+      ) {
+        source = params.source;
+        ++generation;
+        frameRequest?.abort();
+        frameRequest = null;
+        noFrame = false;
+        request?.abort();
+        request = null;
+        stop();
+        manifest = null;
+        error = null;
+        loading = false;
+        followLatest = true;
+        rendering?.clear();
+        if (clock) void clock.refresh();
+        if (enabled) void layer.update(viewer);
+      }
       if (infraredChanged && enabled && manifest) {
         clearTimeout(timer);
         timer = null;
@@ -518,7 +545,7 @@ export function createWeatherLayer({
     },
     getParams() {
       return radar
-        ? { opacity }
+        ? { opacity, source }
         : satellite
           ? { product, opacity, infrared }
           : { product, opacity };
@@ -632,7 +659,9 @@ export function createWeatherLayer({
             .filter(Boolean)
             .join(' · ');
       const infoCoverage = radar
-        ? t('Contiguous US · gaps ≠ no rain')
+        ? source === 'rainviewer'
+          ? t('Worldwide · 1200+ radars · 10-min frames, past 2 h')
+          : t('Contiguous US · gaps ≠ no rain')
         : lightning
           ? `${t('Americas + Pacific · not individual strikes')}\n${t('Color: strikes/km²/min ×10³')}`
           : product === 'clouds'
@@ -647,12 +676,16 @@ export function createWeatherLayer({
         readout: true,
         summary: {
           label: radar
-            ? t('Rain radar · US')
+            ? source === 'rainviewer'
+              ? t('Rain radar · Worldwide')
+              : t('Rain radar · US')
             : lightning
               ? t('Lightning density · 15 min')
               : t('Satellite clouds'),
           coverage: radar
-            ? 'CONUS'
+            ? source === 'rainviewer'
+              ? t('Worldwide')
+              : 'CONUS'
             : lightning
               ? t('Americas + Pacific')
               : product === 'clouds'
@@ -714,6 +747,26 @@ export function createWeatherLayer({
                 },
               ]
             : []),
+          ...(radar
+            ? [
+                {
+                  id: 'source-nowcoast',
+                  label: t('US'),
+                  active: source === 'nowcoast',
+                  params: { source: 'nowcoast' },
+                  title: t('NOAA nowCOAST radar; Contiguous US only'),
+                },
+                {
+                  id: 'source-rainviewer',
+                  label: t('Worldwide'),
+                  active: source === 'rainviewer',
+                  params: { source: 'rainviewer' },
+                  title: t(
+                    'RainViewer worldwide radar; 1200+ radars, 10-minute frames',
+                  ),
+                },
+              ]
+            : []),
           ...['light', 'strong'].map((value) => ({
             id: `opacity-${value}`,
             label: value === 'light' ? t('Soft') : t('Vivid'),
@@ -724,7 +777,9 @@ export function createWeatherLayer({
           {
             id: 'coverage',
             label: radar
-              ? t('View US radar')
+              ? source === 'rainviewer'
+                ? t('View worldwide radar')
+                : t('View US radar')
               : lightning
                 ? t('View Americas & Pacific')
                 : t('View coverage'),
@@ -754,9 +809,13 @@ export function createWeatherLayer({
               'NOAA/NWS 15-minute lightning density derived from Vaisala NLDN/GLD360. Coverage 110°E across the Pacific/Americas to 0°, 25°S–80°N. Not a live strike count, global coverage or a safety warning.',
             )
           : radar
-            ? t(
-                'NOAA MRMS radar echoes indicate precipitation patterns, not rain rate, a storm warning or a future forecast. Native source approximately 1 km; display is limited to level 6. Frames use exact advertised observation times.',
-              )
+            ? source === 'rainviewer'
+              ? t(
+                  'RainViewer worldwide radar reflectivity in the Universal Blue color scheme. Frames use exact advertised observation times; 10-minute frames for the past 2 hours. Coverage depends on local radar networks; gaps do not mean no rain. Weather data by RainViewer.',
+                )
+              : t(
+                  'NOAA MRMS radar echoes indicate precipitation patterns, not rain rate, a storm warning or a future forecast. Native source approximately 1 km; display is limited to level 6. Frames use exact advertised observation times.',
+                )
             : t(
                 'GOES-19/18 longwave infrared Band 14 regional; NESDIS global longwave mosaic. Clouds only dims everything but bright, cold cloud tops; a brightness filter, not a cloud mask. Coverage and freshness differ by region.',
               ),
@@ -790,6 +849,17 @@ export function createWeatherLayer({
               },
             ]
           : []),
+        ...(radar
+          ? [
+              {
+                id: 'source',
+                label: t('SOURCE'),
+                chips: controls.chips.filter(
+                  ({ params }) => params.source,
+                ),
+              },
+            ]
+          : []),
         {
           id: 'opacity',
           label: t('OPACITY'),
@@ -812,7 +882,8 @@ export function createWeatherLayer({
         loading,
         error: error || rendering?.getDiagnostics().error || null,
         stale: Boolean(manifest?.stale || observationDelayed()),
-        source: 'NOAA nowCOAST',
+        source:
+          radar && source === 'rainviewer' ? 'RainViewer' : 'NOAA nowCOAST',
         observedAt: shownTime(),
       };
     },
