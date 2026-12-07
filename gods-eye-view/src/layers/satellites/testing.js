@@ -124,9 +124,11 @@ export function createTesting({ state: layerState, services, parts, source }) {
     layerState._denseStatus = 'idle';
     layerState._denseError = null;
     layerState._catalogRevision++;
+    layerState._groupCounts = {};
+    layerState._pickerCappedGroups = [];
     layerState._trackedNorad = null;
     parts.tracking._cancelPendingTrackingRestore();
-    layerState._params = { catalog, showPoints, showOrbits: false };
+    layerState._params = { catalog, showPoints, showOrbits: false, pickerOpen: false };
     layerState._enabled = true;
   }
 
@@ -148,6 +150,7 @@ export function createTesting({ state: layerState, services, parts, source }) {
       catalog: 'core',
       showPoints: true,
       showOrbits: true,
+      pickerOpen: false,
     };
     parts.tracking._cancelPendingTrackingRestore();
     layerState._enabled = false;
