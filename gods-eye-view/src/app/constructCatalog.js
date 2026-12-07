@@ -38,6 +38,7 @@ import { createApplicationOsintAmass } from './layers/osintAmass.js';
 import { createApplicationOsintSubfinder } from './layers/osintSubfinder.js';
 import { createApplicationOsintTheharvester } from './layers/osintTheharvester.js';
 import { createApplicationOsintVoterRecords } from './layers/osintVoterRecords.js';
+import { createApplicationOsintSpiderfoot } from './layers/osintSpiderfoot.js';
 import { createApplicationAirQuality } from './layers/airQuality.js';
 import { createApplicationFirePerimeters } from './layers/perimeters.js';
 import { createApplicationGnssIntegrity } from './layers/gnss.js';
@@ -204,6 +205,7 @@ export function createApplicationCatalog({
         createApplicationOsintSubfinder(),
         createApplicationOsintTheharvester(),
         createApplicationOsintVoterRecords(),
+        createApplicationOsintSpiderfoot(),
       ],
       metadata,
     );
