@@ -482,10 +482,10 @@ function shellFields(layer) {
   };
 }
 
-test('S1 drift guard: shell fields match the real layer for all 47 layers', async (t) => {
+test('S1 drift guard: shell fields match the real layer for all 48 layers', async (t) => {
   const { catalog, lifetime } = fixtureCatalog();
   t.after(() => lifetime.abort());
-  assert.equal(catalog.layers.length, 47);
+  assert.equal(catalog.layers.length, 48);
   for (const layer of catalog.layers)
     assert.equal(layer.isLoaded, false, `${layer.id} loads nothing at build`);
   // S1: the local ADS-B receiver/feeds sessions are created at catalog
