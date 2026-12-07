@@ -5,10 +5,22 @@ import path from 'node:path';
 // SHAMZ markets feed: Kraken public ticker (no key) plus the recorded
 // SHAMZ levels file. Prices are live observations; levels are recorded
 // calls stamped with their scan time, never presented as live signals.
+// 24h change derives from Kraken's `o` (today's open) vs `c` (last trade).
 const KRAKEN_URL =
-  'https://api.kraken.com/0/public/Ticker?pair=XBTUSD,SOLUSD';
+  'https://api.kraken.com/0/public/Ticker?pair=XBTUSD,SOLUSD,XETHZUSD,XXRPZUSD,XDGUSD';
 const CACHE_MS = 60_000;
 const STALE_MS = 10 * 60_000;
+
+// Kraken result keys: BTC/SOL arrive under their plain pair names, ETH/XRP
+// under the X-prefixed names (verified live 2026-12-07). `pair` is the
+// request pair; `keys` are the result-key candidates in preference order.
+const COINS = [
+  { symbol: 'BTC', pair: 'XBTUSD', keys: ['XXBTZUSD', 'XBTUSD'] },
+  { symbol: 'SOL', pair: 'SOLUSD', keys: ['SOLUSD', 'XSOLZUSD'] },
+  { symbol: 'ETH', pair: 'XETHZUSD', keys: ['XETHZUSD', 'ETHUSD'] },
+  { symbol: 'XRP', pair: 'XXRPZUSD', keys: ['XXRPZUSD', 'XRPUSD'] },
+  { symbol: 'DOGE', pair: 'XDGUSD', keys: ['XDGUSD', 'DOGEUSD'] },
+];
 
 const levelsPath = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -28,20 +40,31 @@ function pickPair(result, candidates) {
   return null;
 }
 
+function change24hPct(entry, price) {
+  const open = finiteNumber(entry?.o);
+  if (open === null || open === 0) return null;
+  return Math.round(((price - open) / open) * 100 * 100) / 100;
+}
+
 function parseTicker(payload) {
   if (!payload || typeof payload !== 'object') return null;
   if (Array.isArray(payload.error) && payload.error.length > 0) return null;
   const result = payload.result;
   if (!result || typeof result !== 'object') return null;
-  const btc = pickPair(result, ['XXBTZUSD', 'XBTUSD']);
-  const sol = pickPair(result, ['SOLUSD', 'XSOLZUSD']);
-  const btcPrice = finiteNumber(btc?.c?.[0]);
-  const solPrice = finiteNumber(sol?.c?.[0]);
-  if (btcPrice === null || solPrice === null) return null;
-  return [
-    { symbol: 'BTC', pair: 'XBTUSD', price: btcPrice },
-    { symbol: 'SOL', pair: 'SOLUSD', price: solPrice },
-  ];
+  const assets = [];
+  for (const coin of COINS) {
+    const entry = pickPair(result, coin.keys);
+    const price = finiteNumber(entry?.c?.[0]);
+    if (price === null) return null;
+    assets.push({
+      symbol: coin.symbol,
+      pair: coin.pair,
+      price,
+      open24h: finiteNumber(entry?.o),
+      change24hPct: change24hPct(entry, price),
+    });
+  }
+  return assets;
 }
 
 export function shamzMarketsProxy() {
