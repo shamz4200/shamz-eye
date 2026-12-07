@@ -3181,5 +3181,12 @@
   "SatNOGS": "SatNOGS",
   "CubeSats": "CubeSats",
   "BeiDou": "BeiDou",
-  "SBAS": "SBAS"
+  "SBAS": "SBAS",
+  "STATIONS": "ESTACIONES",
+  "Search stations by name": "Buscar estaciones por nombre",
+  "Search stations…": "Buscar estaciones…",
+  "Matching stations": "Estaciones coincidentes",
+  "No stations match \"{query}\"": "Ninguna estación coincide con \"{query}\"",
+  "No stations loaded yet. Move the camera over a bikeshare city.": "Aún no hay estaciones cargadas. Mueve la cámara sobre una ciudad con bicicletas compartidas.",
+  "Showing the first {count} matches. Narrow the search to see more.": "Mostrando las primeras {count} coincidencias. Afina la búsqueda para ver más."
 }
