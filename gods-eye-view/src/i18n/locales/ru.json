@@ -3201,5 +3201,10 @@
   "Western Pacific, Indian Ocean and Southern Hemisphere; JTWC warnings, no uncertainty cone.": "Западная часть Тихого океана, Индийский океан и Южное полушарие; предупреждения JTWC, без конуса неопределённости.",
   "NHC": "NHC",
   "JTWC": "JTWC",
-  "NOAA NHC / CPHC · JTWC": "NOAA NHC / CPHC · JTWC"
+  "NOAA NHC / CPHC · JTWC": "NOAA NHC / CPHC · JTWC",
+  "24h {change}": "24 ч {change}",
+  "ETH · XRP · DOGE — prices only, no levels recorded": "ETH · XRP · DOGE — только цены, уровни не записаны",
+  "ETH": "ETH",
+  "XRP": "XRP",
+  "DOGE": "DOGE"
 }
