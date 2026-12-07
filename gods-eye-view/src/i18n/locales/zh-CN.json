@@ -3005,5 +3005,9 @@
   "ETH · XRP · DOGE — prices only, no levels recorded": "ETH · XRP · DOGE — 仅价格，未记录点位",
   "ETH": "ETH",
   "XRP": "XRP",
-  "DOGE": "DOGE"
+  "DOGE": "DOGE",
+  "Opens in {time}": "{time}后开盘",
+  "Closes in {time}": "{time}后收盘",
+  "Typical {hours} UTC": "通常 {hours} UTC",
+  "Overlap · {cities}": "重叠 · {cities}"
 }
