@@ -3139,5 +3139,9 @@
   "ETH · XRP · DOGE — prices only, no levels recorded": "ETH · XRP · DOGE — solo precios, sin niveles registrados",
   "ETH": "ETH",
   "XRP": "XRP",
-  "DOGE": "DOGE"
+  "DOGE": "DOGE",
+  "Opens in {time}": "Abre en {time}",
+  "Closes in {time}": "Cierra en {time}",
+  "Typical {hours} UTC": "Típico {hours} UTC",
+  "Overlap · {cities}": "Solapamiento · {cities}"
 }
