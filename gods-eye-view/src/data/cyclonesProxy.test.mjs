@@ -1,11 +1,26 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
+import { readFileSync } from 'node:fs';
 import {
   cycloneProxy,
   parseCycloneStatus,
+  parseJtwcListing,
+  parseJtwcWarning,
   attachCycloneGeometry,
 } from '../../server/providers/cyclones.js';
+
+const BERTRAND = readFileSync(
+  new URL('../data/fixtures/jtwc-bertrand-05s.txt', import.meta.url),
+  'utf8',
+);
+const XAVIER_FINAL = readFileSync(
+  new URL('../data/fixtures/jtwc-xavier-06p-final.txt', import.meta.url),
+  'utf8',
+);
+// JTWC_NOW is 2026-12-07 11:35 UTC, when BERTRAND (issued 07 09:00Z) was live
+// and XAVIER's final warning (issued 05 03:00Z) was already 2 days old.
+const JTWC_NOW = Date.UTC(2026, 11, 7, 11, 35);
 
 const NOW = Date.UTC(2026, 8, 16, 3, 35);
 const TIME = '2026-09-16T03:00:00.000Z';
@@ -490,4 +505,200 @@ test('shared refresh caps waiting consumers and rejects redirects without exposi
       }),
   });
   assert.equal(body(await redirected.request()).unavailable, true);
+});
+
+test('JTWC warning parses the live BERTRAND bulletin: id, basin, winds, pressure, forecast track, no cone', () => {
+  const storm = parseJtwcWarning(BERTRAND, JTWC_NOW);
+  assert.equal(storm.id, 'sh052026');
+  assert.equal(storm.name, 'BERTRAND');
+  assert.equal(storm.classification, 'TC');
+  assert.equal(storm.basin, 'SH');
+  assert.deepEqual(storm.position, { longitude: 83.3, latitude: -4.6 });
+  assert.equal(storm.positionAt, '2026-12-07T06:00:00.000Z');
+  assert.equal(storm.issuedAt, '2026-12-07T09:00:00.000Z');
+  assert.equal(storm.advisoryNumber, '10');
+  assert.equal(storm.windKt, 110);
+  assert.equal(storm.pressureHpa, 948);
+  assert.deepEqual(storm.movement, {
+    directionDegrees: 225,
+    speedKt: 1,
+  });
+  assert.equal(
+    storm.advisoryUrl,
+    'https://tgftp.nws.noaa.gov/data/raw/wt/wtxs31.pgtw..txt',
+  );
+  assert.equal(storm.outlookUrl, null);
+  assert.equal(storm.geometryStatus, 'track');
+  assert.equal(storm.geometryAdvisoryNumber, '10');
+  assert.deepEqual(
+    storm.forecastPoints.map((point) => point.tauHours),
+    [12, 24, 36, 48, 60, 72, 96, 120],
+  );
+  assert.deepEqual(storm.forecastPoints[0], {
+    position: { longitude: 82.7, latitude: -5.2 },
+    tauHours: 12,
+    windKt: 110,
+    gustKt: 135,
+  });
+  assert.deepEqual(storm.forecastPoints.at(-1), {
+    position: { longitude: 73.4, latitude: -11.7 },
+    tauHours: 120,
+    windKt: 125,
+    gustKt: 150,
+  });
+  assert.equal(storm.track.type, 'LineString');
+  assert.equal(storm.track.coordinates.length, 9);
+  assert.deepEqual(storm.track.coordinates[0], [83.3, -4.6]);
+  assert.deepEqual(storm.track.coordinates.at(-1), [73.4, -11.7]);
+  assert.equal(storm.cone, null);
+});
+
+test('JTWC final warnings, formation alerts, stale and mismatched bulletins are rejected, never reported empty', () => {
+  assert.throws(() => parseJtwcWarning(XAVIER_FINAL, JTWC_NOW));
+  assert.throws(() =>
+    parseJtwcWarning(
+      'WTPN21 PGTW 062100\nSUBJ/TROPICAL CYCLONE FORMATION ALERT (INVEST 92W)//\nNNNN\n',
+      JTWC_NOW,
+    ),
+  );
+  // BERTRAND is 36 h old two days later: a live storm warns every 6 h.
+  assert.throws(() =>
+    parseJtwcWarning(BERTRAND, JTWC_NOW + 40 * 3600_000),
+  );
+  // Bulletin prefix must match the storm's basin letter: WTXS is S, not W.
+  assert.throws(() =>
+    parseJtwcWarning(BERTRAND.replace('WTXS31', 'WTPN31'), JTWC_NOW),
+  );
+  // A forecast valid time that is not position + tau is a mis-parse.
+  assert.throws(() =>
+    parseJtwcWarning(
+      BERTRAND.replace('071800Z --- 5.2S 82.7E', '071900Z --- 5.2S 82.7E'),
+      JTWC_NOW,
+    ),
+  );
+  // An unnamed numbered system keeps its designator as the name.
+  const unnamed = parseJtwcWarning(
+    BERTRAND.replace('05S (BERTRAND)', '05S'),
+    JTWC_NOW,
+  );
+  assert.equal(unnamed.name, '05S');
+  assert.equal(unnamed.id, 'sh052026');
+});
+
+test('JTWC listing keeps only current warning bulletins with their issue times', () => {
+  const listing = [
+    '<tr><td><a href="wtxs31.pgtw..txt">wtxs31.pgtw..txt</a></td><td align="right">07-Dec-2026 07:52  </td><td align="right">8.2K</td></tr>',
+    '<tr><td><a href="wtps31.pgtw..txt">wtps31.pgtw..txt</a></td><td align="right">05-Dec-2026 02:12  </td><td align="right">2.4K</td></tr>',
+    '<tr><td><a href="wtpn21.pgtw..txt">wtpn21.pgtw..txt</a></td><td align="right">06-Dec-2026 21:16  </td><td align="right">1.1K</td></tr>',
+    '<tr><td><a href="wtxs51.pgtw..txt">wtxs51.pgtw..txt</a></td><td align="right">07-Dec-2026 07:52  </td><td align="right">11.3K</td></tr>',
+    '<tr><td><a href="wtio22.pgtw..txt">wtio22.pgtw..txt</a></td><td align="right">10-Nov-2018 03:02  </td><td align="right">1.6K</td></tr>',
+  ].join('\n');
+  const rows = parseJtwcListing(listing);
+  assert.deepEqual(
+    rows.map((row) => row.name),
+    ['wtxs31.pgtw..txt', 'wtps31.pgtw..txt'],
+    'formation alerts (21/22) and reasoning (51) are not warnings',
+  );
+  assert.equal(
+    rows[0].modifiedAt,
+    Date.UTC(2026, 11, 7, 7, 52),
+  );
+  assert.throws(() => parseJtwcListing(null));
+});
+
+function jtwcFetcher({ listingFails = false } = {}) {
+  // NHC status dated to JTWC_NOW so the same install can serve both sources.
+  const era = status({
+    lastUpdate: '2026-12-07T09:00:00.000Z',
+    forecastAdvisory: {
+      advNum: '010',
+      issuance: '2026-12-07T09:00:00.000Z',
+      url: 'https://www.nhc.noaa.gov/text/MIATCMEP5.shtml',
+    },
+  });
+  return async (url) => {
+    if (url === 'https://tgftp.nws.noaa.gov/data/raw/wt/') {
+      if (listingFails) throw new Error('listing down');
+      return new Response(
+        '<tr><td><a href="wtxs31.pgtw..txt">wtxs31.pgtw..txt</a></td><td align="right">07-Dec-2026 07:52  </td><td align="right">8.2K</td></tr>' +
+          '<tr><td><a href="wtps31.pgtw..txt">wtps31.pgtw..txt</a></td><td align="right">05-Dec-2026 02:12  </td><td align="right">2.4K</td></tr>',
+        { headers: { 'Content-Type': 'text/html' } },
+      );
+    }
+    if (url.endsWith('wtxs31.pgtw..txt'))
+      return new Response(BERTRAND, {
+        headers: { 'Content-Type': 'text/plain' },
+      });
+    if (url.endsWith('wtps31.pgtw..txt'))
+      return new Response(XAVIER_FINAL, {
+        headers: { 'Content-Type': 'text/plain' },
+      });
+    if (url.includes('tgftp.nws.noaa.gov'))
+      return new Response('Not Found', { status: 404 });
+    if (url.includes('CurrentStorms')) return Response.json(era);
+    return Response.json(
+      collections()[Number(url.match(/\/(\d)\/query/)[1]) - 5],
+    );
+  };
+}
+
+test('JTWC source serves the TGFTP mirror alongside NHC and rejects unknown sources', async () => {
+  for (const preview of [false, true]) {
+    const calls = [];
+    const { request } = install(
+      {
+        now: () => JTWC_NOW,
+        fetchImpl: async (url, options) => {
+          calls.push(url);
+          return jtwcFetcher()(url, options);
+        },
+      },
+      preview,
+    );
+    const jtwc = body(await request('/?source=jtwc'));
+    assert.equal(jtwc.unavailable, false);
+    assert.equal(jtwc.stale, false);
+    assert.equal(jtwc.source, 'JTWC');
+    assert.equal(jtwc.sourceKey, 'jtwc');
+    assert.match(jtwc.coverage, /JTWC warnings, no uncertainty cone/);
+    assert.equal(jtwc.storms.length, 1);
+    assert.equal(jtwc.storms[0].id, 'sh052026');
+    assert.equal(jtwc.storms[0].name, 'BERTRAND');
+    assert.equal(jtwc.storms[0].geometryStatus, 'track');
+    assert.equal(jtwc.storms[0].track.type, 'LineString');
+    assert.equal(jtwc.storms[0].cone, null);
+    assert.equal(jtwc.fetchedAt, JTWC_NOW);
+    // The final warning is skipped, not reported as a second storm.
+    assert.ok(calls.some((url) => url.includes('tgftp.nws.noaa.gov')));
+    const nhc = body(await request());
+    assert.equal(nhc.source, 'NOAA NHC / CPHC');
+    assert.equal(nhc.storms[0].geometryStatus, 'current');
+    assert.equal((await request('/?source=foo')).statusCode, 400);
+    assert.equal((await request('/?source=jtwc&storm=sh052026')).statusCode, 400);
+  }
+});
+
+test('JTWC listing failure falls back to the fixed candidate list', async () => {
+  const { request } = install({
+    now: () => JTWC_NOW,
+    fetchImpl: jtwcFetcher({ listingFails: true }),
+  });
+  const snapshot = body(await request('/?source=jtwc'));
+  assert.equal(snapshot.unavailable, false);
+  assert.equal(snapshot.storms.length, 1);
+  assert.equal(snapshot.storms[0].id, 'sh052026');
+});
+
+test('JTWC upstream failure is unavailable, not an empty ocean', async () => {
+  const { request } = install({
+    now: () => JTWC_NOW,
+    fetchImpl: async (url) =>
+      url.includes('tgftp.nws.noaa.gov')
+        ? new Response('down', { status: 503 })
+        : Response.json(status()),
+  });
+  const snapshot = body(await request('/?source=jtwc'));
+  assert.equal(snapshot.unavailable, true);
+  assert.deepEqual(snapshot.storms, []);
+  assert.equal(snapshot.source, 'JTWC');
 });
