@@ -550,6 +550,9 @@ export function bindRadioControls() {
   );
   this.listen(this._radioFilter, 'change', () => {
     const presentation = this.radio.getUIState();
+    // S1: null while the radio chunk has not loaded (e.g. held back on
+    // phones by the S2 restore gate) — there is no filter to sync yet.
+    if (!presentation) return;
     if (!presentation.presentationActive) {
       this._radioFilter.value = presentation.filter;
       return;
