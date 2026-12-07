@@ -34,6 +34,31 @@ export function celestrakProxy() {
     'galileo',
     'geo',
     'starlink',
+    // Full picker set (layers/satellites/policy.js PICKER_GROUPS): every live
+    // CelesTrak group. `noaa`, `iridium`, `cubesats` and `last-30-days` are
+    // NOT groups upstream (verified 2026-12-07) and stay rejected here.
+    'weather',
+    'goes',
+    'resource',
+    'sarsat',
+    'dmc',
+    'tdrss',
+    'argos',
+    'planet',
+    'spire',
+    'science',
+    'analyst',
+    'intelsat',
+    'ses',
+    'iridium-NEXT',
+    'oneweb',
+    'orbcomm',
+    'globalstar',
+    'amateur',
+    'satnogs',
+    'cubesat',
+    'beidou',
+    'sbas',
     // Space Missions (`getActiveTle`) reads the full active catalog.
     'active',
   ]);
