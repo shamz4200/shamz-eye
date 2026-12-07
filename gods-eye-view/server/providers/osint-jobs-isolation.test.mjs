@@ -7,6 +7,7 @@ import { osintSherlockProxy } from './osint-sherlock.js';
 import { osintMaigretProxy } from './osint-maigret.js';
 import { osintAmassProxy } from './osint-amass.js';
 import { osintSubfinderProxy } from './osint-subfinder.js';
+import { osintReverseImageProxy } from './osint-reverse-image.js';
 import { osintTheharvesterProxy } from './osint-theharvester.js';
 
 // Fix 1 (2026-12-06 sweep): Sherlock, Maigret, Amass and Subfinder shared
@@ -31,6 +32,7 @@ const PROVIDERS = [
   { tool: 'amass', factory: osintAmassProxy },
   { tool: 'subfinder', factory: osintSubfinderProxy },
   { tool: 'theharvester', factory: osintTheharvesterProxy },
+  { tool: 'reverse-image', factory: osintReverseImageProxy },
 ];
 
 function captureHandler(factory) {
