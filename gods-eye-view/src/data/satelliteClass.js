@@ -2,7 +2,7 @@
  * Satellite classification — CelesTrak source group → operator-legible class.
  *
  * The catalog already tags every satellite with the CelesTrak group it was
- * ingested from (`CATALOG_GROUPS` in satellites.js), so classification is a
+ * ingested from (`PICKER_GROUPS` in layers/satellites/policy.js), so classification is a
  * pure lookup: no extra fetch, no heuristics, no per-frame work. This module is
  * the single source of truth for the class a satellite belongs to, the label
  * shown on its card, and the point color it renders in — the render path, the
@@ -45,6 +45,13 @@ export const SATELLITE_CLASSES = Object.freeze({
     // as one clean equatorial ring at globe scale.
     color: '#c89bff',
   }),
+  weather: Object.freeze({
+    // Soft green — the one hue no other satellite class or app convention
+    // holds (station is warm white, nav cyan, geo violet, visual blue-gray,
+    // comms dim slate; military amber is 35–50° and this sits at ~144°).
+    // Green reads as "Earth-looking-down" for the meteorological family.
+    color: '#7ddba3',
+  }),
   visual: Object.freeze({
     // Muted blue-gray. This is the catch-all bucket, so it gives up the bright
     // cyan it used to hold and recedes behind the three classes that mean
@@ -65,6 +72,7 @@ export const SATELLITE_CLASS_ORDER = Object.freeze([
   'station',
   'nav',
   'geo',
+  'weather',
   'visual',
   'comms',
 ]);
@@ -85,20 +93,28 @@ const CLASS_DISPLAY_KEYS = Object.freeze({
       'Geostationary belt — comms and weather, fixed over the equator',
     ),
   }),
+  weather: Object.freeze({
+    label: msg('WEATHER'),
+    blurb: msg(
+      'Weather satellites — NOAA, GOES, MetOp and other meteorological missions',
+    ),
+  }),
   visual: Object.freeze({
     label: msg('VISUAL'),
     blurb: msg('Brightest naked-eye objects — CelesTrak visual group'),
   }),
   comms: Object.freeze({
     label: msg('COMMS'),
-    blurb: msg('Broadband constellation shell — shown only in DENSE mode'),
+    blurb: msg('Communications constellations — broadband and messaging shells'),
   }),
 });
 
 /**
  * CelesTrak group tag → { class, subtype }. Subtype names the specific
  * constellation so the card can read "NAV · GPS" rather than a bare "NAV".
- * Keys must stay in sync with CATALOG_GROUPS + the 'dense' tag in satellites.js.
+ * Keys must stay in sync with PICKER_GROUPS + the 'dense' tag in
+ * layers/satellites/policy.js. Groups with no entry here fall back to the
+ * neutral VISUAL bucket (the documented catch-all) rather than vanishing.
  */
 const GROUP_CLASS = Object.freeze({
   stations: Object.freeze({ klass: 'station', subtype: null }),
@@ -106,7 +122,17 @@ const GROUP_CLASS = Object.freeze({
   'gps-ops': Object.freeze({ klass: 'nav', subtype: 'GPS' }),
   glonass: Object.freeze({ klass: 'nav', subtype: 'GLONASS' }),
   galileo: Object.freeze({ klass: 'nav', subtype: 'GALILEO' }),
+  beidou: Object.freeze({ klass: 'nav', subtype: 'BEIDOU' }),
+  sbas: Object.freeze({ klass: 'nav', subtype: 'SBAS' }),
   geo: Object.freeze({ klass: 'geo', subtype: null }),
+  weather: Object.freeze({ klass: 'weather', subtype: null }),
+  goes: Object.freeze({ klass: 'weather', subtype: 'GOES' }),
+  intelsat: Object.freeze({ klass: 'comms', subtype: 'INTELSAT' }),
+  ses: Object.freeze({ klass: 'comms', subtype: 'SES' }),
+  'iridium-NEXT': Object.freeze({ klass: 'comms', subtype: 'IRIDIUM NEXT' }),
+  oneweb: Object.freeze({ klass: 'comms', subtype: 'ONEWEB' }),
+  orbcomm: Object.freeze({ klass: 'comms', subtype: 'ORBCOMM' }),
+  globalstar: Object.freeze({ klass: 'comms', subtype: 'GLOBALSTAR' }),
   dense: Object.freeze({ klass: 'comms', subtype: 'STARLINK' }),
 });
 
