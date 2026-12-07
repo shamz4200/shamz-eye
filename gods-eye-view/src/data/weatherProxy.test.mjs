@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import {
   weatherProxy,
+  parseRainViewerFrames,
   parseWeatherCapabilities,
   weatherImageBbox,
   weatherTileBounds,
@@ -1158,4 +1159,211 @@ test('large tile validation checks requested dimensions and bounded compressed b
         : image(png(1024, 1024, 2 * 1024 * 1024)),
   });
   assert.equal((await request(`${tile()}&size=1024`)).statusCode, 200);
+});
+
+const RAINVIEWER_FRAMES = {
+  version: '2.0',
+  generated: Math.floor(NOW / 1000),
+  host: 'https://tilecache.rainviewer.com',
+  radar: {
+    past: [
+      {
+        time: Date.UTC(2026, 8, 16, 1, 50) / 1000,
+        path: '/v2/radar/aaa111',
+      },
+      {
+        time: Date.UTC(2026, 8, 16, 2, 0) / 1000,
+        path: '/v2/radar/bbb222',
+      },
+      {
+        time: Date.UTC(2026, 8, 16, 2, 10) / 1000,
+        path: '/v2/radar/ccc333',
+      },
+    ],
+    nowcast: [],
+  },
+};
+const RAINVIEWER_LATEST = '2026-09-16T02:10:00.000Z';
+function rainviewerFetch(calls = []) {
+  return async (url, options) => {
+    calls.push({ url: new URL(url), options });
+    if (url === 'https://api.rainviewer.com/public/weather-maps.json')
+      return Response.json(RAINVIEWER_FRAMES);
+    return image();
+  };
+}
+
+test('rainviewer frames parse advertised paths and reject guessed or stale frames', () => {
+  const parsed = parseRainViewerFrames(RAINVIEWER_FRAMES, NOW);
+  assert.equal(parsed.host, 'https://tilecache.rainviewer.com');
+  assert.deepEqual(parsed.frames, [
+    { time: '2026-09-16T01:50:00.000Z', path: '/v2/radar/aaa111' },
+    { time: '2026-09-16T02:00:00.000Z', path: '/v2/radar/bbb222' },
+    { time: RAINVIEWER_LATEST, path: '/v2/radar/ccc333' },
+  ]);
+  const first = RAINVIEWER_FRAMES.radar.past[0];
+  for (const bad of [
+    { ...RAINVIEWER_FRAMES, version: 2 },
+    { ...RAINVIEWER_FRAMES, host: 'http://tilecache.rainviewer.com' },
+    { ...RAINVIEWER_FRAMES, radar: { past: [] } },
+    {
+      ...RAINVIEWER_FRAMES,
+      radar: { past: Array(14).fill(first) },
+    },
+    {
+      ...RAINVIEWER_FRAMES,
+      radar: { past: [...RAINVIEWER_FRAMES.radar.past].reverse() },
+    },
+    {
+      ...RAINVIEWER_FRAMES,
+      radar: {
+        past: [{ time: '2026-09-16T02:10:00Z', path: '/v2/radar/ccc333' }],
+      },
+    },
+    {
+      ...RAINVIEWER_FRAMES,
+      radar: {
+        past: [{ time: 9999999999, path: '/v2/radar/ccc333' }],
+      },
+    },
+    {
+      ...RAINVIEWER_FRAMES,
+      radar: {
+        past: [
+          {
+            time: RAINVIEWER_FRAMES.radar.past[2].time,
+            path: 'https://example.invalid/tile.png',
+          },
+        ],
+      },
+    },
+    {
+      ...RAINVIEWER_FRAMES,
+      radar: {
+        past: [
+          { time: RAINVIEWER_FRAMES.radar.past[2].time, path: '/v2/radar/' },
+        ],
+      },
+    },
+  ])
+    assert.throws(() => parseRainViewerFrames(bad, NOW), /invalid_rainviewer_frames/);
+});
+
+test('rainviewer manifest advertises worldwide bounds, mercator tiling and no image', async () => {
+  const calls = [];
+  const { request } = install({ fetchImpl: rainviewerFetch(calls) });
+  const manifest = body(
+    await request('/manifest?product=radar&source=rainviewer'),
+  );
+  assert.equal(manifest.product, 'radar');
+  assert.equal(manifest.sourceKey, 'rainviewer');
+  assert.equal(manifest.source, 'RainViewer');
+  assert.equal(manifest.tilingScheme, 'mercator');
+  assert.equal(manifest.attribution, 'Weather data by RainViewer');
+  assert.deepEqual(manifest.bounds, {
+    west: -180,
+    south: -90,
+    east: 180,
+    north: 90,
+  });
+  assert.deepEqual(manifest.times, [
+    '2026-09-16T01:50:00.000Z',
+    '2026-09-16T02:00:00.000Z',
+    RAINVIEWER_LATEST,
+  ]);
+  assert.equal(manifest.latest, RAINVIEWER_LATEST);
+  assert.equal(manifest.imageUrl, null);
+  assert.equal(manifest.imageSize, null);
+  assert.match(manifest.tileTemplate, /source=rainviewer/);
+  assert.equal(calls.length, 1);
+  assert.equal(
+    calls[0].url.href,
+    'https://api.rainviewer.com/public/weather-maps.json',
+  );
+  // A second manifest within the TTL reuses the frames list.
+  await request('/manifest?product=radar&source=rainviewer');
+  assert.equal(calls.length, 1);
+});
+
+test('rainviewer tiles use the advertised frame path and cache exact frame bytes', async () => {
+  const calls = [];
+  const { request } = install({ fetchImpl: rainviewerFetch(calls) });
+  const url =
+    `/tile?product=radar&time=${encodeURIComponent(RAINVIEWER_LATEST)}` +
+    '&z=2&x=2&y=1&source=rainviewer';
+  const res = await request(url);
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.headers['Content-Type'], 'image/png');
+  const tileCall = calls.at(-1).url;
+  assert.equal(tileCall.origin, 'https://tilecache.rainviewer.com');
+  assert.equal(tileCall.pathname, '/v2/radar/ccc333/256/2/2/1/2/1_1.png');
+  // The same tile again is served from the cache without another fetch.
+  await request(url);
+  assert.equal(
+    calls.filter((call) => call.url.pathname.includes('/v2/radar/')).length,
+    1,
+  );
+});
+
+test('rainviewer rejects unknown sources, other products, images and out-of-range tiles', async () => {
+  const calls = [];
+  const { request } = install({ fetchImpl: rainviewerFetch(calls) });
+  const time = encodeURIComponent(RAINVIEWER_LATEST);
+  assert.equal(
+    (await request('/manifest?product=radar&source=other')).statusCode,
+    400,
+  );
+  assert.deepEqual(
+    body(await request('/manifest?product=radar&source=other')),
+    { error: 'invalid_weather_source' },
+  );
+  assert.equal(
+    (await request('/manifest?product=clouds&source=rainviewer')).statusCode,
+    400,
+  );
+  const imageRes = await request(
+    `/image?product=radar&time=${time}&source=rainviewer`,
+  );
+  assert.equal(imageRes.statusCode, 503);
+  assert.deepEqual(body(imageRes), {
+    error: 'weather_upstream_unavailable',
+  });
+  assert.equal(
+    (
+      await request(
+        `/tile?product=radar&time=${time}&z=2&x=4&y=1&source=rainviewer`,
+      )
+    ).statusCode,
+    400,
+  );
+  assert.equal(
+    (
+      await request(
+        `/tile?product=radar&time=${time}&z=2&x=2&y=1&size=1024&source=rainviewer`,
+      )
+    ).statusCode,
+    400,
+  );
+  assert.equal(
+    (
+      await request(
+        `/tile?product=radar&time=${encodeURIComponent('2026-09-16T01:00:00.000Z')}&z=2&x=2&y=1&source=rainviewer`,
+      )
+    ).statusCode,
+    400,
+  );
+});
+
+test('rainviewer upstream failure serves an honest unavailable manifest', async () => {
+  const { request } = install({
+    fetchImpl: async () => new Response(null, { status: 500 }),
+  });
+  const manifest = body(
+    await request('/manifest?product=radar&source=rainviewer'),
+  );
+  assert.equal(manifest.unavailable, true);
+  assert.equal(manifest.sourceKey, 'rainviewer');
+  assert.equal(manifest.tilingScheme, 'mercator');
+  assert.equal(manifest.tileTemplate, null);
+  assert.equal(manifest.imageUrl, null);
 });
