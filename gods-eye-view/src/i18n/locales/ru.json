@@ -3163,5 +3163,6 @@
   "Scanning {domain}…": "Сканирование {domain}…",
   "A SpiderFoot scan takes minutes — the panel updates when it finishes.": "Сканирование SpiderFoot занимает минуты — панель обновится, когда оно завершится.",
   "Events by type: {summary}": "События по типам: {summary}",
-  "SpiderFoot Domain Intelligence": "SpiderFoot Domain Intelligence"
+  "SpiderFoot Domain Intelligence": "SpiderFoot Domain Intelligence",
+  "Heavy layers held back on mobile — enable them below when you need them.": "Тяжёлые слои отключены на мобильном — включите их ниже, когда понадобится."
 }
