@@ -59,6 +59,36 @@ function harness(feed) {
 
 const translated = () => t(SERVER_COVERAGE);
 
+// The exact string the server sends for JTWC (COVERAGE_JTWC in server/providers/cyclones.js).
+const SERVER_COVERAGE_JTWC =
+  'Western Pacific, Indian Ocean and Southern Hemisphere; JTWC warnings, no uncertainty cone.';
+const translatedJtwc = () => t(SERVER_COVERAGE_JTWC);
+
+test('es: JTWC snapshot -> coverage line in Spanish', async () => {
+  setLocale('es');
+  try {
+    assert.notEqual(
+      translatedJtwc(),
+      SERVER_COVERAGE_JTWC,
+      'es.json has a translation',
+    );
+    const layer = harness({
+      getSnapshot: async () =>
+        snapshot([storm], { coverage: SERVER_COVERAGE_JTWC }),
+    });
+    layer.enable();
+    await layer.update();
+    const info = layer.getRowControls().info;
+    assert.ok(
+      info.endsWith(translatedJtwc()),
+      `expected Spanish coverage, got:\n${info}`,
+    );
+    layer.destroy();
+  } finally {
+    setLocale('en');
+  }
+});
+
 test('es: server snapshot without storms -> coverage line in Spanish', async () => {
   setLocale('es');
   try {
