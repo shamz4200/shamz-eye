@@ -222,7 +222,7 @@ export const LAYER_DESCRIPTORS = Object.freeze([
     id: 'weather-radar',
     name: 'Rain radar',
     icon: '◉',
-    source: 'NOAA nowCOAST · OBSERVED',
+    source: 'NOAA nowCOAST · RainViewer · OBSERVED',
     showInTogglePanel: true,
     requiresKeyId: null,
   }),
