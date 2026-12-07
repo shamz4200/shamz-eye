@@ -114,5 +114,19 @@ export function createState({ services }) {
   /** Whether the MAX_TOTAL_POINTS cap warning has already been logged. */
 
   layerState._limitWarned = false;
+
+  /**
+   * Current station-name search query, as typed in the Bikeshare row.
+   * Empty means unfiltered.
+   */
+  layerState._stationSearch = '';
+
+  /** Whether the Bikeshare row's station search + results list is open. */
+
+  layerState._stationListOpen = false;
+
+  /** Row-controls change listener installed by the Layers panel, or null. */
+
+  layerState._rowControlsListener = null;
   return layerState;
 }
