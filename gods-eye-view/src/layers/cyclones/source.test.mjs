@@ -186,6 +186,92 @@ test('mismatched, malformed or unbounded cyclone geometry is rejected whole', ()
     /Malformed/,
   );
 });
+test('JTWC track-only geometry validates: forecast track, no cone, TGFTP advisory link', () => {
+  const value = fixture();
+  const storm = value.storms[0];
+  storm.id = 'sh052026';
+  storm.name = 'BERTRAND';
+  storm.classification = 'TC';
+  storm.basin = 'SH';
+  storm.position = { longitude: 83.3, latitude: -4.6 };
+  storm.advisoryUrl =
+    'https://tgftp.nws.noaa.gov/data/raw/wt/wtxs31.pgtw..txt';
+  storm.outlookUrl = null;
+  storm.geometryStatus = 'track';
+  storm.geometryAdvisoryNumber = '10';
+  storm.forecastPoints = [
+    {
+      position: { longitude: 82.7, latitude: -5.2 },
+      tauHours: 12,
+      windKt: 110,
+      gustKt: 135,
+    },
+  ];
+  storm.track = {
+    type: 'LineString',
+    coordinates: [
+      [83.3, -4.6],
+      [82.7, -5.2],
+    ],
+  };
+  storm.cone = null;
+  const result = validateCycloneSnapshot(value);
+  assert.equal(result.storms[0].id, 'sh052026');
+  assert.equal(result.storms[0].geometryStatus, 'track');
+  assert.equal(result.storms[0].cone, null);
+  assert.equal(result.storms[0].outlookUrl, null);
+  for (const change of [
+    (next) => {
+      next.cone = {
+        type: 'Polygon',
+        coordinates: [
+          [
+            [83, -5],
+            [84, -5],
+            [84, -4],
+            [83, -5],
+          ],
+        ],
+      };
+    },
+    (next) => {
+      next.geometryAdvisoryNumber = '9';
+    },
+    (next) => {
+      next.track = null;
+    },
+    (next) => {
+      next.forecastPoints = [];
+    },
+    (next) => {
+      next.advisoryUrl =
+        'https://tgftp.nws.noaa.gov/data/raw/wt/wtxs51.pgtw..txt';
+    },
+    (next) => {
+      next.advisoryUrl = 'https://example.invalid/text/TEST.shtml';
+    },
+  ]) {
+    const bad = fixture();
+    Object.assign(bad.storms[0], JSON.parse(JSON.stringify(storm)));
+    change(bad.storms[0]);
+    assert.throws(() => validateCycloneSnapshot(bad));
+  }
+});
+test('source fetches the JTWC endpoint only when asked, and rejects unknown sources', async () => {
+  const calls = [];
+  const source = createCycloneSource({
+    fetchImpl: async (url, options) => {
+      calls.push({ url, options });
+      return Response.json(fixture());
+    },
+  });
+  await source.getSnapshot();
+  assert.equal(calls[0].url, '/api/cyclones');
+  await source.getSnapshot({ source: 'jtwc' });
+  assert.equal(calls[1].url, '/api/cyclones?source=jtwc');
+  await assert.rejects(source.getSnapshot({ source: 'jma' }), /Unknown/);
+  assert.equal(calls.length, 2);
+});
 test('source is lazy and fixed-origin, caps bytes, and honors pre-abort', async () => {
   const calls = [];
   const source = createCycloneSource({
