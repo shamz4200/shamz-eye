@@ -1,10 +1,14 @@
+import { PICKER_GROUPS } from './policy.js';
+
+/**
+ * Every CelesTrak group the layer may request: the full picker set plus
+ * `starlink`, which the DENSE chip loads as points-only extras (it is not a
+ * picker group — see PICKER_GROUPS). `active` stays out: only Space Missions
+ * reads it, through its own source. Unknown groups are rejected before any
+ * fetch, so a bad tag can never become a path traversal or an upstream call.
+ */
 const GROUPS = new Set([
-  'stations',
-  'visual',
-  'gps-ops',
-  'glo-ops',
-  'galileo',
-  'geo',
+  ...PICKER_GROUPS.map((group) => group.path),
   'starlink',
 ]);
 
