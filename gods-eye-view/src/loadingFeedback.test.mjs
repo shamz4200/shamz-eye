@@ -443,7 +443,7 @@ test('describes disable work without reporting it as a completed load', () => {
 });
 
 test('a flow failure landing after the roads settle still ends the batch as LOAD FAILED', () => {
-  // Traffic's 250 ms paint race lets a TomTom request outlive the road load
+  // Traffic's 250 ms paint race lets a Mapbox request outlive the road load
   // that started it. The layer keeps stats.loading true while it still owns
   // that request, so the batch cannot close early and report LOAD COMPLETE
   // over a failure that has not landed yet.
@@ -465,7 +465,7 @@ test('a flow failure landing after the roads settle still ends the batch as LOAD
     loading: false,
     count: 544,
     mode: 'live',
-    error: 'SIMULATED — TomTom daily budget reached',
+    error: 'SIMULATED — Mapbox daily budget reached',
   });
   state = reduceLoadingFeedback(state, flowFailed, 900);
   assert.equal(state.terminal, 'error');
@@ -480,7 +480,7 @@ test('keeps cold idle traffic hidden even with a truthful zero-coverage label', 
   let state = createTrafficSyncFeedbackState();
   const sample = {
     enabled: true,
-    stats: { loading: false, loadingLabel: 'LIVE · TomTom flow · 0% cov', flowCoveragePct: 0 },
+    stats: { loading: false, loadingLabel: 'LIVE · Mapbox flow · 0% cov', flowCoveragePct: 0 },
   };
   for (const now of [0, 220, 440, 2200]) state = reduceTrafficSyncFeedback(state, sample, now);
   assert.equal(state.visible, false);
@@ -494,7 +494,7 @@ test('shows traffic busy work and one fixed busy-to-idle confirmation', () => {
   };
   const idleSample = {
     enabled: true,
-    stats: { loading: false, loadingLabel: 'LIVE · TomTom flow · 0% cov' },
+    stats: { loading: false, loadingLabel: 'LIVE · Mapbox flow · 0% cov' },
   };
   let state = reduceTrafficSyncFeedback(createTrafficSyncFeedbackState(), busySample, 100);
   assert.deepEqual({ visible: state.visible, progress: state.progressText }, { visible: true, progress: '...' });
@@ -510,13 +510,13 @@ test('shows traffic busy work and one fixed busy-to-idle confirmation', () => {
 });
 
 test('the settled traffic chip shows exactly one percentage — the coverage it measured', () => {
-  // "LIVE · TomTom flow · 0% cov" beside a hard-coded "100%" read as a chip
+  // "LIVE · Mapbox flow · 0% cov" beside a hard-coded "100%" read as a chip
   // arguing with itself. The 100% was never a measurement: a settled chip is
   // complete by definition, so the progress slot goes quiet and the label's
   // coverage figure is the only number left.
   const idleSample = {
     enabled: true,
-    stats: { loading: false, loadingLabel: 'LIVE · TomTom flow · 0% cov' },
+    stats: { loading: false, loadingLabel: 'LIVE · Mapbox flow · 0% cov' },
   };
   let state = reduceTrafficSyncFeedback(
     createTrafficSyncFeedbackState(),
@@ -525,7 +525,7 @@ test('the settled traffic chip shows exactly one percentage — the coverage it 
   );
   state = reduceTrafficSyncFeedback(state, idleSample, 100);
   assert.equal(state.visible, true);
-  assert.equal(state.label, 'LIVE · TomTom flow · 0% cov');
+  assert.equal(state.label, 'LIVE · Mapbox flow · 0% cov');
   assert.equal(state.progressText, '');
   const rendered = `${state.label} ${state.progressText}`.trim();
   assert.equal(rendered.match(/\d+%/g).length, 1, 'the settled chip must carry one percentage');
