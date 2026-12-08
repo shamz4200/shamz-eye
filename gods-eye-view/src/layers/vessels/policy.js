@@ -60,14 +60,12 @@ export const DEFAULT_AIS_RUNTIME = Object.freeze({
 });
 
 /**
- * Human-readable reasons for a non-'open' AISStream feed status, keyed to the
- * server's `_aisStreamStatus` values (see vite.config.js). Surfaced verbatim in
- * the layer chip so a dead feed reads "feed down" instead of a healthy-looking
- * "just now · 0 vessels".
+ * Human-readable reasons for a non-'open' Open Waters AIS feed status.
+ * Surfaced verbatim in the layer chip so a dead feed reads "feed down"
+ * instead of a healthy-looking "just now · 0 vessels".
  */
 
 export const AIS_STATUS_REASON = {
-  'missing-key': msg('AISSTREAM_API_KEY not set'),
   unsupported: msg('live feed unsupported'),
   connecting: msg('connecting to feed…'),
   closed: msg('feed disconnected'),
