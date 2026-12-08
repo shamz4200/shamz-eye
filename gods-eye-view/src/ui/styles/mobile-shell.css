@@ -223,6 +223,13 @@ body.mobile-shell[data-mobile-sheet='layers']
   max-width: none !important;
   max-height: none !important;
   box-sizing: border-box !important;
+  /* A borrowed panel is a flex item of the sheet column, and a flex item
+     with overflow other than visible has a zero automatic minimum size —
+     so the sheet's column flex shrank the gold Reverse Image panel below
+     its content height and clipped its file chooser at the bottom edge
+     (2026-12-07, $shamz's iPhone). flex:none keeps every borrowed panel
+     at its full content height; the sheet itself scrolls. */
+  flex: none !important;
   margin: 0;
   transform: none;
 }
@@ -451,4 +458,47 @@ body.mobile-shell.cockpit-mode #mobile-tab-bar {
 body.mobile-shell.ui-clean-view #command-dock,
 body.mobile-shell.cockpit-mode #command-dock {
   bottom: calc(var(--mobile-bottom-inset) + 10px);
+}
+
+/* ── S4: 44px tap targets and readable type in the phone sheet ──────────
+ * Every row control is a real tap target on a phone: the ON/OFF chip, the
+ * row sub-control chips, the panel collapse buttons, the layer search
+ * field, and the Reverse Image panel's file chooser, URL field and Run
+ * button. Rows keep at least 44px of height; names and meta lines grow to
+ * a readable size (13px/9px on desktop is too small at phone width). */
+body.mobile-shell #left-panel-stack .data-toggle-row {
+  min-height: 44px;
+}
+
+body.mobile-shell #left-panel-stack .data-name {
+  font-size: 14px;
+}
+
+body.mobile-shell #left-panel-stack .data-toggle-meta {
+  font-size: 11px;
+}
+
+body.mobile-shell #left-panel-stack .data-toggle-btn {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+body.mobile-shell #left-panel-stack .data-toggle-chip {
+  min-height: 44px;
+}
+
+body.mobile-shell #left-panel-stack .panel-collapse-btn {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+body.mobile-shell #left-panel-stack .data-layer-search {
+  min-height: 44px;
+}
+
+/* The Reverse Image panel's header is its expand toggle, and its file
+   chooser, URL field and Run button are the controls that were clipped. */
+body.mobile-shell #osint-reverse-image-panel button,
+body.mobile-shell #osint-reverse-image-panel input {
+  min-height: 44px;
 }
