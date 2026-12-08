@@ -3067,5 +3067,6 @@
   "WWLLN worldwide lightning strokes; 1-hour window ending about 6 hours ago": "WWLLN 全球闪电放电；1 小时窗口，约 6 小时前结束",
   "View worldwide strikes": "查看全球闪电",
   "Strokes detected {age} ago": "{age}前检测到的放电",
-  "WWLLN global lightning strokes from the University of Washington. One hour of individual strokes worldwide, ending about 6 hours ago and refreshed about every 10 minutes; strokes are coloured by age, newest white to oldest maroon. Detection efficiency is about 30% for strong strokes. Not a live strike count or a safety warning.": "来自华盛顿大学的 WWLLN 全球闪电放电。全球单次放电的一小时数据，约 6 小时前结束，约每 10 分钟刷新一次；放电按时间着色，最新为白色，最旧为栗色。强放电的探测效率约为 30%。不是实时闪电计数，也不是安全警告."
+  "WWLLN global lightning strokes from the University of Washington. One hour of individual strokes worldwide, ending about 6 hours ago and refreshed about every 10 minutes; strokes are coloured by age, newest white to oldest maroon. Detection efficiency is about 30% for strong strokes. Not a live strike count or a safety warning.": "来自华盛顿大学的 WWLLN 全球闪电放电。全球单次放电的一小时数据，约 6 小时前结束，约每 10 分钟刷新一次；放电按时间着色，最新为白色，最旧为栗色。强放电的探测效率约为 30%。不是实时闪电计数，也不是安全警告.",
+  "No vessels in view — move to a coast": "视野内没有船只——移至海岸"
 }
