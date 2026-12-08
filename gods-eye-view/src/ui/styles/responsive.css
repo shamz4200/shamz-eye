@@ -1,14 +1,23 @@
 /* ── Responsive ───────────────────────────────── */
+/* S5 (mobile, 2026-12-07): ONE phone layout. The rules in the ≤720px and
+   ≤520px blocks that position the same chrome mobile-shell.css owns (title
+   bar, rails, data/cctv/scene panels, location bar, voice, HUD) are scoped
+   under `body:not(.mobile-shell)` — they are the fallback for when the phone
+   shell is off, and they never fight the sheet layout while it is on.
+   Component-level caps with no shell counterpart (#cctv-frame,
+   .context-radio-mini, #scene-runtime, .button-grid, #style-indicator, the
+   .panel-glow pin) stay unscoped. Do not add an unscoped rail/panel rule
+   here: put phone layout in styles/mobile-shell.css. */
 @media (max-width: 720px) {
-  #pp-toggles {
+  body:not(.mobile-shell) #pp-toggles {
     --pp-expanded-width: 176px;
     position: relative;
     inset: auto;
     gap: 6px;
   }
 
-  .pp-toggle-group,
-  #clean-view-toggle {
+  body:not(.mobile-shell) .pp-toggle-group,
+  body:not(.mobile-shell) #clean-view-toggle {
     width: 176px;
   }
 
@@ -16,19 +25,19 @@
     flex-wrap: nowrap;
   }
 
-  #control-panel {
+  body:not(.mobile-shell) #control-panel {
     left: 16px;
     right: 16px;
     transform: none;
     max-width: none;
   }
 
-  #title-bar {
+  body:not(.mobile-shell) #title-bar {
     top: 20px;
     left: 20px;
   }
 
-  #top-center-actions {
+  body:not(.mobile-shell) #top-center-actions {
     top: max(12px, env(safe-area-inset-top));
     right: 16px;
     left: auto;
@@ -39,20 +48,20 @@
     display: none;
   }
 
-  #title-bar h1 {
+  body:not(.mobile-shell) #title-bar h1 {
     font-size: 16px;
     letter-spacing: 4px;
   }
 
-  #title-bar h1 {
+  body:not(.mobile-shell) #title-bar h1 {
     gap: 8px;
   }
 
-  #title-bar .title-logo {
+  body:not(.mobile-shell) #title-bar .title-logo {
     width: 36px;
   }
 
-  #title-bar .frame-rate-readout {
+  body:not(.mobile-shell) #title-bar .frame-rate-readout {
     position: fixed;
     top: 52px;
     left: 20px;
@@ -61,11 +70,11 @@
     line-height: 12px;
   }
 
-  #title-bar:has(.frame-rate-readout:not([hidden])) .subtitle {
+  body:not(.mobile-shell) #title-bar:has(.frame-rate-readout:not([hidden])) .subtitle {
     visibility: hidden;
   }
 
-  #location-bar {
+  body:not(.mobile-shell) #location-bar {
     left: 16px;
     right: 16px;
     transform: none;
@@ -73,67 +82,67 @@
     bottom: 120px;
   }
 
-  #gev-voice-control {
+  body:not(.mobile-shell) #gev-voice-control {
     right: 16px;
     bottom: 16px;
     min-width: 196px;
   }
 
-  #gev-voice-detail {
+  body:not(.mobile-shell) #gev-voice-detail {
     max-width: 112px;
   }
 
-  .hud-top-left,
-  .hud-bottom-left {
+  body:not(.mobile-shell) .hud-top-left,
+  body:not(.mobile-shell) .hud-bottom-left {
     left: 16px;
   }
 
-  .hud-top-right,
-  .hud-bottom-right {
+  body:not(.mobile-shell) .hud-top-right,
+  body:not(.mobile-shell) .hud-bottom-right {
     right: 16px;
   }
 
-  .hud-left-edge,
-  .hud-right-edge {
+  body:not(.mobile-shell) .hud-left-edge,
+  body:not(.mobile-shell) .hud-right-edge {
     display: none;
   }
 
-  .hud-top-bar,
-  .hud-bottom-bar {
+  body:not(.mobile-shell) .hud-top-bar,
+  body:not(.mobile-shell) .hud-bottom-bar {
     width: calc(100vw - 24px);
     left: 12px;
     transform: none;
   }
 
-  .hud-top-bar {
+  body:not(.mobile-shell) .hud-top-bar {
     top: 54px;
     font-size: 9px;
   }
 
-  #intel-hud[data-variant='operator'] .hud-top-bar {
+  body:not(.mobile-shell) #intel-hud[data-variant='operator'] .hud-top-bar {
     left: 12px;
     right: auto;
     width: calc(100vw - 24px);
     transform: none;
   }
 
-  .hud-bottom-bar {
+  body:not(.mobile-shell) .hud-bottom-bar {
     bottom: 90px;
     font-size: 9px;
   }
 
-  #data-panel {
+  body:not(.mobile-shell) #data-panel {
     top: auto;
     left: 16px;
     bottom: 200px;
     width: 260px;
   }
 
-  #data-panel.collapsed {
+  body:not(.mobile-shell) #data-panel.collapsed {
     width: 260px;
   }
 
-  #cctv-panel {
+  body:not(.mobile-shell) #cctv-panel {
     top: auto;
     left: 16px;
     right: 16px;
@@ -141,7 +150,7 @@
     bottom: 308px;
   }
 
-  #cctv-panel.collapsed {
+  body:not(.mobile-shell) #cctv-panel.collapsed {
     width: auto;
   }
 
@@ -158,7 +167,7 @@
     min-height: 0;
   }
 
-  #scene-panel {
+  body:not(.mobile-shell) #scene-panel {
     top: auto;
     right: 16px;
     left: 16px;
@@ -166,11 +175,11 @@
     bottom: 12px;
   }
 
-  #scene-panel.collapsed {
+  body:not(.mobile-shell) #scene-panel.collapsed {
     width: auto;
   }
 
-  #left-panel-stack {
+  body:not(.mobile-shell) #left-panel-stack {
     top: 70px;
     right: 16px;
     bottom: calc(50vh + 8px);
@@ -180,7 +189,7 @@
     overflow-y: auto;
   }
 
-  #right-context-rail {
+  body:not(.mobile-shell) #right-context-rail {
     top: calc(50vh + 8px);
     right: 16px;
     /* The rail goes edge-to-edge at this width, so its floor is what decides
@@ -211,21 +220,21 @@
     inset: 0;
   }
 
-  #right-context-rail > #pp-toggles {
+  body:not(.mobile-shell) #right-context-rail > #pp-toggles {
     width: 100%;
   }
 
-  #right-context-rail #pp-toggles.collapsed .pp-header-row,
-  #right-context-rail #cctv-panel,
-  #right-context-rail #cctv-panel.collapsed,
-  #right-context-rail #street-level-panel,
-  #right-context-rail #street-level-panel.collapsed,
-  #right-context-rail #recent-imagery-panel,
-  #right-context-rail #recent-imagery-panel.collapsed,
-  #right-context-rail #radio-panel,
-  #right-context-rail #radio-panel.collapsed,
-  #right-context-rail #global-context-panel,
-  #right-context-rail #global-context-panel.collapsed {
+  body:not(.mobile-shell) #right-context-rail #pp-toggles.collapsed .pp-header-row,
+  body:not(.mobile-shell) #right-context-rail #cctv-panel,
+  body:not(.mobile-shell) #right-context-rail #cctv-panel.collapsed,
+  body:not(.mobile-shell) #right-context-rail #street-level-panel,
+  body:not(.mobile-shell) #right-context-rail #street-level-panel.collapsed,
+  body:not(.mobile-shell) #right-context-rail #recent-imagery-panel,
+  body:not(.mobile-shell) #right-context-rail #recent-imagery-panel.collapsed,
+  body:not(.mobile-shell) #right-context-rail #radio-panel,
+  body:not(.mobile-shell) #right-context-rail #radio-panel.collapsed,
+  body:not(.mobile-shell) #right-context-rail #global-context-panel,
+  body:not(.mobile-shell) #right-context-rail #global-context-panel.collapsed {
     width: 100%;
   }
   .context-radio-mini {
@@ -233,16 +242,16 @@
     width: min(244px, calc(100vw - 32px));
   }
 
-  #left-panel-stack > #data-panel,
-  #left-panel-stack > #cctv-panel,
-  #left-panel-stack > #street-level-panel,
-  #left-panel-stack > #global-context-panel,
-  #left-panel-stack > #scene-panel,
-  #left-panel-stack > #data-panel.collapsed,
-  #left-panel-stack > #cctv-panel.collapsed,
-  #left-panel-stack > #street-level-panel.collapsed,
-  #left-panel-stack > #global-context-panel.collapsed,
-  #left-panel-stack > #scene-panel.collapsed {
+  body:not(.mobile-shell) #left-panel-stack > #data-panel,
+  body:not(.mobile-shell) #left-panel-stack > #cctv-panel,
+  body:not(.mobile-shell) #left-panel-stack > #street-level-panel,
+  body:not(.mobile-shell) #left-panel-stack > #global-context-panel,
+  body:not(.mobile-shell) #left-panel-stack > #scene-panel,
+  body:not(.mobile-shell) #left-panel-stack > #data-panel.collapsed,
+  body:not(.mobile-shell) #left-panel-stack > #cctv-panel.collapsed,
+  body:not(.mobile-shell) #left-panel-stack > #street-level-panel.collapsed,
+  body:not(.mobile-shell) #left-panel-stack > #global-context-panel.collapsed,
+  body:not(.mobile-shell) #left-panel-stack > #scene-panel.collapsed {
     position: relative;
     top: auto;
     right: auto;
@@ -260,13 +269,13 @@
 
 @media (max-width: 520px) {
   /* 16px keeps the Radio broadcast waves (15px above the logo) on-screen. */
-  #title-bar {
+  body:not(.mobile-shell) #title-bar {
     top: 16px;
     left: 16px;
   }
 
-  #title-bar h1 > span:last-child,
-  #title-bar .subtitle {
+  body:not(.mobile-shell) #title-bar h1 > span:last-child,
+  body:not(.mobile-shell) #title-bar .subtitle {
     display: none;
   }
 }
