@@ -238,7 +238,7 @@ export const LAYER_DESCRIPTORS = Object.freeze([
     id: 'weather-lightning',
     name: 'Lightning density',
     icon: 'ϟ',
-    source: 'NOAA nowCOAST · OBSERVED',
+    source: 'NOAA nowCOAST · WWLLN · OBSERVED',
     showInTogglePanel: true,
     requiresKeyId: null,
   }),
