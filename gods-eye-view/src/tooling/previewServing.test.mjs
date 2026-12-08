@@ -42,7 +42,7 @@ test('real dev and built-preview servers serve provider JSON and terminate unkno
     AISSTREAM_API_KEY: '',
     FIRMS_MAP_KEY: '',
     FIRMS_API_KEY: '',
-    TOMTOM_API_KEY: '',
+    MAPBOX_ACCESS_TOKEN: '',
     GOOGLE_MAPS_API_KEY: '',
     GOOGLE_MAPS_SERVER_API_KEY: '',
     MAPILLARY_CLIENT_TOKEN: '',
@@ -110,7 +110,7 @@ test('real dev and built-preview servers serve provider JSON and terminate unkno
         ['/api/overpass/status', 200],
         ['/api/cctv/sources', 200],
         ['/api/gbfs/', 400],
-        ['/api/tomtom/status', 200],
+        ['/api/mapbox/status', 200],
         // The Street Level QA gate intercepts these in the browser; this is
         // the check that the real servers register them.
         ['/api/mapillary/status', 200],
