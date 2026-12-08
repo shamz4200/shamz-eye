@@ -3057,5 +3057,16 @@
   "No stations loaded yet. Move the camera over a bikeshare city.": "尚未加载站点。请将镜头移到有共享单车的城市上。",
   "Showing the first {count} matches. Narrow the search to see more.": "仅显示前 {count} 个匹配结果。缩小搜索范围以查看更多。",
   "Search layers": "搜索图层",
-  "No layers match your search": "没有与搜索匹配的图层"
+  "No layers match your search": "没有与搜索匹配的图层",
+  "LIGHTNING STRIKES · WWLLN · 10-min age bands": "闪电 · WWLLN · 10 分钟年龄段",
+  "Worldwide · individual strokes, ~6 h delayed": "全球 · 单次放电，延迟约 6 小时",
+  "Color: stroke age · white newest, maroon oldest": "颜色：放电时间 · 白色最新，栗色最旧",
+  "Lightning strikes · Worldwide": "闪电 · 全球",
+  "Worldwide · individual strokes": "全球 · 单次放电",
+  "strokes": "放电",
+  "NOAA nowCOAST lightning density; Americas and Pacific only": "NOAA nowCOAST 闪电密度；仅美洲和太平洋",
+  "WWLLN worldwide lightning strokes; 1-hour window ending about 6 hours ago": "WWLLN 全球闪电放电；1 小时窗口，约 6 小时前结束",
+  "View worldwide strikes": "查看全球闪电",
+  "Strokes detected {age} ago": "{age}前检测到的放电",
+  "WWLLN global lightning strokes from the University of Washington. One hour of individual strokes worldwide, ending about 6 hours ago and refreshed about every 10 minutes; strokes are coloured by age, newest white to oldest maroon. Detection efficiency is about 30% for strong strokes. Not a live strike count or a safety warning.": "来自华盛顿大学的 WWLLN 全球闪电放电。全球单次放电的一小时数据，约 6 小时前结束，约每 10 分钟刷新一次；放电按时间着色，最新为白色，最旧为栗色。强放电的探测效率约为 30%。不是实时闪电计数，也不是安全警告."
 }
