@@ -47,13 +47,23 @@ export function vesselSnapshot(
       ids.add(record.id);
     }
   }
-  const observedAtMs =
+  // The newest observed position across the payload and the rows: the
+  // server's newestPositionAt is the newest it holds, but the rows
+  // themselves are the ground truth — taking the max means a stale
+  // first-row timestamp can never make fresh data read old (round 4:
+  // ais-store once returned rows[0], measured 168–270 s old on healthy
+  // polls while the true newest was 73–130 s old).
+  const newestFromPayload =
     epoch(payload?.newestPositionAt) ??
-    epoch(Date.parse(payload?.newestPositionAt)) ??
-    records.reduce(
-      (newest, row) => Math.max(newest || 0, row.observedAtMs || 0) || null,
-      null,
-    );
+    epoch(Date.parse(payload?.newestPositionAt));
+  const newestFromRecords = records.reduce(
+    (newest, row) => Math.max(newest || 0, row.observedAtMs || 0) || null,
+    null,
+  );
+  const observedAtMs =
+    newestFromPayload != null && newestFromRecords != null
+      ? Math.max(newestFromPayload, newestFromRecords)
+      : (newestFromPayload ?? newestFromRecords);
   return {
     records,
     source,
