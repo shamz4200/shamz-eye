@@ -4,6 +4,8 @@ import {
   installRenderGovernor,
   holdContinuousRender,
   releaseContinuousRender,
+  suspendContinuousRender,
+  resumeContinuousRender,
   governorRequestRender,
   getRenderGovernorDiagnostics,
   _resetRenderGovernorForTest,
@@ -97,4 +99,38 @@ test('holds registered before install apply at install time', () => {
   assert.equal(scene.requestRenderMode, false, 'pre-install hold keeps continuous mode');
   releaseContinuousRender('flights');
   assert.equal(scene.requestRenderMode, true);
+});
+
+test('S3: a suspend forces idle mode while a hold is active; resume restores continuous', () => {
+  const { viewer, scene, calls } = makeViewer();
+  installRenderGovernor(viewer);
+  holdContinuousRender('flights');
+  assert.equal(scene.requestRenderMode, false);
+  const settleBaseline = calls.requestRender;
+  suspendContinuousRender('mobile-sheet');
+  assert.equal(scene.requestRenderMode, true, 'suspend wins over the hold');
+  assert.equal(getRenderGovernorDiagnostics().mode, 'idle');
+  assert.deepEqual(getRenderGovernorDiagnostics().suspends, ['mobile-sheet']);
+  assert.equal(calls.requestRender, settleBaseline + 1, 'entering idle renders one settling frame');
+  // A discrete mutation still renders its one frame while suspended.
+  governorRequestRender('sheet-open-settle');
+  assert.equal(calls.requestRender, settleBaseline + 2);
+  resumeContinuousRender('mobile-sheet');
+  assert.equal(scene.requestRenderMode, false, 'the hold resumes the loop');
+  assert.equal(getRenderGovernorDiagnostics().mode, 'continuous');
+  assert.deepEqual(getRenderGovernorDiagnostics().suspends, []);
+});
+
+test('S3: suspends are identity-keyed and safe before install', () => {
+  suspendContinuousRender('mobile-sheet');
+  suspendContinuousRender('mobile-sheet');
+  const { viewer, scene } = makeViewer();
+  installRenderGovernor(viewer);
+  assert.equal(scene.requestRenderMode, true, 'pre-install suspend keeps idle mode');
+  resumeContinuousRender('mobile-sheet');
+  resumeContinuousRender('mobile-sheet');
+  resumeContinuousRender('never-suspended');
+  assert.equal(scene.requestRenderMode, true, 'no holds, still idle');
+  holdContinuousRender('flights');
+  assert.equal(scene.requestRenderMode, false);
 });
