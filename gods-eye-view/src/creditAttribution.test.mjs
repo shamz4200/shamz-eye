@@ -202,6 +202,9 @@ const RECOGNIZED = new Set([
   '#command-dock:has(#control-panel:not(.collapsed))',
   // rail
   '#right-context-rail',
+  // S5 (2026-12-07): the narrow fallback positioning lives under
+  // body:not(.mobile-shell) so it only applies when the phone shell is off.
+  'body:not(.mobile-shell) #right-context-rail',
   '#right-context-rail.layout-focus',
   '#right-context-rail[data-rail-measuring]',
   // tray
@@ -373,6 +376,7 @@ test('the specificity calculator itself is pinned', () => {
   const cases = [
     ['#cesium-credits', [1, 0, 0]],
     ['body:not(.ui-clean-view):not(.recording-mode) #cesium-credits', [1, 2, 1]],
+    ['body:not(.mobile-shell) #right-context-rail', [1, 1, 1]],
     ['#command-dock #location-bar .dock-popover-content', [2, 1, 0]],
     ['#command-dock.dock-has-pinned-tray #location-bar:not(.collapsed):not(.dock-pinned) .dock-popover-content', [2, 4, 0]],
     ['#command-dock.dock-has-two-pinned-trays #location-bar.dock-pinned-top.dock-pinned:not(.collapsed) .dock-popover-content', [2, 5, 0]],
@@ -419,7 +423,8 @@ test('the model refuses every cascade construct it cannot resolve', () => {
         // modelled band by the rail clearance test) and `.layout-focus`
         // (proven inapplicable at <=720px by the mobile-mode test), plus
         // synchronous measurement, which is removed before any paint.
-        const railOwn = part === '#right-context-rail' && decl.prop === 'max-height';
+        const railOwn = (part === '#right-context-rail'
+          || part === 'body:not(.mobile-shell) #right-context-rail') && decl.prop === 'max-height';
         const railFocus = part === '#right-context-rail.layout-focus';
         if (!railOwn && !railFocus && !railMeasurement) complaints.push(`${decl.prop}: ${decl.value} on "${part}"`);
       }
@@ -547,9 +552,12 @@ test('a pinned tray still stacks above its sibling at narrow widths', () => {
 });
 
 test('the full-width context rail clears the required credit at every modelled viewport', () => {
+  // S5 (2026-12-07): the narrow fallback bottom anchor lives under
+  // body:not(.mobile-shell); the plain selector carries no bottom.
+  const RAIL_SELECTORS = ['#right-context-rail', 'body:not(.mobile-shell) #right-context-rail'];
   const anchors = [];
   for (const rule of RULES) {
-    if (!rule.parts.includes('#right-context-rail')) continue;
+    if (!rule.parts.some((part) => RAIL_SELECTORS.includes(part))) continue;
     for (const decl of rule.decls) {
       if (decl.prop === 'bottom') anchors.push({ rule, decl });
     }
@@ -562,12 +570,12 @@ test('the full-width context rail clears the required credit at every modelled v
     // `bottom` only governs the floor while the box is not height-capped:
     // top + bottom + a resolved height is over-constrained and drops `bottom`.
     assert.equal(
-      resolve(['#right-context-rail'], 'max-height', width, 'context rail').decl.value,
+      resolve(RAIL_SELECTORS, 'max-height', width, 'context rail').decl.value,
       'none',
       `at ${width}px the rail is height-capped, so its bottom anchor no longer decides its floor`,
     );
     for (const height of HEIGHTS) {
-      const rail = resolve(['#right-context-rail'], 'bottom', width, 'context rail');
+      const rail = resolve(RAIL_SELECTORS, 'bottom', width, 'context rail');
       const clearance = toPx(rail.decl.value, height, 'rail bottom') - creditTopPx(width, height);
       if (clearance < MIN_CLEARANCE_PX) failures.push(`${width}x${height}: ${clearance.toFixed(1)}px`);
     }
