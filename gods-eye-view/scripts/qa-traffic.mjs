@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * qa-traffic.mjs — headless proof for the TomTom live-flow traffic layer.
+ * qa-traffic.mjs — headless proof for the Mapbox live-flow traffic layer.
  *
  * Drives the REAL app in headless Chromium against a dev server that has a
- * TomTom key (default :4410) and asserts the live-mode contract, then uses
+ * Mapbox key (default :4410) and asserts the live-mode contract, then uses
  * request interception to fabricate the keyless state deterministically
  * (no key removal needed, no upstream traffic).
  *
@@ -12,15 +12,15 @@
  *   (ii)  C4 oblique bounds — at 2.5 km / -20° pitch the road-fetch box
  *         center lands within 12 km of the camera (look-at point), never
  *         the pre-fix horizon-biased midpoint (>25 km).
- *   (iii) Budget honesty — /api/tomtom/status dailyCount grows by no more
+ *   (iii) Budget honesty — /api/mapbox/status dailyCount grows by no more
  *         than the tiles the page actually fetched this run.
  *   (iv)  Uncovered-roads param — 'hide' renders zero sim dots; 'sim'
  *         restores them (Mumbai has partial coverage; Austin may be 100%,
  *         so this asserts on whichever view has sim dots, else records
  *         INCONCLUSIVE rather than a false failure).
- *   (v)   KEYLESS fallback — with /api/tomtom/status intercepted to
+ *   (v)   KEYLESS fallback — with /api/mapbox/status intercepted to
  *         {hasKey:false}: mode 'sim', every dot white (buckets.sim ===
- *         count), and ZERO /api/tomtom/flow requests issued.
+ *         count), and ZERO /api/mapbox/flow requests issued.
  *
  * Visual proof saved to qa-shots/ (gitignored).
  *
@@ -116,7 +116,7 @@ async function settleTraffic(page, view, { minCount = 1, timeoutS = 30 } = {}) {
 }
 
 async function main() {
-  console.log('\nTomTom Live-Flow Traffic Proof (qa-traffic)');
+  console.log('\nMapbox Live-Flow Traffic Proof (qa-traffic)');
   console.log(`  App URL : ${APP_URL}\n`);
 
   try {
@@ -130,10 +130,10 @@ async function main() {
     return;
   }
 
-  const statusBefore = FIXTURES ? {hasKey:true,dailyCount:0} : await fetch(`${appUrl.origin}/api/tomtom/status`).then((r) => r.json()).catch(() => null);
+  const statusBefore = FIXTURES ? {hasKey:true,dailyCount:0} : await fetch(`${appUrl.origin}/api/mapbox/status`).then((r) => r.json()).catch(() => null);
   if (FIXTURES) console.log('Source mode: synthetic road/flow tiles and a flat terrain surface; live quota is not qualified.');
   if (!statusBefore?.hasKey) {
-    console.error('\x1b[31mServer has no TomTom key — run against the keyed dev server (:4410).\x1b[0m');
+    console.error('\x1b[31mServer has no Mapbox key — run against the keyed dev server (:4410).\x1b[0m');
     process.exitCode = 2;
     return;
   }
@@ -164,7 +164,7 @@ async function main() {
     // Track flow-tile requests for the (iii) budget check.
     const flowRequests = [];
     page.on('request', (req) => {
-      if (req.url().includes('/api/tomtom/flow/')) flowRequests.push(req.url());
+      if (req.url().includes('/api/mapbox/flow/')) flowRequests.push(req.url());
     });
     const pageErrors = [];
     if (FIXTURES) await installTrafficRoutes(page, { origin: appUrl.origin, fixtures: true, onError: error => pageErrors.push(error.message) });
@@ -180,7 +180,7 @@ async function main() {
     await sleep(5000);
     await page.keyboard.press('Escape');
 
-    // ── (i) LIVE mode: San Antonio — fast Overpass extract, partial TomTom
+    // ── (i) LIVE mode: San Antonio — fast Overpass extract, partial Mapbox
     // coverage (sim dots exist for (iv)). Mumbai proved too Overpass-cold for
     // a deterministic harness; congestion colors assert the same either way.
     console.log('\n(i) LIVE mode — San Antonio (partial coverage)...');
@@ -262,10 +262,10 @@ async function main() {
     // ── (iii) budget honesty ─────────────────────────────────────────────────
     console.log('\n(iii) Budget — dailyCount grew by ≤ requests this run...');
     {
-      const statusAfter = FIXTURES ? statusBefore : await fetch(`${appUrl.origin}/api/tomtom/status`).then((r) => r.json());
+      const statusAfter = FIXTURES ? statusBefore : await fetch(`${appUrl.origin}/api/mapbox/status`).then((r) => r.json());
       const grew = statusAfter.dailyCount - statusBefore.dailyCount;
       const ok = grew >= 0 && grew <= flowRequests.length;
-      record('BUDGET: /api/tomtom/status growth ≤ page tile requests', FIXTURES ? null : ok,
+      record('BUDGET: /api/mapbox/status growth ≤ page tile requests', FIXTURES ? null : ok,
         FIXTURES ? 'Synthetic source mode; live quota was not exercised' : `before=${statusBefore.dailyCount} after=${statusAfter.dailyCount} pageRequests=${flowRequests.length}`);
       if (!ok) exitCode = 1;
     }
