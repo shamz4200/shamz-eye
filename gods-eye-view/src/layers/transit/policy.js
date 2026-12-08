@@ -43,6 +43,25 @@ export const MAX_VEHICLES_TOTAL = 15_000;
 /** A vehicle absent from this many consecutive polls is removed. */
 export const MISSED_POLLS_TO_DROP = 2;
 
+// --- TfL snapshot circle ---
+/**
+ * A TfL snapshot is built around the camera centre, not the whole of London:
+ * the Arrivals API has no bounding-box form, so the proxy asks for the stops
+ * in a circle and the lines serving them. The radius follows the view (half
+ * its diagonal), clamped here — the proxy clamps to the same numbers
+ * (`src/data/transitProxy.js`), so a layer that asked for more would only get
+ * the clamp. A street-level view shows ~2 km of buses; a city view ~4 km.
+ */
+export const TFL_SNAPSHOT_RADIUS_KM_DEFAULT = 2;
+export const TFL_SNAPSHOT_RADIUS_KM_MIN = 2;
+export const TFL_SNAPSHOT_RADIUS_KM_MAX = 4;
+/** Stops listed in the departures board. */
+export const DEPARTURES_STOPS_LIMIT = 30;
+/** Departure rows shown on a selected vehicle's card: a glance, not a timetable. */
+export const DEPARTURES_BOARD_MAX_ROWS = 5;
+/** How long a fetched departures board is trusted before the card re-asks (the proxy caches 30 s). */
+export const DEPARTURES_REFRESH_MS = 30_000;
+
 // --- Age policy ---
 /**
  * Oldest fix still drawn, in ms. Past this a vehicle is REMOVED, not merely
@@ -377,6 +396,7 @@ export function buildTransitSelectionCopy(
   fetchedAtMs = null,
   entry = null,
   t = englishText,
+  departures = null,
 ) {
   const icon = TRANSIT_MODE_ICON[mode] || TRANSIT_MODE_ICON.unknown;
   const routeLabel = record.routeId
@@ -428,6 +448,38 @@ export function buildTransitSelectionCopy(
   }
   if (reportedMotion.length) details.push(reportedMotion.join(' · '));
   if (state.length) details.push(state.join(' · '));
+  // The departures board: live departures at the stop this vehicle is
+  // reported at (a TfL bus sits at its next stop; a Transitland vehicle
+  // carries one too). Only when the selection fetched one — a card with no
+  // board is a vehicle with no stop, not a failed fetch — and only rows
+  // with a line, a destination and a countdown are shown.
+  const boardRows = [];
+  const board = departures?.departures;
+  if (Array.isArray(board)) {
+    for (const dep of board.slice(0, DEPARTURES_BOARD_MAX_ROWS)) {
+      const line = dep?.lineName || dep?.lineId || '';
+      const destination = dep?.destination || dep?.towards || '';
+      const seconds = Number(dep?.timeToStation);
+      if (!line || !destination || !Number.isFinite(seconds)) continue;
+      boardRows.push(
+        seconds < 60
+          ? t('{line} to {destination} · due', { line, destination })
+          : t('{line} to {destination} · {minutes} min', {
+              line,
+              destination,
+              minutes: Math.floor(seconds / 60),
+            }),
+      );
+    }
+  }
+  if (boardRows.length) {
+    details.push(
+      t('Departures at stop {stop}', {
+        stop: departures.stop ?? record.stopId,
+      }),
+      ...boardRows,
+    );
+  }
   // Underground services are drawn on the surface directly above themselves.
   // That is a deliberate choice — a train nobody can see is not worth drawing —
   // but it has to be stated, or a metro sitting on a road looks like an error.
