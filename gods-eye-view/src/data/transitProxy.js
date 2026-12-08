@@ -183,14 +183,27 @@ export function isAcceptableTransitUpstreamUrl(url) {
  * disallowed host has already been contacted, has already seen this server's
  * request, and has already answered. So every hop is resolved here first and a
  * hop that leaves the feed's own origin, or drops to plain http, is refused —
- * the same rule the CCTV frame proxy applies to camera images.
+ * the same rule the CCTV frame proxy applies to camera images. The one
+ * exception is a feed's own `redirectOrigins` allowlist (registry): a hop to
+ * a host listed there is allowed, because some upstreams legitimately hand
+ * off to a file store on a signed URL — CapMetro's Socrata download 303s to
+ * its S3 host, whose path and signature rotate per request, so the host (not
+ * a URL) is what can be pinned. A feed without an allowlist keeps the
+ * same-origin rule exactly as before, and an allowlist never permits an
+ * http downgrade or a host not listed for that feed.
  *
  * @param {string} originUrl The registered feed URL (defines the allowed origin).
  * @param {string} currentUrl The URL that produced this redirect (for relative Location).
  * @param {string|null} location Raw `Location` header value.
+ * @param {ReadonlyArray<string>} [allowedOrigins] Hosts this feed may redirect to.
  * @returns {{ ok: true, url: string } | { ok: false, reason: string }}
  */
-export function transitRedirectDecision(originUrl, currentUrl, location) {
+export function transitRedirectDecision(
+  originUrl,
+  currentUrl,
+  location,
+  allowedOrigins = [],
+) {
   if (!location)
     return { ok: false, reason: 'redirect without a Location header' };
   let origin;
@@ -203,8 +216,15 @@ export function transitRedirectDecision(originUrl, currentUrl, location) {
   }
   if (next.protocol !== 'https:')
     return { ok: false, reason: 'redirect left https' };
-  if (next.origin !== origin)
-    return { ok: false, reason: `redirect left ${origin}` };
+  if (next.origin !== origin) {
+    const allowlisted = (allowedOrigins || []).some(
+      (allowedHost) =>
+        typeof allowedHost === 'string' &&
+        allowedHost.toLowerCase() === next.host.toLowerCase(),
+    );
+    if (!allowlisted)
+      return { ok: false, reason: `redirect left ${origin}` };
+  }
   return { ok: true, url: next.toString() };
 }
 
