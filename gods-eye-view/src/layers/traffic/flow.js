@@ -14,10 +14,10 @@ import {
 import { msg } from '../../i18n/index.js';
 
 export function createFlow({ state: layerState, services, parts, source }) {
-  const { registerDynamicCredit, TOMTOM_CREDIT } = services.credits;
+  const { registerDynamicCredit, MAPBOX_CREDIT } = services.credits;
   const { fetchFlowForBounds } = source;
 
-  // ─── Live Flow (TomTom) ────────────────────────────────────
+  // ─── Live Flow (Mapbox) ────────────────────────────────────
 
   /**
    * Map a failed flow fetch onto one short, honest user-facing reason.
@@ -38,17 +38,17 @@ export function createFlow({ state: layerState, services, parts, source }) {
       ? error.status
       : Number(message.match(/HTTP (\d{3})/)?.[1]);
     // English in state; trafficFeedPresentation translates it for the panel.
-    if (status === 503) return msg('TomTom key unavailable');
-    if (status === 429) return msg('TomTom daily budget reached');
+    if (status === 503) return msg('Mapbox key unavailable');
+    if (status === 429) return msg('Mapbox daily budget reached');
     if (status === 502 || status === 504)
-      return msg('TomTom upstream unreachable');
-    if (Number.isFinite(status)) return `TomTom flow error (HTTP ${status})`;
-    return msg('TomTom flow unavailable');
+      return msg('Mapbox upstream unreachable');
+    if (Number.isFinite(status)) return `Mapbox flow error (HTTP ${status})`;
+    return msg('Mapbox flow unavailable');
   }
 
   /**
-   * Check `/api/tomtom/status` once per session and cache the result.
-   * Live mode iff the server holds a TomTom key; the TomTom attribution credit
+   * Check `/api/mapbox/status` once per session and cache the result.
+   * Live mode iff the server holds a Mapbox key; the Mapbox attribution credit
    * registers the first time live mode activates. Keyless or unreachable →
    * simulation mode, exactly today's behavior.
    *
@@ -69,8 +69,8 @@ export function createFlow({ state: layerState, services, parts, source }) {
           layerState._flowStatusUnavailable = false;
           layerState._flowStatusKnown = true;
           if (layerState._liveMode) {
-            console.log('[Data:Traffic] TomTom key present — live flow mode');
-            registerDynamicCredit(layerState._viewer, TOMTOM_CREDIT);
+            console.log('[Data:Traffic] Mapbox key present — live flow mode');
+            registerDynamicCredit(layerState._viewer, MAPBOX_CREDIT);
           }
         })
         .catch((e) => {
@@ -83,7 +83,7 @@ export function createFlow({ state: layerState, services, parts, source }) {
           layerState._flowStatusUnavailable = true;
           layerState._flowStatusKnown = true;
           console.warn(
-            '[Data:Traffic] TomTom status unreachable — simulated traffic:',
+            '[Data:Traffic] Mapbox status unreachable — simulated traffic:',
             e?.message || e,
           );
         });
@@ -92,7 +92,7 @@ export function createFlow({ state: layerState, services, parts, source }) {
   }
 
   /**
-   * Live mode only: fetch TomTom flow for the clamped bounds, match it onto the
+   * Live mode only: fetch Mapbox flow for the clamped bounds, match it onto the
    * parsed roads, and attach `road.flow` (`{level, closure}` or null).
    *
    * Reuses the load-generation guard: stale flow responses are discarded, and
@@ -220,7 +220,7 @@ export function createFlow({ state: layerState, services, parts, source }) {
     // immediately replaced, delaying the final population after every move.
     if (
       altitude <= FAST_FETCH_ALTITUDE &&
-      layerState._roadSource !== 'TomTom' &&
+      layerState._roadSource !== 'Mapbox' &&
       (layerState._dots.length ||
         (layerState._detailRoadsReady && layerState._motion?.added > 0)) &&
       (majorPreview || label === 'Loaded tile' || label === 'Loaded major')
@@ -238,7 +238,7 @@ export function createFlow({ state: layerState, services, parts, source }) {
     }
     if (!roads.length) {
       // A streamed tile with no roads changes nothing on screen. A completed
-      // pass with none (TomTom roads only, where TomTom has no flow) is valid
+      // pass with none (Mapbox roads only, where Mapbox has no flow) is valid
       // empty coverage: clear the old view and do not retry.
       if (label === 'Loaded tile') return false;
       parts.rendering.renderRoadsForAltitude([], altitude, label, trace);
@@ -385,7 +385,7 @@ export function createFlow({ state: layerState, services, parts, source }) {
     const preview =
       label.includes('tile') ||
       (altitude <= FAST_FETCH_ALTITUDE &&
-        layerState._roadSource !== 'TomTom' &&
+        layerState._roadSource !== 'Mapbox' &&
         (majorPreview || label.includes('major')));
     if (preview) admitted.length = Math.min(admitted.length, 32);
     // Mesh picks are synchronous GPU work. Bound the unique height stations
