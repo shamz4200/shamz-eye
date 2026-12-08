@@ -126,7 +126,7 @@ function normalizeVerdict(res) {
 
 /** Environment facts discovered in preflight; checks read this. */
 const env = {
-  // FIRMS/TOMTOM/AIS/OPENAI/OPENSKY →
+  // FIRMS/MAPBOX/AIS/OPENAI/OPENSKY →
   //   true    key positively present
   //   false   key positively ABSENT (the endpoint said so in its own words)
   //   'error' the status endpoint is unhealthy — key state UNKNOWN, and any
@@ -167,7 +167,7 @@ const CREDIT_EXPECTATIONS = {
   satellites: /CelesTrak/i,
   earthquakes: /Geological Survey|USGS/i,
   'rocket-launches': /Launch Library|LL2/i,
-  traffic: /TomTom|OpenStreetMap/i,
+  traffic: /Mapbox|OpenStreetMap/i,
   cctv: /Austin|Caltrans|Transport for London|TfL/i,
   radio: /Radio Browser/i,
   bikeshare: /GBFS|bikeshare/i,
@@ -872,24 +872,24 @@ check({
 });
 
 check({
-  id: 'B10', group: 'B', desc: 'TomTom traffic reports LIVE mode with budget accounting', needsKey: 'TOMTOM',
+  id: 'B10', group: 'B', desc: 'Mapbox traffic reports LIVE mode with budget accounting', needsKey: 'MAPBOX',
   run: async () => {
-    const r = await jget('/api/tomtom/status');
+    const r = await jget('/api/mapbox/status');
     if (!r.ok) return fail(`HTTP ${r.status}`);
     return r.json?.hasKey
       ? pass(`hasKey=true, used ${r.json.dailyCount}/${r.json.budget} tiles today`)
-      : fail('status says hasKey=false on a server that reported a TomTom key');
+      : fail('status says hasKey=false on a server that reported a Mapbox key');
   },
 });
 
 check({
-  id: 'B11', group: 'B', desc: 'TomTom without a key identifies SIMULATION honestly (200 hasKey:false)',
+  id: 'B11', group: 'B', desc: 'Mapbox without a key identifies SIMULATION honestly (200 hasKey:false)',
   run: async () => {
-    const guard = keyGuard('TOMTOM', env.keys.TOMTOM);
+    const guard = keyGuard('MAPBOX', env.keys.MAPBOX);
     if (guard) return guard;
-    if (env.keys.TOMTOM === true) return skip('server HAS a TomTom key', 'N/A');
-    const r = await jget('/api/tomtom/status');
-    const tile = await jget('/api/tomtom/flow/12/1000/1600.pbf');
+    if (env.keys.MAPBOX === true) return skip('server HAS a Mapbox key', 'N/A');
+    const r = await jget('/api/mapbox/status');
+    const tile = await jget('/api/mapbox/flow/12/1000/1600.pbf');
     return r.ok && r.json?.hasKey === false && tile.status === 503 && tile.json?.error === 'no_key'
       ? pass('status 200 hasKey:false; flow tile 503 no_key')
       : fail(`status=${r.status} hasKey=${r.json?.hasKey}; tile=${tile.status} ${tile.text.slice(0, 60)}`);
@@ -1022,7 +1022,7 @@ check({
 check({
   id: 'B21', group: 'B', desc: 'No proxy echoes credential material back to the client (P1-5 acceptance #4)',
   run: async () => {
-    const paths = ['/api/cctv/sources', '/api/tomtom/status', '/api/firms/status', '/api/celestrak/stations', '/api/vessels'];
+    const paths = ['/api/cctv/sources', '/api/mapbox/status', '/api/firms/status', '/api/celestrak/stations', '/api/vessels'];
     const leaked = [];
     const unscannable = [];
     for (const p of paths) {
@@ -1602,11 +1602,11 @@ async function runBrowserGroup(record) {
       g.styleManager.applyCameraState({ lat: 30.2672, lon: -97.7431, alt: 2500, heading: 0, pitch: -40 }, 1.2);
       await new Promise((r) => setTimeout(r, 3500));
     });
-    const guard = keyGuard('TOMTOM', env.keys.TOMTOM);
+    const guard = keyGuard('MAPBOX', env.keys.MAPBOX);
     if (guard) return guard;
     const r = await settle('traffic', 45);
     const s = r.stats || {};
-    if (env.keys.TOMTOM === false) {
+    if (env.keys.MAPBOX === false) {
       const label = String(s.loadingLabel || '');
       return s.mode === 'sim' && /SIMULATED/i.test(label)
         ? pass(`sim mode labelled honestly: "${label.slice(0, 70)}"`)
@@ -2070,7 +2070,7 @@ async function preflight() {
     return r.json.hasKey;
   };
   env.keys.FIRMS = await statusKey('/api/firms/status');
-  env.keys.TOMTOM = await statusKey('/api/tomtom/status');
+  env.keys.MAPBOX = await statusKey('/api/mapbox/status');
   try {
     const ais = await jget('/api/vessels');
     if (ais.status === 503 && ais.json?.status === 'missing-key') env.keys.AIS = false;
@@ -2146,7 +2146,7 @@ async function main() {
     console.log(C.r(`  shell  : HTTP ${env.shellStatus} — the target is RESPONDING but erroring. Running the matrix anyway; this is a product failure, not an environment one.`));
   }
   console.log(`  node   : ${process.versions.node}${env.node24 ? C.d(` (Node 24 available: ${env.node24.label})`) : ''}`);
-  console.log(`  keys   : OpenSky ${keyLabel(env.keys.OPENSKY)} · FIRMS ${keyLabel(env.keys.FIRMS)} · TomTom ${keyLabel(env.keys.TOMTOM)} · AISStream ${keyLabel(env.keys.AIS)} · OpenAI ${keyLabel(env.keys.OPENAI)}`);
+  console.log(`  keys   : OpenSky ${keyLabel(env.keys.OPENSKY)} · FIRMS ${keyLabel(env.keys.FIRMS)} · Mapbox ${keyLabel(env.keys.MAPBOX)} · AISStream ${keyLabel(env.keys.AIS)} · OpenAI ${keyLabel(env.keys.OPENAI)}`);
   console.log(C.d('  (key presence is read from each proxy\'s own status report; no key value is ever read or logged)\n'));
 
   const record = (c, rawRes, ms) => {
