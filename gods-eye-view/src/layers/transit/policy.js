@@ -57,6 +57,12 @@ export const TFL_SNAPSHOT_RADIUS_KM_MIN = 2;
 export const TFL_SNAPSHOT_RADIUS_KM_MAX = 4;
 /** Stops listed in the departures board. */
 export const DEPARTURES_STOPS_LIMIT = 30;
+/** How far around the camera centre the nearby-stops list searches (km): the same circle the TfL snapshot uses. */
+export const NEARBY_STOPS_RADIUS_KM = TFL_SNAPSHOT_RADIUS_KM_DEFAULT;
+/** How long a fetched nearby-stops circle is trusted before the list re-asks (stops barely move; the camera moving is the usual reason). */
+export const NEARBY_STOPS_CACHE_MS = 5 * 60_000;
+/** How far the camera centre must move (km) before the nearby-stops list re-asks sooner than its cache allows. */
+export const NEARBY_STOPS_REFETCH_KM = 1;
 /** Departure rows shown on a selected vehicle's card: a glance, not a timetable. */
 export const DEPARTURES_BOARD_MAX_ROWS = 5;
 /** How long a fetched departures board is trusted before the card re-asks (the proxy caches 30 s). */
@@ -377,6 +383,52 @@ function occupancyText(occupancy, t) {
 }
 
 /**
+ * The live departures at a stop, reduced to the rows a board shows: one row
+ * per departure with a line, a destination and a countdown, at most
+ * DEPARTURES_BOARD_MAX_ROWS. Shared by the selected-vehicle card and the
+ * nearby-stops list so the two boards can never disagree about what counts
+ * as a departure. The cap is applied BEFORE filtering, exactly as the card
+ * always did: a row the feed left unusable does not pull a later departure
+ * into its place.
+ * @param {{departures?: Array}|null} departures Board body from getDepartures.
+ * @returns {Array<{line:string, destination:string, seconds:number}>}
+ */
+export function departuresBoardRows(departures) {
+  const board = departures?.departures;
+  if (!Array.isArray(board)) return [];
+  const rows = [];
+  for (const dep of board.slice(0, DEPARTURES_BOARD_MAX_ROWS)) {
+    const line = dep?.lineName || dep?.lineId || '';
+    const destination = dep?.destination || dep?.towards || '';
+    const seconds = Number(dep?.timeToStation);
+    if (!line || !destination || !Number.isFinite(seconds)) continue;
+    rows.push({ line, destination, seconds });
+  }
+  return rows;
+}
+
+/**
+ * One board row in words: "341 to Meridian Water · 5 min", "15 to
+ * Blackwall · due" under a minute.
+ * @param {{line:string, destination:string, seconds:number}} row
+ * @param {(text: string, values?: object) => string} [t] Translates the
+ *   row's English text; English when omitted.
+ * @returns {string}
+ */
+export function formatDeparturesBoardRow(row, t = englishText) {
+  return row.seconds < 60
+    ? t('{line} to {destination} · due', {
+        line: row.line,
+        destination: row.destination,
+      })
+    : t('{line} to {destination} · {minutes} min', {
+        line: row.line,
+        destination: row.destination,
+        minutes: Math.floor(row.seconds / 60),
+      });
+}
+
+/**
  * Build the human lines of the selection card from a vehicle record.
  * @param {object} feed Registry entry.
  * @param {object} record Normalized vehicle record.
@@ -453,31 +505,13 @@ export function buildTransitSelectionCopy(
   // carries one too). Only when the selection fetched one — a card with no
   // board is a vehicle with no stop, not a failed fetch — and only rows
   // with a line, a destination and a countdown are shown.
-  const boardRows = [];
-  const board = departures?.departures;
-  if (Array.isArray(board)) {
-    for (const dep of board.slice(0, DEPARTURES_BOARD_MAX_ROWS)) {
-      const line = dep?.lineName || dep?.lineId || '';
-      const destination = dep?.destination || dep?.towards || '';
-      const seconds = Number(dep?.timeToStation);
-      if (!line || !destination || !Number.isFinite(seconds)) continue;
-      boardRows.push(
-        seconds < 60
-          ? t('{line} to {destination} · due', { line, destination })
-          : t('{line} to {destination} · {minutes} min', {
-              line,
-              destination,
-              minutes: Math.floor(seconds / 60),
-            }),
-      );
-    }
-  }
+  const boardRows = departuresBoardRows(departures);
   if (boardRows.length) {
     details.push(
       t('Departures at stop {stop}', {
         stop: departures.stop ?? record.stopId,
       }),
-      ...boardRows,
+      ...boardRows.map((row) => formatDeparturesBoardRow(row, t)),
     );
   }
   // Underground services are drawn on the surface directly above themselves.
