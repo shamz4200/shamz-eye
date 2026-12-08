@@ -10,13 +10,13 @@ import {
 const args = process.argv.slice(2);
 if (args.includes('--help')) {
   console.log(
-    'Usage: node scripts/qa-traffic-oblique.mjs <url> [--baseline] [--mode=hybrid|osm|tomtom]',
+    'Usage: node scripts/qa-traffic-oblique.mjs <url> [--baseline] [--mode=hybrid|osm|mapbox]',
   );
   process.exit(0);
 }
 const baseline = args.includes('--baseline');
 const modeArg = args.find((a) => a.startsWith('--mode='))?.split('=')[1];
-const modes = modeArg ? [modeArg] : ['tomtom', 'osm', 'hybrid'];
+const modes = modeArg ? [modeArg] : ['mapbox', 'osm', 'hybrid'];
 const out = `qa-shots/oblique-${baseline ? 'before' : 'after'}`;
 fs.mkdirSync(out, { recursive: true });
 const result = { views: [], errors: [], forbidden: [], failures: [] };
@@ -34,7 +34,7 @@ try {
   for (const mode of modes) {
     const page = await browser.newPage();
     await page.setViewport({ width: 1280, height: 800 });
-    const counts = { ofm: 0, tomtom: 0 };
+    const counts = { ofm: 0, mapbox: 0 };
     page.on('request', (r) => {
       const u = new URL(r.url());
       if (
@@ -42,7 +42,7 @@ try {
         /\/\d+\/\d+\/\d+(\.pbf)?$/.test(u.pathname)
       )
         counts.ofm++;
-      if (u.pathname.startsWith('/api/tomtom/flow/')) counts.tomtom++;
+      if (u.pathname.startsWith('/api/mapbox/flow/')) counts.mapbox++;
       if (
         /overpass/i.test(u.hostname) ||
         u.hostname === 'nominatim.openstreetmap.org'
@@ -127,7 +127,7 @@ try {
       const settled = await settle();
       const load = {
         ofm: counts.ofm - before.ofm,
-        tomtom: counts.tomtom - before.tomtom,
+        mapbox: counts.mapbox - before.mapbox,
       };
       await page.screenshot({ path: `${out}/${name}-${mode}.png` });
       await page.evaluate(() =>
@@ -147,7 +147,7 @@ try {
       await settle();
       const revisit = {
         ofm: counts.ofm - atWide.ofm,
-        tomtom: counts.tomtom - atWide.tomtom,
+        mapbox: counts.mapbox - atWide.mapbox,
       };
       const row = {
         mode,
@@ -159,14 +159,14 @@ try {
         revisit,
         zoomOut: {
           ofm: atWide.ofm - preZoom.ofm,
-          tomtom: atWide.tomtom - preZoom.tomtom,
+          mapbox: atWide.mapbox - preZoom.mapbox,
         },
       };
       result.views.push(row);
       console.log(JSON.stringify(row));
       if (oracle > 0.15)
         result.failures.push(`${name}/${mode}: upper oracle ${oracle}`);
-      if (revisit.ofm || revisit.tomtom)
+      if (revisit.ofm || revisit.mapbox)
         result.failures.push(`${name}/${mode}: revisit requests`);
       await page.evaluate(() =>
         window.__godsEyeView.dataManager.setEnabled('traffic', false),
