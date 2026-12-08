@@ -179,7 +179,7 @@ test('traffic timing pairs real ordering to the scheduling change and guards re-
       ok: true,
       status: 200,
       headers: { get: () => null },
-      json: async () => (String(url).includes('/api/tomtom/status')
+      json: async () => (String(url).includes('/api/mapbox/status')
         ? { hasKey: false }
         : { elements: [] }),
     });
