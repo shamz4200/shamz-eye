@@ -223,18 +223,18 @@ test('a real .env.example round-trip: the curated file keeps its shape', () => {
     'OPENAI_API_KEY=',
     'OPENAI_REALTIME_MODEL=gpt-realtime-2',
     '',
-    '# TOMTOM_API_KEY=',
+    '# MAPBOX_ACCESS_TOKEN=',
   ].join('\n');
   const next = upsertDotenvValues(example, {
     GOOGLE_MAPS_API_KEY: 'AIza-real',
     OPENAI_API_KEY: 'sk-real',
-    TOMTOM_API_KEY: 'tt-real',
+    MAPBOX_ACCESS_TOKEN: 'tt-real',
   });
   const lines = next.split('\n');
   assert.equal(lines[1], 'GOOGLE_MAPS_API_KEY=AIza-real');
   assert.equal(lines[4], 'OPENAI_API_KEY=sk-real');
   assert.equal(lines[5], 'OPENAI_REALTIME_MODEL=gpt-realtime-2', 'sibling key untouched');
-  assert.equal(lines[7], 'TOMTOM_API_KEY=tt-real', 'commented key uncommented in place');
+  assert.equal(lines[7], 'MAPBOX_ACCESS_TOKEN=tt-real', 'commented key uncommented in place');
 });
 
 test('the admission gate refuses every non-local shape, one assertion per refusal', async () => {
