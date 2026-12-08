@@ -137,6 +137,80 @@ export function ingestAisStreamEnvelope(envelope) {
 }
 
 /**
+ * Ingest one Open Waters AIS GeoJSON feature into the vessel store, using
+ * the same row shape (and track ring) as the AISStream envelope ingester.
+ *
+ * Feature shape (verified live 2026-12-07): Point geometry `[lon, lat]`;
+ * properties `mmsi, name, sog, cog, seen (ISO), msg_type, flag, callsign,
+ * kind, type, ...`. `sog` is knots and `cog` degrees, matching the AIS
+ * units the row normalizers already expect. Features whose `seen` is older
+ * than the store's stale window are dropped, never backfilled.
+ *
+ * @param {Object} feature GeoJSON Feature from `GET /v1/vessels`.
+ * @param {number} [nowMs] Wall-clock ms (tests inject a clock).
+ * @returns {boolean} True when the feature carried a usable position.
+ */
+export function ingestOpenWatersFeature(feature, nowMs = Date.now()) {
+  const properties = feature?.properties || {};
+  const mmsi = stringValue(properties.mmsi);
+  const coordinates = feature?.geometry?.coordinates;
+  const lat = numberValue(coordinates?.[1]);
+  const lon = numberValue(coordinates?.[0]);
+  if (!mmsi || !Number.isFinite(lat) || !Number.isFinite(lon)) return false;
+
+  const seenMs = Date.parse(stringValue(properties.seen));
+  if (Number.isFinite(seenMs) && seenMs < nowMs - AISSTREAM_STALE_MS)
+    return false;
+  const epochSec = Number.isFinite(seenMs)
+    ? Math.floor(seenMs / 1000)
+    : Math.floor(nowMs / 1000);
+
+  const staticData = _aisStreamStatic.get(mmsi) || {};
+  _aisStreamVessels.set(mmsi, {
+    lat,
+    lon,
+    name:
+      stringValue(properties.name) || staticData.name || `MMSI ${mmsi}`,
+    mmsi,
+    imo: '',
+    type:
+      stringValue(properties.kind) ||
+      (typeof properties.type === 'string'
+        ? stringValue(properties.type)
+        : staticCode(properties.type)),
+    destination: '',
+    speed: normalizedSpeedOverGround(properties.sog),
+    course: normalizedCourseOverGround(properties.cog),
+    heading: null,
+    last_position_UTC: Number.isFinite(seenMs)
+      ? new Date(seenMs).toISOString()
+      : new Date(nowMs).toISOString(),
+    // Use the AIS report's own time, not server ingest wall-clock — trail
+    // spacing and dead reckoning depend on true fix epochs.
+    last_position_epoch: epochSec,
+    _updatedAt: nowMs,
+  });
+
+  appendAisTrackSample(mmsi, lat, lon, epochSec);
+
+  pruneAisStreamCache();
+  return true;
+}
+
+/**
+ * Ingest an Open Waters `GET /v1/vessels` GeoJSON FeatureCollection.
+ * @returns {number} Features that carried a usable position.
+ */
+export function ingestOpenWatersCollection(collection, nowMs = Date.now()) {
+  if (!Array.isArray(collection?.features)) return 0;
+  let count = 0;
+  for (const feature of collection.features) {
+    if (ingestOpenWatersFeature(feature, nowMs)) count++;
+  }
+  return count;
+}
+
+/**
  * Parses an AISStream UTC timestamp into epoch seconds (fallback: now).
  */
 function aisEpochSeconds(value) {
