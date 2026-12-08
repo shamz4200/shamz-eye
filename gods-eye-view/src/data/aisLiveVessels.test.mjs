@@ -94,15 +94,18 @@ test('accepted cached rows remain usable while transport reconnects', () => {
   assert.equal(snapshot.error, null);
 });
 
-test('missing key with no rows surfaces a clean reason', () => {
+test('poll failure with no rows surfaces "feed down — retrying slowly"', () => {
   assert.equal(
-    deriveAisFeedError({ status: 'missing-key', error: 'AISSTREAM_API_KEY is not set' }, 0),
-    'AISSTREAM_API_KEY not set',
+    deriveAisFeedError(
+      { status: 'down', error: 'Open Waters AIS request failed (HTTP 500)', reconnectAttempt: 2 },
+      0,
+    ),
+    'feed down — retrying slowly (attempt 2)',
   );
 });
 
-test('socket error with no rows surfaces "feed down"', () => {
-  assert.equal(deriveAisFeedError({ status: 'error', error: 'AISStream websocket error' }, 0), 'feed down');
+test('poll error with no rows surfaces "feed down"', () => {
+  assert.equal(deriveAisFeedError({ status: 'error', error: 'Open Waters AIS poll failed' }, 0), 'feed down');
 });
 
 test('closed feed with no rows surfaces "feed disconnected"', () => {
@@ -171,10 +174,10 @@ test('DOWN is a visible terminal state, not a silent retry', () => {
   );
 });
 
-test('a rejected API key reads as actionable, not as a countdown', () => {
+test('an auth-failed feed shows no countdown', () => {
   assert.equal(
     deriveAisFeedError({ status: 'auth-failed', reconnectAttempt: 3 }, 4_000),
-    'API key rejected — check AISSTREAM_API_KEY',
+    'reconnecting to feed… (attempt 3)',
   );
 
   const runtime = makeFakeAisRuntime(1_000_000);
@@ -398,14 +401,14 @@ test('definitive AIS transport failures end grace immediately', () => {
   try {
     _beginAisSessionForTest();
     _applyAisFeedSnapshotForTest({}, {
-      status: 'missing-key',
-      error: 'AISSTREAM_API_KEY is not set',
+      status: 'down',
+      error: 'Open Waters AIS request failed (HTTP 500)',
       rows: [],
     });
     const feed = _getVesselFeedStateForTest();
     assert.equal(feed.loading, false);
     assert.equal(feed.status, 'unavailable');
-    assert.equal(feed.error, 'AISSTREAM_API_KEY not set');
+    assert.equal(feed.error, 'feed down — retrying slowly');
     assert.equal(feed.firstConnectPhase, 'unavailable');
     assert.equal(clock.activeCount(), 0);
   } finally {
@@ -511,10 +514,10 @@ test('HTTP rejection ends first-connect grace without waiting for its deadline',
   globalThis.window = { location: { origin: 'http://localhost:4173' } };
   globalThis.fetch = async () => ({
     ok: false,
-    status: 503,
+    status: 502,
     json: async () => ({
-      status: 'missing-key',
-      error: 'AISSTREAM_API_KEY is not set',
+      status: 'error',
+      error: 'Open Waters AIS poll failed',
     }),
   });
   console.warn = () => {};
@@ -526,7 +529,7 @@ test('HTTP rejection ends first-connect grace without waiting for its deadline',
     const feed = _getVesselFeedStateForTest();
     assert.equal(feed.loading, false);
     assert.equal(feed.status, 'unavailable');
-    assert.equal(feed.error, 'AISSTREAM_API_KEY not set');
+    assert.equal(feed.error, 'feed down');
     assert.equal(feed.firstConnectPhase, 'unavailable');
     assert.equal(clock.activeCount(), 0);
   } finally {
