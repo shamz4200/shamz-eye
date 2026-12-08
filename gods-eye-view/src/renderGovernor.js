@@ -34,6 +34,11 @@
 let _viewer = null;
 let _installed = false;
 const _holds = new Set();
+/* S3 (mobile): suspend owners force idle mode even while holds exist —
+   an open bottom sheet covers the globe, so per-frame animation behind it
+   is wasted battery and jank under the sheet's scroll. A suspend is not a
+   hold: it never starts the loop, it only stops it. */
+const _suspends = new Set();
 
 /** Debug trail of the most recent one-shot render requests (idle mode only). */
 const _recentRequests = [];
@@ -41,7 +46,7 @@ const RECENT_REQUEST_CAP = 16;
 
 function applyMode() {
   if (!_installed || !_viewer?.scene) return;
-  const continuous = _holds.size > 0;
+  const continuous = _holds.size > 0 && _suspends.size === 0;
   const scene = _viewer.scene;
   if (scene.requestRenderMode === !continuous) return;
   scene.requestRenderMode = !continuous;
@@ -99,6 +104,30 @@ export function releaseContinuousRender(ownerId) {
 }
 
 /**
+ * Force idle mode while a suspend is active, even when holds exist.
+ * Idempotent per owner. Call where the pause BEGINS (a mobile sheet opens);
+ * resume where it ENDS (the sheet closes). Safe before install.
+ * @param {string} ownerId Short stable id, e.g. 'mobile-sheet'.
+ * @returns {void}
+ */
+export function suspendContinuousRender(ownerId) {
+  if (!ownerId) return;
+  _suspends.add(ownerId);
+  applyMode();
+}
+
+/**
+ * Lift a suspend. Safe when never suspended.
+ * @param {string} ownerId
+ * @returns {void}
+ */
+export function resumeContinuousRender(ownerId) {
+  if (!ownerId) return;
+  _suspends.delete(ownerId);
+  applyMode();
+}
+
+/**
  * One-shot render request for a discrete scene mutation (layer tick, slider
  * write, annotation change). Always forwards to scene.requestRender() — in
  * continuous mode that is a harmless flag set (and forwarding closes the
@@ -118,13 +147,15 @@ export function governorRequestRender(reason = 'unspecified') {
 
 /**
  * @returns {{installed: boolean, mode: 'continuous'|'idle', holds: string[],
+ *   suspends: string[],
  *   recentRequests: Array<{reason: string, at: number}>}}
  */
 export function getRenderGovernorDiagnostics() {
   return {
     installed: _installed,
-    mode: _holds.size > 0 ? 'continuous' : 'idle',
+    mode: _holds.size > 0 && _suspends.size === 0 ? 'continuous' : 'idle',
     holds: [..._holds].sort(),
+    suspends: [..._suspends].sort(),
     recentRequests: [..._recentRequests],
   };
 }
@@ -135,6 +166,7 @@ export function uninstallRenderGovernor(viewer) {
   _viewer = null;
   _installed = false;
   _holds.clear();
+  _suspends.clear();
   _recentRequests.length = 0;
 }
 
@@ -143,5 +175,6 @@ export function _resetRenderGovernorForTest() {
   _viewer = null;
   _installed = false;
   _holds.clear();
+  _suspends.clear();
   _recentRequests.length = 0;
 }
