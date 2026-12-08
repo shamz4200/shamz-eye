@@ -55,11 +55,6 @@ export function createQueries({
    */
 
   function describeDegradedAisFeed(status, payload) {
-    if (status === 'auth-failed') {
-      // Actionable, not a countdown: retrying cannot fix a rejected credential,
-      // so the chip asks the operator to do the one thing that can.
-      return t('API key rejected — check AISSTREAM_API_KEY');
-    }
     if (status === 'stale') {
       const silentSec = Math.round(Number(payload?.silentForMs) / 1000);
       return Number.isFinite(silentSec) && silentSec > 0
@@ -262,7 +257,7 @@ export function createQueries({
 
     icon: '◭',
 
-    source: 'AISStream',
+    source: 'Open Waters AIS',
 
     updateInterval: REFRESH_MS,
 
