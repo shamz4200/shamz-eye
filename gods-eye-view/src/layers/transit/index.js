@@ -72,6 +72,8 @@ export {
   aggregateTransitFeedHealth,
   buildTransitSelectionCopy,
   createTransitSelectedOverlayEntry,
+  departuresBoardRows,
+  formatDeparturesBoardRow,
   interpolatedVehiclePosition,
   isStaleVehicleFix,
   transitDetectionClass,
