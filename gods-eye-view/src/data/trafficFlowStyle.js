@@ -3,8 +3,10 @@
  * speed/density. Cesium-free so thresholds are unit-testable; the traffic
  * layer maps buckets to Cesium colors at spawn time.
  *
- * `level` is TomTom's `traffic_level`: current speed / free-flow speed,
- * 0..1 where 1 = free flow. Non-finite input degrades to free-flow/neutral
+ * `level` is the 0..1 traffic level derived from Mapbox's categorical
+ * `congestion` (low 1, moderate 0.7, heavy 0.4, severe 0.15 — see
+ * `flowDecode.js`): 1 = free flow. Non-finite input degrades to
+ * free-flow/neutral
  * everywhere — a road with unusable data must render like the simulation,
  * never as a phantom traffic jam.
  *
