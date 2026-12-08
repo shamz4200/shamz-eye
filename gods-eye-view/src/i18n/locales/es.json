@@ -3193,5 +3193,16 @@
   "No stations loaded yet. Move the camera over a bikeshare city.": "Aún no hay estaciones cargadas. Mueve la cámara sobre una ciudad con bicicletas compartidas.",
   "Showing the first {count} matches. Narrow the search to see more.": "Mostrando las primeras {count} coincidencias. Afina la búsqueda para ver más.",
   "Search layers": "Buscar capas",
-  "No layers match your search": "Ninguna capa coincide con la búsqueda"
+  "No layers match your search": "Ninguna capa coincide con la búsqueda",
+  "LIGHTNING STRIKES · WWLLN · 10-min age bands": "RAYOS · WWLLN · bandas de edad de 10 min",
+  "Worldwide · individual strokes, ~6 h delayed": "Mundial · descargas individuales, con ~6 h de retraso",
+  "Color: stroke age · white newest, maroon oldest": "Color: edad de la descarga · blanco la más reciente, granate la más antigua",
+  "Lightning strikes · Worldwide": "Rayos · Mundial",
+  "Worldwide · individual strokes": "Mundial · descargas individuales",
+  "strokes": "descargas",
+  "NOAA nowCOAST lightning density; Americas and Pacific only": "Densidad de rayos de NOAA nowCOAST; solo Américas y Pacífico",
+  "WWLLN worldwide lightning strokes; 1-hour window ending about 6 hours ago": "Descargas eléctricas mundiales de WWLLN; ventana de 1 hora que termina hace unas 6 horas",
+  "View worldwide strikes": "Ver rayos mundiales",
+  "Strokes detected {age} ago": "Descargas detectadas hace {age}",
+  "WWLLN global lightning strokes from the University of Washington. One hour of individual strokes worldwide, ending about 6 hours ago and refreshed about every 10 minutes; strokes are coloured by age, newest white to oldest maroon. Detection efficiency is about 30% for strong strokes. Not a live strike count or a safety warning.": "Descargas eléctricas mundiales de WWLLN de la Universidad de Washington. Una hora de descargas individuales en todo el mundo, que termina hace unas 6 horas y se actualiza cada 10 minutos aproximadamente; las descargas se colorean según su edad, de blanco la más reciente a granate la más antigua. La eficiencia de detección es de alrededor del 30 % para descargas fuertes. No es un recuento de rayos en vivo ni una advertencia de seguridad."
 }
