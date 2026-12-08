@@ -36,11 +36,12 @@ export function createIngestion({
       // 30 s, not 10 s: a cold viewport poll legitimately takes ~6.5 s with a
       // fast upstream (measured 2026-12-08: two sequential tiles at ~1.6-2.6 s
       // each plus ingest), and materially longer from a slow network — the
-      // server's own per-tile timeout is 10 s, so two tiles can take up to
-      // 20 s server-side. At 10 s the client aborted every cold viewport poll
-      // ("The signal timed out.") before the server could ever answer. 30 s
-      // matches the first-connect grace (AIS_FIRST_CONNECT_GRACE_MS), so a
-      // slow-but-alive poll still settles inside the grace window.
+      // server's own per-tile timeout is 20 s, so a cold viewport costs at
+      // most the slowest single tile (tiles poll in parallel). At 10 s the
+      // client aborted every cold viewport poll ("The signal timed out.")
+      // before the server could ever answer. 30 s matches the first-connect
+      // grace (AIS_FIRST_CONNECT_GRACE_MS), so a slow-but-alive poll still
+      // settles inside the grace window.
       const signal =
         typeof AbortSignal.any === 'function'
           ? AbortSignal.any([
@@ -149,11 +150,14 @@ export function createIngestion({
       complete: payload?.complete !== false,
     });
     feed.count = readCount();
+    // 'unknown' freshness is an artifact of having no rows to date, not
+    // staleness: a genuinely empty viewport (emptyCoverage) just completed
+    // a poll seconds ago, so it must not read STALE.
     feed.stale =
       Boolean(payload?.refreshing) ||
       payload?.freshness === 'stale' ||
       snapshot.transportStatus === 'stale' ||
-      payload?.freshness === 'unknown';
+      (payload?.freshness === 'unknown' && !snapshot.emptyCoverage);
     feed.newestPositionAt = payload?.newestPositionAt || null;
     // Not unconditionally null: a degraded feed keeps its reason even though the
     // cached vessels are still drawable, so the chip cannot go quiet on an
