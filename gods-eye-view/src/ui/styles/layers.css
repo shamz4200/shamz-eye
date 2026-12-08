@@ -74,6 +74,33 @@
   min-height: 0;
 }
 
+/* S4: layer-list search. Sits in the panel template above the toggle list,
+   so re-renders never wipe it or steal its focus. */
+.data-layer-search {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 2px 0 8px;
+  padding: 8px 10px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  outline: none;
+}
+
+.data-layer-search:focus-visible {
+  border-color: var(--accent);
+}
+
+.data-layer-search-empty {
+  margin: 8px 10px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
 .data-toggle-list {
   display: flex;
   flex-direction: column;
