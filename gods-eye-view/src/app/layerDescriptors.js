@@ -134,7 +134,7 @@ export const LAYER_DESCRIPTORS = Object.freeze([
     id: 'traffic',
     name: 'Street Traffic',
     icon: '🚗',
-    source: 'OpenStreetMap / TomTom',
+    source: 'OpenStreetMap / Mapbox',
     showInTogglePanel: true,
     requiresKeyId: null,
   }),
