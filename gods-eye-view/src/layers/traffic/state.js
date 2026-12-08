@@ -95,7 +95,7 @@ export function createState({ services }) {
 
   layerState._prevPercentageChanged = null;
 
-  /** @type {boolean} Live TomTom flow mode — true iff /api/tomtom/status reports a key */
+  /** @type {boolean} Live Mapbox flow mode — true iff /api/mapbox/status reports a key */
 
   layerState._liveMode = false;
 
@@ -109,7 +109,7 @@ export function createState({ services }) {
   layerState._flowError = null;
 
   /**
-   * True when `/api/tomtom/status` itself could not be reached, so the layer is
+   * True when `/api/mapbox/status` itself could not be reached, so the layer is
    * simulating because it could not ask — not because the server said "no key".
    * @type {boolean}
    */
