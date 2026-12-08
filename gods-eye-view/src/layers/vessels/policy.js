@@ -9,6 +9,28 @@ export const DEFAULT_ACTIVE_LABELS = 900;
 
 export const REFRESH_MS = 60000;
 
+/**
+ * Stale horizon for held vessel data (round 4, 2026-12-08): a refresh that is
+ * slow or fails, or a refresh that delivers rows with a degraded transport
+ * status, holds last-good state while the newest observed position is within
+ * this window. 5 min, not the server's 120 s poll horizon: the upstream data
+ * itself lags — the newest position in a healthy Channel poll measured
+ * 73–130 s old (Open Waters snapshot lag), so a 120 s data-age horizon
+ * would flap on healthy polls. 5 min matches the layer's own contact
+ * retention deadline (partial snapshots retain missing contacts for 5 min)
+ * and stays far inside the server's 30-min store retention. Past it, held
+ * data is honestly STALE.
+ */
+export const AIS_WARM_DATA_STALE_MS = 300_000;
+
+/**
+ * Floor for a real-feed-era observation time (round 3, 2026-12-08): any real
+ * Open Waters delivery is ~1.7e12 ms; fixture/toy times are orders of
+ * magnitude smaller. A data-age verdict must only rest on a real-era time —
+ * a fixture timestamp must never authorize holding (or clearing) warm data.
+ */
+export const AIS_REAL_FEED_EPOCH_FLOOR_MS = 1_000_000_000_000;
+
 /** Bounded wait for the first accepted vessel position in one enabled session. */
 
 export const AIS_FIRST_CONNECT_GRACE_MS = 30000;
