@@ -114,6 +114,7 @@ function fixture({
   mobile = true,
   expanded = [],
   onTabOpened = () => {},
+  onSheetChanged = () => {},
 } = {}) {
   const document = new EventTarget();
   document.ids = new Map();
@@ -180,6 +181,7 @@ function fixture({
   const shell = initMobileShell({
     documentRef: document,
     onTabOpened,
+    onSheetChanged,
     matchMedia: () => media,
     MutationObserverImpl: FakeMutationObserver,
     ResizeObserverImpl: null,
@@ -893,4 +895,20 @@ test('a slow downward pull is claimed before Android native scroll takes ownersh
   touchEvent(document, 'touchend', panel, { y: 175 });
   assert.equal(shell.getSheet(), null);
   shell.destroy();
+});
+
+test('S3: onSheetChanged fires on every sheet open and close', () => {
+  const changes = [];
+  const phone = fixture({ onSheetChanged: (sheet) => changes.push(sheet) });
+  phone.press('layers');
+  assert.deepEqual(changes, ['layers']);
+  assert.equal(phone.shell.getSheet(), 'layers');
+  phone.press('layers');
+  assert.deepEqual(changes, ['layers', null]);
+  assert.equal(phone.shell.getSheet(), null);
+  phone.shell.setSheet('cameras');
+  assert.deepEqual(changes, ['layers', null, 'cameras']);
+  phone.shell.destroy();
+  // Destroy closes the sheet, so the close fires once more.
+  assert.deepEqual(changes, ['layers', null, 'cameras', null]);
 });
