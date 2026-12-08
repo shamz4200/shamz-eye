@@ -32,6 +32,23 @@ test('route resolution admits only the catalog and registered feed ids', () => {
   assert.equal(resolveTransitRoute('/'), null);
   assert.equal(resolveTransitRoute(''), null);
   assert.equal(resolveTransitRoute(undefined), null);
+  // A stops request with no lat/lon is invalid, not a search at 0,0:
+  // Number(null) is 0, a finite in-range latitude that used to sail past
+  // validation and ask TfL for Null Island (which 400s).
+  assert.equal(
+    resolveTransitRoute('/stops?feed=tfl-london&radiusKm=2'),
+    null,
+  );
+  assert.equal(
+    resolveTransitRoute('/stops?feed=tfl-london&lon=-0.1278&radiusKm=2'),
+    null,
+  );
+  const stops = resolveTransitRoute(
+    '/stops?feed=tfl-london&lat=51.5074&lon=-0.1278&radiusKm=2',
+  );
+  assert.equal(stops?.route, 'stops');
+  assert.equal(stops?.lat, 51.5074);
+  assert.equal(stops?.lon, -0.1278);
 });
 
 test('upstream headers identify the proxy and carry feed-specific identification', () => {
