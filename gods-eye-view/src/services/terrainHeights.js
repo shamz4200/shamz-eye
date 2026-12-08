@@ -67,7 +67,7 @@ export function createTerrainHeights({
    * This is a bound, not a budget. At the ~111 m floor grid a city-scale
    * session stays well under it, so eviction is the pathological case rather
    * than the normal one and a well-behaved session sees no extra network. Sized
-   * above the sibling caches (adsb.lol points 80, track history 200, TomTom
+   * above the sibling caches (adsb.lol points 80, track history 200, Mapbox
    * tiles 256) because a miss here costs a proxy round trip, not just RAM.
    */
   const CACHE_MAX_ENTRIES =
