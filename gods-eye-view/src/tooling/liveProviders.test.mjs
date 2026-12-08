@@ -1,7 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { once } from 'node:events';
-import { WebSocketServer } from 'ws';
 import { setTimeout as delay } from 'node:timers/promises';
 import * as providers from '../../server/providers/live.js';
 import * as portable from '../../src/data/adsbLolFallback.js';
@@ -359,78 +357,323 @@ test('military aircraft route preserves fresh cache and stale response after ups
   assert.equal(calls, 2);
 });
 
-test('AIS preview route ingests through the socket, returns tracks and disposes before restart', async (t) => {
-  const upstream = new WebSocketServer({ host: '127.0.0.1', port: 0 });
-  await once(upstream, 'listening');
-  const sockets = [];
-  t.after(async () => {
-    for (const socket of sockets) socket.terminate();
-    await new Promise((resolve) => upstream.close(resolve));
-  });
-  environment(t, {
-    AISSTREAM_API_KEY: 'fixture-key',
-    AISSTREAM_URL: `ws://127.0.0.1:${upstream.address().port}`,
-    AISSTREAM_BOUNDING_BOXES: undefined,
-    AISSTREAM_MESSAGE_TYPES: undefined,
-    AISSTREAM_SILENCE_TIMEOUT_MS: '0',
-  });
-  upstream.on('connection', (socket) => {
-    sockets.push(socket);
-    socket.on('message', (raw) => {
-      assert.equal(JSON.parse(raw).APIKey, 'fixture-key');
-      for (const [lat, epoch] of [
-        [30, Math.floor(Date.now() / 1000) - 120],
-        [30.01, Math.floor(Date.now() / 1000) - 60],
-      ]) {
-        socket.send(
-          JSON.stringify({
-            MessageType: 'PositionReport',
-            MetaData: {
-              MMSI: 123456789,
-              latitude: lat,
-              longitude: -97,
-              time_utc: new Date(epoch * 1000).toISOString(),
-            },
-            Message: {
-              PositionReport: {
-                UserID: 123456789,
-                Sog: 10,
-                Cog: 90,
-                TrueHeading: 511,
-              },
-            },
-          }),
-        );
-      }
-    });
-  });
+/**
+ * Open Waters AIS GeoJSON fixture, shaped like the real sample verified
+ * 2026-12-07 (Point geometry [lon, lat]; properties mmsi, name, sog, cog,
+ * seen, msg_type, flag, kind, type). `seen` is relative to `nowMs` so the
+ * stale-drop rule can be exercised without a live call.
+ */
+function openWatersFixture(nowMs, lat = 30, lon = -97) {
+  const seen = (secondsAgo) =>
+    new Date(nowMs - secondsAgo * 1000).toISOString();
+  return {
+    type: 'FeatureCollection',
+    truncated: false,
+    features: [
+      {
+        type: 'Feature',
+        geometry: { type: 'Point', coordinates: [lon, lat] },
+        properties: {
+          mmsi: 123456789,
+          name: 'JUMANAH',
+          flag: 'GB',
+          callsign: '2ABCD',
+          kind: 'Cargo',
+          type: 70,
+          sog: 10,
+          cog: 90,
+          seen: seen(60),
+          msg_type: 'StandardClassBPositionReport',
+          source: 'aisstream',
+          station: 'test-station',
+        },
+      },
+      {
+        type: 'Feature',
+        geometry: { type: 'Point', coordinates: [lon + 0.01, lat + 0.01] },
+        properties: {
+          mmsi: 123456789,
+          name: 'JUMANAH',
+          flag: 'GB',
+          kind: 'Cargo',
+          type: 70,
+          sog: 10.5,
+          cog: 92,
+          seen: seen(0),
+          msg_type: 'StandardClassBPositionReport',
+        },
+      },
+      {
+        // Seen 31 minutes ago: older than the store's stale window, dropped.
+        type: 'Feature',
+        geometry: { type: 'Point', coordinates: [lon, lat + 0.02] },
+        properties: {
+          mmsi: 111111111,
+          name: 'STALE SHIP',
+          sog: 5,
+          cog: 180,
+          seen: seen(31 * 60),
+          msg_type: 'StandardClassBPositionReport',
+        },
+      },
+      {
+        // No geometry: not a usable position, dropped.
+        type: 'Feature',
+        geometry: null,
+        properties: {
+          mmsi: 222222222,
+          name: 'NOWHERE',
+          seen: seen(0),
+          msg_type: 'StandardClassBPositionReport',
+        },
+      },
+    ],
+  };
+}
+
+/**
+ * The `bbox=` value the provider actually sends for a `minLat,...` string:
+ * each number formatted to 4 decimals.
+ */
+function formattedBbox(bbox) {
+  return bbox
+    .split(',')
+    .map((part) => Number(part).toFixed(4))
+    .join(',');
+}
+
+/**
+ * A fetch stub that answers only the bbox the test cares about and returns
+ * an empty collection for every other bbox (including the regional poller's
+ * seed sweep), so background polls never pollute the test's assertions.
+ * @returns {{calls: Array<string>, fetch: Function}}
+ */
+function openWatersFetchStub(bbox, fixture) {
+  const calls = [];
+  const fetch = async (url) => {
+    calls.push(String(url));
+    if (String(url).includes(`bbox=${formattedBbox(bbox)}`))
+      return Response.json(fixture);
+    return Response.json({ type: 'FeatureCollection', features: [] });
+  };
+  return { calls, fetch };
+}
+
+test('AIS preview route polls Open Waters keyless, maps rows and keeps tracks', async (t) => {
+  const nowMs = Date.now();
+  const bbox = '29,-98,31,-96';
+  const { calls, fetch } = openWatersFetchStub(bbox, openWatersFixture(nowMs));
+  t.mock.method(globalThis, 'fetch', fetch);
+  t.mock.method(console, 'warn', () => {});
+  // No key anywhere: the old 503-on-missing-key behaviour is gone.
+  environment(t, { AISSTREAM_API_KEY: undefined });
+  providers.resetOpenWatersPollerForTest();
+  t.after(() => providers.resetOpenWatersPollerForTest());
   const plugin = providers.aisLiveProxy();
   t.after(() => plugin.closeBundle());
   const request = install(plugin, true);
-  let res;
-  for (let i = 0; i < 100; i++) {
-    res = await request('/api/vessels');
-    if (JSON.parse(res.body).rows.length) break;
-    await delay(10);
-  }
+  const res = await request('/api/vessels', `/?bbox=${bbox}`);
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.headers['x-feed-source'], 'Open Waters AIS');
   const data = JSON.parse(res.body);
+  assert.equal(data.source, 'Open Waters AIS');
   assert.equal(data.status, 'live');
+  assert.equal(data.error, null);
+  assert.equal(data.watchdog, 'poll');
+  // Only the two fresh JUMANAH fixes map; the stale and geometry-less
+  // features are dropped, and the track keeps both fixes.
+  assert.equal(data.rows.length, 1);
   assert.equal(data.rows[0].mmsi, '123456789');
+  assert.equal(data.rows[0].name, 'JUMANAH');
+  assert.equal(data.rows[0].lat, 30.01);
+  assert.equal(data.rows[0].lon, -96.99);
+  assert.equal(data.rows[0].speed, 10.5);
+  assert.equal(data.rows[0].course, 92);
   assert.equal(data.rows[0].heading, null);
+  assert.equal(data.rows[0].type, 'Cargo');
+  assert.equal(
+    data.rows[0].last_position_UTC,
+    new Date(nowMs).toISOString(),
+  );
+  assert.equal(data.rows[0].last_position_epoch, Math.floor(nowMs / 1000));
   const history = await request('/api/vessels', '/track?mmsi=123456789');
-  assert.equal(JSON.parse(history.body).samples.length, 2);
+  assert.equal(history.statusCode, 200);
+  const track = JSON.parse(history.body);
+  assert.equal(track.source, 'Open Waters AIS (accumulated since server start)');
+  assert.equal(track.samples.length, 2);
+  assert.equal(track.samples[0].lat, 30);
+  // Track samples are stored Float32 (~1m precision by design), so the
+  // second fix reads back within a metre of its ingested latitude.
+  assert.ok(Math.abs(track.samples[1].lat - 30.01) < 1e-4);
   assert.equal(
     (await request('/api/vessels', '/track?mmsi=bad')).statusCode,
     400,
   );
-  assert.equal(sockets.length, 1);
-  plugin.closeBundle();
-  for (let i = 0; i < 100 && sockets[0].readyState !== 3; i++) await delay(10);
-  assert.equal(sockets[0].readyState, 3);
-  const restarted = install(plugin);
-  await restarted('/api/vessels');
-  for (let i = 0; i < 100 && sockets.length < 2; i++) await delay(10);
-  assert.equal(sockets.length, 2);
+  assert.ok(calls.some((url) => url.includes(`bbox=${formattedBbox(bbox)}`)));
+});
+
+test('AIS route rejects a malformed bbox with 400 and no upstream fetch', async (t) => {
+  let calls = 0;
+  t.mock.method(globalThis, 'fetch', async () => {
+    calls += 1;
+    return Response.json({ type: 'FeatureCollection', features: [] });
+  });
+  t.mock.method(console, 'warn', () => {});
+  providers.resetOpenWatersPollerForTest();
+  t.after(() => providers.resetOpenWatersPollerForTest());
+  const plugin = providers.aisLiveProxy();
+  t.after(() => plugin.closeBundle());
+  const request = install(plugin, true);
+  // Let the regional seed sweep settle, then assert the malformed requests
+  // add no further upstream calls (the seed's own calls are not the test's).
+  await delay(50);
+  const callsBefore = calls;
+  for (const bad of [
+    'abc',
+    '29,-98,31',
+    '29,-98,31,-96,0',
+    '31,-98,29,-96', // reversed latitudes
+    '29,-96,31,-98', // reversed longitudes
+    '100,-98,101,-96', // latitude out of range
+    '29,-181,31,-96', // longitude out of range
+  ]) {
+    const res = await request(
+      '/api/vessels',
+      `/?bbox=${encodeURIComponent(bad)}`,
+    );
+    assert.equal(res.statusCode, 400, bad);
+    assert.deepEqual(JSON.parse(res.body).rows, []);
+  }
+  assert.equal(calls, callsBefore);
+});
+
+test('Open Waters bbox tiling keeps every tile at or under 100 sq°', () => {
+  assert.deepEqual(providers.splitOpenWatersBbox([10, 20, 20, 31]), [
+    [10, 20, 20, 25.5],
+    [10, 25.5, 20, 31],
+  ]);
+  assert.deepEqual(providers.splitOpenWatersBbox([50.5, -1.5, 51.5, 1.5]), [
+    [50.5, -1.5, 51.5, 1.5],
+  ]);
+  assert.equal(providers.splitOpenWatersBbox([0, 0, 30, 30]), null);
+});
+
+test('AIS route tiles an oversized viewport bbox and refuses a huge one', async (t) => {
+  const nowMs = Date.now();
+  const calls = [];
+  // Answer every bbox with a vessel inside the first tile of the test bbox.
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    calls.push(String(url));
+    return Response.json(openWatersFixture(nowMs, 12, 25));
+  });
+  t.mock.method(console, 'warn', () => {});
+  providers.resetOpenWatersPollerForTest();
+  t.after(() => providers.resetOpenWatersPollerForTest());
+  const plugin = providers.aisLiveProxy();
+  t.after(() => plugin.closeBundle());
+  const request = install(plugin, true);
+  await delay(50);
+  const callsBefore = calls.length;
+  // 10x11° = 110 sq°: over the upstream's 100 sq° limit, so two tiles.
+  const res = await request('/api/vessels', '/?bbox=10,20,20,31');
+  assert.equal(res.statusCode, 200);
+  const data = JSON.parse(res.body);
+  assert.equal(data.status, 'live');
+  assert.equal(data.rows.length, 1);
+  assert.equal(data.rows[0].mmsi, '123456789');
+  const tileCalls = calls.slice(callsBefore).filter(
+    (url) =>
+      url.includes('bbox=10.0000,20.0000,20.0000,25.5000') ||
+      url.includes('bbox=10.0000,25.5000,20.0000,31.0000'),
+  );
+  assert.equal(tileCalls.length, 2);
+  // 30x30° = 900 sq°: too large to tile, rejected without fetching.
+  const callsBeforeHuge = calls.length;
+  const huge = await request('/api/vessels', '/?bbox=0,0,30,30');
+  assert.equal(huge.statusCode, 400);
+  assert.deepEqual(JSON.parse(huge.body).rows, []);
+  assert.equal(calls.length, callsBeforeHuge);
+});
+
+test('AIS route serves its per-bbox cache inside the TTL and refetches after it', async (t) => {
+  let now = Date.now();
+  let calls = 0;
+  t.mock.method(Date, 'now', () => now);
+  const fixture = openWatersFixture(now);
+  t.mock.method(globalThis, 'fetch', async () => {
+    calls += 1;
+    return Response.json(fixture);
+  });
+  providers.resetOpenWatersPollerForTest();
+  t.after(() => providers.resetOpenWatersPollerForTest());
+  const bbox = [10, -20, 12, -18];
+  const first = await providers.pollOpenWaters(bbox);
+  assert.equal(first.cached, false);
+  assert.equal(first.count, 2);
+  const second = await providers.pollOpenWaters(bbox);
+  assert.equal(second.cached, true);
+  assert.equal(calls, 1);
+  now += 46_000;
+  const third = await providers.pollOpenWaters(bbox);
+  assert.equal(third.cached, false);
+  assert.equal(calls, 2);
+});
+
+test('AIS route reports down with backoff metadata when Open Waters fails, still serving stored rows', async (t) => {
+  let now = Date.now();
+  t.mock.method(Date, 'now', () => now);
+  const bbox = '40,-10,42,-8';
+  const calls = [];
+  let failUpstream = false;
+  // One mock for the whole test: it answers the test bbox with the fixture
+  // until failUpstream flips, and empty collections for every other bbox
+  // (including the regional poller's seed sweep).
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    calls.push(String(url));
+    if (String(url).includes(`bbox=${formattedBbox(bbox)}`)) {
+      if (failUpstream) return new Response('upstream error', { status: 500 });
+      return Response.json(openWatersFixture(now, 41, -9));
+    }
+    return Response.json({ type: 'FeatureCollection', features: [] });
+  });
+  t.mock.method(console, 'warn', () => {});
+  providers.resetOpenWatersPollerForTest();
+  t.after(() => providers.resetOpenWatersPollerForTest());
+  const plugin = providers.aisLiveProxy();
+  t.after(() => plugin.closeBundle());
+  const request = install(plugin, true);
+  // Let the regional seed sweep settle before resetting, so no in-flight
+  // seed poll can rewrite poll state after the reset.
+  await delay(50);
+  providers.resetOpenWatersPollerForTest();
+  const seeded = await request('/api/vessels', `/?bbox=${bbox}`);
+  assert.equal(JSON.parse(seeded.body).status, 'live');
+  assert.equal(JSON.parse(seeded.body).rows.length, 1);
+  const callsBeforeFailure = calls.filter((url) =>
+    url.includes(`bbox=${formattedBbox(bbox)}`),
+  ).length;
+  // Fail the upstream, and clear the per-bbox cache (but keep the stored
+  // rows) so the next request really polls and records the failure.
+  failUpstream = true;
+  providers.resetOpenWatersPollerForTest();
+  const failed = await request('/api/vessels', `/?bbox=${bbox}`);
+  assert.equal(failed.statusCode, 200);
+  const data = JSON.parse(failed.body);
+  assert.equal(data.status, 'down');
+  assert.equal(data.error, 'Open Waters AIS request failed (HTTP 500)');
+  assert.equal(data.reconnectAttempt, 1);
+  assert.equal(data.nextAttemptAt, now + 30_000);
+  assert.equal(data.watchdog, 'poll');
+  // Rows survive from the store even though the poll failed.
+  assert.equal(data.rows.length, 1);
+  assert.equal(data.rows[0].mmsi, '123456789');
+  // While backing off, a repeat request does not hit the upstream again.
+  const again = await request('/api/vessels', `/?bbox=${bbox}`);
+  assert.equal(JSON.parse(again.body).status, 'down');
+  assert.equal(
+    calls.filter((url) => url.includes(`bbox=${formattedBbox(bbox)}`)).length,
+    callsBeforeFailure + 1,
+  );
 });
 
 test('military aircraft route serves stale cache on an upstream 429 and cools down for Retry-After', async (t) => {
