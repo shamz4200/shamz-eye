@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { promises as fsp } from 'node:fs';
 import { terrainHeightsProxy } from 'gods-eye-view/server/providers/terrain';
-import { tomtomProxy } from 'gods-eye-view/server/providers/traffic';
+import { mapboxProxy } from 'gods-eye-view/server/providers/traffic';
 import { firmsProxy } from 'gods-eye-view/server/providers/firms';
 import { gbfsProxy } from 'gods-eye-view/server/providers/gbfs';
 import { localProviderPlugins } from '../../server/providers/local.js';
@@ -91,7 +91,7 @@ test('standalone composition mounts every extracted provider exactly once withou
   const plugins = localProviderPlugins();
   for (const factory of [
     terrainHeightsProxy,
-    tomtomProxy,
+    mapboxProxy,
     firmsProxy,
     gbfsProxy,
   ])
@@ -156,50 +156,50 @@ test('terrain middleware migrates valid legacy disk points without fabricating o
 });
 
 test('traffic middleware preserves keyless mode, caching, stale budget fallback and UTC rollover', async (t) => {
-  isolate(t, { TOMTOM_API_KEY: '', TOMTOM_DAILY_TILE_BUDGET: '1' });
+  isolate(t, { MAPBOX_ACCESS_TOKEN: '', MAPBOX_DAILY_TILE_BUDGET: '1' });
   let now = Date.UTC(2026, 8, 12, 12);
   const fetchedAt = String(now);
   t.mock.method(Date, 'now', () => now);
   let calls = 0;
   t.mock.method(globalThis, 'fetch', async (raw) => {
     calls++;
-    assert.equal(new URL(raw).searchParams.get('key'), 'fixture-key');
+    assert.equal(new URL(raw).searchParams.get('access_token'), 'fixture-key');
     return new Response(new Uint8Array([1, 2, 3]));
   });
-  const request = install(tomtomProxy());
+  const request = install(mapboxProxy());
   assert.equal(json(await request('/status')).hasKey, false);
   assert.equal((await request('/flow/8/1/1.pbf')).status, 503);
   assert.equal((await request('/flow/7/1/1.pbf')).status, 400);
   assert.equal(calls, 0);
-  process.env.TOMTOM_API_KEY = 'fixture-key';
+  process.env.MAPBOX_ACCESS_TOKEN = 'fixture-key';
   assert.equal(
-    (await request('/flow/8/1/1.pbf')).headers['x-tomtom-cache'],
+    (await request('/flow/8/1/1.pbf')).headers['x-mapbox-cache'],
     'MISS',
   );
   assert.equal(
-    (await request('/flow/8/1/1.pbf')).headers['x-tomtom-cache'],
+    (await request('/flow/8/1/1.pbf')).headers['x-mapbox-cache'],
     'HIT',
   );
   assert.equal(json(await request('/status')).dailyCount, 1);
   assert.equal(calls, 1);
   now += 120001;
   const staleTile = await request('/flow/8/1/1.pbf');
-  assert.equal(staleTile.headers['x-tomtom-cache'], 'STALE-BUDGET');
-  // The stale copy still says when TomTom produced it.
-  assert.equal(staleTile.headers['x-tomtom-fetched-at'], fetchedAt);
+  assert.equal(staleTile.headers['x-mapbox-cache'], 'STALE-BUDGET');
+  // The stale copy still says when Mapbox produced it.
+  assert.equal(staleTile.headers['x-mapbox-fetched-at'], fetchedAt);
   assert.equal((await request('/flow/8/2/1.pbf')).status, 429);
   assert.equal(calls, 1);
   now += 86400000;
   assert.equal(json(await request('/status')).dailyCount, 0);
   assert.equal(
-    (await request('/flow/8/1/1.pbf')).headers['x-tomtom-cache'],
+    (await request('/flow/8/1/1.pbf')).headers['x-mapbox-cache'],
     'MISS',
   );
   assert.equal(calls, 2);
 });
 
-test('traffic refuses cross-site requests in dev and preview before spending the TomTom budget', async (t) => {
-  isolate(t, { TOMTOM_API_KEY: 'fixture-key', TOMTOM_DAILY_TILE_BUDGET: '3' });
+test('traffic refuses cross-site requests in dev and preview before spending the Mapbox budget', async (t) => {
+  isolate(t, { MAPBOX_ACCESS_TOKEN: 'fixture-key', MAPBOX_DAILY_TILE_BUDGET: '3' });
   let calls = 0;
   t.mock.method(globalThis, 'fetch', async () => {
     calls++;
@@ -217,7 +217,7 @@ test('traffic refuses cross-site requests in dev and preview before spending the
     ['dev', 'configureServer'],
     ['preview', 'configurePreviewServer'],
   ]) {
-    const request = install(tomtomProxy(), hook);
+    const request = install(mapboxProxy(), hook);
     // Each refused shape asks for distinct uncached tiles: without the gate
     // every one would be a billed attempt counted against the daily budget.
     let x = 0;
@@ -241,7 +241,7 @@ test('traffic refuses cross-site requests in dev and preview before spending the
     // The app itself and loopback tools (no browser headers) still get tiles.
     const tile = await request('/flow/8/1/1.pbf', 'GET', app);
     assert.equal(tile.status, 200);
-    assert.equal(tile.headers['x-tomtom-cache'], 'MISS');
+    assert.equal(tile.headers['x-mapbox-cache'], 'MISS');
     assert.equal((await request('/flow/8/2/1.pbf')).status, 200);
     assert.equal(
       (
@@ -249,7 +249,7 @@ test('traffic refuses cross-site requests in dev and preview before spending the
           host,
           origin: `http://${host}`,
         })
-      ).headers['x-tomtom-cache'],
+      ).headers['x-mapbox-cache'],
       'HIT',
     );
     assert.equal(calls, mode === 'dev' ? 2 : 4);
@@ -257,14 +257,14 @@ test('traffic refuses cross-site requests in dev and preview before spending the
 });
 
 test('traffic middleware answers 502 to an oversized tile without caching it', async (t) => {
-  isolate(t, { TOMTOM_API_KEY: 'fixture-key', TOMTOM_DAILY_TILE_BUDGET: '' });
+  isolate(t, { MAPBOX_ACCESS_TOKEN: 'fixture-key', MAPBOX_DAILY_TILE_BUDGET: '' });
   const bodies = [];
   t.mock.method(globalThis, 'fetch', async () => {
     const oversized = oversizedResponse('\x01');
     bodies.push(oversized.state);
     return oversized.response;
   });
-  const request = install(tomtomProxy());
+  const request = install(mapboxProxy());
   const first = await request('/flow/8/1/1.pbf');
   assert.equal(first.status, 502);
   assert.equal(bodies[0].cancelled, true);
