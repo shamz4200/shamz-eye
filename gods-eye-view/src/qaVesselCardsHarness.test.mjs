@@ -12,7 +12,7 @@ import {
   vesselCardScreenshotFilename,
 } from '../scripts/qa-vessel-cards.mjs';
 
-test('vessel-card QA keeps live AISStream as the default and synthetic opt-in', () => {
+test('vessel-card QA keeps live Open Waters AIS as the default and synthetic opt-in', () => {
   assert.equal(DEFAULT_DATA_MODE, 'live');
   assert.equal(parseDataMode([]), 'live');
   assert.equal(parseDataMode(['--data', 'synthetic']), 'synthetic');
@@ -42,10 +42,10 @@ test('vessel-card QA output makes synthetic provenance and upstream context expl
   const live = vesselCardProvenanceLines('live').join('\n');
   const synthetic = vesselCardProvenanceLines('synthetic').join('\n');
 
-  assert.match(live, /LIVE AISStream feed/);
+  assert.match(live, /LIVE Open Waters AIS feed/);
   assert.match(live, /no synthetic vessel rows/i);
   assert.match(synthetic, /SYNTHETIC FIXTURE/);
-  assert.match(synthetic, /not evidence of live AISStream availability/i);
+  assert.match(synthetic, /not evidence of live Open Waters AIS availability/i);
   assert.match(synthetic, /AISStream Issue #23: https:\/\/github\.com\/aisstream\/aisstream\/issues\/23/);
   assert.match(synthetic, /AISStream Issue #15: https:\/\/github\.com\/aisstream\/aisstream\/issues\/15/);
 });
