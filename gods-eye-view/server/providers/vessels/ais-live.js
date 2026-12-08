@@ -168,18 +168,22 @@ export function aisLiveProxy() {
             );
             return;
           }
+          // Poll the viewport's tiles IN PARALLEL: a zoomed view tiles into
+          // two sequential upstream fetches (~6.5 s cold with a fast
+          // upstream, up to 20 s at the per-tile timeout), which the layer's
+          // old 10 s fetch timeout could never outwait. In parallel a cold
+          // viewport costs the slowest single tile, not the sum. A failed
+          // tile still records backoff and the store's rows answer the
+          // request; the other tiles' in-flight fetches keep running and
+          // ingest in the background.
           if (!isBackingOff()) {
-            for (const tile of tiles) {
-              if (isBackingOff()) break;
-              try {
-                await pollOpenWaters(tile);
-              } catch (error) {
-                console.warn(
-                  '[Open Waters AIS] poll failed, serving cached rows',
-                  error?.message || '',
-                );
-                break;
-              }
+            try {
+              await Promise.all(tiles.map((tile) => pollOpenWaters(tile)));
+            } catch (error) {
+              console.warn(
+                '[Open Waters AIS] poll failed, serving cached rows',
+                error?.message || '',
+              );
             }
           }
         } else {
@@ -374,6 +378,13 @@ export async function pollOpenWaters(bbox, { fetchImpl = globalThis.fetch } = {}
       const url = `${OPENWATERS_URL}?bbox=${bbox.map((number) => Number(number).toFixed(4)).join(',')}`;
       const response = await fetchImpl(url, {
         signal: AbortSignal.timeout(OPENWATERS_FETCH_TIMEOUT_MS),
+        // No keep-alive reuse: a long-running dev server's pooled upstream
+        // connection went stale and every vessels poll then timed out for
+        // 35+ minutes while fresh processes fetched fine (2026-12-08);
+        // a fresh connection per poll costs one handshake and removes the
+        // whole stale-pool failure class. Verified undici honours the
+        // header (echo-server test, same day).
+        headers: { connection: 'close' },
       });
       if (!response.ok)
         throw new Error(
