@@ -391,7 +391,7 @@ export const getTrafficFlow = defineTool({
   name: 'get_traffic_flow',
   title: 'Traffic flow',
   description:
-    'Live road traffic in a city-sized area from TomTom: average speed as a ' +
+    'Live road traffic in a city-sized area from Mapbox: average speed as a ' +
     'share of free-flow speed, congested and closed road length, and a ' +
     'breakdown by road category.',
   inputSchema: {
@@ -412,7 +412,7 @@ export const getTrafficFlow = defineTool({
     if (!status.hasKey)
       throw new ToolError(
         'unavailable',
-        'Live traffic needs a TomTom key configured for this server',
+        'Live traffic needs a Mapbox access token configured for this server',
       );
     const flow = await readFlow(services.traffic, area, signal);
     // Tiles cover the area's box; a radius area keeps only the parts of each
@@ -474,7 +474,7 @@ export const getTrafficFlow = defineTool({
         (flow.partial
           ? ' Some map tiles did not load, so these figures are partial.'
           : '') +
-        // Past the daily TomTom budget, or while TomTom fails, the proxy
+        // Past the daily Mapbox budget, or while Mapbox fails, the proxy
         // serves its last copy of a tile however old it is.
         (flow.stale
           ? ' Some tiles are cached copies' +
