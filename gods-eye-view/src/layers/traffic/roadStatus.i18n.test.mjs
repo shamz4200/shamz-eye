@@ -20,7 +20,7 @@ function loadingLabel(overrides) {
 
 const DEGRADED = {
   _liveMode: false,
-  _roadMode: 'tomtom',
+  _roadMode: 'mapbox',
   _roadSource: 'OpenStreetMap',
   _roadPartial: true,
   _detailLimited: true,
@@ -31,7 +31,7 @@ test('en: road status notes keep their English wording', () => {
   setLocale('en');
   assert.equal(
     loadingLabel(DEGRADED),
-    ' · Roads: OpenStreetMap · TomTom roads need a TomTom key · Local surface still loading · Partial coverage · Reduced detail coverage',
+    ' · Roads: OpenStreetMap · Mapbox roads need a Mapbox key · Local surface still loading · Partial coverage · Reduced detail coverage',
   );
   assert.equal(
     loadingLabel({ _roadError: 'x', _roadSource: 'OpenStreetMap' }),
@@ -50,7 +50,7 @@ for (const locale of ['es', 'ru']) {
       });
       for (const english of [
         'Roads:',
-        'TomTom key',
+        'Mapbox key',
         'still loading',
         'rate-limited',
         'detail coverage',
@@ -83,19 +83,19 @@ test('en: road-source chips keep their English labels and titles', () => {
     roadChips(false).map((chip) => [chip.label, chip.title]),
     [
       [
-        'TomTom',
-        'TomTom roads only, each with its live flow (needs a TomTom key)',
+        'Mapbox',
+        'Mapbox roads only, each with its live flow (needs a Mapbox key)',
       ],
-      ['OSM', 'OpenStreetMap roads, with TomTom flow matched when available'],
+      ['OSM', 'OpenStreetMap roads, with Mapbox flow matched when available'],
       [
         'Hybrid',
-        'TomTom roads first; OpenStreetMap fills the rest, simulated (needs a TomTom key)',
+        'Mapbox roads first; OpenStreetMap fills the rest, simulated (needs a Mapbox key)',
       ],
     ],
   );
   assert.equal(
     roadChips(true)[2].title,
-    'TomTom roads first; OpenStreetMap fills the rest, simulated',
+    'Mapbox roads first; OpenStreetMap fills the rest, simulated',
   );
 });
 
@@ -110,7 +110,7 @@ for (const [locale, hybrid] of [
         const chips = roadChips(live);
         assert.deepEqual(
           chips.map((chip) => chip.label),
-          ['TomTom', 'OSM', hybrid],
+          ['Mapbox', 'OSM', hybrid],
         );
         for (const chip of chips)
           assert.doesNotMatch(
