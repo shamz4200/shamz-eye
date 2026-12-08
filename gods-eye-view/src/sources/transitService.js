@@ -92,6 +92,7 @@ export async function fetchTransitFeed(
       feed.url,
       current,
       response.headers.get('location'),
+      feed.redirectOrigins,
     );
     try {
       await response.body?.cancel();
@@ -118,7 +119,9 @@ export async function fetchTransitFeed(
  *
  * Only URLs in `src/data/transitFeeds.js` are ever fetched — the browser
  * names a registered id, never a URL (SECURITY.md). Redirects are resolved hop
- * by hop and must stay on the feed's own https origin. Bytes are capped at
+ * by hop and must stay on the feed's own https origin, except for hosts listed
+ * in that feed's `redirectOrigins` allowlist (CapMetro's Socrata download hands
+ * off to its S3 file store). Bytes are capped at
  * TRANSIT_PROXY_MAX_BODY_BYTES and decoded server-side, so the browser never
  * parses protobuf. Per feed: 15 s memory cache, single-flight refresh, and
  * serve-stale-on-failure for up to 10 minutes (the launch-library pattern).
@@ -486,7 +489,8 @@ export function createTransitService({ fetchImpl = fetch } = {}) {
 
   /**
    * Fetch one JSON upstream with the same redirect discipline as the protobuf
-   * path (each hop judged before it is followed, same https origin only),
+   * path (each hop judged before it is followed, same https origin only, plus
+   * the feed's `redirectOrigins` allowlist),
    * a caller timeout, and the shared byte cap. Returns the parsed body.
    * @param {object} feed Registry entry (defines the allowed origin).
    * @param {string} url Upstream URL.
@@ -527,6 +531,7 @@ export function createTransitService({ fetchImpl = fetch } = {}) {
         feed.url,
         current,
         response.headers.get('location'),
+        feed.redirectOrigins,
       );
       try {
         await response.body?.cancel();
