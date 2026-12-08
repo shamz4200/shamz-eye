@@ -42,7 +42,7 @@ test('the concatenated cells are exactly the target string — DOM text stays th
     ['loading frames', 'camera grid ready'],
     ['', 'LOAD FAILED'],
     ['TURNING OFF LIVE DATA', ''],
-    ['LIVE · TomTom flow · 87% cov', 'SIMULATED — add TomTom key for live'],
+    ['LIVE · Mapbox flow · 87% cov', 'SIMULATED — add Mapbox key for live'],
   ];
   for (const [from, to] of cases) {
     assert.equal(settledText(planSplitFlap(from, to)), to, `${from} -> ${to}`);
@@ -71,8 +71,8 @@ test('every real chip transition finishes well under a second', () => {
     ['REFRESHING LIVE DATA', 'LOAD CANCELLED'],
     ['TURNING OFF LIVE DATA', 'LIVE DATA OFF'],
     ['loading frames', 'camera grid ready'],
-    ['syncing road network', 'LIVE · TomTom flow · 100% cov'],
-    ['SIMULATED — traffic service unreachable', 'LIVE · TomTom flow · 42% cov'],
+    ['syncing road network', 'LIVE · Mapbox flow · 100% cov'],
+    ['SIMULATED — traffic service unreachable', 'LIVE · Mapbox flow · 42% cov'],
   ];
   for (const [from, to] of transitions) {
     const plan = planSplitFlap(from, to);
@@ -161,7 +161,7 @@ test('delays are whole milliseconds so the CSS custom property stays clean', () 
 });
 
 test('no cell is ever scheduled to start after the cascade has ended', () => {
-  const plan = planSplitFlap('syncing road network', 'LIVE · TomTom flow · 100% cov');
+  const plan = planSplitFlap('syncing road network', 'LIVE · Mapbox flow · 100% cov');
   for (const cell of flapping(plan)) {
     assert.ok(
       cell.delayMs + FLAP_CHAR_MS <= plan.durationMs + 1,
