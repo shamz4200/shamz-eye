@@ -71,12 +71,17 @@ export function railFixture(onWrite = () => {}) {
           }
         },
         querySelector(selector) {
+          // Class selectors, plus the `[data-layer-id="…"]` rows the panel
+          // refresh looks up by id.
+          const layerId = /^\[data-layer-id="([^"]+)"\]$/.exec(selector)?.[1];
           return find(
             this,
             (child) =>
-              selector.startsWith('.')
-                ? child.className?.split(' ').includes(selector.slice(1))
-                : false,
+              layerId !== undefined
+                ? child.dataset?.layerId === layerId
+                : selector.startsWith('.')
+                  ? child.className?.split(' ').includes(selector.slice(1))
+                  : false,
             false,
           );
         },
