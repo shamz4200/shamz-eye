@@ -135,7 +135,7 @@ export function presetDotOutline(styleName, bucket) {
  * presets. Per-theme colors live in detection.js THEME_MAP `tiers`
  * (veh_jam / veh_slow / veh_free / veh_nodata).
  *
- * Callers pass 'sim' for LIVE-mode roads TomTom has no data for; in
+ * Callers pass 'sim' for LIVE-mode roads Mapbox has no data for; in
  * keyless mode they must pass null so contacts keep the stock 'vehicle'
  * tier — the keyless experience stays byte-identical.
  *
