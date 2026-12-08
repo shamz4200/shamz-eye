@@ -1823,3 +1823,286 @@ test('vessel selection passes the opaque source reference to optional history', 
     aisLiveVesselsLayer.setSource(createVesselSource());
   }
 });
+
+// --- round 4: hold last-good state across a slow/failed refresh (2026-12-08)
+// Live defect (push 60, browser task 60f19857): a Channel refresh that timed
+// out flipped 1.7K warm vessels UNAVAILABLE ("signal timed out"), and the
+// next refresh — 200 with status 'down' and fresh rows — read STALE ("feed
+// down — retrying slowly (attempt 1)"). Both flips keyed on one poll's
+// transport outcome and ignored the age of the data on screen. The fix keys
+// staleness on data age: fresh rows hold ON; only data past the 5-min hold
+// horizon degrades, to STALE while records are drawn, never UNAVAILABLE.
+// deriveAisFeedError/classify are deliberately UNTOUCHED here — they keep
+// returning the degraded text with rows (pinned above); the gate is in
+// ingestion.applyAisFeedSnapshot / loadLivePositions.
+const ROUND4_NOW = 1_700_000_000_000;
+const ROUND4_FRESH_MS = ROUND4_NOW - 5_000;
+const ROUND4_OLD_MS = ROUND4_NOW - 360_000; // 6 min: past the 5-min hold horizon
+const ROUND4_MMSI = '228098070';
+
+function round4DownPayload(overrides = {}) {
+  return {
+    status: 'down',
+    lastMessageAt: new Date(ROUND4_FRESH_MS).toISOString(),
+    reconnectAttempt: 1,
+    nextAttemptAt: ROUND4_NOW + 30_000,
+    refreshing: true,
+    rows: [
+      {
+        mmsi: ROUND4_MMSI,
+        name: 'LE ROZEL',
+        lat: 49.709,
+        lon: -0.104,
+      },
+    ],
+    rawRowCount: 1,
+    complete: false,
+    freshness: 'stale',
+    observedAtMs: ROUND4_FRESH_MS,
+    newestPositionAt: new Date(ROUND4_FRESH_MS).toISOString(),
+    silentForMs: 30_000,
+    ...overrides,
+  };
+}
+
+function round4PrimeLayer(clock, records = []) {
+  _setAisRuntimeForTest(clock.runtime);
+  _setVesselOverlayHostForTest({
+    setEntries() {},
+    setVisible() {},
+    clearSource() {},
+  });
+  // Prime the record first: reconcile only updates an existing MMSI here —
+  // a brand-new MMSI would need billboard primitives this harness does not
+  // install (same pattern as the 'first accepted position' test above).
+  _setVesselStateForTest({ viewer: {}, records });
+  _beginAisSessionForTest();
+}
+
+function round4WarmRecord() {
+  return makeRecord({ mmsi: ROUND4_MMSI, name: 'LE ROZEL' });
+}
+
+test('a down refresh with fresh rows holds ON, not STALE', () => {
+  const clock = makeFakeAisRuntime(ROUND4_NOW);
+  round4PrimeLayer(clock, [round4WarmRecord()]);
+  try {
+    const result = _applyAisFeedSnapshotForTest({}, round4DownPayload());
+    assert.equal(result.reconciled, true);
+    const feed = _getVesselFeedStateForTest();
+    assert.equal(feed.count, 1);
+    assert.equal(feed.firstConnectPhase, 'ready');
+    assert.equal(feed.error, null);
+    assert.equal(feed.stale, false);
+    assert.equal(feed.lastUpdate, ROUND4_FRESH_MS);
+    // feed.lastSuccessAt is not exposed by _getVesselFeedStateForTest (it
+    // enumerates fields); it is exercised directly by the timed-out refresh
+    // tests below, which hold or degrade on its age.
+    const stats = aisLiveVesselsLayer.getStats();
+    assert.equal(stats.partial, false);
+    assert.equal(layerFeedState(stats), 'nominal');
+  } finally {
+    _setVesselStateForTest({ enabled: false });
+    _setVesselOverlayHostForTest();
+    _setAisRuntimeForTest();
+  }
+});
+
+test('a down refresh with old rows still reads STALE', () => {
+  const clock = makeFakeAisRuntime(ROUND4_NOW);
+  round4PrimeLayer(clock, [round4WarmRecord()]);
+  try {
+    const result = _applyAisFeedSnapshotForTest(
+      {},
+      round4DownPayload({
+        observedAtMs: ROUND4_OLD_MS,
+        newestPositionAt: new Date(ROUND4_OLD_MS).toISOString(),
+        lastMessageAt: new Date(ROUND4_OLD_MS).toISOString(),
+      }),
+    );
+    assert.equal(result.reconciled, true);
+    const feed = _getVesselFeedStateForTest();
+    assert.equal(feed.count, 1);
+    assert.equal(feed.stale, true);
+    assert.equal(feed.error, 'feed down — retrying slowly (attempt 1)');
+    assert.equal(layerFeedState(aisLiveVesselsLayer.getStats()), 'stale');
+  } finally {
+    _setVesselStateForTest({ enabled: false });
+    _setVesselOverlayHostForTest();
+    _setAisRuntimeForTest();
+  }
+});
+
+test('a down refresh with fresh rows but dropped rows keeps a real PARTIAL', () => {
+  const clock = makeFakeAisRuntime(ROUND4_NOW);
+  round4PrimeLayer(clock, [round4WarmRecord()]);
+  try {
+    _applyAisFeedSnapshotForTest(
+      {},
+      round4DownPayload({ rawRowCount: 2 }),
+    );
+    const feed = _getVesselFeedStateForTest();
+    assert.equal(feed.error, null);
+    assert.equal(feed.stale, false);
+    const stats = aisLiveVesselsLayer.getStats();
+    assert.equal(stats.partial, true);
+    assert.equal(stats.acceptedRowCount, 1);
+    assert.equal(stats.rawRowCount, 2);
+    assert.equal(layerFeedState(stats), 'partial');
+  } finally {
+    _setVesselStateForTest({ enabled: false });
+    _setVesselOverlayHostForTest();
+    _setAisRuntimeForTest();
+  }
+});
+
+async function round4LoadWarmChannelLayer(clock) {
+  const { createVesselSource } = await import('../sources/live/standalone.js');
+  // setSource must run before the viewer is primed (it refuses afterwards).
+  aisLiveVesselsLayer.setSource(createVesselSource());
+  _setAisRuntimeForTest(clock.runtime);
+  _setVesselStateForTest({ viewer: {}, records: [round4WarmRecord()] });
+  globalThis.fetch = async () => ({
+    ok: true,
+    status: 200,
+    json: async () => ({
+      status: 'live',
+      lastMessageAt: new Date(ROUND4_FRESH_MS).toISOString(),
+      rows: [
+        {
+          mmsi: ROUND4_MMSI,
+          name: 'LE ROZEL',
+          lat: 49.709,
+          lon: -0.104,
+          last_position_epoch: ROUND4_FRESH_MS / 1000,
+        },
+      ],
+    }),
+  });
+  _beginAisSessionForTest();
+  await _loadLivePositionsForTest({});
+  const feed = _getVesselFeedStateForTest();
+  assert.equal(feed.count, 1);
+  assert.equal(feed.firstConnectPhase, 'ready');
+  assert.equal(feed.error, null);
+}
+
+function round4FailingFetch() {
+  globalThis.fetch = async () => {
+    const error = new Error('The signal timed out.');
+    error.name = 'TimeoutError';
+    throw error;
+  };
+}
+
+test('a timed-out refresh with fresh warm data holds ON', async () => {
+  const hadWindow = Object.hasOwn(globalThis, 'window');
+  const priorWindow = globalThis.window;
+  const priorFetch = globalThis.fetch;
+  const priorWarn = console.warn;
+  const clock = makeFakeAisRuntime(ROUND4_NOW);
+  globalThis.window = { location: { origin: 'http://localhost:4173' } };
+  console.warn = () => {};
+  try {
+    await round4LoadWarmChannelLayer(clock);
+    clock.advance(30_000);
+    round4FailingFetch();
+    await _loadLivePositionsForTest({});
+    const feed = _getVesselFeedStateForTest();
+    assert.equal(feed.firstConnectPhase, 'ready');
+    assert.equal(feed.count, 1);
+    assert.equal(feed.error, null);
+    assert.equal(feed.stale, false);
+    assert.equal(feed.loading, false);
+    assert.equal(layerFeedState(aisLiveVesselsLayer.getStats()), 'nominal');
+  } finally {
+    globalThis.fetch = priorFetch;
+    console.warn = priorWarn;
+    if (hadWindow) globalThis.window = priorWindow;
+    else delete globalThis.window;
+    _setVesselStateForTest({ enabled: false });
+    _setAisRuntimeForTest();
+  }
+});
+
+test('a timed-out refresh with aged warm data reads STALE, not UNAVAILABLE', async () => {
+  const hadWindow = Object.hasOwn(globalThis, 'window');
+  const priorWindow = globalThis.window;
+  const priorFetch = globalThis.fetch;
+  const priorWarn = console.warn;
+  const clock = makeFakeAisRuntime(ROUND4_NOW);
+  globalThis.window = { location: { origin: 'http://localhost:4173' } };
+  console.warn = () => {};
+  try {
+    await round4LoadWarmChannelLayer(clock);
+    clock.advance(6 * 60 * 1000);
+    round4FailingFetch();
+    await _loadLivePositionsForTest({});
+    const feed = _getVesselFeedStateForTest();
+    assert.equal(feed.firstConnectPhase, 'ready');
+    assert.equal(feed.count, 1);
+    assert.equal(feed.stale, true);
+    // The stubbed fetch throws without aborting the signal, so readResponse
+    // wraps it as 'Vessels network error'; a real signal timeout rethrows
+    // the TimeoutError ('The signal timed out.') instead — same branch, and
+    // the live banner proves that message. What matters here is STALE with
+    // the phase held at 'ready', never UNAVAILABLE.
+    assert.equal(feed.error, 'Vessels network error');
+    assert.equal(layerFeedState(aisLiveVesselsLayer.getStats()), 'stale');
+  } finally {
+    globalThis.fetch = priorFetch;
+    console.warn = priorWarn;
+    if (hadWindow) globalThis.window = priorWindow;
+    else delete globalThis.window;
+    _setVesselStateForTest({ enabled: false });
+    _setAisRuntimeForTest();
+  }
+});
+
+test('a timed-out refresh on a settled empty viewport holds the empty guidance', async () => {
+  const { createVesselSource } = await import('../sources/live/standalone.js');
+  const hadWindow = Object.hasOwn(globalThis, 'window');
+  const priorWindow = globalThis.window;
+  const priorFetch = globalThis.fetch;
+  const priorWarn = console.warn;
+  const clock = makeFakeAisRuntime(ROUND4_NOW);
+  globalThis.window = { location: { origin: 'http://localhost:4173' } };
+  console.warn = () => {};
+  try {
+    aisLiveVesselsLayer.setSource(createVesselSource());
+    round4PrimeLayer(clock, []);
+    const settled = _applyAisFeedSnapshotForTest(
+      {},
+      {
+        status: 'live',
+        lastMessageAt: new Date(ROUND4_FRESH_MS).toISOString(),
+        rows: [],
+        rawRowCount: 0,
+        complete: true,
+        freshness: 'unknown',
+      },
+    );
+    assert.equal(settled.reconciled, true);
+    assert.equal(aisLiveVesselsLayer.getStats().status, 'empty');
+
+    clock.advance(30_000);
+    round4FailingFetch();
+    await _loadLivePositionsForTest({});
+    const feed = _getVesselFeedStateForTest();
+    assert.equal(feed.firstConnectPhase, 'ready');
+    assert.equal(feed.count, 0);
+    assert.equal(feed.error, null);
+    assert.equal(feed.stale, false);
+    const stats = aisLiveVesselsLayer.getStats();
+    assert.equal(stats.status, 'empty');
+    assert.equal(layerFeedState(stats), 'nominal');
+  } finally {
+    globalThis.fetch = priorFetch;
+    console.warn = priorWarn;
+    if (hadWindow) globalThis.window = priorWindow;
+    else delete globalThis.window;
+    _setVesselStateForTest({ enabled: false });
+    _setVesselOverlayHostForTest();
+    _setAisRuntimeForTest();
+  }
+});
