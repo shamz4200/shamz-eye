@@ -9,7 +9,7 @@ import {
   normalizeBudget as normalizeMapboxBudget,
   isOverBudget as isMapboxOverBudget,
 } from '../../src/data/tomtomTiles.js';
-import { admitSameSite } from './common/same-site.js';
+import { admitSameSiteKeyless } from './common/same-site.js';
 
 /**
  * Mapbox traffic-flow vector-tile proxy with a daily budget governor.
@@ -37,12 +37,17 @@ import { admitSameSite } from './common/same-site.js';
  * 800/day keeps a full 31-day month inside the allowance (24,800) with
  * headroom to spare.
  *
- * Cross-site gate: both routes refuse cross-site browser requests with 403
- * (the gate Mapillary, OpenAI and Places already use). Every uncached tile is
- * a billed upstream attempt counted against the persistent daily budget, so
- * without the gate any web page the user visits could fire `<img>` requests
- * at distinct tiles, spend the Mapbox quota and leave the traffic layer on
- * 429 budget for the rest of the UTC day.
+ * Cross-site gate: both routes refuse cross-site browser requests with 403,
+ * using the keyless-style gate (`admitSameSiteKeyless`, the gate the terrain,
+ * celestrak and CCTV proxies already use). It still enforces `Sec-Fetch-Site`
+ * and `Origin`, so a cross-site `<img>` or `fetch` from another page stays
+ * refused — but it does NOT refuse reverse-proxy forwarding headers. The
+ * strict gate did: on Render every request carries `X-Forwarded-For/Proto/
+ * Port` added by the edge in transit, so the app's own same-origin fetches
+ * were refused with 403 and the layer could never leave simulation mode,
+ * even with a valid key. Every uncached tile is still a billed upstream
+ * attempt counted against the persistent daily budget, and that 800/day
+ * governor is what bounds abuse from a request the gate admits.
  *
  * GET /api/mapbox/status → {hasKey, dailyCount, budget, date}. Keyless mode:
  * status reports hasKey:false and the tile endpoint 503s {error:'no_key'}
@@ -178,7 +183,9 @@ export function mapboxProxy() {
   const installMiddleware = (server) => {
     server.middlewares.use('/api/mapbox', async (req, res) => {
       // Gate first: a cross-site <img>/fetch must not reach the budget counter.
-      if (admitSameSite(req, res)) return;
+      // Keyless-style gate: proxy headers are ignored (Render adds them to
+      // every request in transit) while Sec-Fetch-Site + Origin are enforced.
+      if (admitSameSiteKeyless(req, res)) return;
       // Sanitized responses only (proxy/security baseline): no upstream
       // error details, and never echo the token or the upstream URL.
       const sendJson = (status, obj, extraHeaders = {}) => {
