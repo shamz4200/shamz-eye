@@ -269,7 +269,7 @@ export function createAnimation({
 
       // Stop-and-go creep (jam-viz density prototype, live jam dots only):
       // alternate short forward bursts with stops. The burst multiplier keeps
-      // the long-run average near the honest TomTom crawl speed.
+      // the long-run average near the honest Mapbox crawl speed.
       let burst = now < dot.stoppedUntil ? 0 : 1;
       if (dot.creep) {
         if (now >= dot.creep.until) {
