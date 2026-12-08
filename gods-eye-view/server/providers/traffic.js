@@ -1,64 +1,65 @@
 import path from 'node:path';
 import { promises as fsp } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 
 import { readResponseBytesCapped } from './common/http.js';
 import {
-  isValidTileCoord as isValidTomTomTile,
-  utcDayKey as tomtomUtcDayKey,
-  normalizeBudget as normalizeTomTomBudget,
-  isOverBudget as isTomTomOverBudget,
+  isValidTileCoord as isValidMapboxTile,
+  utcDayKey as mapboxUtcDayKey,
+  normalizeBudget as normalizeMapboxBudget,
+  isOverBudget as isMapboxOverBudget,
 } from '../../src/data/tomtomTiles.js';
 import { admitSameSite } from './common/same-site.js';
 
 /**
- * TomTom traffic-flow vector-tile proxy with a daily budget governor.
+ * Mapbox traffic-flow vector-tile proxy with a daily budget governor.
  *
- * Upstream: https://api.tomtom.com/traffic/map/4/tile/flow/relative/{z}/{x}/{y}.pbf
- * (style `relative`; the response is an UNCOMPRESSED Mapbox Vector Tile, layer
- * "Traffic flow"). The key comes from TOMTOM_API_KEY server-side only — the
- * browser fetches same-origin `/api/tomtom/flow/{z}/{x}/{y}.pbf`.
+ * Upstream: https://api.mapbox.com/v4/mapbox.mapbox-traffic-v1/{z}/{x}/{y}.vector.pbf
+ * (the `mapbox-traffic-v1` congestion tileset; the response is a gzip-compressed
+ * Mapbox Vector Tile, layer "traffic"). The access token comes from
+ * MAPBOX_ACCESS_TOKEN server-side only — the browser fetches same-origin
+ * `/api/mapbox/flow/{z}/{x}/{y}.pbf`. The proxy gunzips upstream gzip before
+ * caching/serving, so the client decoder always sees raw PBF.
  *
- * Cache: memory + disk (.gev-cache/tomtom/), TTL 120 s (traffic is fresh
+ * Cache: memory + disk (.gev-cache/mapbox/), TTL 120 s (traffic is fresh
  * data), single-flight per tile, serve-stale-on-failure — the celestrakProxy
  * pattern. Cache hits never count against the budget.
  *
  * Budget governor (mirrors the OpenSky credit-governor philosophy — last-good
- * data beats a dead layer): a persistent counter (.gev-cache/tomtom/budget.json,
+ * data beats a dead layer): a persistent counter (.gev-cache/mapbox/budget.json,
  * keyed by UTC date, reset on day change) counts upstream fetch attempts
- * against a soft cap (TOMTOM_DAILY_TILE_BUDGET). Over the cap the proxy
+ * against a soft cap (MAPBOX_DAILY_TILE_BUDGET). Over the cap the proxy
  * serves stale tiles when available, else 429 {error:'budget'}.
  *
- * The default is derived from TomTom's published free allowance, which is
- * granted MONTHLY, not daily: 200,000 Traffic Flow & Incidents tile requests
- * per month (https://docs.tomtom.com/pricing/). The previous 40,000/day
- * default — and the "~50k/day" figure this comment used to cite — exhausted
- * a month's entire allowance in five days, leaving the traffic layer dead
- * for the rest of the billing period. 6,000/day keeps a full 31-day month
- * inside the allowance (186,000) with headroom to spare.
+ * The default is derived from Mapbox's published free allowance, which is
+ * granted MONTHLY, not daily: 25,000 Traffic requests per month on the free
+ * plan (verified live 2026-12-07: the congestion tileset returns HTTP 200).
+ * 800/day keeps a full 31-day month inside the allowance (24,800) with
+ * headroom to spare.
  *
  * Cross-site gate: both routes refuse cross-site browser requests with 403
  * (the gate Mapillary, OpenAI and Places already use). Every uncached tile is
  * a billed upstream attempt counted against the persistent daily budget, so
  * without the gate any web page the user visits could fire `<img>` requests
- * at distinct tiles, spend the TomTom quota and leave the traffic layer on
+ * at distinct tiles, spend the Mapbox quota and leave the traffic layer on
  * 429 budget for the rest of the UTC day.
  *
- * GET /api/tomtom/status → {hasKey, dailyCount, budget, date}. Keyless mode:
+ * GET /api/mapbox/status → {hasKey, dailyCount, budget, date}. Keyless mode:
  * status reports hasKey:false and the tile endpoint 503s {error:'no_key'}
  * without touching upstream — the traffic layer then stays in simulation mode.
  *
  * @returns {import('vite').Plugin}
  */
-export function tomtomProxy() {
+export function mapboxProxy() {
   const TILE_TTL_MS = 120_000;
-  const CACHE_DIR = path.join(process.cwd(), '.gev-cache', 'tomtom');
+  const CACHE_DIR = path.join(process.cwd(), '.gev-cache', 'mapbox');
   const BUDGET_PATH = path.join(CACHE_DIR, 'budget.json');
-  // 200,000/month free tier / 31 days = 6,451. Rounded down for headroom.
-  const DEFAULT_DAILY_BUDGET = 6000;
+  // 25,000/month free tier / 31 days = 806. Rounded down for headroom.
+  const DEFAULT_DAILY_BUDGET = 800;
   const MEM_MAX_ENTRIES = 256;
   const UPSTREAM_TIMEOUT_MS = 15000;
   /** Flow tiles are well under 1 MB; this bounds a runaway body, not a budget. */
-  const TOMTOM_TILE_MAX_RESPONSE_BYTES = 8 * 1024 * 1024;
+  const MAPBOX_TILE_MAX_RESPONSE_BYTES = 8 * 1024 * 1024;
 
   /** @type {Map<string, {at:number, buf:Buffer}>} tile key `z/x/y` -> cached tile (kept past TTL for serve-stale). */
   const mem = new Map();
@@ -70,7 +71,7 @@ export function tomtomProxy() {
   let budgetLoaded = false;
 
   function dailyBudgetLimit() {
-    const raw = Number.parseInt(process.env.TOMTOM_DAILY_TILE_BUDGET || '', 10);
+    const raw = Number.parseInt(process.env.MAPBOX_DAILY_TILE_BUDGET || '', 10);
     return Number.isFinite(raw) && raw > 0 ? raw : DEFAULT_DAILY_BUDGET;
   }
 
@@ -96,13 +97,13 @@ export function tomtomProxy() {
       await fsp.mkdir(CACHE_DIR, { recursive: true });
       await fsp.writeFile(BUDGET_PATH, JSON.stringify(budget), 'utf8');
     } catch (err) {
-      console.warn('[tomtom-proxy] budget write failed:', err?.message || err);
+      console.warn('[mapbox-proxy] budget write failed:', err?.message || err);
     }
   }
 
   /** Roll the counter to today (UTC) and return it. */
   function currentBudget() {
-    budget = normalizeTomTomBudget(budget, tomtomUtcDayKey());
+    budget = normalizeMapboxBudget(budget, mapboxUtcDayKey());
     return budget;
   }
 
@@ -134,7 +135,7 @@ export function tomtomProxy() {
       await fsp.writeFile(tilePath(key), buf);
     } catch (err) {
       console.warn(
-        `[tomtom-proxy] tile cache write failed for ${key}:`,
+        `[mapbox-proxy] tile cache write failed for ${key}:`,
         err?.message || err,
       );
     }
@@ -151,28 +152,35 @@ export function tomtomProxy() {
 
   async function fetchUpstream(z, x, y) {
     const url =
-      'https://api.tomtom.com/traffic/map/4/tile/flow/relative/' +
-      `${z}/${x}/${y}.pbf?key=${encodeURIComponent(process.env.TOMTOM_API_KEY)}`;
+      'https://api.mapbox.com/v4/mapbox.mapbox-traffic-v1/' +
+      `${z}/${x}/${y}.vector.pbf?access_token=${encodeURIComponent(process.env.MAPBOX_ACCESS_TOKEN)}`;
     recordUpstreamFetch(); // attempts count — upstream bills the request either way
     const signal = AbortSignal.timeout(UPSTREAM_TIMEOUT_MS);
     const res = await fetch(url, { signal });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const bytes = await readResponseBytesCapped(
       res,
-      TOMTOM_TILE_MAX_RESPONSE_BYTES,
+      MAPBOX_TILE_MAX_RESPONSE_BYTES,
       signal,
     );
-    const buf = Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    let buf = Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength);
     if (buf.length === 0) throw new Error('empty tile body');
+    // Mapbox serves the tileset gzip-compressed; node fetch usually
+    // decompresses, but gunzip defensively when the magic bytes are present so
+    // the client decoder always sees raw PBF.
+    if (buf.length >= 2 && buf[0] === 0x1f && buf[1] === 0x8b) {
+      buf = gunzipSync(buf);
+      if (buf.length === 0) throw new Error('empty tile body');
+    }
     return buf;
   }
 
   const installMiddleware = (server) => {
-    server.middlewares.use('/api/tomtom', async (req, res) => {
+    server.middlewares.use('/api/mapbox', async (req, res) => {
       // Gate first: a cross-site <img>/fetch must not reach the budget counter.
       if (admitSameSite(req, res)) return;
       // Sanitized responses only (proxy/security baseline): no upstream
-      // error details, and never echo the key or the upstream URL.
+      // error details, and never echo the token or the upstream URL.
       const sendJson = (status, obj, extraHeaders = {}) => {
         if (res.headersSent) return;
         res.writeHead(status, {
@@ -182,15 +190,15 @@ export function tomtomProxy() {
         });
         res.end(JSON.stringify(obj));
       };
-      // x-tomtom-fetched-at is when the proxy fetched the tile (ms since the
+      // x-mapbox-fetched-at is when the proxy fetched the tile (ms since the
       // epoch), so a client handed a STALE-* copy can say how old it is.
       const sendTile = (entry, cacheStatus) => {
         if (res.headersSent) return;
         res.writeHead(200, {
           'Content-Type': 'application/x-protobuf',
           'Cache-Control': 'no-store',
-          'x-tomtom-cache': cacheStatus,
-          'x-tomtom-fetched-at': String(Math.round(entry.at)),
+          'x-mapbox-cache': cacheStatus,
+          'x-mapbox-fetched-at': String(Math.round(entry.at)),
         });
         res.end(entry.buf);
       };
@@ -200,7 +208,7 @@ export function tomtomProxy() {
         const urlPath = String(req.url || '').split('?')[0];
 
         if (urlPath === '/status') {
-          const hasKey = Boolean(process.env.TOMTOM_API_KEY);
+          const hasKey = Boolean(process.env.MAPBOX_ACCESS_TOKEN);
           const b = currentBudget();
           sendJson(200, {
             hasKey,
@@ -219,11 +227,11 @@ export function tomtomProxy() {
         const z = Number(m[1]);
         const x = Number(m[2]);
         const y = Number(m[3]);
-        if (!isValidTomTomTile(z, x, y)) {
+        if (!isValidMapboxTile(z, x, y)) {
           sendJson(400, { error: 'invalid_tile' });
           return;
         }
-        if (!process.env.TOMTOM_API_KEY) {
+        if (!process.env.MAPBOX_ACCESS_TOKEN) {
           sendJson(503, { error: 'no_key' });
           return;
         }
@@ -243,7 +251,7 @@ export function tomtomProxy() {
         }
 
         // Budget governor: over the soft cap, last-good data beats a dead layer.
-        if (isTomTomOverBudget(currentBudget(), dailyBudgetLimit())) {
+        if (isMapboxOverBudget(currentBudget(), dailyBudgetLimit())) {
           if (entry) {
             sendTile(entry, 'STALE-BUDGET');
           } else {
@@ -265,7 +273,7 @@ export function tomtomProxy() {
               })
               .catch((err) => {
                 console.warn(
-                  `[tomtom-proxy] ${key} fetch failed (${err?.message || err}) — serving stale if any`,
+                  `[mapbox-proxy] ${key} fetch failed (${err?.message || err}) — serving stale if any`,
                 );
                 return null;
               })
@@ -281,13 +289,13 @@ export function tomtomProxy() {
           sendJson(502, { error: 'upstream' });
         }
       } catch (err) {
-        console.warn('[tomtom-proxy] error:', err?.message || err);
+        console.warn('[mapbox-proxy] error:', err?.message || err);
         sendJson(500, { error: 'proxy' });
       }
     });
   };
   return {
-    name: 'tomtom-proxy',
+    name: 'mapbox-proxy',
     configureServer: installMiddleware,
     configurePreviewServer: installMiddleware,
   };
