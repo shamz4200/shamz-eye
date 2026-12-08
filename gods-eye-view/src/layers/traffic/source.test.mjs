@@ -16,7 +16,7 @@ import { clampBoundsAroundCenter } from '../../data/trafficBounds.js';
 const bounds = { south: 30.267, west: -97.744, north: 30.268, east: -97.743 };
 const fixture = readFileSync(
   new URL(
-    '../../data/fixtures/tomtom-flow-austin-12-935-1686.pbf',
+    '../../data/fixtures/mapbox-traffic-austin-12-935-1686.pbf',
     import.meta.url,
   ),
 );
@@ -139,7 +139,7 @@ test('road tile replies respect cancellation even when the tile source ignores i
   });
 });
 
-test('keyed and keyless geometry is identical OpenFreeMap data, independent of TomTom failures', async () => {
+test('keyed and keyless geometry is identical OpenFreeMap data, independent of Mapbox failures', async () => {
   const tile = decodeOpenFreeMapTile(
     readFileSync(
       new URL(
@@ -309,7 +309,7 @@ for (const lat of [51.5, 60])
     assert.equal(data.detailLimited, true);
     assert.deepEqual(data.detailBounds, detail);
   });
-test('TomTom buffers are clipped before caching and preserve direction and flow attributes', async () => {
+test('Mapbox buffers are clipped before caching and preserve direction and flow attributes', async () => {
   const core = tileToBBox(12, 935, 1686);
   const source = createTrafficSource({
     fetchImpl: async () => new Response(fixture),
@@ -339,7 +339,10 @@ test('TomTom buffers are clipped before caching and preserve direction and flow 
       ),
     ),
   );
-  assert.ok(result.some((r) => r.closure));
+  // Mapbox traffic tiles carry no closures; the decoded segments carry
+  // congestion-derived levels instead.
+  assert.ok(result.every((r) => r.closure === false));
+  assert.ok(result.some((r) => r.trafficLevel < 1));
 });
 
 test('a failed detail pass keeps major roads and exposes separate degraded status', async () => {
@@ -449,7 +452,7 @@ async function matchingContext(fetchFlowForBounds) {
   };
 }
 
-test('Austin TomTom fixture matches congestion onto OFM detail roads without changing geometry', async () => {
+test('Austin Mapbox fixture matches congestion onto OFM detail roads without changing geometry', async () => {
   const source = createTrafficSource({
     fetchImpl: async () => new Response(fixture),
   });
@@ -469,7 +472,7 @@ test('Austin TomTom fixture matches congestion onto OFM detail roads without cha
   );
   assert.equal(context.state._flowPending, 0);
 
-  // Inject closure attributes on the same checked-in TomTom geometry: the
+  // Inject closure attributes on the same checked-in Mapbox geometry: the
   // Austin detail snapshot has no real closures on its matched roads.
   const segments = await source.fetchFlowForBounds(tileToBBox(14, 3743, 6745));
   const closed = await matchingContext(async () =>
@@ -527,7 +530,7 @@ test('refresh failure removes cached matches and reports simulated flow', async 
   assert.equal(controls.getStats().flowCoveragePct, 0);
   assert.match(
     controls.getStats().loadingLabel,
-    /SIMULATED — TomTom daily budget reached/,
+    /SIMULATED — Mapbox daily budget reached/,
   );
   assert.equal(state._flowPending, 0);
 });
@@ -874,7 +877,7 @@ test('flow detail reports stale proxy tiles and the oldest tile time, also from 
   const fetchedAt = Date.UTC(2026, 9, 16, 8);
   const reply = (status, at) => async () =>
     new Response(fixture, {
-      headers: { 'x-tomtom-cache': status, 'x-tomtom-fetched-at': String(at) },
+      headers: { 'x-mapbox-cache': status, 'x-mapbox-fetched-at': String(at) },
     });
   const stale = createTrafficSource({
     fetchImpl: reply('STALE-BUDGET', fetchedAt),
@@ -931,8 +934,8 @@ test('flow freshness is released after body failures, size rejection, decode and
       return {
         ok: true,
         headers: new Headers({
-          'x-tomtom-cache': fail ? 'STALE-ERROR' : 'MISS',
-          'x-tomtom-fetched-at': fail ? '1000' : '2000',
+          'x-mapbox-cache': fail ? 'STALE-ERROR' : 'MISS',
+          'x-mapbox-fetched-at': fail ? '1000' : '2000',
           ...(fail && failure === 'size'
             ? { 'content-length': '99999999' }
             : {}),
@@ -971,7 +974,7 @@ test('flow reset and late cancelled headers cannot retain or replace newer fresh
     }
     return Promise.resolve(
       new Response(fixture, {
-        headers: { 'x-tomtom-cache': 'MISS', 'x-tomtom-fetched-at': '2000' },
+        headers: { 'x-mapbox-cache': 'MISS', 'x-mapbox-fetched-at': '2000' },
       }),
     );
   });
@@ -983,8 +986,8 @@ test('flow reset and late cancelled headers cannot retain or replace newer fresh
   resolveOld(
     new Response(fixture, {
       headers: {
-        'x-tomtom-cache': 'STALE-ERROR',
-        'x-tomtom-fetched-at': '1000',
+        'x-mapbox-cache': 'STALE-ERROR',
+        'x-mapbox-fetched-at': '1000',
       },
     }),
   );
@@ -1004,7 +1007,7 @@ test('cancelling a flow body releases its freshness before a new request', async
     requestSignal = signal;
     return {
       ok: true,
-      headers: new Headers({ 'x-tomtom-cache': 'STALE-ERROR' }),
+      headers: new Headers({ 'x-mapbox-cache': 'STALE-ERROR' }),
       async arrayBuffer() {
         assert.equal(pending.size, 1);
         controller.abort();
