@@ -2431,6 +2431,92 @@ test('radar source chips switch between nowCOAST US and RainViewer worldwide', a
   h.layer.destroy();
 });
 
+test('lightning source chips switch between nowCOAST Americas and WWLLN worldwide', async () => {
+  const seen = [];
+  const wwllnSnapshot = {
+    ...snapshot,
+    product: 'lightning',
+    sourceKey: 'wwlln',
+    tilingScheme: 'geographic',
+    bounds: { west: -180, south: -90, east: 180, north: 90 },
+  };
+  const h = layerHarness({
+    id: 'weather-lightning',
+    feed: {
+      getSnapshot: async (options) => {
+        seen.push(options);
+        return options.source === 'wwlln'
+          ? wwllnSnapshot
+          : {
+              ...snapshot,
+              product: 'lightning',
+              sourceKey: 'nowcoast',
+              tilingScheme: 'geographic',
+            };
+      },
+    },
+  });
+  const update = h.layer.update();
+  await flush();
+  h.stages[0].finish();
+  await update;
+  assert.equal(seen[0].product, 'lightning');
+  assert.equal(seen[0].source, 'nowcoast');
+  assert.equal(h.layer.getParams().source, 'nowcoast');
+  assert.equal(h.layer.getRowControls().summary.coverage, 'Americas + Pacific');
+  assert.equal(
+    h.layer.getRowControls().summary.label,
+    'Lightning density · 15 min',
+  );
+  assert.equal(h.layer.getStats().source, 'NOAA nowCOAST');
+  assert.deepEqual(
+    h.layer
+      .getRowControls()
+      .chips.filter(({ params }) => params.source)
+      .map(({ id, label, active }) => ({ id, label, active })),
+    [
+      { id: 'source-nowcoast', label: 'Americas', active: true },
+      { id: 'source-wwlln', label: 'WWLLN', active: false },
+    ],
+  );
+  h.layer.setParams({ source: 'wwlln' });
+  await flush();
+  assert.equal(seen.length, 2);
+  assert.equal(seen[1].source, 'wwlln');
+  h.stages[1].finish();
+  await flush();
+  assert.equal(h.layer.getParams().source, 'wwlln');
+  assert.equal(
+    h.layer.getRowControls().summary.coverage,
+    'Worldwide · individual strokes',
+  );
+  assert.equal(
+    h.layer.getRowControls().summary.label,
+    'Lightning strikes · Worldwide',
+  );
+  assert.equal(h.layer.getStats().source, 'WWLLN');
+  assert.equal(
+    h.layer
+      .getRowControls()
+      .chips.find(({ id }) => id === 'source-wwlln').active,
+    true,
+  );
+  assert.match(
+    h.layer.getRowControls().info,
+    /LIGHTNING STRIKES · WWLLN · 10-min age bands/,
+  );
+  assert.match(
+    h.layer.getRowControls().infoTitle,
+    /WWLLN global lightning strokes/,
+  );
+  // An unknown source is ignored: no new acquisition, no state change.
+  h.layer.setParams({ source: 'other' });
+  await flush();
+  assert.equal(seen.length, 2);
+  assert.equal(h.layer.getParams().source, 'wwlln');
+  h.layer.destroy();
+});
+
 test('rainviewer radar stages mercator tiles through the same-origin tile route', async () => {
   let now = 0;
   const h = renderingHarness({ now: () => now });
