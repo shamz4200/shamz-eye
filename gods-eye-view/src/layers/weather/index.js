@@ -6,6 +6,7 @@ import {
   REGIONAL_INFRARED_MAX_GAP_MS,
   GLOBAL_INFRARED_MAX_GAP_MS,
   LIGHTNING_MAX_GAP_MS,
+  LIGHTNING_WWLLN_MAX_GAP_MS,
 } from './clock.js';
 import { formatUtcDayMonth, t, msg } from '../../i18n/index.js';
 import { formatScaleLabel } from '../../ui/unitLabels.js';
@@ -44,6 +45,15 @@ const LIGHTNING_STOPS = [
   ['100', '#4000C0'],
   ['200', '#00C7FF'],
   ['300+', '#00FF00'],
+];
+/** WWLLN stroke age bands, newest first — the wwlln.org map legend. */
+const LIGHTNING_WWLLN_STOPS = [
+  ['0–10 min', '#FFFFFF'],
+  ['10–20 min', '#FFFF00'],
+  ['20–30 min', '#FFA500'],
+  ['30–40 min', '#FF4500'],
+  ['40–50 min', '#DC0000'],
+  ['50–60 min', '#800000'],
 ];
 const utc = (value) =>
   value
@@ -99,7 +109,9 @@ export function createWeatherLayer({
     radar
       ? RADAR_MAX_GAP_MS
       : lightning
-        ? LIGHTNING_MAX_GAP_MS
+        ? source === 'wwlln'
+          ? LIGHTNING_WWLLN_MAX_GAP_MS
+          : LIGHTNING_MAX_GAP_MS
         : product === 'clouds'
           ? GLOBAL_INFRARED_MAX_GAP_MS
           : REGIONAL_INFRARED_MAX_GAP_MS;
@@ -116,7 +128,14 @@ export function createWeatherLayer({
   const observationDelayed = () =>
     manifest?.latest &&
     Date.now() - Date.parse(manifest.latest) >
-      (product === 'clouds' ? 240 : lightning ? 45 : 20) * 60_000;
+      (product === 'clouds'
+        ? 240
+        : lightning
+          ? source === 'wwlln'
+            ? 7 * 60
+            : 45
+          : 20) *
+        60_000;
   const stop = () => {
     if (clock) return;
     playing = false;
@@ -281,7 +300,9 @@ export function createWeatherLayer({
     icon: radar ? '◉' : lightning ? 'ϟ' : '☁',
     source: radar
       ? 'NOAA nowCOAST · RainViewer · OBSERVED'
-      : 'NOAA nowCOAST · OBSERVED',
+      : lightning
+        ? 'NOAA nowCOAST · WWLLN · OBSERVED'
+        : 'NOAA nowCOAST · OBSERVED',
     updateInterval: lightning ? 600_000 : 120_000,
     init(nextViewer) {
       viewer = nextViewer;
@@ -462,8 +483,11 @@ export function createWeatherLayer({
         if (enabled) void layer.update(viewer);
       }
       if (
-        radar &&
-        ['nowcoast', 'rainviewer'].includes(params.source) &&
+        (radar || lightning) &&
+        (radar
+          ? ['nowcoast', 'rainviewer']
+          : ['nowcoast', 'wwlln']
+        ).includes(params.source) &&
         params.source !== source
       ) {
         source = params.source;
@@ -494,9 +518,10 @@ export function createWeatherLayer({
         manifest?.bounds &&
         runNavigation
       ) {
-        const b = lightning
-          ? { west: 110, south: -25, east: 0, north: 80 }
-          : manifest.bounds;
+        const b =
+          lightning && source === 'nowcoast'
+            ? { west: 110, south: -25, east: 0, north: 80 }
+            : manifest.bounds;
         runNavigation(() =>
           viewer.camera.flyTo({
             destination: cesium.Rectangle.fromDegrees(
@@ -544,7 +569,7 @@ export function createWeatherLayer({
       notify();
     },
     getParams() {
-      return radar
+      return radar || lightning
         ? { opacity, source }
         : satellite
           ? { product, opacity, infrared }
@@ -619,7 +644,7 @@ export function createWeatherLayer({
           lon > b.east ||
           lat < b.south ||
           lat > b.north ||
-          (lightning && lon > 0 && lon < 110));
+          (lightning && source === 'nowcoast' && lon > 0 && lon < 110));
       let detail = time
         ? t('{state} · {time} · {lag}', {
             state: followLatest ? t('Observed') : t('History'),
@@ -635,7 +660,9 @@ export function createWeatherLayer({
       const infoHeading = radar
         ? t('RADAR REFLECTIVITY · dBZ')
         : lightning
-          ? t('LIGHTNING DENSITY · 15 min accumulation')
+          ? source === 'wwlln'
+            ? t('LIGHTNING STRIKES · WWLLN · 10-min age bands')
+            : t('LIGHTNING DENSITY · 15 min accumulation')
           : product === 'clouds'
             ? t('GLOBAL INFRARED · hourly')
             : t('GOES INFRARED · ~5 min');
@@ -663,7 +690,9 @@ export function createWeatherLayer({
           ? t('Worldwide · 1200+ radars · 10-min frames, past 2 h')
           : t('Contiguous US · gaps ≠ no rain')
         : lightning
-          ? `${t('Americas + Pacific · not individual strikes')}\n${t('Color: strikes/km²/min ×10³')}`
+          ? source === 'wwlln'
+            ? `${t('Worldwide · individual strokes, ~6 h delayed')}\n${t('Color: stroke age · white newest, maroon oldest')}`
+            : `${t('Americas + Pacific · not individual strikes')}\n${t('Color: strikes/km²/min ×10³')}`
           : product === 'clouds'
             ? t('60°S–60°N · typically 2–3 h delayed')
             : t('North America · infrared imagery');
@@ -680,14 +709,18 @@ export function createWeatherLayer({
               ? t('Rain radar · Worldwide')
               : t('Rain radar · US')
             : lightning
-              ? t('Lightning density · 15 min')
+              ? source === 'wwlln'
+                ? t('Lightning strikes · Worldwide')
+                : t('Lightning density · 15 min')
               : t('Satellite clouds'),
           coverage: radar
             ? source === 'rainviewer'
               ? t('Worldwide')
               : 'CONUS'
             : lightning
-              ? t('Americas + Pacific')
+              ? source === 'wwlln'
+                ? t('Worldwide · individual strokes')
+                : t('Americas + Pacific')
               : product === 'clouds'
                 ? t('Global · 60°S–60°N')
                 : t('North America'),
@@ -707,7 +740,13 @@ export function createWeatherLayer({
                   : outside
                     ? t('Map center outside coverage')
                     : null),
-          units: radar ? 'dBZ' : lightning ? t('strikes/km²/min ×10³') : '',
+          units: radar
+            ? 'dBZ'
+            : lightning
+              ? source === 'wwlln'
+                ? t('strokes')
+                : t('strikes/km²/min ×10³')
+              : '',
         },
         chips: [
           ...(satellite
@@ -767,6 +806,28 @@ export function createWeatherLayer({
                 },
               ]
             : []),
+          ...(lightning
+            ? [
+                {
+                  id: 'source-nowcoast',
+                  label: t('Americas'),
+                  active: source === 'nowcoast',
+                  params: { source: 'nowcoast' },
+                  title: t(
+                    'NOAA nowCOAST lightning density; Americas and Pacific only',
+                  ),
+                },
+                {
+                  id: 'source-wwlln',
+                  label: t('Worldwide'),
+                  active: source === 'wwlln',
+                  params: { source: 'wwlln' },
+                  title: t(
+                    'WWLLN worldwide lightning strokes; 1-hour window ending about 6 hours ago',
+                  ),
+                },
+              ]
+            : []),
           ...['light', 'strong'].map((value) => ({
             id: `opacity-${value}`,
             label: value === 'light' ? t('Soft') : t('Vivid'),
@@ -781,7 +842,9 @@ export function createWeatherLayer({
                 ? t('View worldwide radar')
                 : t('View US radar')
               : lightning
-                ? t('View Americas & Pacific')
+                ? source === 'wwlln'
+                  ? t('View worldwide strikes')
+                  : t('View Americas & Pacific')
                 : t('View coverage'),
             disabled: !manifest || !runNavigation,
             params: { focus: true },
@@ -789,25 +852,35 @@ export function createWeatherLayer({
         ],
         legend:
           radar || lightning
-            ? (lightning ? LIGHTNING_STOPS : STOPS).map(([label, color]) => ({
-                label: String(label),
-                color,
-                blurb: lightning
-                  ? t('{value} strikes/km²/min ×10³ (15-minute density)', {
-                      value: formatScaleLabel(label),
-                    })
-                  : t('{value} dBZ radar reflectivity', {
-                      value: formatScaleLabel(label),
-                    }),
-              }))
+            ? lightning && source === 'wwlln'
+              ? LIGHTNING_WWLLN_STOPS.map(([label, color]) => ({
+                  label: String(label),
+                  color,
+                  blurb: t('Strokes detected {age} ago', { age: label }),
+                }))
+              : (lightning ? LIGHTNING_STOPS : STOPS).map(([label, color]) => ({
+                  label: String(label),
+                  color,
+                  blurb: lightning
+                    ? t('{value} strikes/km²/min ×10³ (15-minute density)', {
+                        value: formatScaleLabel(label),
+                      })
+                    : t('{value} dBZ radar reflectivity', {
+                        value: formatScaleLabel(label),
+                      }),
+                }))
             : [],
         info: hostHidden
           ? shownHost
           : `${infoHeading}\n${infoTime}${missing ? `\n${missing}` : ''}${manifest?.stale ? `\n${t('STALE · cached source metadata')}` : ''}${shownProblem ? `\n${shownProblem}` : ''}\n${infoCoverage}${outside ? `\n${t('Map center is outside source coverage')}` : ''}${infoMotion ? `\n${infoMotion}` : ''}`,
         infoTitle: lightning
-          ? t(
-              'NOAA/NWS 15-minute lightning density derived from Vaisala NLDN/GLD360. Coverage 110°E across the Pacific/Americas to 0°, 25°S–80°N. Not a live strike count, global coverage or a safety warning.',
-            )
+          ? source === 'wwlln'
+            ? t(
+                'WWLLN global lightning strokes from the University of Washington. One hour of individual strokes worldwide, ending about 6 hours ago and refreshed about every 10 minutes; strokes are coloured by age, newest white to oldest maroon. Detection efficiency is about 30% for strong strokes. Not a live strike count or a safety warning.',
+              )
+            : t(
+                'NOAA/NWS 15-minute lightning density derived from Vaisala NLDN/GLD360. Coverage 110°E across the Pacific/Americas to 0°, 25°S–80°N. Not a live strike count, global coverage or a safety warning.',
+              )
           : radar
             ? source === 'rainviewer'
               ? t(
@@ -849,7 +922,7 @@ export function createWeatherLayer({
               },
             ]
           : []),
-        ...(radar
+        ...(radar || lightning
           ? [
               {
                 id: 'source',
@@ -883,7 +956,11 @@ export function createWeatherLayer({
         error: error || rendering?.getDiagnostics().error || null,
         stale: Boolean(manifest?.stale || observationDelayed()),
         source:
-          radar && source === 'rainviewer' ? 'RainViewer' : 'NOAA nowCOAST',
+          lightning && source === 'wwlln'
+            ? 'WWLLN'
+            : radar && source === 'rainviewer'
+              ? 'RainViewer'
+              : 'NOAA nowCOAST',
         observedAt: shownTime(),
       };
     },
