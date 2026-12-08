@@ -190,7 +190,7 @@ test('an unavailable feed with no prior data does not become a confident zero', 
       id: 'ais-live-vessels',
       name: 'Live Vessels',
       enabled: true,
-      stats: { error: 'AISStream down', count: 0, lastUpdate: null },
+      stats: { error: 'Open Waters AIS down', count: 0, lastUpdate: null },
     },
     { now: NOW },
   );
