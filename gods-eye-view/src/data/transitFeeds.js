@@ -427,7 +427,7 @@ function ctaRouteMode(routeId) {
  *   license: string, licenseUrl: string, attribution: string,
  *   defaultMode: string, routeMode?: (routeId: string|null) => string,
  *   kind?: string, operatorOnestopId?: string, keyEnv?: string,
- *   ttlMs?: number,
+ *   ttlMs?: number, redirectOrigins?: ReadonlyArray<string>,
  * }>>}
  */
 export const TRANSIT_FEED_REGISTRY = Object.freeze([
@@ -461,6 +461,14 @@ export const TRANSIT_FEED_REGISTRY = Object.freeze([
     center: Object.freeze({ lat: 30.2672, lon: -97.7431 }),
     loadRadiusKm: 60,
     url: 'https://data.texas.gov/download/eiei-9rpf/application%2Foctet-stream',
+    // Socrata's download endpoint 302s same-origin, then 303s to its S3
+    // file store on a per-request AWS4-signed URL (host stable, blob path
+    // + signature rotate, X-Amz-Expires=300), so the feed can only be
+    // fetched if that host is allowlisted as a redirect origin. No other
+    // feed redirects cross-origin, so no other feed carries one.
+    redirectOrigins: Object.freeze([
+      'sa-core-blob-storage-us-east-1-fedramp-prod.s3-fips.us-east-1.amazonaws.com',
+    ]),
     license: 'CapMetro Developer Tools license',
     licenseUrl: 'https://www.capmetro.org/developertools',
     attribution:
