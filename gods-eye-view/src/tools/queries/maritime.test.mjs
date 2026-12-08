@@ -39,7 +39,7 @@ const vessels = (extra = {}) => ({
   async getSnapshot() {
     return {
       records,
-      source: 'AISStream',
+      source: 'Open Waters AIS',
       coverage: 'received AIS positions',
       observedAtMs: Date.UTC(2026, 0, 1),
       freshness: 'current',
@@ -92,7 +92,7 @@ test('vessels in an area are nearest first and filterable by type', async () => 
     observed_at: '2026-01-01T00:00:00.000Z',
     distance_km: 3.4,
   });
-  assert.equal(all.data.source, 'AISStream');
+  assert.equal(all.data.source, 'Open Waters AIS');
   const tankers = await catalog.call('vessels_in_area', {
     area: bay,
     type: 'tanker',
@@ -164,10 +164,10 @@ test('vessel tracks are ordered and drop untimed positions', async () => {
   );
 });
 
-test('a missing AIS key surfaces as an unavailable feed', async () => {
+test('an unavailable AIS feed surfaces as an unavailable feed', async () => {
   const keyless = {
     getSnapshot: async () => {
-      throw new LiveSourceError('unavailable', 'AISSTREAM_API_KEY not set');
+      throw new LiveSourceError('unavailable', 'Open Waters AIS poll failed');
     },
   };
   const catalog = composeCatalog({
@@ -178,7 +178,7 @@ test('a missing AIS key surfaces as an unavailable feed', async () => {
     catalog.call('vessels_in_area', { area: bay }),
     (error) =>
       error.code === 'unavailable' &&
-      error.message === 'AISSTREAM_API_KEY not set',
+      error.message === 'Open Waters AIS poll failed',
   );
 });
 
@@ -188,7 +188,7 @@ test('vessel searches ask for every vessel the server retains', async () => {
     origin: () => 'http://localhost',
     fetchImpl: async (url) => {
       requested.push(new URL(url).searchParams.get('maxRows'));
-      return Response.json({ rows: [], source: 'AISStream', status: 'live' });
+      return Response.json({ rows: [], source: 'Open Waters AIS', status: 'live' });
     },
   });
   const catalog = composeCatalog({
@@ -208,7 +208,7 @@ test('an area search names its area to the server; a vessel lookup asks for ever
     origin: () => 'http://localhost',
     fetchImpl: async (url) => {
       requested.push(new URL(url).searchParams);
-      return Response.json({ rows: [], source: 'AISStream', status: 'live' });
+      return Response.json({ rows: [], source: 'Open Waters AIS', status: 'live' });
     },
   });
   const catalog = composeCatalog({
