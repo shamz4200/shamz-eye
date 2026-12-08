@@ -1,5 +1,6 @@
 import * as Cesium from 'cesium';
 import {
+  DEPARTURES_REFRESH_MS,
   SELECTED_CARD_REFRESH_MS,
   TRANSIT_SELECTED_OVERLAY_SOURCE_ID,
   TRANSIT_SELECTED_OVERLAY_SOURCE_OPTIONS,
@@ -15,7 +16,7 @@ import { t } from '../../i18n/index.js';
  * @param {object} context
  * @returns {object}
  */
-export function createSelection({ state, services, parts }) {
+export function createSelection({ state, services, parts, source }) {
   const { governorRequestRender } = services.render;
 
   /**
@@ -41,6 +42,60 @@ export function createSelection({ state, services, parts }) {
     };
   }
 
+  /**
+   * Live departures at the selected vehicle's stop, for the card's board.
+   * Only feeds with a departures route answer (TfL, Transitland); a GTFS-RT
+   * feed has no stop departures and is never asked. One fetch at a time,
+   * keyed by a sequence so a late answer for a deselected vehicle is
+   * dropped, and re-asked when the board goes stale.
+   */
+  function departuresTarget(entry) {
+    const feed =
+      state._activeFeeds.get(entry.feedId) ||
+      getRegisteredTransitFeed(entry.feedId);
+    if (!feed || (feed.kind !== 'tfl' && feed.kind !== 'transitland'))
+      return null;
+    if (!entry.record?.stopId) return null;
+    return { feed, stopId: entry.record.stopId };
+  }
+
+  async function fetchDepartures(entry, seq) {
+    const target = departuresTarget(entry);
+    if (!target || typeof source?.getDepartures !== 'function') return;
+    try {
+      const body = await source.getDepartures(target.feed.id, target.stopId);
+      if (seq !== state._departuresSeq || state._selectedKey !== entry.key)
+        return;
+      state._selectedDepartures = {
+        feedId: target.feed.id,
+        stop: body?.stop ?? target.stopId,
+        at: Date.now(),
+        departures: Array.isArray(body?.departures) ? body.departures : [],
+      };
+      refreshSelectedCard(true);
+    } catch {
+      // No board on a failed fetch: the card still shows the vehicle, and
+      // the next card refresh re-asks once the board is stale.
+      if (seq === state._departuresSeq && state._selectedKey === entry.key) {
+        state._selectedDepartures = null;
+      }
+    }
+  }
+
+  function maybeFetchDepartures(entry) {
+    const target = departuresTarget(entry);
+    if (!target) return;
+    const current = state._selectedDepartures;
+    const fresh =
+      current &&
+      current.feedId === target.feed.id &&
+      current.stop === target.stopId &&
+      Date.now() - current.at < DEPARTURES_REFRESH_MS;
+    if (fresh) return;
+    state._departuresSeq += 1;
+    void fetchDepartures(entry, state._departuresSeq);
+  }
+
   function refreshSelectedCard(force) {
     const entry = state._selectedKey
       ? state._vehicles.get(state._selectedKey)
@@ -54,6 +109,12 @@ export function createSelection({ state, services, parts }) {
       state._activeFeeds.get(entry.feedId) ||
       getRegisteredTransitFeed(entry.feedId);
     if (!feed) return;
+    maybeFetchDepartures(entry);
+    const departures =
+      state._selectedDepartures?.feedId === entry.feedId &&
+      state._selectedDepartures?.stop === entry.record?.stopId
+        ? state._selectedDepartures
+        : null;
     const copy = buildTransitSelectionCopy(
       feed,
       entry.record,
@@ -62,6 +123,7 @@ export function createSelection({ state, services, parts }) {
       entry.fetchedAt,
       entry,
       t,
+      departures,
     );
     // The TEXT is what the throttle is for, and it is republished only when
     // it has changed: the anchor is live through its getter, so re-sending
@@ -92,6 +154,9 @@ export function createSelection({ state, services, parts }) {
     parts.trails.clear();
     state._selectedKey = null;
     state._selectedCardText = null;
+    // A late departures answer for the old vehicle must not board the next one.
+    state._selectedDepartures = null;
+    state._departuresSeq += 1;
     state._detectRevision += 1;
     // Cleared first: the styling path reads the selection from state.
     if (entry) parts.rendering.paintSelected(entry, false);
