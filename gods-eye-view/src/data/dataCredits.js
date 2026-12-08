@@ -502,16 +502,16 @@ export const DATA_CREDITS = [
 /**
  * Conditional credits — registered via `registerDynamicCredit` only when the
  * corresponding capability actually activates (deliberately NOT part of
- * DATA_CREDITS, which is always-on). TomTom terms require attribution when
+ * DATA_CREDITS, which is always-on). Mapbox terms require attribution when
  * their flow data is displayed; keyless installs never show it, so the
  * credit only appears once live traffic-flow mode activates.
  * @type {{ key: string, html: string }}
  */
-export const TOMTOM_CREDIT = {
-  key: 'tomtom',
+export const MAPBOX_CREDIT = {
+  key: 'mapbox',
   html:
     'Traffic flow data © ' +
-    '<a href="https://www.tomtom.com" target="_blank" rel="noopener">TomTom</a>',
+    '<a href="https://www.mapbox.com" target="_blank" rel="noopener">Mapbox</a>',
 };
 
 /** Registered when the first Natural Earth region or state/province outline
@@ -580,7 +580,7 @@ const _dynamicCreditKeys = new Set();
  * Idempotent per `credit.key`; lands in the same "Data attribution" popover
  * as the static credits (showOnScreen=false).
  * @param {Cesium.Viewer} viewer — the initialized Cesium viewer
- * @param {{ key: string, html: string }} credit — e.g. `TOMTOM_CREDIT`
+ * @param {{ key: string, html: string }} credit — e.g. `MAPBOX_CREDIT`
  * @returns {boolean} True when the credit is (now) registered.
  */
 export function registerDynamicCredit(viewer, credit) {
