@@ -216,11 +216,11 @@ export function createTrafficSource({
     async getStatus({ signal } = {}) {
       const start = performance.now();
       const timeout = AbortSignal.timeout(8000);
-      const response = await fetchImpl('/api/tomtom/status', {
+      const response = await fetchImpl('/api/mapbox/status', {
         signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
       });
       if (!response.ok)
-        throw Object.assign(new Error('TomTom status unavailable'), {
+        throw Object.assign(new Error('Mapbox status unavailable'), {
           status: Number.isFinite(response.status) ? response.status : null,
         });
       const status = await response.json();
@@ -234,17 +234,17 @@ export function createTrafficSource({
   /**
    * Request roads for the selected road source.
    *
-   * `osm` streams OpenFreeMap tiles exactly as before. `tomtom` and `hybrid`
+   * `osm` streams OpenFreeMap tiles exactly as before. `mapbox` and `hybrid`
    * wait for the flow snapshot the layer started alongside road acquisition;
    * OpenFreeMap tiles stream meanwhile (Hybrid) and are drawn unfiltered until
-   * flow arrives, then one replacing snapshot swaps in TomTom lines and drops
+   * flow arrives, then one replacing snapshot swaps in Mapbox lines and drops
    * the duplicated OpenFreeMap stretches. Later tiles publish only their own
-   * fill, so parsing stays incremental. TomTom never requests OpenFreeMap
+   * fill, so parsing stays incremental. Mapbox never requests OpenFreeMap
    * unless the missing key forces the OpenStreetMap fallback.
    *
    * @param {{south:number, west:number, north:number, east:number}} box
    * @param {Object} [options]
-   * @param {'tomtom'|'osm'|'hybrid'|null} [options.roadMode] - Requested mode (null = default).
+   * @param {'mapbox'|'osm'|'hybrid'|null} [options.roadMode] - Requested mode (null = default).
    * @param {Promise<{segments:Array, hasKey:boolean, error?:string, partial?:boolean}>} [options.flowSnapshot]
    * @param {() => boolean} [options.liveModeHint] - Key state if the snapshot misses the pass deadline.
    * @param {number} [options.timeoutSec=20] - Pass deadline, also bounding the snapshot wait.
@@ -274,7 +274,7 @@ export function createTrafficSource({
       mode = null,
       metadata = {},
       osmError = null,
-      tomtom = [],
+      mapbox = [],
       fillFor = null;
     const fillMemo = new Map();
     const fill = (roads) =>
@@ -284,10 +284,10 @@ export function createTrafficSource({
             return fillMemo.get(road);
           })
         : roads;
-    // Hybrid without any TomTom line (flow failed, or none here) draws only
+    // Hybrid without any Mapbox line (flow failed, or none here) draws only
     // OpenStreetMap roads, and says so.
     const source = () =>
-      !mode || (mode === 'hybrid' && !tomtom.length)
+      !mode || (mode === 'hybrid' && !mapbox.length)
         ? ROAD_SOURCE_LABELS.osm
         : ROAD_SOURCE_LABELS[mode];
     const snapshot = (roads, replace) => ({
@@ -303,7 +303,7 @@ export function createTrafficSource({
       if (!signal?.aborted) onTile?.(snapshot(roads, replace));
     };
     const composed = () =>
-      mode === 'tomtom' ? tomtom : [...tomtom, ...fill(osm)];
+      mode === 'mapbox' ? mapbox : [...mapbox, ...fill(osm)];
     const loadOsm = async () => {
       try {
         const response = await api.requestOsmRoads(box, {
@@ -329,11 +329,11 @@ export function createTrafficSource({
         osmError = error;
       }
     };
-    const osmJob = roadMode === 'tomtom' ? null : loadOsm();
+    const osmJob = roadMode === 'mapbox' ? null : loadOsm();
     osmJob?.catch(() => {});
     // The snapshot waits on the status probe and flow tiles; never let it
     // hold the road pass past its own deadline. A late snapshot counts as a
-    // flow failure: TomTom mode reports it, Hybrid falls back to OSM roads.
+    // flow failure: Mapbox mode reports it, Hybrid falls back to OSM roads.
     let deadline;
     live = await Promise.race([
       flowSnapshot,
@@ -343,7 +343,7 @@ export function createTrafficSource({
             resolve({
               segments: [],
               hasKey: Boolean(liveModeHint()),
-              error: 'TomTom flow timed out',
+              error: 'Mapbox flow timed out',
             }),
           (options.timeoutSec ?? 20) * 1000,
         );
@@ -355,16 +355,16 @@ export function createTrafficSource({
         'Road selection requires a flow availability snapshot',
       );
     mode = resolveRoadMode(roadMode, live.hasKey);
-    if (mode === 'tomtom' && live.error) throw new RoadRequestError(live.error);
+    if (mode === 'mapbox' && live.error) throw new RoadRequestError(live.error);
     if (mode !== 'osm') {
-      tomtom = flowSegmentsToRoads(live.segments);
+      mapbox = flowSegmentsToRoads(live.segments);
       fillFor = createHybridFill(live.segments);
       publish(composed(), true);
     }
     if (osmJob) await osmJob;
     else if (mode === 'osm') await loadOsm();
     signal?.throwIfAborted();
-    if (osmError && (mode === 'osm' || !tomtom.length)) throw osmError;
+    if (osmError && (mode === 'osm' || !mapbox.length)) throw osmError;
     const data = snapshot(composed(), true);
     publish(data.roads, true);
     return {
