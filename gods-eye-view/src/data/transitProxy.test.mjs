@@ -219,6 +219,60 @@ test('a redirect is judged before it is followed, not after it has been answered
   );
 });
 
+test('a feed may allowlist redirect hosts; every other feed still refuses them', () => {
+  const capmetro = getTransitFeed('capmetro-austin');
+  // The registry pins exactly the Socrata S3 host — nothing else.
+  assert.deepEqual(capmetro.redirectOrigins, [
+    'sa-core-blob-storage-us-east-1-fedramp-prod.s3-fips.us-east-1.amazonaws.com',
+  ]);
+  const s3 =
+    'https://sa-core-blob-storage-us-east-1-fedramp-prod.s3-fips.us-east-1.amazonaws.com/files/9638f89d-67f9-4141-bf60-d2358f37c1fc/blob?X-Amz-Expires=300&X-Amz-Signature=deadbeef';
+  // The same-origin hop (Socrata's 302 to its /api/views/.../files/... URL)
+  // is allowed as before.
+  assert.deepEqual(
+    transitRedirectDecision(
+      capmetro.url,
+      capmetro.url,
+      '/api/views/eiei-9rpf/files/9638f89d-67f9-4141-bf60-d2358f37c1fc?filename=vehiclepositions.pb',
+      capmetro.redirectOrigins,
+    ),
+    {
+      ok: true,
+      url: 'https://data.texas.gov/api/views/eiei-9rpf/files/9638f89d-67f9-4141-bf60-d2358f37c1fc?filename=vehiclepositions.pb',
+    },
+  );
+  // The allowlisted S3 hop (Socrata's 303) is allowed for CapMetro only.
+  assert.deepEqual(
+    transitRedirectDecision(capmetro.url, capmetro.url, s3, capmetro.redirectOrigins),
+    { ok: true, url: s3 },
+  );
+  // A different cross-origin host is still refused for CapMetro.
+  const elsewhere = transitRedirectDecision(
+    capmetro.url,
+    capmetro.url,
+    'https://cdn.elsewhere.test/a.pb',
+    capmetro.redirectOrigins,
+  );
+  assert.equal(elsewhere.ok, false);
+  assert.match(elsewhere.reason, /left https:\/\/data\.texas\.gov/);
+  // An allowlist never permits an http downgrade, even to the listed host.
+  assert.equal(
+    transitRedirectDecision(
+      capmetro.url,
+      capmetro.url,
+      s3.replace('https://', 'http://'),
+      capmetro.redirectOrigins,
+    ).ok,
+    false,
+  );
+  // MBTA carries no allowlist, so the same S3 host is refused for it.
+  const mbta = getTransitFeed('mbta');
+  assert.equal(mbta.redirectOrigins, undefined);
+  const mbtaS3 = transitRedirectDecision(mbta.url, mbta.url, s3, mbta.redirectOrigins);
+  assert.equal(mbtaS3.ok, false);
+  assert.match(mbtaS3.reason, /left https:\/\/cdn\.mbta\.com/);
+});
+
 test('failure cooldown climbs and stops climbing, and a healthy feed waits for nothing', () => {
   assert.equal(nextTransitBackoffMs(0), 0);
   assert.equal(nextTransitBackoffMs(-3), 0);
