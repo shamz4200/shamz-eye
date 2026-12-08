@@ -5,7 +5,7 @@
  * Run: node scripts/qa-traffic-motion.mjs http://localhost:4186
  * --baseline records the unmodified pre-fix implementation (object identities
  * via WeakMap, never collection indices); it reports failures without exiting 1.
- * --mode=tomtom|osm|hybrid limits a diagnostic run. --tag=name keeps captures.
+ * --mode=mapbox|osm|hybrid limits a diagnostic run. --tag=name keeps captures.
  * --journey follows a neighborhood-to-city route with layer toggles, then
  * checks Capitol/greenbelt/parking/corridor views against a 1.5 s limit.
  */
@@ -16,7 +16,7 @@ import puppeteer from 'puppeteer';
 const args = process.argv.slice(2);
 if (args.includes('--help')) {
   console.log(
-    'Usage: node scripts/qa-traffic-motion.mjs <url> [--baseline] [--mode=tomtom|osm|hybrid] [--tag=name] [--journey]',
+    'Usage: node scripts/qa-traffic-motion.mjs <url> [--baseline] [--mode=mapbox|osm|hybrid] [--tag=name] [--journey]',
   );
   process.exit(0);
 }
@@ -26,8 +26,8 @@ const baseline = args.includes('--baseline');
 const journey = args.includes('--journey');
 const option = (key) =>
   args.find((a) => a.startsWith(`--${key}=`))?.split('=')[1];
-const modes = option('mode') ? [option('mode')] : ['tomtom', 'osm', 'hybrid'];
-if (modes.some((m) => !['tomtom', 'osm', 'hybrid'].includes(m)))
+const modes = option('mode') ? [option('mode')] : ['mapbox', 'osm', 'hybrid'];
+if (modes.some((m) => !['mapbox', 'osm', 'hybrid'].includes(m)))
   throw new Error('Invalid road mode');
 const root = path.resolve(
   'qa-shots/motion',
@@ -172,14 +172,16 @@ try {
               const p = road?.roadProperties;
               const allowed = road?.directFlow
                 ? [
-                    'Motorway',
-                    'International road',
-                    'Major road',
-                    'Secondary road',
-                    'Connecting road',
-                    'Major local road',
-                    'Local road',
-                    'Minor local road',
+                    'motorway',
+                    'motorway_link',
+                    'trunk',
+                    'trunk_link',
+                    'primary',
+                    'primary_link',
+                    'secondary',
+                    'secondary_link',
+                    'tertiary',
+                    'tertiary_link',
                   ].includes(p?.roadType)
                 : [
                     'motorway',
