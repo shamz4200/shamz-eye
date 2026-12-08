@@ -99,6 +99,28 @@ export function createState({ services }) {
   state._departuresSeq = 0;
   /** The card text last published, so an unchanged card is not re-sent. */
   state._selectedCardText = null;
+  /** Whether the Transit row's nearby-stops list is open. */
+  state._stopsListOpen = false;
+  /**
+   * Nearby stops around the camera centre: {at, lat, lon, stops, total,
+   * loading, error} or null before the first fetch. `stops` are the nearest
+   * DEPARTURES_STOPS_LIMIT, each {feedId, feedName, id, name, lat, lon,
+   * distanceKm}; `total` counts every stop the feeds answered, so the list
+   * can say when it truncated.
+   */
+  state._nearbyStops = null;
+  /** Sequence invalidating in-flight nearby-stops fetches. */
+  state._stopsSeq = 0;
+  /** Selected stop in the nearby-stops list: "feedId:stopId", or null. */
+  state._selectedStopKey = null;
+  /** Live departures board for the selected stop (null: none fetched yet). */
+  state._selectedStopBoard = null;
+  /** Whether a board fetch for the selected stop is in flight. */
+  state._stopBoardLoading = false;
+  /** Sequence invalidating in-flight stop-board fetches on reselect/clear. */
+  state._stopBoardSeq = 0;
+  /** Row-controls repaint listener installed by the panel. */
+  state._rowControlsListener = null;
   /**
    * Bumped whenever the set of vehicles DETECT may see could have changed —
    * a poll, a visibility sweep, a removal, a selection — so the candidate
