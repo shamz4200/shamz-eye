@@ -88,11 +88,11 @@ export function isHardwareRenderer(renderer = {}) {
 /** Human-readable provenance emitted before any screenshot is captured. */
 export function vesselCardProvenanceLines(dataMode) {
   if (dataMode === 'live') {
-    return ['[PROVENANCE] LIVE AISStream feed; no synthetic vessel rows are injected.'];
+    return ['[PROVENANCE] LIVE Open Waters AIS feed; no synthetic vessel rows are injected.'];
   }
   if (dataMode === 'synthetic') {
     return [
-      '[PROVENANCE] SYNTHETIC FIXTURE; this is not evidence of live AISStream availability.',
+      '[PROVENANCE] SYNTHETIC FIXTURE; this is not evidence of live Open Waters AIS availability.',
       '[UPSTREAM] AISStream Issue #23: https://github.com/aisstream/aisstream/issues/23',
       '[UPSTREAM] AISStream Issue #15: https://github.com/aisstream/aisstream/issues/15',
     ];
@@ -119,7 +119,7 @@ export function buildVesselCardManifest({
     screenshot,
     dataMode,
     provenance: provenanceSlug,
-    source: dataMode === 'live' ? 'AISStream live feed' : 'GEV synthetic AIS fixture',
+    source: dataMode === 'live' ? 'Open Waters AIS live feed' : 'GEV synthetic AIS fixture',
     liveAisStreamAvailabilityAsserted: dataMode === 'live',
     launchMode: headful ? 'headful' : 'headless',
     renderer,
