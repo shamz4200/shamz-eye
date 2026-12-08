@@ -27,7 +27,7 @@ for (const hasKey of [false, true])
       };
       const flow = [
         {
-          roadType: 'Major road',
+          roadType: 'primary',
           trafficLevel: 0.5,
           coords: [
             [core.east + 0.01, core.north],
