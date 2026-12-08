@@ -456,6 +456,104 @@ test('the Layers sheet shows no held-back note when nothing was held back', asyn
   }
 });
 
+test('a row gains its controls on the first refresh after its lazy layer materializes', async () => {
+  const { LayerPanel } = await import('./layerPanel.js');
+  const { railFixture } = await import('./railTestFixture.mjs');
+  const f = railFixture();
+  const previousDocument = globalThis.document;
+  globalThis.document = f.document;
+  const layers = [
+    {
+      id: 'satellites',
+      name: 'Satellites',
+      icon: '*',
+      source: 'Source',
+      enabled: true,
+      showInTogglePanel: true,
+      stats: {},
+    },
+    {
+      id: 'wind',
+      name: 'Wind',
+      icon: '*',
+      source: 'Source',
+      enabled: true,
+      showInTogglePanel: true,
+      stats: {},
+    },
+  ];
+  const calls = [];
+  // Nothing materialized at mount: the lazy shells report no row controls.
+  const materialized = new Set();
+  let subscriptions = 0;
+  const panel = new LayerPanel({
+    getLayers: () => layers,
+    isEnabled: () => true,
+    setEnabled: () => {},
+    setLayerParams: (...args) => calls.push(args),
+    hasRowControls: (id) => materialized.has(id),
+    subscribeRowControls: () => {
+      subscriptions += 1;
+      return () => {};
+    },
+    getRowControls: (id) => ({
+      readout: id === 'wind',
+      chips: [{ id: 'groups', label: 'Groups', params: { pickerOpen: true } }],
+      legend: [{ label: 'Station', color: '#ffffff' }],
+    }),
+  });
+  try {
+    panel.mount(f.container);
+    const satRow = f.find((n) => n.dataset.layerId === 'satellites');
+    const windRow = f.find((n) => n.dataset.layerId === 'wind');
+    assert.equal(satRow.querySelector('.data-toggle-controls'), null);
+    assert.equal(windRow.querySelector('.data-toggle-controls'), null);
+    assert.equal(subscriptions, 0, 'no subscription before materialize');
+
+    // The chunks land: both layers now report row controls.
+    materialized.add('satellites');
+    materialized.add('wind');
+    panel._refreshTogglePanel();
+
+    // Satellites gains its div, list and legend, and the chip click applies
+    // params through the delegated listener.
+    const controls = satRow.querySelector('.data-toggle-controls');
+    assert.ok(controls);
+    assert.ok(satRow.querySelector('.data-row-list'));
+    assert.ok(satRow.querySelector('.data-toggle-legend-item'));
+    satRow.querySelector('.data-toggle-chip').click();
+    assert.deepEqual(calls.at(-1), [
+      'satellites',
+      { pickerOpen: true },
+      { origin: 'user' },
+    ]);
+    // Wind is a readout layer: no div, its card owns the display.
+    assert.equal(windRow.querySelector('.data-toggle-controls'), null);
+    assert.equal(subscriptions, 2, 'one subscription per materialized row');
+
+    // A second refresh creates nothing twice and re-subscribes nothing.
+    panel._refreshTogglePanel();
+    assert.equal(subscriptions, 2, 'no re-subscription on refresh');
+    assert.equal(
+      satRow.children.filter(
+        (child) => child.className === 'data-toggle-controls',
+      ).length,
+      1,
+      'exactly one controls div',
+    );
+    assert.equal(
+      satRow.children.filter((child) => child.className === 'data-row-list')
+        .length,
+      1,
+      'exactly one row list',
+    );
+    assert.equal(windRow.querySelector('.data-toggle-controls'), null);
+  } finally {
+    panel.destroy();
+    globalThis.document = previousDocument;
+  }
+});
+
 test('the held-back note appears when the restore lands after the panel mounts', async () => {
   const { LayerPanel } = await import('./layerPanel.js');
   const { railFixture } = await import('./railTestFixture.mjs');
@@ -506,5 +604,248 @@ test('the held-back note appears when the restore lands after the panel mounts',
     globalThis.document = previousDocument;
     if (previousWindow === undefined) delete globalThis.window;
     else globalThis.window = previousWindow;
+  }
+});
+
+test('a row search box writes its param on input and never clobbers focused typing', async () => {
+  const { LayerPanel } = await import('./layerPanel.js');
+  const { railFixture } = await import('./railTestFixture.mjs');
+  const f = railFixture();
+  const previousDocument = globalThis.document;
+  globalThis.document = f.document;
+  const calls = [];
+  let descriptor = {
+    chips: [{ id: 'stations', label: 'STATIONS', params: { stationListOpen: true } }],
+    search: {
+      id: 'station-search',
+      param: 'stationSearch',
+      placeholder: 'Search stations…',
+      value: '',
+    },
+    list: {
+      items: [
+        { id: 'toronto-bike-share:1', text: 'King St W / Bay St', params: { selectedStationKey: 'toronto-bike-share:1' } },
+      ],
+    },
+  };
+  const layers = [
+    {
+      id: 'bikeshare',
+      name: 'Bike Share',
+      icon: '*',
+      source: 'GBFS',
+      enabled: true,
+      showInTogglePanel: true,
+      stats: {},
+    },
+  ];
+  const panel = new LayerPanel({
+    getLayers: () => layers,
+    isEnabled: () => true,
+    setEnabled: () => {},
+    setLayerParams: (...args) => calls.push(args),
+    hasRowControls: () => true,
+    subscribeRowControls: () => () => {},
+    getRowControls: () => descriptor,
+  });
+  try {
+    panel.mount(f.container);
+    const row = f.find((n) => n.dataset.layerId === 'bikeshare');
+    const search = row.querySelector('.data-row-search');
+    assert.ok(search, 'no search box on a row whose descriptor has one');
+    assert.equal(search.hidden, false);
+    assert.equal(search.placeholder, 'Search stations…');
+    assert.equal(search.value, '');
+
+    // Typing writes the descriptor's param, not a hardcoded one.
+    search.value = 'king';
+    search.dispatchEvent(new Event('input'));
+    assert.deepEqual(calls.at(-1), [
+      'bikeshare',
+      { stationSearch: 'king' },
+      { origin: 'user' },
+    ]);
+
+    // A focused box keeps the text being typed when the layer echoes a
+    // different value back on refresh.
+    search.focus();
+    descriptor = { ...descriptor, search: { ...descriptor.search, value: 'queen' } };
+    panel._refreshTogglePanel();
+    assert.equal(search.value, 'king');
+
+    // Once blurred, the echo lands.
+    f.document.activeElement = null;
+    panel._refreshTogglePanel();
+    assert.equal(search.value, 'queen');
+
+    // A row with no search descriptor hides its box.
+    descriptor = { chips: descriptor.chips };
+    panel._refreshTogglePanel();
+    assert.equal(search.hidden, true);
+  } finally {
+    panel.destroy();
+    globalThis.document = previousDocument;
+  }
+});
+
+test('S4: layerMatchesFilter matches name, id and source, case-insensitively', async () => {
+  const { layerMatchesFilter } = await import('./layerPanel.js');
+  const layer = {
+    id: 'satellites',
+    name: 'Satellites',
+    source: 'CelesTrak',
+    enabled: false,
+    stats: {},
+  };
+  assert.equal(layerMatchesFilter(layer, ''), true);
+  assert.equal(layerMatchesFilter(layer, '   '), true);
+  assert.equal(layerMatchesFilter(layer, 'sat'), true);
+  assert.equal(layerMatchesFilter(layer, 'SATELLITES'), true);
+  assert.equal(layerMatchesFilter(layer, 'celestrak'), true);
+  assert.equal(layerMatchesFilter(layer, 'satellites'), true);
+  assert.equal(layerMatchesFilter(layer, 'flights'), false);
+  assert.equal(layerMatchesFilter(layer, 'zzz'), false);
+});
+
+test('S4: typing in the layer search filters rows and hides empty groups', async () => {
+  const { LayerPanel } = await import('./layerPanel.js');
+  const { railFixture } = await import('./railTestFixture.mjs');
+  const f = railFixture();
+  const previousDocument = globalThis.document;
+  globalThis.document = f.document;
+  // The fixture has no innerHTML clearing; the re-render relies on it.
+  Object.defineProperty(f.container, 'innerHTML', {
+    configurable: true,
+    set(value) {
+      if (value === '') f.container.children.length = 0;
+    },
+    get() {
+      return '';
+    },
+  });
+  const search = f.document.createElement('input');
+  search.id = 'data-layer-search';
+  search.value = '';
+  f.document.getElementById = (id) =>
+    id === 'data-layer-search' ? search : null;
+  const layers = [
+    {
+      id: 'satellites',
+      name: 'Satellites',
+      icon: '*',
+      source: 'CelesTrak',
+      enabled: false,
+      showInTogglePanel: true,
+      stats: {},
+    },
+    {
+      id: 'flights',
+      name: 'Flights',
+      icon: '*',
+      source: 'Flights',
+      enabled: false,
+      showInTogglePanel: true,
+      stats: {},
+    },
+    {
+      id: 'cctv',
+      name: 'CCTV',
+      icon: '*',
+      source: 'Windy',
+      enabled: false,
+      showInTogglePanel: true,
+      stats: {},
+    },
+  ];
+  const panel = new LayerPanel({
+    getLayers: () => layers,
+    isEnabled: () => false,
+    setEnabled: () => {},
+    setLayerParams: () => {},
+    hasRowControls: () => false,
+    subscribeRowControls: () => () => {},
+    getRowControls: () => null,
+  });
+  const row = (id) => f.find((n) => n.dataset?.layerId === id);
+  const heading = (text) =>
+    f.find(
+      (n) =>
+        n.className === 'data-layer-group-heading' &&
+        n.textContent === text,
+    );
+  try {
+    panel.mount(f.container);
+    assert.ok(row('satellites'));
+    assert.ok(row('flights'));
+    assert.ok(row('cctv'));
+    search.value = 'sat';
+    search.dispatchEvent(new Event('input'));
+    assert.ok(row('satellites'), 'the matching row stays');
+    assert.equal(row('flights'), null, 'non-matching rows leave');
+    assert.equal(row('cctv'), null);
+    assert.ok(heading('Movement'), 'its group heading stays');
+    assert.equal(heading('Cameras'), null, 'an empty group shows no heading');
+    // Clearing the query restores the full list.
+    search.value = '';
+    search.dispatchEvent(new Event('input'));
+    assert.ok(row('satellites'));
+    assert.ok(row('flights'));
+    assert.ok(row('cctv'));
+  } finally {
+    panel.destroy();
+    globalThis.document = previousDocument;
+  }
+});
+
+test('S4: a query with no matches says so instead of leaving a blank list', async () => {
+  const { LayerPanel } = await import('./layerPanel.js');
+  const { railFixture } = await import('./railTestFixture.mjs');
+  const f = railFixture();
+  const previousDocument = globalThis.document;
+  globalThis.document = f.document;
+  Object.defineProperty(f.container, 'innerHTML', {
+    configurable: true,
+    set(value) {
+      if (value === '') f.container.children.length = 0;
+    },
+    get() {
+      return '';
+    },
+  });
+  const search = f.document.createElement('input');
+  search.id = 'data-layer-search';
+  search.value = '';
+  f.document.getElementById = (id) =>
+    id === 'data-layer-search' ? search : null;
+  const panel = new LayerPanel({
+    getLayers: () => [
+      {
+        id: 'satellites',
+        name: 'Satellites',
+        icon: '*',
+        source: 'CelesTrak',
+        enabled: false,
+        showInTogglePanel: true,
+        stats: {},
+      },
+    ],
+    isEnabled: () => false,
+    setEnabled: () => {},
+    setLayerParams: () => {},
+    hasRowControls: () => false,
+    subscribeRowControls: () => () => {},
+    getRowControls: () => null,
+  });
+  try {
+    panel.mount(f.container);
+    search.value = 'zzz';
+    search.dispatchEvent(new Event('input'));
+    const empty = f.find((n) => n.className === 'data-layer-search-empty');
+    assert.ok(empty);
+    assert.equal(empty.tagName, 'P');
+    assert.equal(empty.textContent, 'No layers match your search');
+  } finally {
+    panel.destroy();
+    globalThis.document = previousDocument;
   }
 });
