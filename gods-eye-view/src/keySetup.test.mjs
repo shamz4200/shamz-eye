@@ -71,7 +71,7 @@ test('collectKeyUpdates keeps only non-empty trimmed values', () => {
   const updates = collectKeyUpdates([
     { envVar: 'OPENAI_API_KEY', value: '  sk-abc  ' },
     { envVar: 'FIRMS_MAP_KEY', value: '' },
-    { envVar: 'TOMTOM_API_KEY', value: '   ' },
+    { envVar: 'MAPBOX_ACCESS_TOKEN', value: '   ' },
     { envVar: '', value: 'orphan' },
     null,
   ]);
