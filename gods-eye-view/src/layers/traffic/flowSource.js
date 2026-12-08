@@ -4,16 +4,16 @@ import { clipTileLine } from '../../sources/openFreeMap.js';
 import { tileToBBox } from '../../data/tomtomTiles.js';
 import { decodeFlowTile } from './flowDecode.js';
 
-const FLOW_TILE_PATH = (z, x, y) => `/api/tomtom/flow/${z}/${x}/${y}.pbf`;
+const FLOW_TILE_PATH = (z, x, y) => `/api/mapbox/flow/${z}/${x}/${y}.pbf`;
 
 /**
  * Whether the proxy answered a tile from its cache past the refresh window
- * (STALE-BUDGET once the daily budget is spent, STALE-ERROR when TomTom
+ * (STALE-BUDGET once the daily budget is spent, STALE-ERROR when Mapbox
  * fails), and when the proxy fetched it.
  */
 function tileFreshness(response) {
-  const status = response.headers?.get?.('x-tomtom-cache') || '';
-  const fetchedAt = Number(response.headers?.get?.('x-tomtom-fetched-at'));
+  const status = response.headers?.get?.('x-mapbox-cache') || '';
+  const fetchedAt = Number(response.headers?.get?.('x-mapbox-fetched-at'));
   return {
     stale: status.startsWith('STALE'),
     fetchedAt: fetchedAt > 0 ? fetchedAt : null,
