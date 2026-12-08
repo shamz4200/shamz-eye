@@ -147,9 +147,9 @@ async function main() {
     process.exitCode = 2;
     return;
   }
-  const status = await fetch(`${APP_URL}/api/tomtom/status`).then((r) => r.json()).catch(() => null);
+  const status = await fetch(`${APP_URL}/api/mapbox/status`).then((r) => r.json()).catch(() => null);
   if (!status?.hasKey) {
-    console.error('Server has no TomTom key — the A/B needs live flow.');
+    console.error('Server has no Mapbox key — the A/B needs live flow.');
     process.exitCode = 2;
     return;
   }
@@ -215,7 +215,7 @@ async function main() {
 
         const b = final.stats.flowBuckets || {};
         // `mode` is the CONFIGURED source, not feed health: a keyed run whose
-        // TomTom flow died still reports mode 'live' while every dot renders
+        // Mapbox flow died still reports mode 'live' while every dot renders
         // simulated white. Health is `!error` + actually-colored dots.
         const colored = (b.free || 0) + (b.slow || 0) + (b.jam || 0);
         // A capture whose waits timed out shows the PREVIOUS view's dots.
