@@ -211,7 +211,12 @@ test('traffic refuses cross-site requests in dev and preview before spending the
     { host, 'sec-fetch-site': 'same-site' },
     { host, origin: 'https://evil.example' }, // fetch from another page
     { host, origin: 'null' }, // sandboxed frame
-    { host, 'x-forwarded-for': '203.0.113.9' }, // through a proxy
+    // NOTE: a bare reverse-proxy header is NOT in this list any more. The
+    // proxy uses the keyless-style gate (see the test below): Render adds
+    // X-Forwarded-* to every request in transit, so refusing proxy headers
+    // refused the app's own same-origin fetches and the layer could never
+    // leave simulation. Cross-site shapes are still refused by
+    // Sec-Fetch-Site + Origin, with or without proxy headers present.
   ];
   for (const [mode, hook] of [
     ['dev', 'configureServer'],
@@ -254,6 +259,73 @@ test('traffic refuses cross-site requests in dev and preview before spending the
     );
     assert.equal(calls, mode === 'dev' ? 2 : 4);
   }
+});
+
+test('traffic admits same-origin requests behind a reverse proxy (Render) and still refuses cross-site ones', async (t) => {
+  isolate(t, { MAPBOX_ACCESS_TOKEN: 'fixture-key', MAPBOX_DAILY_TILE_BUDGET: '800' });
+  let calls = 0;
+  t.mock.method(globalThis, 'fetch', async () => {
+    calls++;
+    return new Response(new Uint8Array([1, 2, 3]));
+  });
+  // The exact shape Render delivers: the edge adds X-Forwarded-* in transit
+  // to the app's own same-origin fetch, so the gate must ignore the proxy
+  // headers while still enforcing Sec-Fetch-Site + Origin.
+  const renderHost = 'shamz-eye.onrender.com';
+  const behindProxy = {
+    host: renderHost,
+    origin: `https://${renderHost}`,
+    'sec-fetch-site': 'same-origin',
+    'x-forwarded-for': '203.0.113.9',
+    'x-forwarded-proto': 'https',
+    'x-forwarded-port': '443',
+  };
+  for (const [mode, hook] of [
+    ['dev', 'configureServer'],
+    ['preview', 'configurePreviewServer'],
+  ]) {
+    const request = install(mapboxProxy(), hook);
+    const status = await request('/status', 'GET', behindProxy);
+    assert.equal(status.status, 200, `${mode}: proxied same-origin status`);
+    assert.equal(json(status).hasKey, true, `${mode}: key reported`);
+    const tile = await request('/flow/8/1/1.pbf', 'GET', behindProxy);
+    assert.equal(tile.status, 200, `${mode}: proxied same-origin tile`);
+    // Cross-site shapes stay refused even with the proxy headers present.
+    assert.equal(
+      (
+        await request('/status', 'GET', {
+          ...behindProxy,
+          'sec-fetch-site': 'cross-site',
+        })
+      ).status,
+      403,
+      `${mode}: cross-site <img> behind a proxy is refused`,
+    );
+    assert.equal(
+      (
+        await request('/status', 'GET', {
+          ...behindProxy,
+          origin: 'https://evil.example',
+        })
+      ).status,
+      403,
+      `${mode}: foreign Origin behind a proxy is refused`,
+    );
+    assert.equal(
+      (
+        await request('/flow/8/9/9.pbf', 'GET', {
+          ...behindProxy,
+          'sec-fetch-site': 'cross-site',
+        })
+      ).status,
+      403,
+      `${mode}: cross-site tile fetch behind a proxy is refused`,
+    );
+  }
+  // One upstream tile fetch per mode (the second mode hits the shared cache
+  // only when the same tile is requested; here each mode fetched its own
+  // first tile, the status checks never fetch upstream).
+  assert.equal(calls, 2, 'only the admitted same-origin tiles fetched upstream');
 });
 
 test('traffic middleware answers 502 to an oversized tile without caching it', async (t) => {
