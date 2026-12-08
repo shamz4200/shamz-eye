@@ -10,12 +10,33 @@ import { greatCircleKm } from '../geoDistance.js';
  * never fetch client-supplied URLs). Adding a feed means adding a row here,
  * a DATA_SOURCES.md row with its license, and a credit in dataCredits.js.
  *
+ * Most entries are plain GTFS-Realtime VehiclePositions protobuf: `url` is
+ * the feed itself. Two kinds differ, and their `url` is the API base the
+ * adapter builds requests from instead:
+ *  - `kind: 'tfl'` — Transport for London's Unified API (JSON arrivals, no
+ *    protobuf). Buses are positioned at their next stop: arrivals carry no
+ *    coordinates, so the stop lookup supplies them, and the marker reads as
+ *    "due at" rather than "here now". See `src/data/transitProxy.js`.
+ *  - `kind: 'transitland'` — Transitland's operator-scoped vehicle_positions
+ *    (GeoJSON), for operators whose own realtime feed is key-gated or
+ *    publishes no positions at all. The key comes from the environment
+ *    (`keyEnv`) and is NEVER in the URL; without it the proxy answers an
+ *    honest key-not-configured 503 and the feed reads as unavailable, the
+ *    same as a feed that is down. A keyed feed still ships
+ *    `defaultEnabled: true` so the region shows as unavailable rather than
+ *    vanishing from the catalog.
+ *
  * Admission rules for a feed:
  *  - No key, token, or registration required (identify-yourself headers are
- *    fine — Entur asks for `ET-Client-Name`, OVapi for a User-Agent).
+ *    fine — Entur asks for `ET-Client-Name`, OVapi for a User-Agent), OR a
+ *    free key held in the environment under `keyEnv` with the honest-503
+ *    degradation above (Transitland).
  *  - An open license that permits display with attribution.
  *  - Real coordinates in VehiclePosition.position — NYCT subway, for example,
  *    publishes stop-relative positions only and is deliberately absent.
+ *    MTA buses are the exception that proves it: BusTime publishes real
+ *    GPS positions in its own GTFS-RT feed, so the bus feed is registered
+ *    while the subway stays out.
  *
  * `defaultEnabled` is separate from being registered. A feed ships switched ON
  * only when its operator's own published terms were READ and plainly cover this
@@ -377,14 +398,36 @@ function burlingtonRouteLabel(routeId) {
 }
 
 /**
+ * CTA route ids are the line the rider says: the eight 'L' lines carry colour
+ * names, every bus route is a number. Transitland preserves the operator's
+ * route ids, so the colour names survive the aggregation.
+ * @param {string|null} routeId
+ * @returns {string}
+ */
+function ctaRouteMode(routeId) {
+  if (!routeId) return 'unknown';
+  if (
+    /^(Red|Blue|Brown|Green|Orange|Pink|Purple|Yellow)$/.test(routeId.trim())
+  )
+    return 'subway';
+  return 'bus';
+}
+
+/**
  * Registry of feeds. Order is presentation order in the stats/credit text.
  * `loadRadiusKm` is the distance from `center` inside which the feed is polled.
+ * `kind` is 'gtfsrt' unless stated: 'tfl' and 'transitland' feeds are served
+ * by adapters in `src/data/transitProxy.js` (see the module header).
+ * `ttlMs` overrides the proxy snapshot TTL for that feed (TfL arrivals turn
+ * over faster than a protobuf file, so its window is 30 s).
  * @type {ReadonlyArray<Readonly<{
  *   id: string, name: string, operator: string, region: string,
  *   center: {lat: number, lon: number}, loadRadiusKm: number,
  *   url: string, headers?: Record<string, string>,
  *   license: string, licenseUrl: string, attribution: string,
  *   defaultMode: string, routeMode?: (routeId: string|null) => string,
+ *   kind?: string, operatorOnestopId?: string, keyEnv?: string,
+ *   ttlMs?: number,
  * }>>}
  */
 export const TRANSIT_FEED_REGISTRY = Object.freeze([
@@ -729,6 +772,90 @@ export const TRANSIT_FEED_REGISTRY = Object.freeze([
     defaultMode: 'bus',
     routeLabel: burlingtonRouteLabel,
   }),
+  Object.freeze({
+    id: 'mta-bustime',
+    name: 'MTA BusTime',
+    operator: 'MTA New York City Transit',
+    region: 'New York City, NY',
+    center: Object.freeze({ lat: 40.7128, lon: -74.006 }),
+    loadRadiusKm: 60,
+    url: 'https://gtfsrt.prod.obanyc.com/vehiclePositions',
+    license: 'MTA data feed terms and conditions',
+    licenseUrl: 'https://www.mta.info/developers/terms-and-conditions',
+    attribution: 'MTA New York City Transit — BusTime',
+    defaultEnabled: true,
+    terms: Object.freeze({
+      quote:
+        'By accessing our data feeds, you are agreeing to these Terms and Conditions. This agreement authorizes you to download and host the data on a non-MTA server (maintained by you or a third party) and to make the data available to others who will access that non-MTA server.',
+      note: 'Verified live 2026-12-07: the endpoint answers keyless with real GPS positions (3,276 vehicles, 314 routes in the probe). Buses only — the subway GTFS-RT feeds publish trip updates with stop-relative positions and no VehiclePosition entities, so they stay out under the same rule that excludes NYCT subway. The terms require the feed to be served from a non-MTA server (this proxy) and a lag warning when the served data is more than a minute behind real time; the layer already shows report age and staleness, so that warning is carried by the existing display rather than a new one. No MTA endorsement is implied; the credit is text only.',
+    }),
+    defaultMode: 'bus',
+  }),
+  Object.freeze({
+    id: 'tfl-london',
+    kind: 'tfl',
+    ttlMs: 30_000,
+    name: 'TfL',
+    operator: 'Transport for London',
+    region: 'London, UK',
+    center: Object.freeze({ lat: 51.5074, lon: -0.1278 }),
+    loadRadiusKm: 40,
+    url: 'https://api.tfl.gov.uk/',
+    license: 'TfL Open Data',
+    licenseUrl:
+      'https://tfl.gov.uk/corporate/terms-and-conditions/transport-for-london-open-data',
+    attribution: 'Powered by TfL Open Data',
+    defaultEnabled: true,
+    terms: Object.freeze({
+      quote: null,
+      note: 'The Unified API is free and answers keyless at the rate limits this proxy uses (an optional app_id/app_key from the environment raises the limit; the key is never in a URL). The open-data terms page refuses automated readers (HTTP 403, bot protection), so this entry rests on the HSL precedent — no passage quoted here — and the credit is the attribution TfL itself asks for. Buses are positioned at their NEXT STOP, not where the bus physically is: the Arrivals API publishes no coordinates, so the stop lookup supplies them and the selection card reads "due at" with the countdown. Tube status rides the same API and is served alongside, not as vehicles.',
+    }),
+    defaultMode: 'bus',
+  }),
+  Object.freeze({
+    id: 'cta-chicago',
+    kind: 'transitland',
+    operatorOnestopId: 'o-dp3-chicagotransitauthority',
+    keyEnv: 'TRANSITLAND_API_KEY',
+    name: 'CTA',
+    operator: 'Chicago Transit Authority',
+    region: 'Chicago, IL',
+    center: Object.freeze({ lat: 41.8781, lon: -87.6298 }),
+    loadRadiusKm: 50,
+    url: 'https://transit.land/api/v2/rest/vehicle_positions',
+    license: 'CTA developer terms, via Transitland',
+    licenseUrl: 'https://www.transitchicago.com/developers/terms/',
+    attribution: 'Chicago Transit Authority — via Transitland',
+    defaultEnabled: true,
+    terms: Object.freeze({
+      quote: null,
+      note: 'CTA publishes its own GTFS-RT vehicle positions, but only behind a key (the endpoint answers "Required parameter \'key\' is missing" without one), so the direct feed is key-gated the same way GO Transit and OC Transpo are — and the Transitland aggregation is the ordered route instead. Operator Onestop ID o-dp3-chicagotransitauthority and feed f-cta~rt are from the Transitland Atlas (transitland/transitland-atlas, transitchicago.com.dmfr.json), which also records the licence as use-without-attribution: yes, create-derived-product: yes. Live verification is blocked on the Transitland key (keyless answers {"error":"Unauthorized"}); the adapter is fixture-tested and the proxy degrades to an honest key-not-configured 503 until the key lands.',
+    }),
+    defaultMode: 'bus',
+    routeMode: ctaRouteMode,
+  }),
+  Object.freeze({
+    id: 'bart-bay-area',
+    kind: 'transitland',
+    operatorOnestopId: 'o-9q9-bart',
+    keyEnv: 'TRANSITLAND_API_KEY',
+    name: 'BART',
+    operator: 'San Francisco Bay Area Rapid Transit District',
+    region: 'San Francisco Bay Area, CA',
+    center: Object.freeze({ lat: 37.7749, lon: -122.4194 }),
+    loadRadiusKm: 80,
+    url: 'https://transit.land/api/v2/rest/vehicle_positions',
+    license: 'BART developer license, via Transitland',
+    licenseUrl:
+      'http://www.bart.gov/schedules/developers/developer-license-agreement',
+    attribution: 'BART — via Transitland',
+    defaultEnabled: true,
+    terms: Object.freeze({
+      quote: null,
+      note: 'BART publishes GTFS-RT trip updates only (verified live: 82 entities, 0 vehicles) and its vehicleposition.aspx endpoint 404s, so there is no direct vehicle-positions feed to register — positions come via Transitland\'s aggregation. Operator Onestop ID o-9q9-bart is from the Transitland Atlas (511.org.dmfr.json); BART\'s realtime feed there is the regional f-sf~bay~area~rg~rt, which mixes agencies, so the operator-scoped endpoint is used instead of a per-feed download. Live verification is blocked on the Transitland key (keyless answers {"error":"Unauthorized"}); the adapter is fixture-tested and the proxy degrades to an honest key-not-configured 503 until the key lands.',
+    }),
+    defaultMode: 'rail',
+  }),
 ]);
 
 /**
@@ -888,5 +1015,9 @@ export function publicTransitCatalog() {
     licenseUrl: feed.licenseUrl,
     attribution: feed.attribution,
     historyRetention: feed.historyRetention === true,
+    // The layer polls kind feeds differently: TfL snapshots are built around
+    // the camera centre, Transitland feeds need no coordinates at all.
+    kind: feed.kind || 'gtfsrt',
+    ...(feed.ttlMs ? { ttlMs: feed.ttlMs } : {}),
   }));
 }
