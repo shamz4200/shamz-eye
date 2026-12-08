@@ -705,6 +705,20 @@ test('S4: layerMatchesFilter matches name, id and source, case-insensitively', a
   assert.equal(layerMatchesFilter(layer, 'satellites'), true);
   assert.equal(layerMatchesFilter(layer, 'flights'), false);
   assert.equal(layerMatchesFilter(layer, 'zzz'), false);
+  // A multi-source layer stays findable by any of its sources, not only
+  // by the one active right now: lightning on nowCOAST still matches WWLLN.
+  const lightning = {
+    id: 'weather-lightning',
+    name: 'Lightning density',
+    source: 'NOAA nowCOAST · WWLLN · OBSERVED',
+    enabled: true,
+    stats: { source: 'NOAA nowCOAST' },
+  };
+  assert.equal(layerMatchesFilter(lightning, 'wwlln'), true);
+  assert.equal(layerMatchesFilter(lightning, 'WWLLN'), true);
+  assert.equal(layerMatchesFilter(lightning, 'nowcoast'), true);
+  assert.equal(layerMatchesFilter(lightning, 'lightning'), true);
+  assert.equal(layerMatchesFilter(lightning, 'zzz'), false);
 });
 
 test('S4: typing in the layer search filters rows and hides empty groups', async () => {
