@@ -1,4 +1,8 @@
 import { AIS_FIRST_CONNECT_LABEL } from './recordPolicy.js';
+import {
+  AIS_REAL_FEED_EPOCH_FLOOR_MS,
+  AIS_WARM_DATA_STALE_MS,
+} from './policy.js';
 import { viewAreaMovedEnough } from './viewArea.js';
 
 // A portable export (package.json): no i18n here. The text stays English data
@@ -82,8 +86,42 @@ export function createIngestion({
         ownsAisRequest(requestController, requestSessionId) &&
         error?.name !== 'AbortError'
       ) {
-        markUnavailable(error?.message || msg('AIS live load failed'));
-        console.warn('[Data:ais-live-vessels]', feed.error, error);
+        // Round 4 — hold last-good: a slow or failed refresh must not flip a
+        // settled layer to UNAVAILABLE (live defect 2026-12-08 16:06: a 30 s
+        // client timeout turned 1.7K warm vessels UNAVAILABLE). Only data
+        // past the stale horizon degrades, and it degrades to STALE — the
+        // records are still drawn — never UNAVAILABLE. No data at all keeps
+        // the old markUnavailable path (first connect).
+        if (feed.firstConnectPhase === 'ready') {
+          // lastSuccessAt is a wall-clock receipt time in this layer's own
+          // clock frame, so its age is meaningful without the real-feed-era
+          // floor the observation-time check needs (see provenDataAgeMs).
+          const successAgeMs = Number.isFinite(feed.lastSuccessAt)
+            ? now() - feed.lastSuccessAt
+            : null;
+          if (
+            successAgeMs != null &&
+            successAgeMs >= 0 &&
+            successAgeMs <= AIS_WARM_DATA_STALE_MS
+          ) {
+            feed.error = null;
+            feed.stale = false;
+            console.warn(
+              '[Data:ais-live-vessels] refresh failed, holding last-good data',
+              error,
+            );
+          } else {
+            feed.stale = true;
+            feed.error = error?.message || msg('AIS live load failed');
+            console.warn(
+              '[Data:ais-live-vessels] refresh failed, held data is stale',
+              error,
+            );
+          }
+        } else {
+          markUnavailable(error?.message || msg('AIS live load failed'));
+          console.warn('[Data:ais-live-vessels]', feed.error, error);
+        }
       }
     } finally {
       if (
@@ -107,6 +145,24 @@ export function createIngestion({
       feed.abort === controller &&
       !controller.signal.aborted
     );
+  }
+
+  /**
+   * Age (ms) of one observation time, or null when it cannot prove freshness
+   * (round 4): a missing/non-finite time, a fixture-era time below the
+   * real-feed floor, or a future-dated time proves nothing either way, so the
+   * caller keeps the old behaviour instead of declaring the data fresh. The
+   * floor matters because the ownership fixtures carry 1970-era observation
+   * times (observedAtMs 500–1000) against a fake clock of the same era —
+   * without it those fixtures would read "fresh" and their pinned
+   * partial/stale assertions would break.
+   */
+  function provenDataAgeMs(observedMs) {
+    if (!Number.isFinite(observedMs)) return null;
+    if (observedMs < AIS_REAL_FEED_EPOCH_FLOOR_MS) return null;
+    const age = now() - observedMs;
+    if (age < 0) return null;
+    return age;
   }
 
   /** Apply a classified snapshot while preserving warm state on zero accepted rows. */
@@ -150,22 +206,42 @@ export function createIngestion({
       complete: payload?.complete !== false,
     });
     feed.count = readCount();
+    // Round 4 — hold last-good: staleness keys on the AGE of the delivered
+    // data, not on one poll's transport outcome. A 'down'/'stale' status with
+    // rows observed seconds ago is fresh data that just arrived; surfacing it
+    // as STALE/DEGRADED flips a healthy layer on every flapping refresh
+    // (live defect 2026-12-08 16:09: "feed down — retrying slowly (attempt
+    // 1)" with 1.8K vessels on screen). Past the horizon the old behaviour
+    // stands, so a genuinely dead feed still reads STALE.
+    const dataAgeMs = provenDataAgeMs(payload?.observedAtMs);
+    const dataIsFresh =
+      dataAgeMs != null && dataAgeMs <= AIS_WARM_DATA_STALE_MS;
     // 'unknown' freshness is an artifact of having no rows to date, not
     // staleness: a genuinely empty viewport (emptyCoverage) just completed
     // a poll seconds ago, so it must not read STALE.
-    feed.stale =
-      Boolean(payload?.refreshing) ||
-      payload?.freshness === 'stale' ||
-      snapshot.transportStatus === 'stale' ||
-      (payload?.freshness === 'unknown' && !snapshot.emptyCoverage);
+    feed.stale = dataIsFresh
+      ? false
+      : Boolean(payload?.refreshing) ||
+        payload?.freshness === 'stale' ||
+        snapshot.transportStatus === 'stale' ||
+        (payload?.freshness === 'unknown' && !snapshot.emptyCoverage);
+    // A fresh snapshot clears the mid-refresh "partial" artifact (complete
+    // false only because the server was refreshing) but keeps a REAL partial
+    // where rows were actually dropped.
+    if (dataIsFresh)
+      feed.partial = snapshot.acceptedRowCount < snapshot.rawRowCount;
     feed.newestPositionAt = payload?.newestPositionAt || null;
     // Not unconditionally null: a degraded feed keeps its reason even though the
     // cached vessels are still drawable, so the chip cannot go quiet on an
-    // outage the user is still looking at.
-    feed.error = snapshot.error || payload?.reason || null;
+    // outage the user is still looking at — UNLESS the rows just delivered
+    // are fresh, in which case there is no outage in the data on screen.
+    feed.error = dataIsFresh
+      ? null
+      : snapshot.error || payload?.reason || null;
     feed.lastUpdate = Object.hasOwn(payload, 'observedAtMs')
       ? payload.observedAtMs
       : now();
+    feed.lastSuccessAt = now();
     return { reconciled: true, ...snapshot };
   }
 
@@ -229,6 +305,11 @@ export function createVesselFeed() {
     lastUpdate: null,
     count: 0,
     newestPositionAt: null,
+    /** Wall-clock ms of the last successfully reconciled snapshot (round 4):
+        the hold-last-good clock for a failed refresh. Null until the first
+        reconcile; lastUpdate cannot serve this — it is null for the empty
+        viewport (no rows -> no observation time). */
+    lastSuccessAt: null,
     transportStatus: null,
     nextAttemptAt: null,
     lastMessageAt: null,
