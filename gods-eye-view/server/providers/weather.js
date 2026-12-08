@@ -1,5 +1,14 @@
 import { readResponseTextCapped } from './common/http.js';
 import { readWindBody as readBytesCapped } from '../../src/sources/windBody.js';
+import { admitSameSiteKeyless } from './common/same-site.js';
+import {
+  WWLLN_BOUNDS,
+  WWLLN_KMZ_MAX_BYTES,
+  WWLLN_KMZ_URL,
+  extractKmlFromKmz,
+  parseWwllnKml,
+  renderWwllnPng,
+} from './wwlln.js';
 
 const BASE = 'https://nowcoast.noaa.gov/geoserver/observations/';
 const HOUR = 3600_000;
@@ -84,6 +93,25 @@ const RAINVIEWER_BOUNDS = Object.freeze({
   south: -90,
   east: 180,
   north: 90,
+});
+
+// WWLLN worldwide lightning strokes (free, keyless, no account): the public
+// KMZ linked from wwlln.org — one hour of global strokes ending ~6 h ago,
+// refreshed about every 10 minutes. Blitzortung was ruled out (2026-12-08):
+// raw data goes to station operators only, it is "not a general-purpose
+// public lightning-data service", and there is no data-access account to sign
+// up for. The KMZ is HTTP-only (https answers empty); the fetch is
+// server-side, so that is not a browser mixed-content concern.
+const WWLLN_SPEC = Object.freeze({
+  title: 'Worldwide lightning strikes',
+  coverage:
+    'Global · individual WWLLN strokes, 1-hour window ending ~6 h ago',
+  description:
+    'Individual lightning strokes located by the World Wide Lightning Location Network, coloured by age in 10-minute bands. About 30% detection efficiency for strong strokes; not a live strike count or a safety warning.',
+  source: 'WWLLN, University of Washington',
+  attribution: 'WWLLN (wwlln.net), University of Washington',
+  metadataTtlMs: 600_000,
+  image: Object.freeze({ width: 4096, height: 2048 }),
 });
 
 /** Parse the RainViewer frames list into advertised frames. Times become exact
@@ -486,6 +514,66 @@ export function weatherProxy({
       throw failure('weather_metadata_unavailable');
     }
   }
+  /** WWLLN strokes: fetch the public KMZ, parse it, cache 10 minutes. The
+   * file is ~550 KB and unmetered, so no daily budget is needed; the same
+   * 30-second attempt throttle and serve-stale window as the other sources
+   * keep a failed upstream from hammering wwlln.org. */
+  let wwllnCache = null;
+  async function getWwllnData(signal) {
+    signal.throwIfAborted();
+    const old = wwllnCache;
+    if (old && now() - old.fetchedAt < WWLLN_SPEC.metadataTtlMs)
+      return { ...old, stale: false };
+    try {
+      if (
+        now() - (attempts.get('wwlln') ?? -Infinity) < 30_000 &&
+        !operations.has('wwlln:data')
+      )
+        throw failure('weather_upstream_unavailable');
+      attempts.set('wwlln', now());
+      const value = await shared(
+        'wwlln:data',
+        async (activeSignal) => {
+          const response = await fetchImpl(WWLLN_KMZ_URL, {
+            signal: activeSignal,
+            redirect: 'error',
+            headers: {
+              Accept:
+                'application/vnd.google-earth.kmz,application/octet-stream',
+            },
+          });
+          if (!response.ok) {
+            await response.body?.cancel();
+            throw failure('weather_upstream_unavailable');
+          }
+          const bytes = await readBytesCapped(
+            response,
+            WWLLN_KMZ_MAX_BYTES,
+            activeSignal,
+          );
+          const parsed = parseWwllnKml(
+            extractKmlFromKmz(bytes),
+            now(),
+          );
+          return {
+            ...parsed,
+            bounds: { ...WWLLN_BOUNDS },
+            fetchedAt: now(),
+          };
+        },
+        signal,
+      );
+      wwllnCache = value;
+      return { ...value, stale: false };
+    } catch (error) {
+      if (signal.aborted) attempts.delete('wwlln');
+      signal.throwIfAborted();
+      if (error.status === 429) throw error;
+      if (error.code?.startsWith('invalid_wwlln')) throw error;
+      if (old && now() - old.fetchedAt <= HOUR) return { ...old, stale: true };
+      throw failure('weather_metadata_unavailable');
+    }
+  }
   function rememberTile(key, bytes) {
     if (tiles.has(key)) tileBytes -= tiles.get(key).bytes.length;
     tiles.delete(key);
@@ -570,6 +658,45 @@ export function weatherProxy({
       imageSize: null,
     };
   }
+  /** WWLLN has six 10-minute band-end frames; each frame rasterizes every
+   * stroke at or before that band end, so the latest frame is the full hour. */
+  function describeWwlln(data) {
+    const times = data?.bandEnds ?? [];
+    const time = times.at(-1) ?? null;
+    return {
+      schemaVersion: 1,
+      product: 'lightning',
+      sourceKey: 'wwlln',
+      title: WWLLN_SPEC.title,
+      coverage: WWLLN_SPEC.coverage,
+      description: WWLLN_SPEC.description,
+      source: WWLLN_SPEC.source,
+      attribution: WWLLN_SPEC.attribution,
+      bounds: { ...WWLLN_BOUNDS },
+      times,
+      latest: time,
+      time,
+      observedAt: time,
+      fetchedAt: data?.fetchedAt ?? null,
+      stale: data?.stale ?? true,
+      unavailable: !data,
+      reason: !data
+        ? 'Weather imagery unavailable'
+        : data.stale
+          ? 'Cached WWLLN strokes; upstream unavailable'
+          : null,
+      tileSize: 256,
+      maxLevel: 6,
+      tilingScheme: 'geographic',
+      tileTemplate: time
+        ? `/api/weather/tile?product=lightning&time=${encodeURIComponent(time)}&source=wwlln&z={z}&x={x}&y={y}`
+        : null,
+      imageUrl: time
+        ? `/api/weather/image?product=lightning&time=${encodeURIComponent(time)}&source=wwlln`
+        : null,
+      imageSize: { ...WWLLN_SPEC.image },
+    };
+  }
   function json(res, status, body) {
     res.writeHead(status, {
       'Content-Type': 'application/json',
@@ -607,10 +734,17 @@ export function weatherProxy({
         return json(res, 400, { error: 'unknown_weather_product' });
       const source = url.searchParams.get('source') ?? 'nowcoast';
       if (
-        !['nowcoast', 'rainviewer'].includes(source) ||
-        (source === 'rainviewer' && product !== 'radar')
+        !['nowcoast', 'rainviewer', 'wwlln'].includes(source) ||
+        (source === 'rainviewer' && product !== 'radar') ||
+        (source === 'wwlln' && product !== 'lightning')
       )
         return json(res, 400, { error: 'invalid_weather_source' });
+      // WWLLN is keyless, so the keyless-style gate applies: Render adds
+      // X-Forwarded-* headers to every request and the strict gate refuses
+      // them all, which would kill the layer live. Sec-Fetch-Site and Origin
+      // are still enforced. nowCOAST/RainViewer keep their existing ungated
+      // behaviour.
+      if (source === 'wwlln' && admitSameSiteKeyless(req, res)) return;
       const wholeImage = url.pathname === '/image';
       const detailBox = wholeImage
         ? weatherImageBbox(url.searchParams.get('bbox'))
@@ -633,6 +767,11 @@ export function weatherProxy({
         );
       if (url.pathname === '/manifest') {
         try {
+          if (source === 'wwlln') {
+            const data = await getWwllnData(controller.signal);
+            controller.signal.throwIfAborted();
+            return json(res, 200, describeWwlln(data));
+          }
           if (source === 'rainviewer') {
             const frames = await getRainViewerFrames(controller.signal);
             controller.signal.throwIfAborted();
@@ -647,9 +786,11 @@ export function weatherProxy({
           return json(
             res,
             200,
-            source === 'rainviewer'
-              ? describeRainViewer(null)
-              : describe(product, null),
+            source === 'wwlln'
+              ? describeWwlln(null)
+              : source === 'rainviewer'
+                ? describeRainViewer(null)
+                : describe(product, null),
           );
         }
       }
@@ -666,9 +807,18 @@ export function weatherProxy({
         throw failure('invalid_weather_time', 400);
       // RainViewer tiles come straight from the advertised frame path
       // (Mercator XYZ, 256/512 px); there is no whole-extent image.
+      // WWLLN tiles and images are rasterized here from the parsed strokes.
       let value;
       let rainViewerTile = null;
-      if (source === 'rainviewer') {
+      if (source === 'wwlln') {
+        value = await getWwllnData(controller.signal);
+        controller.signal.throwIfAborted();
+        if (
+          !value.bandEnds.includes(time) ||
+          now() - Date.parse(time) > 24 * HOUR
+        )
+          throw failure('unknown_weather_time', 400);
+      } else if (source === 'rainviewer') {
         if (wholeImage) throw failure('weather_upstream_unavailable');
         if (!['256', '512'].includes(size))
           throw failure('invalid_weather_tile_size', 400);
@@ -737,35 +887,59 @@ export function weatherProxy({
         tiles.set(key, cached);
       } else {
         // Never ask nearestValue=1 WMS to silently replace an expired frame.
-        if (value.stale) throw failure('weather_metadata_stale');
+        // WWLLN is exempt: rasterization uses the exact requested time, so a
+        // stale parse still renders the right frame instead of another one.
+        if (value.stale && source !== 'wwlln')
+          throw failure('weather_metadata_stale');
         if (now() - (tileFailures.get(key) ?? -Infinity) < 30_000)
           throw failure('weather_upstream_unavailable');
-        let upstreamUrl;
-        if (rainViewerTile) {
-          upstreamUrl = rainViewerTile;
-        } else {
-          const spec = PRODUCTS[product];
-          const wms = new URL(`${BASE}${spec.service}/ows`);
-          wms.search = new URLSearchParams({
-            service: 'WMS',
-            version: '1.1.1',
-            request: 'GetMap',
-            layers: spec.layer,
-            styles: spec.style,
-            srs: 'EPSG:4326',
-            bbox: bbox.join(','),
-            width: String(imageShape.width),
-            height: String(imageShape.height),
-            format: 'image/png',
-            transparent: 'true',
-            time,
-          }).toString();
-          upstreamUrl = wms.href;
+        let upstreamUrl = null;
+        if (source !== 'wwlln') {
+          if (rainViewerTile) {
+            upstreamUrl = rainViewerTile;
+          } else {
+            const spec = PRODUCTS[product];
+            const wms = new URL(`${BASE}${spec.service}/ows`);
+            wms.search = new URLSearchParams({
+              service: 'WMS',
+              version: '1.1.1',
+              request: 'GetMap',
+              layers: spec.layer,
+              styles: spec.style,
+              srs: 'EPSG:4326',
+              bbox: bbox.join(','),
+              width: String(imageShape.width),
+              height: String(imageShape.height),
+              format: 'image/png',
+              transparent: 'true',
+              time,
+            }).toString();
+            upstreamUrl = wms.href;
+          }
         }
         try {
           const bytes = await shared(
             `image:${key}`,
-            (signal) => upstream(upstreamUrl, signal, imageShape),
+            (signal) => {
+              if (source === 'wwlln') {
+                signal.throwIfAborted();
+                const rendered = renderWwllnPng({
+                  strikes: value.strikes,
+                  untilMs: Date.parse(time),
+                  bbox,
+                  width: imageShape.width,
+                  height: imageShape.height,
+                });
+                if (rendered.length > imageShape.maxBytes)
+                  throw failure('invalid_weather_image');
+                return validatePng(
+                  rendered,
+                  imageShape.width,
+                  imageShape.height,
+                );
+              }
+              return upstream(upstreamUrl, signal, imageShape);
+            },
             controller.signal,
           );
           rememberTile(key, bytes);
