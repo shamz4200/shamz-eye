@@ -287,10 +287,10 @@ export function createIngestion({
     if (Number.isFinite(estimated) && Math.abs(estimated) <= 9000)
       layerState._viewHeightEstimate = estimated;
 
-    // Only plain OpenStreetMap snapshots are cached here: TomTom and Hybrid
+    // Only plain OpenStreetMap snapshots are cached here: Mapbox and Hybrid
     // roads carry flow, which expires, and recompose from the tile caches.
     // Reads need the mode that will actually be drawn. It is known up front
-    // for an explicit OSM choice, or once the TomTom status probe has
+    // for an explicit OSM choice, or once the Mapbox status probe has
     // settled; before that (a session's first load) the cache is skipped
     // rather than waiting on the probe. Writes are decided by the snapshot.
     const cacheMode =
@@ -397,7 +397,7 @@ export function createIngestion({
       // This uses the same shared XYZ cache and cap, with no extra ring.
       if (
         altitude <= FAST_FETCH_ALTITUDE &&
-        layerState._roadMode !== 'tomtom'
+        layerState._roadMode !== 'mapbox'
       ) {
         source
           .requestOsmRoads?.(clamped, {
@@ -501,8 +501,8 @@ export function createIngestion({
       }
 
       majorFallback = cache.major;
-      // TomTom roads come only from the z12 flow tiles already drawn.
-      if (layerState._roadSource === ROAD_SOURCE_LABELS.tomtom) return;
+      // Mapbox roads come only from the z12 flow tiles already drawn.
+      if (layerState._roadSource === ROAD_SOURCE_LABELS.mapbox) return;
       // At higher altitude, major roads provide sufficient motion density
       if (altitude > FAST_FETCH_ALTITUDE) return;
 
