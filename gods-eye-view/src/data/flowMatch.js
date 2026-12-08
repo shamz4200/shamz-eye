@@ -1,9 +1,10 @@
 /**
- * @file Flow→road matching: assign TomTom congestion levels to OpenStreetMap roads.
+ * @file Flow→road matching: assign Mapbox congestion levels to OpenStreetMap roads.
  *
  * In OpenStreetMap road mode the layer renders OpenFreeMap polylines, while
- * TomTom flow tiles carry their own (differently segmented) polylines with
- * `traffic_level`. This module snaps flow onto roads geometrically:
+ * Mapbox flow tiles carry their own (differently segmented) polylines with
+ * a `congestion` category mapped to a 0..1 `trafficLevel`. This module snaps
+ * flow onto roads geometrically:
  *
  *  1. Every flow polyline is exploded into consecutive coord-pair SEGMENTS
  *     (pairs longer than one cell are subdivided so midpoint hashing can't
