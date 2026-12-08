@@ -1,80 +1,93 @@
-import { createHash } from 'node:crypto';
-import { createRequire } from 'node:module';
-import { createAisStreamAdapter } from '../../../src/data/aisStreamAdapter.js';
-import { parseSilenceTimeoutEnv } from '../../../src/data/aisWatchdog.js';
-import { clampInt } from '../common/query.js';
 import {
   AISSTREAM_CACHE_MAX,
   AISSTREAM_STALE_MS,
-  ingestAisStreamEnvelope,
+  ingestOpenWatersCollection,
   readAisTrack,
   aisStreamRows,
   newestAisPositionAt,
 } from './ais-store.js';
-// ---------------------------------------------------------------------------
-// AISStream live vessel cache state
-// ---------------------------------------------------------------------------
-const AISSTREAM_URL = 'wss://stream.aisstream.io/v0/stream';
-const AISSTREAM_DEFAULT_BBOXES = [
-  [
-    [-90, -180],
-    [90, 180],
-  ],
-];
-const AISSTREAM_DEFAULT_MESSAGE_TYPES = [
-  'PositionReport',
-  'StandardClassBPositionReport',
-  'ExtendedClassBPositionReport',
-  'ShipStaticData',
-  'StaticDataReport',
-];
-// Watchdog budgets (policy lives in src/data/aisWatchdog.js). Silence is
-// REPORTED quickly and ACTED ON slowly: a dead feed must read as dead within
-// ~2 min, but recycling the socket is throttled so recovery can never become a
-// reconnect cycle against AISStream's one-connection-per-key limit.
-const AISSTREAM_SILENCE_REPORT_MS = 120_000;
-/** Recycle threshold as a multiple of the report threshold. */
-const AISSTREAM_RECYCLE_RATIO = 2.5;
-const AISSTREAM_BACKOFF_MS = Object.freeze([5_000, 15_000, 60_000, 300_000]);
-/** Slow retry cadence once the ladder is spent and the feed reads DOWN. */
-const AISSTREAM_DOWN_RETRY_MS = 900_000;
-/**
- * Probe cadence while AISStream is rejecting the key. Retrying cannot fix a
- * bad credential, so this exists only to recover from an upstream-side
- * mistake — it must never approach the ladder's pace.
- */
-const AISSTREAM_AUTH_PROBE_MS = 3_600_000;
-/** How often the watchdog re-evaluates without request traffic. */
-const AISSTREAM_TICK_MS = 15_000;
+import { clampInt } from '../common/query.js';
 
+// ---------------------------------------------------------------------------
+// Open Waters AIS live vessel cache state
+// ---------------------------------------------------------------------------
+//
+// AISStream shuts down 31 Dec 2026 and has stopped issuing API keys, so the
+// feed is repointed at Open Waters AIS (openwaters.io): keyless REST polling,
+// no socket, no credential. The /api/vessels JSON contract is unchanged —
+// same shape, same track route — only `source` changes and the missing-key
+// 503 is gone.
+//
+// A worldwide bbox truncates (the verified sample bbox returned 1,119
+// features with `truncated: true`), so polling is viewport-scoped: a request
+// that names a view polls that bbox (short server-side cache keyed by bbox);
+// a wide view with no bbox falls back to a small set of regional bboxes
+// polled on a timer. Bbox input is four validated numbers only — never a
+// user-controlled URL, so there is no SSRF surface.
+export const OPENWATERS_SOURCE = 'Open Waters AIS';
+const OPENWATERS_URL = 'https://ais.openwaters.io/v1/vessels';
+const OPENWATERS_FETCH_TIMEOUT_MS = 10_000;
+/** Freshness window: a poll older than this reads stale. */
+const OPENWATERS_STALE_MS = 120_000;
+/** Per-bbox upstream cache: repeated viewport requests stay far under 120/min. */
+const OPENWATERS_BBOX_CACHE_TTL_MS = 45_000;
+/** Timer cadence for the default regional poll set. */
+const OPENWATERS_REGION_POLL_MS = 60_000;
+/** Backoff ladder after a failed poll: 30s → 5min, then hold at 5min. */
+const OPENWATERS_BACKOFF_MS = Object.freeze([
+  30_000, 60_000, 120_000, 300_000,
+]);
 /**
- * @type {ReturnType<typeof createAisStreamAdapter>|null}
- * Module-lifetime: it owns the socket-generation namespace, which must never
- * restart across a dev-server reload (see aisStreamAdapter.js ownership rules).
+ * Default regional bboxes `[minLat, minLon, maxLat, maxLon]` polled on a
+ * timer for wide views. Kept small and high-traffic: a worldwide bbox would
+ * truncate and be useless. Every box is at most 100 sq° — Open Waters
+ * answers a larger bbox with HTTP 400 (verified live 2026-12-08: 10x10°
+ * passes, 10x11° fails), so the US East Coast is split in two.
  */
-let _aisAdapter = null;
-/** @type {{silenceWatch:boolean,reportMs:number,recycleMs:number,url:string}|null} */
-let _aisWatchdogPolicy = null;
+const OPENWATERS_DEFAULT_BBOXES = Object.freeze([
+  [49.5, -5.0, 51.5, 2.5], // English Channel
+  [51.5, 1.0, 56.0, 8.0], // North Sea
+  [36.0, -1.0, 43.5, 8.0], // Western Mediterranean
+  [32.0, -81.0, 37.0, -70.0], // US East Coast, south
+  [37.0, -81.0, 42.0, -70.0], // US East Coast, north
+  [1.0, 103.5, 1.6, 104.5], // Singapore Strait
+  [24.0, 51.0, 30.0, 57.0], // Persian Gulf
+]);
+/** Largest bbox area Open Waters accepts, in square degrees (verified live). */
+const OPENWATERS_MAX_BBOX_AREA_SQ_DEG = 100;
+/** Largest area the request path will tile (4 tiles of 100 sq°); above it, 400. */
+const OPENWATERS_MAX_TILED_AREA_SQ_DEG =
+  OPENWATERS_MAX_BBOX_AREA_SQ_DEG * 4;
+
+/** Poll health: last success/failure, consecutive failures, backoff target. */
+let _pollState = {
+  lastSuccessAt: null,
+  lastFailureAt: null,
+  failureCount: 0,
+  lastError: null,
+  nextAttemptAt: null,
+};
+/** @type {Map<string,{at:number,count:number}>} bbox key -> last poll */
+let _bboxCache = new Map();
+/** @type {Map<string,Promise>} bbox key -> in-flight poll, shared by concurrent requests */
+let _inflightPolls = new Map();
 /** @type {number|null} */
-let _aisStreamTickTimer = null;
-/** Set by dispose so the next ensure() re-derives budgets from a reloaded .env. */
-let _aisNeedsRearm = false;
-/** @type {Function|null|undefined} `ws` constructor; null = unavailable, undefined = not yet probed. */
-let _aisWebSocketImpl;
+let _regionPollTimer = null;
+/** True while a regional sweep is running, so timer ticks never overlap it. */
+let _regionPollRunning = false;
 
 /**
- * Vite plugin: AISStream live vessel cache.
+ * Vite plugin: Open Waters AIS live vessel cache.
  *
- * AISStream does not support browser CORS and requires a private API key, so
- * the Vite server keeps one backend websocket open and exposes a same-origin
- * JSON snapshot to the Cesium layer.
+ * Open Waters AIS has no browser CORS story the layer can rely on, so the
+ * Vite server polls its keyless REST endpoint and exposes a same-origin JSON
+ * snapshot to the Cesium layer.
  */
 export function aisLiveProxy() {
   function install(middlewares) {
     middlewares.use('/api/vessels', async (req, res) => {
       try {
-        res.setHeader('X-Feed-Source', 'AISStream');
-        ensureAisStreamConnection();
+        res.setHeader('X-Feed-Source', OPENWATERS_SOURCE);
         const incoming = new URL(req.url || '', 'http://localhost');
 
         // Track sub-route MUST be handled before the rows snapshot — this
@@ -101,11 +114,77 @@ export function aisLiveProxy() {
             JSON.stringify({
               mmsi,
               samples: readAisTrack(mmsi),
-              source: 'AISStream (accumulated since server start)',
+              source: 'Open Waters AIS (accumulated since server start)',
               retainedSec: Math.floor(AISSTREAM_STALE_MS / 1000),
             }),
           );
           return;
+        }
+
+        // Resolve the viewport bbox: an explicit `bbox` param wins, else
+        // derive one from the layer's lat/lon/radius_km area. A malformed
+        // bbox is a 400 with no upstream fetch.
+        let bbox = null;
+        const bboxParam = incoming.searchParams.get('bbox');
+        if (bboxParam !== null) {
+          bbox = parseOpenWatersBbox(bboxParam);
+          if (!bbox) {
+            res.statusCode = 400;
+            res.setHeader('Content-Type', 'application/json; charset=utf-8');
+            res.setHeader('Cache-Control', 'no-store');
+            res.end(
+              JSON.stringify({
+                error:
+                  'invalid bbox: expected minLat,minLon,maxLat,maxLon with lat -90..90, lon -180..180, min < max',
+                rows: [],
+              }),
+            );
+            return;
+          }
+        } else {
+          bbox = bboxFromArea(
+            Number(incoming.searchParams.get('lat')),
+            Number(incoming.searchParams.get('lon')),
+            Number(incoming.searchParams.get('radius_km')),
+          );
+        }
+
+        if (bbox) {
+          // Poll the requested viewport unless a failed poll is backing off;
+          // either way the store's rows answer the request, never an exception.
+          // Oversized viewports are tiled to the upstream's 100 sq° limit;
+          // a bbox too large to tile is rejected without fetching.
+          const tiles = splitOpenWatersBbox(bbox);
+          if (!tiles) {
+            res.statusCode = 400;
+            res.setHeader('Content-Type', 'application/json; charset=utf-8');
+            res.setHeader('Cache-Control', 'no-store');
+            res.end(
+              JSON.stringify({
+                error:
+                  'invalid bbox: area over 400 sq° — narrow the view or split the bbox',
+                rows: [],
+              }),
+            );
+            return;
+          }
+          if (!isBackingOff()) {
+            for (const tile of tiles) {
+              if (isBackingOff()) break;
+              try {
+                await pollOpenWaters(tile);
+              } catch (error) {
+                console.warn(
+                  '[Open Waters AIS] poll failed, serving cached rows',
+                  error?.message || '',
+                );
+                break;
+              }
+            }
+          }
+        } else {
+          // Wide view: seed the regional poller (it runs on its own timer).
+          ensureRegionPoller();
         }
 
         const maxRows = clampInt(
@@ -114,17 +193,29 @@ export function aisLiveProxy() {
           AISSTREAM_CACHE_MAX,
           AISSTREAM_CACHE_MAX,
         );
-        const rows = aisStreamRows(maxRows);
+        let rows = aisStreamRows(AISSTREAM_CACHE_MAX);
+        if (bbox) {
+          rows = rows.filter(
+            (row) =>
+              row.lat >= bbox[0] &&
+              row.lat <= bbox[2] &&
+              row.lon >= bbox[1] &&
+              row.lon <= bbox[3],
+          );
+        }
+        rows = rows.slice(0, maxRows);
 
-        const feed = aisStreamStatusSnapshot();
+        const feed = openWatersStatusSnapshot();
 
-        res.statusCode = process.env.AISSTREAM_API_KEY ? 200 : 503;
+        // Keyless feed: no credential exists to be missing, so this is
+        // always 200 with whatever the store holds.
+        res.statusCode = 200;
         res.setHeader('Content-Type', 'application/json; charset=utf-8');
         res.setHeader('Cache-Control', 'no-store');
         res.end(
           JSON.stringify({
             rows,
-            source: 'AISStream',
+            source: OPENWATERS_SOURCE,
             status: feed.status,
             error: feed.error,
             refreshing: feed.status !== 'live',
@@ -145,7 +236,7 @@ export function aisLiveProxy() {
         res.setHeader('Cache-Control', 'no-store');
         res.end(
           JSON.stringify({
-            error: error?.message || 'AIS live stream error',
+            error: error?.message || 'Open Waters AIS error',
             rows: [],
           }),
         );
@@ -157,251 +248,271 @@ export function aisLiveProxy() {
     name: 'ais-live-proxy',
     configureServer(server) {
       install(server.middlewares);
-      startAisStreamWatchdogTick();
+      ensureRegionPoller();
       // Vite restarts the server in-process on a config change while this
       // module's state survives; without teardown each reload stacks another
-      // interval and another socket.
-      server.httpServer?.on('close', disposeAisStream);
+      // interval.
+      server.httpServer?.on('close', disposeOpenWaters);
     },
     configurePreviewServer(server) {
       install(server.middlewares);
-      startAisStreamWatchdogTick();
-      server.httpServer?.on('close', disposeAisStream);
+      ensureRegionPoller();
+      server.httpServer?.on('close', disposeOpenWaters);
     },
     // Middleware-mode backstop: there is no httpServer to hang 'close' on.
     closeBundle() {
-      disposeAisStream();
+      disposeOpenWaters();
     },
   };
 }
 
 /**
- * Load the `ws` constructor once.
- *
- * Node's built-in WebSocket cannot be used here: it has no terminate(), and
- * its close() waits forever for a close frame a black-holed peer never sends
- * (verified in src/data/aisWatchdogTransport.test.mjs). A socket parked in
- * CLOSING keeps holding AISStream's single per-key connection, which is how
- * the reverted watchdog wedged.
- *
- * Loaded lazily rather than imported at the top of this file so a missing
- * optional dependency degrades the vessel feed honestly instead of breaking
- * the whole dev server and build.
- *
- * @returns {Function|null}
+ * Validate a `bbox` query value: four numbers, lat -90..90, lon -180..180,
+ * min < max. Anything else is rejected before any fetch happens.
+ * @param {string} value Raw `bbox` query param.
+ * @returns {Array<number>|null} `[minLat, minLon, maxLat, maxLon]` or null.
  */
-function aisWebSocketImpl() {
-  if (_aisWebSocketImpl !== undefined) return _aisWebSocketImpl;
+export function parseOpenWatersBbox(value) {
+  if (typeof value !== 'string') return null;
+  const parts = value.split(',').map((part) => part.trim());
+  if (parts.length !== 4) return null;
+  const numbers = parts.map(Number);
+  if (numbers.some((number) => !Number.isFinite(number))) return null;
+  const [minLat, minLon, maxLat, maxLon] = numbers;
+  if (minLat < -90 || maxLat > 90 || minLon < -180 || maxLon > 180)
+    return null;
+  if (!(minLat < maxLat) || !(minLon < maxLon)) return null;
+  return numbers;
+}
+
+/**
+ * Derive a viewport bbox from the layer's `lat`/`lon`/`radius_km` area.
+ * @returns {Array<number>|null} `[minLat, minLon, maxLat, maxLon]` or null
+ * when the area is absent, non-finite, or degenerate.
+ */
+export function bboxFromArea(lat, lon, radiusKm) {
+  if (
+    !Number.isFinite(lat) ||
+    !Number.isFinite(lon) ||
+    !Number.isFinite(radiusKm) ||
+    radiusKm <= 0
+  )
+    return null;
+  const dLat = radiusKm / 111.32;
+  const dLon =
+    radiusKm /
+    (111.32 * Math.max(Math.cos((lat * Math.PI) / 180), 0.01));
+  const bbox = [
+    Math.max(-90, lat - dLat),
+    Math.max(-180, lon - dLon),
+    Math.min(90, lat + dLat),
+    Math.min(180, lon + dLon),
+  ];
+  if (!(bbox[0] < bbox[2]) || !(bbox[1] < bbox[3])) return null;
+  return bbox;
+}
+
+/**
+ * Split a bbox into tiles no larger than the upstream's 100 sq° limit, by
+ * halving the longer axis until every tile fits. A viewport bbox from the
+ * layer's 450 km radius can reach ~130 sq° at high latitude, so one split
+ * is the common case. Returns null when the bbox is too large to tile
+ * (over 400 sq°) — the caller rejects it without fetching.
+ * @param {Array<number>} bbox `[minLat, minLon, maxLat, maxLon]`.
+ * @returns {Array<Array<number>>|null}
+ */
+export function splitOpenWatersBbox(bbox) {
+  const area = (bbox[2] - bbox[0]) * (bbox[3] - bbox[1]);
+  if (area <= OPENWATERS_MAX_BBOX_AREA_SQ_DEG) return [bbox];
+  if (area > OPENWATERS_MAX_TILED_AREA_SQ_DEG) return null;
+  const latSpan = bbox[2] - bbox[0];
+  const lonSpan = bbox[3] - bbox[1];
+  if (latSpan >= lonSpan) {
+    const mid = (bbox[0] + bbox[2]) / 2;
+    return [
+      ...splitOpenWatersBbox([bbox[0], bbox[1], mid, bbox[3]]),
+      ...splitOpenWatersBbox([mid, bbox[1], bbox[2], bbox[3]]),
+    ];
+  }
+  const mid = (bbox[1] + bbox[3]) / 2;
+  return [
+    ...splitOpenWatersBbox([bbox[0], bbox[1], bbox[2], mid]),
+    ...splitOpenWatersBbox([bbox[0], mid, bbox[2], bbox[3]]),
+  ];
+}
+
+/** True while a failed poll's backoff window is still running. */
+function isBackingOff() {
+  const snapshot = openWatersStatusSnapshot();
+  return (
+    snapshot.status === 'down' &&
+    Number.isFinite(snapshot.nextAttemptAt) &&
+    Date.now() < snapshot.nextAttemptAt
+  );
+}
+
+/**
+ * Poll Open Waters for one bbox and merge the features into the store.
+ * Repeated calls inside the cache TTL serve the cache (fetch count 1);
+ * concurrent calls share one in-flight request. A failed poll records
+ * backoff state and rethrows — callers serve the store's rows instead.
+ * @param {Array<number>} bbox `[minLat, minLon, maxLat, maxLon]`.
+ * @param {Object} [options]
+ * @param {Function} [options.fetchImpl] Fetch override (tests inject a stub).
+ * @returns {Promise<{cached:boolean,count:number}>}
+ */
+export async function pollOpenWaters(bbox, { fetchImpl = globalThis.fetch } = {}) {
+  const key = bbox.map((number) => Number(number).toFixed(4)).join(',');
+  const cached = _bboxCache.get(key);
+  if (cached && Date.now() - cached.at < OPENWATERS_BBOX_CACHE_TTL_MS)
+    return { cached: true, count: cached.count };
+  const inFlight = _inflightPolls.get(key);
+  if (inFlight) return inFlight;
+
+  const job = (async () => {
+    try {
+      const url = `${OPENWATERS_URL}?bbox=${bbox.map((number) => Number(number).toFixed(4)).join(',')}`;
+      const response = await fetchImpl(url, {
+        signal: AbortSignal.timeout(OPENWATERS_FETCH_TIMEOUT_MS),
+      });
+      if (!response.ok)
+        throw new Error(
+          `Open Waters AIS request failed (HTTP ${response.status})`,
+        );
+      const data = await response.json();
+      const count = ingestOpenWatersCollection(data);
+      _pollState.lastSuccessAt = Date.now();
+      _pollState.failureCount = 0;
+      _pollState.lastError = null;
+      _pollState.nextAttemptAt = null;
+      _bboxCache.set(key, { at: Date.now(), count });
+      return { cached: false, count };
+    } catch (error) {
+      _pollState.lastFailureAt = Date.now();
+      _pollState.failureCount += 1;
+      _pollState.lastError = error?.message || 'Open Waters AIS poll failed';
+      const ladder =
+        OPENWATERS_BACKOFF_MS[
+          Math.min(
+            _pollState.failureCount - 1,
+            OPENWATERS_BACKOFF_MS.length - 1,
+          )
+        ];
+      _pollState.nextAttemptAt = Date.now() + ladder;
+      throw error;
+    } finally {
+      _inflightPolls.delete(key);
+    }
+  })();
+  _inflightPolls.set(key, job);
+  return job;
+}
+
+/** Status metadata for /api/vessels, safe to call before the first poll. */
+function openWatersStatusSnapshot() {
+  const now = Date.now();
+  const { lastSuccessAt, lastFailureAt, failureCount, lastError, nextAttemptAt } =
+    _pollState;
+  let status = 'connecting';
+  let error = null;
+  if (lastFailureAt && (!lastSuccessAt || lastFailureAt > lastSuccessAt)) {
+    status = 'down';
+    error = lastError || 'Open Waters AIS poll failed';
+  } else if (lastSuccessAt) {
+    status = now - lastSuccessAt > OPENWATERS_STALE_MS ? 'stale' : 'live';
+    if (status === 'stale')
+      error = `Open Waters AIS delivered no data for ${Math.round((now - lastSuccessAt) / 1000)}s`;
+  }
+  return {
+    status,
+    error,
+    lastMessageAt: lastSuccessAt ? new Date(lastSuccessAt).toISOString() : null,
+    silentForMs: lastSuccessAt ? now - lastSuccessAt : null,
+    reconnectAttempt: failureCount,
+    nextAttemptAt: status === 'down' ? nextAttemptAt : null,
+    staleAfterMs: OPENWATERS_STALE_MS,
+    watchdog: 'poll',
+  };
+}
+
+/**
+ * Poll the default regional bboxes in order, merging each into the store.
+ * Stops at the first failure (backoff applies) and never overlaps itself.
+ */
+async function pollRegions() {
+  if (_regionPollRunning) return;
+  _regionPollRunning = true;
   try {
-    _aisWebSocketImpl = createRequire(import.meta.url)('ws');
-  } catch (error) {
-    _aisWebSocketImpl = null;
+    for (const bbox of OPENWATERS_DEFAULT_BBOXES) {
+      if (isBackingOff()) break;
+      try {
+        await pollOpenWaters(bbox);
+      } catch (error) {
+        // A failed region stops the sweep (backoff applies) but must stay
+        // visible: a silent break here once hid a 400 behind a 'down' status.
+        console.warn(
+          '[Open Waters AIS] regional poll failed, stopping sweep',
+          error?.message || '',
+        );
+        break;
+      }
+    }
+  } finally {
+    _regionPollRunning = false;
+  }
+}
+
+/**
+ * Start the background regional poller. Unref'd so it never holds the dev
+ * server open, and idempotent so a Vite in-process restart cannot stack
+ * intervals. Seeds one sweep immediately so a wide view has data without
+ * waiting for the first tick.
+ */
+function ensureRegionPoller() {
+  if (_regionPollTimer) return;
+  _regionPollTimer = setInterval(() => {
+    pollRegions().catch((error) => {
+      console.warn(
+        '[Open Waters AIS] regional poll failed',
+        error?.message || '',
+      );
+    });
+  }, OPENWATERS_REGION_POLL_MS);
+  _regionPollTimer.unref?.();
+  pollRegions().catch((error) => {
     console.warn(
-      '[AISStream] `ws` is unavailable; the live vessel feed is off.',
+      '[Open Waters AIS] regional poll failed',
       error?.message || '',
     );
-  }
-  return _aisWebSocketImpl;
-}
-
-/**
- * Resolve the watchdog policy from the environment, once.
- *
- * Read lazily because module evaluation happens before Vite's loadEnv() copies
- * .env into process.env — the reverted watchdog read these at import time and
- * silently ignored every .env value, including its own kill switch.
- *
- * A custom subscription (one harbor, one message type) can be legitimately
- * silent for minutes, so the silence watch only self-arms for the default
- * worldwide subscription. An operator with a narrow filter opts back in by
- * setting AISSTREAM_SILENCE_TIMEOUT_MS to a value sized for that filter; 0 is
- * an explicit kill switch.
- */
-function aisWatchdogPolicy() {
-  if (_aisWatchdogPolicy) return _aisWatchdogPolicy;
-  const customSubscription = Boolean(
-    process.env.AISSTREAM_BOUNDING_BOXES || process.env.AISSTREAM_MESSAGE_TYPES,
-  );
-  const override = parseSilenceTimeoutEnv(
-    process.env.AISSTREAM_SILENCE_TIMEOUT_MS,
-    (message) => console.warn(message),
-  );
-  const reportMs =
-    override.kind === 'timeout' ? override.value : AISSTREAM_SILENCE_REPORT_MS;
-  _aisWatchdogPolicy = {
-    silenceWatch:
-      override.kind === 'off'
-        ? false
-        : override.kind === 'timeout' || !customSubscription,
-    reportMs,
-    recycleMs: Math.round(reportMs * AISSTREAM_RECYCLE_RATIO),
-    // Overridable so the watchdog can be exercised end-to-end against a local
-    // stand-in upstream without opening a connection to AISStream (which
-    // allows only one per key).
-    url: process.env.AISSTREAM_URL || AISSTREAM_URL,
-  };
-  return _aisWatchdogPolicy;
-}
-
-/**
- * The transport adapter, built on first use and kept for the module lifetime.
- *
- * Never rebuilt: it owns the socket-generation namespace, and a restarted
- * namespace would let a pre-disposal handler act on its successor's socket.
- */
-function aisAdapter() {
-  if (_aisAdapter) return _aisAdapter;
-  _aisAdapter = createAisStreamAdapter({
-    createSocket: (url) => {
-      const WebSocketCtor = aisWebSocketImpl();
-      if (!WebSocketCtor) throw new Error('ws transport unavailable');
-      return new WebSocketCtor(url);
-    },
-    resolveUrl: () => aisWatchdogPolicy().url,
-    buildSubscription: aisStreamSubscription,
-    ingestEnvelope: ingestAisStreamEnvelope,
-    warn: (message) => console.warn(message),
-  });
-  _aisAdapter.setWatchdogOptions(aisWatchdogBudgets());
-  return _aisAdapter;
-}
-
-/** Watchdog budgets derived from the resolved environment policy. */
-function aisWatchdogBudgets() {
-  const policy = aisWatchdogPolicy();
-  return {
-    staleMs: policy.reportMs,
-    recycleAfterMs: policy.recycleMs,
-    backoffMs: [...AISSTREAM_BACKOFF_MS],
-    downRetryMs: AISSTREAM_DOWN_RETRY_MS,
-    authProbeMs: AISSTREAM_AUTH_PROBE_MS,
-  };
-}
-
-/**
- * Fingerprint the credential so a key change can clear the terminal
- * auth-failed state. Only a truncated digest is kept — never the key.
- */
-function aisKeyFingerprint() {
-  const key = process.env.AISSTREAM_API_KEY;
-  if (!key) return null;
-  return createHash('sha256').update(String(key)).digest('hex').slice(0, 12);
-}
-
-/**
- * Drive the watchdog once. Called on every /api/vessels request and on the
- * background interval, so recovery does not depend on browser traffic.
- */
-function ensureAisStreamConnection() {
-  const adapter = aisAdapter();
-  if (_aisNeedsRearm) {
-    // Post-dispose re-arm, now that the restarted server's .env is loaded. The
-    // adapter keeps its generation namespace across this.
-    _aisNeedsRearm = false;
-    adapter.setWatchdogOptions(aisWatchdogBudgets());
-  }
-  const policy = aisWatchdogPolicy();
-  adapter.ensure({
-    hasKey: Boolean(process.env.AISSTREAM_API_KEY),
-    hasTransport: Boolean(aisWebSocketImpl()),
-    silenceWatch: policy.silenceWatch,
-    keyFingerprint: aisKeyFingerprint(),
   });
 }
-/** Status metadata for /api/vessels, safe to call before the first connect. */
-function aisStreamStatusSnapshot() {
-  const snapshot = _aisAdapter ? _aisAdapter.snapshot() : null;
-  if (snapshot) return snapshot;
-  return {
-    status: process.env.AISSTREAM_API_KEY ? 'idle' : 'missing-key',
-    error: process.env.AISSTREAM_API_KEY
-      ? null
-      : 'AISSTREAM_API_KEY is not set',
-    lastMessageAt: null,
-    silentForMs: null,
-    reconnectAttempt: 0,
+
+/**
+ * Tear down the regional poll timer. Poll state and the per-bbox cache are
+ * deliberately KEPT across a Vite in-process restart, so a reload does not
+ * throw away fresh vessel rows or re-hammer the upstream.
+ */
+function disposeOpenWaters() {
+  if (_regionPollTimer) {
+    clearInterval(_regionPollTimer);
+    _regionPollTimer = null;
+  }
+}
+
+/**
+ * Reset all poll state, cache and timers. Tests only: the module is a
+ * singleton, so tests that stub fetch need a clean slate between cases.
+ */
+export function resetOpenWatersPollerForTest() {
+  disposeOpenWaters();
+  _pollState = {
+    lastSuccessAt: null,
+    lastFailureAt: null,
+    failureCount: 0,
+    lastError: null,
     nextAttemptAt: null,
-    watchdog: 'armed',
-    staleAfterMs: AISSTREAM_SILENCE_REPORT_MS,
   };
-}
-
-/**
- * Start the background watchdog tick. Unref'd so it never holds the dev server
- * open, and idempotent so a Vite in-process restart cannot stack intervals.
- */
-function startAisStreamWatchdogTick() {
-  if (_aisStreamTickTimer) return;
-  _aisStreamTickTimer = setInterval(() => {
-    try {
-      ensureAisStreamConnection();
-    } catch (error) {
-      console.warn('[AISStream] watchdog tick failed', error?.message || '');
-    }
-  }, AISSTREAM_TICK_MS);
-  _aisStreamTickTimer.unref?.();
-}
-
-/**
- * Tear down every timer and socket this module owns.
- *
- * Vite restarts the dev server in-process on a config change while module
- * state survives, so without this each reload stacked another interval and
- * another reconnect chain. The cached policy is dropped too, so a restart
- * re-reads .env.
- *
- * The adapter instance itself is deliberately KEPT: it owns the socket
- * generation namespace, which must stay monotonic across restarts so a
- * pre-disposal handler can never collide with a post-disposal socket.
- */
-function disposeAisStream() {
-  if (_aisStreamTickTimer) {
-    clearInterval(_aisStreamTickTimer);
-    _aisStreamTickTimer = null;
-  }
-  if (_aisAdapter) _aisAdapter.dispose();
-  // Drop the cached policy and re-arm LAZILY. Re-deriving budgets here would
-  // read process.env before the restarted server's loadEnv() has repopulated
-  // it, caching the outgoing configuration; the next ensure() runs after that.
-  _aisWatchdogPolicy = null;
-  _aisNeedsRearm = true;
-}
-
-function aisStreamSubscription() {
-  return {
-    APIKey: process.env.AISSTREAM_API_KEY,
-    BoundingBoxes: parseJsonEnv(
-      'AISSTREAM_BOUNDING_BOXES',
-      AISSTREAM_DEFAULT_BBOXES,
-    ),
-    FilterMessageTypes: parseCsvOrJsonEnv(
-      'AISSTREAM_MESSAGE_TYPES',
-      AISSTREAM_DEFAULT_MESSAGE_TYPES,
-    ),
-  };
-}
-
-function parseJsonEnv(key, fallback) {
-  const value = process.env[key];
-  if (!value) return fallback;
-  try {
-    return JSON.parse(value);
-  } catch {
-    console.warn(`[AISStream] Invalid ${key}; using default.`);
-    return fallback;
-  }
-}
-
-function parseCsvOrJsonEnv(key, fallback) {
-  const value = process.env[key];
-  if (!value) return fallback;
-  try {
-    const parsed = JSON.parse(value);
-    return Array.isArray(parsed) ? parsed : fallback;
-  } catch {
-    return value
-      .split(',')
-      .map((entry) => entry.trim())
-      .filter(Boolean);
-  }
+  _bboxCache = new Map();
+  _inflightPolls = new Map();
+  _regionPollRunning = false;
 }
