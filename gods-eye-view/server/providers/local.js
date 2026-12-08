@@ -1,6 +1,6 @@
 import { openSkyProxy } from './aircraft/opensky.js';
 import { celestrakProxy, rocketLaunchesProxy } from './space.js';
-import { tomtomProxy } from './traffic.js';
+import { mapboxProxy } from './traffic.js';
 import { firmsProxy } from './firms.js';
 import { terrainHeightsProxy } from './terrain.js';
 import { adsbdbProxy } from './aircraft/enrichment.js';
@@ -50,7 +50,7 @@ function localProviderPlugins({ realtime, gemini } = {}) {
   return [
     openSkyProxy(),
     celestrakProxy(),
-    tomtomProxy(),
+    mapboxProxy(),
     firmsProxy(),
     rocketLaunchesProxy(),
     terrainHeightsProxy(),
