@@ -13,8 +13,8 @@ import {
 } from './flowTiles.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-// Real TomTom flow tile, downtown Austin z12 x935 y1686 (probed live 2026-07-16).
-const FIXTURE = path.join(__dirname, 'fixtures', 'tomtom-flow-austin-12-935-1686.pbf');
+// Real Mapbox flow tile, downtown Austin z12 x935 y1686 (probed live 2026-12-07).
+const FIXTURE = path.join(__dirname, 'fixtures', 'mapbox-traffic-austin-12-935-1686.pbf');
 const FIXTURE_TILE = { z: 12, x: 935, y: 1686 };
 
 function loadFixture() {
@@ -58,8 +58,13 @@ test('fixture decode: segment shape is {coords, trafficLevel, roadType, closure}
     assert.equal(typeof s.roadType, 'string');
     assert.equal(typeof s.closure, 'boolean');
   }
-  // The fixture carries real closures — closure decoding is exercised, not vacuous.
-  assert.ok(segments.some((s) => s.closure === true), 'expected at least one closure in fixture');
+  // Mapbox traffic tiles carry no closure information, so every segment
+  // decodes closure:false; the raw congestion category is preserved instead.
+  assert.ok(segments.every((s) => s.closure === false), 'Mapbox tiles have no closures');
+  assert.ok(
+    segments.some((s) => ['low', 'moderate', 'heavy', 'severe'].includes(s.congestion)),
+    'expected a Mapbox congestion category on segments',
+  );
 });
 
 test('decode of a non-MVT buffer returns [] (defensive)', () => {
@@ -90,7 +95,7 @@ function stubFetch(impl) {
   return () => { globalThis.fetch = original; };
 }
 
-test('fetchFlowForBounds: fetches covering tiles via /api/tomtom and decodes', async () => {
+test('fetchFlowForBounds: fetches covering tiles via /api/mapbox and decodes', async () => {
   resetFlowTileCache();
   const calls = [];
   const restore = stubFetch(async (url) => {
@@ -103,7 +108,7 @@ test('fetchFlowForBounds: fetches covering tiles via /api/tomtom and decodes', a
   try {
     const segments = await fetchFlowForBounds(FIXTURE_BOUNDS);
     assert.equal(calls.length, 1);
-    assert.match(calls[0], /^\/api\/tomtom\/flow\/12\/935\/1686\.pbf$/);
+    assert.match(calls[0], /^\/api\/mapbox\/flow\/12\/935\/1686\.pbf$/);
     assert.ok(segments.length > 50);
     assert.ok(getFlowSessionStats().tilesFetched >= 1);
   } finally {
