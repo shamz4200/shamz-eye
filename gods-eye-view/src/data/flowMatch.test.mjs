@@ -28,7 +28,7 @@ function line({ lat = LAT0, lon = LON0, northM = 0, eastM = 0, lengthM, stepM = 
 
 const ROAD_NS = { coords: line({ lengthM: 500, bearingDeg: 0 }), type: 'primary' };
 
-function flow(coords, trafficLevel, { closure = false, roadType = 'Major road' } = {}) {
+function flow(coords, trafficLevel, { closure = false, roadType = 'primary' } = {}) {
   return { coords, trafficLevel, roadType, closure };
 }
 
