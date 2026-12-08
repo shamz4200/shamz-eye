@@ -1,8 +1,8 @@
 import * as Cesium from 'cesium';
 
 /**
- * @file Street Traffic selects TomTom, OpenMapTiles or Hybrid motor roads,
- * with directional TomTom congestion in live mode. Tile acquisition is
+ * @file Street Traffic selects Mapbox, OpenMapTiles or Hybrid motor roads,
+ * with directional Mapbox congestion in live mode. Tile acquisition is
  * bounded and camera-driven; animation lerps precomputed Cartesian waypoints.
  */
 
