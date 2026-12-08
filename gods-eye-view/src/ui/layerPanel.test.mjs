@@ -45,7 +45,7 @@ test('partial feed controls distinguish incomplete records from stale data and o
   const layer = {
     id: 'ais-live-vessels',
     name: 'Live Vessels',
-    source: 'AISStream',
+    source: 'Open Waters AIS',
     enabled: true,
     stats: {
       partial: true,
@@ -65,7 +65,7 @@ test('partial feed controls distinguish incomplete records from stale data and o
   assert.match(attrs.get('aria-label'), /PARTIAL/);
   assert.match(
     panel._buildMetaText(layer),
-    /^PARTIAL · AISStream · 2 of 3 records accepted · /,
+    /^PARTIAL · Open Waters AIS · 2 of 3 records accepted · /,
   );
   assert.match(
     panel._buildMetaText({
