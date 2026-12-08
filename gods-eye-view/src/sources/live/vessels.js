@@ -29,7 +29,7 @@ export function normalizeVesselObservation(row, reference = null) {
 export function vesselSnapshot(
   payload,
   {
-    source = 'AISStream',
+    source = 'Open Waters AIS',
     coverage = 'received AIS positions',
     referenceFor = (row) => String(row.mmsi || row.input_identifier || ''),
   } = {},
