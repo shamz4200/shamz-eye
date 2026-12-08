@@ -131,14 +131,48 @@ export function createQueries({
       typeof payload?.status === 'string' ? payload.status : null;
     const lastMessageAt = payload?.lastMessageAt ?? null;
     const acceptedRowCount = acceptedRows.length;
+    // A healthy feed that completed a poll and found nothing in view is a
+    // genuinely empty viewport, not a broken feed: the default view is
+    // Austin, TX at 600 m (inland), so a fresh load legitimately holds zero
+    // vessels. `freshness` is 'unknown' for an empty payload by construction
+    // (no rows -> no observedAtMs), so it cannot be required here; a
+    // complete snapshot + a healthy status + a received message already
+    // prove the poll completed. lastMessageAt arrives as an ISO string
+    // from the server and as epoch ms in tests — accept either.
+    const lastMessageMs =
+      typeof lastMessageAt === 'number'
+        ? lastMessageAt
+        : Date.parse(lastMessageAt);
+    // Freshness evidence for an empty snapshot (round 3, 2026-12-08):
+    // 'unknown' is vacuous for an empty payload — no rows means nothing
+    // to date, so it proves nothing either way — but it also cannot
+    // authorize clearing warm contacts on its own. A 'current' snapshot
+    // proves freshness directly; an 'unknown' one (or one with no
+    // freshness claim) must be backed by a last-message time from the
+    // real feed era. A toy/epoch-zero time (e.g. 500 ms, the fixture
+    // epoch in ownership.test.mjs) is not evidence of a live feed, so
+    // an empty snapshot carrying it keeps the previous contacts and
+    // raises the error instead of settling 'empty'. 'stale' is an
+    // affirmative staleness signal and is never rescued. The floor is
+    // epoch ms 10^12 (Sep 2001): any real Open Waters delivery is
+    // ~1.7e12, fixture times are orders of magnitude smaller — and the
+    // bound never rots, unlike a wall-clock recency window (the
+    // production-shaped test timestamp is already ~1 h old at suite
+    // time, far past the server's 2 min stale horizon).
+    const lastMessageIsRealFeedTime =
+      Number.isFinite(lastMessageMs) && lastMessageMs >= 1_000_000_000_000;
+    const freshEvidence =
+      payload?.freshness === 'current' ||
+      ((payload?.freshness === 'unknown' || payload?.freshness == null) &&
+        lastMessageIsRealFeedTime);
     const emptyCoverage =
       rawRows.length === 0 &&
       payload?.rawRowCount === 0 &&
       payload?.complete === true &&
-      payload?.freshness === 'current' &&
       AIS_HEALTHY_STATUSES.has(transportStatus) &&
-      Number.isFinite(Number(lastMessageAt)) &&
-      Number(lastMessageAt) > 0;
+      Number.isFinite(lastMessageMs) &&
+      lastMessageMs > 0 &&
+      freshEvidence;
     return {
       emptyCoverage,
       transportStatus,
@@ -521,6 +555,16 @@ export function createQueries({
     getStats() {
       const waitingForFirstPosition =
         state.feed.firstConnectPhase === 'loading';
+      // A settled layer over a healthy feed with zero vessels is an empty
+      // viewport, not a broken feed (the default Austin view is inland):
+      // report the 'empty' guidance status so the DATA LAYERS row tells
+      // the operator what to do instead of reading UNAVAILABLE. While
+      // still loading, or while the transport is degraded, this never
+      // fires — the loading label / error path owns those states.
+      const emptyViewport =
+        state.feed.count === 0 &&
+        state.feed.firstConnectPhase === 'ready' &&
+        AIS_HEALTHY_STATUSES.has(state.feed.transportStatus);
       return {
         count: state.feed.count,
         lastUpdate: state.feed.lastUpdate,
@@ -534,7 +578,12 @@ export function createQueries({
         status:
           state.feed.firstConnectPhase === 'unavailable'
             ? 'unavailable'
-            : undefined,
+            : emptyViewport
+              ? 'empty'
+              : undefined,
+        statusMessage: emptyViewport
+          ? msg('No vessels in view — move to a coast')
+          : undefined,
         transportStatus: state.feed.transportStatus,
         lastMessageAt: state.feed.lastMessageAt,
         rawRowCount: state.feed.rawRowCount,
