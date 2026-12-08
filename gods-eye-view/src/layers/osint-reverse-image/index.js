@@ -49,6 +49,10 @@ export function createOsintReverseImageLayer({ source } = {}) {
   )
     throw new TypeError('OSINT reverse image search requires a search source');
   let _panel = null;
+  let _header = null;
+  let _chevron = null;
+  let _content = null;
+  let _expanded = true;
   let _body = null;
   let _fileInput = null;
   let _urlInput = null;
@@ -68,6 +72,19 @@ export function createOsintReverseImageLayer({ source } = {}) {
       clearInterval(_pollTimer);
       _pollTimer = null;
     }
+  }
+
+  /**
+   * Expand or collapse the whole panel body (file chooser, URL field, Run
+   * button and results). Collapsed is a thin gold header row; expanded shows
+   * the full content with nothing clipped. The header is a real button, so
+   * the toggle is a 44px tap target on phones and keyboard-reachable.
+   */
+  function setExpanded(expanded) {
+    _expanded = Boolean(expanded);
+    if (_content) _content.style.display = _expanded ? '' : 'none';
+    if (_chevron) _chevron.textContent = _expanded ? '▾' : '▸';
+    if (_header) _header.setAttribute('aria-expanded', String(_expanded));
   }
 
   function remainingSearches() {
@@ -292,8 +309,12 @@ export function createOsintReverseImageLayer({ source } = {}) {
         'background:rgba(10,10,12,0.92);border:1px solid #d4af37;border-radius:8px;' +
         'padding:10px 12px;color:#eeeeee;font-family:monospace;font-size:12px;line-height:1.5;' +
         'display:none;pointer-events:auto;';
-      const header = document.createElement('div');
-      header.style.cssText = 'cursor:pointer;display:flex;align-items:center;';
+      const header = document.createElement('button');
+      header.type = 'button';
+      header.setAttribute('aria-controls', 'osint-reverse-image-content');
+      header.setAttribute('aria-expanded', 'true');
+      header.style.cssText =
+        'cursor:pointer;display:flex;align-items:center;width:100%;padding:0;background:none;border:none;color:inherit;font:inherit;text-align:left;';
       // No brand-kit variation exists for this tool, so the panel uses the
       // core gold $shamz mark (public/tool-reverse-image.png is a copy of
       // it, stegged with the standard payload — see the build notes).
@@ -303,11 +324,12 @@ export function createOsintReverseImageLayer({ source } = {}) {
       mark.style.cssText = 'width:20px;height:20px;margin-right:6px;';
       const title = document.createElement('span');
       title.textContent = t('Reverse Image Search');
-      header.append(mark, title);
-      header.addEventListener('click', () => {
-        if (_body)
-          _body.style.display = _body.style.display === 'none' ? '' : 'none';
-      });
+      _chevron = document.createElement('span');
+      _chevron.setAttribute('aria-hidden', 'true');
+      _chevron.style.cssText = 'margin-left:auto;padding-left:8px;';
+      header.append(mark, title, _chevron);
+      header.addEventListener('click', () => setExpanded(!_expanded));
+      _header = header;
       _fileInput = document.createElement('input');
       _fileInput.type = 'file';
       _fileInput.accept = 'image/*';
@@ -334,7 +356,17 @@ export function createOsintReverseImageLayer({ source } = {}) {
         'margin-top:6px;background:#d4af37;color:#111111;border:none;border-radius:4px;padding:6px 12px;font-family:monospace;font-size:12px;cursor:pointer;';
       _button.addEventListener('click', () => onSearch());
       _body = document.createElement('div');
-      _panel.append(header, _fileInput, _urlInput, _button, _body);
+      _content = document.createElement('div');
+      _content.id = 'osint-reverse-image-content';
+      _content.append(_fileInput, _urlInput, _button, _body);
+      _panel.append(header, _content);
+      // Phones start collapsed — a thin gold header row the user expands.
+      // Desktop starts expanded, as before.
+      const startCollapsed =
+        typeof window !== 'undefined' &&
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(max-width: 720px)').matches;
+      setExpanded(!startCollapsed);
       _panel.addEventListener('dragover', (event) => {
         event.preventDefault();
       });
@@ -387,6 +419,10 @@ export function createOsintReverseImageLayer({ source } = {}) {
       _enabled = false;
       _panel?.remove();
       _panel = null;
+      _header = null;
+      _chevron = null;
+      _content = null;
+      _expanded = true;
       _body = null;
       _fileInput = null;
       _urlInput = null;
