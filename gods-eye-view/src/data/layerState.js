@@ -299,8 +299,8 @@ function satelliteFilterOption() {
 
 const OPTION_GROUPS = Object.freeze({
   traffic: Object.freeze([
-    enumOption('roadMode', 'r', null, ['tomtom', 'osm', 'hybrid'], {
-      tomtom: 't',
+    enumOption('roadMode', 'r', null, ['mapbox', 'osm', 'hybrid'], {
+      mapbox: 't',
       osm: 'o',
       hybrid: 'h',
     }),
