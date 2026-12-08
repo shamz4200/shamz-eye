@@ -487,6 +487,12 @@ body.mobile-shell #left-panel-stack .data-toggle-chip {
   min-height: 44px;
 }
 
+/* Row-list items are buttons too (bikeshare stations, transit stops): a
+   thumb must be able to land on one without hitting its neighbour. */
+body.mobile-shell #left-panel-stack .data-row-list-item {
+  min-height: 44px;
+}
+
 body.mobile-shell #left-panel-stack .panel-collapse-btn {
   min-height: 44px;
   min-width: 44px;
