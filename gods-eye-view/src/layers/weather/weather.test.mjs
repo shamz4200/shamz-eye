@@ -1948,9 +1948,7 @@ test('observed descriptors keep configuration only and label satellite clouds by
       controls.summary.settings.map(({ label }) => label),
       id === 'weather-satellite'
         ? ['REGION', 'IMAGE', 'OPACITY']
-        : id === 'weather-radar'
-          ? ['SOURCE', 'OPACITY']
-          : ['OPACITY'],
+        : ['SOURCE', 'OPACITY'],
     );
     assert.deepEqual(
       controls.summary.settings.flatMap(({ chips }) => chips),
