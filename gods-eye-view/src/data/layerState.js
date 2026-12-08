@@ -312,6 +312,10 @@ const OPTION_GROUPS = Object.freeze({
     }),
   ]),
   'weather-lightning': Object.freeze([
+    enumOption('source', 's', 'nowcoast', ['nowcoast', 'wwlln'], {
+      nowcoast: 'n',
+      wwlln: 'w',
+    }),
     enumOption('opacity', 'o', 'strong', ['light', 'strong'], {
       light: 'l',
       strong: 's',
