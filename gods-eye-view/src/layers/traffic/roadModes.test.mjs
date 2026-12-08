@@ -32,7 +32,7 @@ const flow = {
   coords: coordinates,
   trafficLevel: 0.3,
   closure: false,
-  roadType: 'Major road',
+  roadType: 'primary',
 };
 const box = { west: -97.75, east: -97.74, south: 30.26, north: 30.27 };
 
@@ -40,19 +40,19 @@ test('road modes have key-aware defaults, explicit overrides and keyless fallbac
   assert.equal(resolveRoadMode(null, true), 'hybrid');
   assert.equal(resolveRoadMode(null, false), 'osm');
   assert.equal(resolveRoadMode('invalid', true), 'hybrid');
-  for (const mode of ['tomtom', 'osm', 'hybrid']) {
+  for (const mode of ['mapbox', 'osm', 'hybrid']) {
     assert.equal(resolveRoadMode(mode, true), mode);
     assert.equal(resolveRoadMode(mode, false), 'osm');
   }
 });
-test('Hybrid keeps TomTom and the unmatched OSM side street, with simulated fill', () => {
+test('Hybrid keeps Mapbox and the unmatched OSM side street, with simulated fill', () => {
   const roads = selectTrafficRoads([main, side], [flow], 'hybrid');
   assert.equal(roads.length, 2);
   assert.equal(roads[0].directFlow, true);
   assert.equal(roads[0].flow.level, 0.3);
   assert.equal(roads[1].simulatedOnly, true);
   assert.deepEqual(roads[1].coordinates, side.coordinates);
-  assert.equal(selectTrafficRoads([main, side], [flow], 'tomtom').length, 1);
+  assert.equal(selectTrafficRoads([main, side], [flow], 'mapbox').length, 1);
   assert.deepEqual(selectTrafficRoads([main, side], [flow], 'osm'), [
     main,
     side,
@@ -70,7 +70,7 @@ test('opposite-direction carriageways and the reverse half of two-way roads surv
   assert.equal(twoWay[1].oneway, -1);
   assert.equal(twoWay[1].densityWeight, 0.5);
 });
-test('uncertain flow values still dedupe OSM; every TomTom road and closure survives', () => {
+test('uncertain flow values still dedupe OSM; every Mapbox road and closure survives', () => {
   const closed = { ...flow, trafficLevel: 0, closure: true };
   const roads = selectTrafficRoads([main], [flow, closed], 'hybrid');
   assert.equal(roads.length, 2);
@@ -78,7 +78,7 @@ test('uncertain flow values still dedupe OSM; every TomTom road and closure surv
   assert.equal(roads[1].flow.closure, true);
 });
 test('a partly covered OSM road keeps only its uncovered stretch', () => {
-  // 0.004° of longitude at 30.267° N is about 385 m; TomTom covers the west half.
+  // 0.004° of longitude at 30.267° N is about 385 m; Mapbox covers the west half.
   const long = {
     coordinates: [
       [-97.744, 30.267],
@@ -91,13 +91,13 @@ test('a partly covered OSM road keeps only its uncovered stretch', () => {
   assert.equal(roads.length, 2);
   const [piece] = roads.slice(1);
   assert.equal(piece.simulatedOnly, true);
-  // The kept stretch starts within one 35 m match radius of the TomTom end.
+  // The kept stretch starts within one 35 m match radius of the Mapbox end.
   assert.ok(piece.coordinates[0][0] > -97.742);
   assert.ok(piece.coordinates[0][0] < -97.741);
   assert.deepEqual(piece.coordinates.at(-1), [-97.74, 30.267]);
 });
 test('an uncovered sliver shorter than 40 m is dropped with its duplicate', () => {
-  // About 67 m past the TomTom end: the last ~32 m is beyond the 35 m radius.
+  // About 67 m past the Mapbox end: the last ~32 m is beyond the 35 m radius.
   const sliver = {
     coordinates: [
       [-97.744, 30.267],
@@ -108,7 +108,7 @@ test('an uncovered sliver shorter than 40 m is dropped with its duplicate', () =
   };
   assert.equal(selectTrafficRoads([sliver], [flow], 'hybrid').length, 1);
 });
-test('a full-coverage TomTom line is two-way and covers both OSM directions', () => {
+test('a full-coverage Mapbox line is two-way and covers both OSM directions', () => {
   const both = { ...flow, coverage: 'full' };
   assert.equal(flowSegmentsToRoads([both])[0].oneway, 0);
   assert.equal(flowSegmentsToRoads([flow])[0].oneway, 1);
@@ -141,24 +141,24 @@ function sourceFixture() {
   });
   return { source, requests: () => requests };
 }
-test('TomTom-only skips OSM requests; keyless selection requests OSM and labels fallback', async () => {
+test('Mapbox-only skips OSM requests; keyless selection requests OSM and labels fallback', async () => {
   for (const hasKey of [true, false]) {
     const f = sourceFixture();
     const data = await (
       await f.source.requestRoads(box, {
-        roadMode: 'tomtom',
+        roadMode: 'mapbox',
         flowSnapshot: Promise.resolve({
           hasKey,
           segments: hasKey ? [flow] : [],
         }),
       })
     ).json();
-    assert.equal(data.roadSource, hasKey ? 'TomTom' : 'OpenStreetMap');
+    assert.equal(data.roadSource, hasKey ? 'Mapbox' : 'OpenStreetMap');
     assert.equal(f.requests(), hasKey ? 0 : 1);
     assert.equal(data.roads.length, hasKey ? 1 : 2);
   }
 });
-test('Hybrid streams OSM before flow settles then replaces duplicates with TomTom', async () => {
+test('Hybrid streams OSM before flow settles then replaces duplicates with Mapbox', async () => {
   const f = sourceFixture();
   let resolve;
   const snapshots = [];
@@ -174,12 +174,12 @@ test('Hybrid streams OSM before flow settles then replaces duplicates with TomTo
   assert.equal(snapshots[0].roads.length, 2);
   resolve({ hasKey: true, segments: [flow] });
   const final = await (await pending).json();
-  assert.equal(final.roadSource, 'TomTom + OpenStreetMap');
+  assert.equal(final.roadSource, 'Mapbox + OpenStreetMap');
   assert.equal(final.roads.length, 2);
   assert.ok(snapshots.at(-1).replace);
 });
 test('road-source params persist in existing layer-state lo field and local storage', () => {
-  for (const mode of ['tomtom', 'osm', 'hybrid']) {
+  for (const mode of ['mapbox', 'osm', 'hybrid']) {
     const state = createDefaultLayerState();
     state.enabledLayerIds = ['traffic'];
     state.options.traffic.roadMode = mode;
@@ -196,7 +196,7 @@ test('road-source params persist in existing layer-state lo field and local stor
 });
 test('row chips use real params; query overrides passive restore and user can change it', () => {
   const oldLocation = globalThis.location;
-  globalThis.location = { search: '?trafficRoads=tomtom' };
+  globalThis.location = { search: '?trafficRoads=mapbox' };
   try {
     const layer = createTrafficLayer({
       services: { credits: {}, render: {} },
@@ -209,13 +209,13 @@ test('row chips use real params; query overrides passive restore and user can ch
       },
     });
     layer.setParams({ roadMode: 'osm' }, { origin: 'local-restore' });
-    assert.equal(layer.getParams().roadMode, 'tomtom');
+    assert.equal(layer.getParams().roadMode, 'mapbox');
     const chips = layer.getRowControls().chips;
     assert.equal(chips.length, 3);
     assert.equal(chips[0].active, true);
     layer.setParams(chips[2].params, { origin: 'user' });
     assert.equal(layer.getParams().roadMode, 'hybrid');
-    assert.match(layer.getStats().loadingLabel, /Hybrid needs a TomTom key/);
+    assert.match(layer.getStats().loadingLabel, /Hybrid needs a Mapbox key/);
     assert.equal(layer.getStats().roadMode, 'osm');
   } finally {
     if (oldLocation === undefined) delete globalThis.location;
@@ -223,7 +223,7 @@ test('row chips use real params; query overrides passive restore and user can ch
   }
 });
 
-test('Hybrid retains TomTom on OSM outage with a named warning; TomTom failure never invents roads', async () => {
+test('Hybrid retains Mapbox on OSM outage with a named warning; Mapbox failure never invents roads', async () => {
   const source = createTrafficSource({
     mapTiles: {
       fetchBounds: async () => {
@@ -243,14 +243,14 @@ test('Hybrid retains TomTom on OSM outage with a named warning; TomTom failure n
   assert.equal(data.roadWarning, 'OpenFreeMap tiles rate-limited');
   await assert.rejects(
     source.requestRoads(box, {
-      roadMode: 'tomtom',
+      roadMode: 'mapbox',
       flowSnapshot: Promise.resolve({
         hasKey: true,
         segments: [],
-        error: 'TomTom daily budget reached',
+        error: 'Mapbox daily budget reached',
       }),
     }),
-    /TomTom daily budget reached/,
+    /Mapbox daily budget reached/,
   );
 });
 
@@ -292,26 +292,26 @@ test('status names the drawn road source for each mode', async () => {
     source: {},
   });
   assert.equal(
-    present({ liveMode: true, coveragePct: 100, roadSource: 'TomTom' })
+    present({ liveMode: true, coveragePct: 100, roadSource: 'Mapbox' })
       .loadingLabel,
-    'LIVE · Roads: TomTom · Roads without flow hidden',
+    'LIVE · Roads: Mapbox · Roads without flow hidden',
   );
   assert.equal(
-    present({ liveMode: true, coveragePct: 0, roadSource: 'TomTom' })
+    present({ liveMode: true, coveragePct: 0, roadSource: 'Mapbox' })
       .loadingLabel,
-    'LIVE · Roads: TomTom · No flow roads in view',
+    'LIVE · Roads: Mapbox · No flow roads in view',
   );
   assert.equal(
     present({
       liveMode: true,
       coveragePct: 81,
-      roadSource: 'TomTom + OpenStreetMap',
+      roadSource: 'Mapbox + OpenStreetMap',
     }).loadingLabel,
-    'LIVE · Roads: TomTom + OpenStreetMap · Flow 81%',
+    'LIVE · Roads: Mapbox + OpenStreetMap · Flow 81%',
   );
   assert.match(
     present({ liveMode: true, coveragePct: 74 }).loadingLabel,
-    /^LIVE · Roads: OpenStreetMap · Flow: TomTom · 74% cov/,
+    /^LIVE · Roads: OpenStreetMap · Flow: Mapbox · 74% cov/,
   );
 });
 
@@ -330,11 +330,11 @@ test('only explicit origins clear the query override; restores keep it', () => {
       },
     });
     for (const origin of ['share-restore', 'local-restore', 'programmatic']) {
-      layer.setParams({ roadMode: 'tomtom' }, { origin });
+      layer.setParams({ roadMode: 'mapbox' }, { origin });
       assert.equal(layer.getParams().roadMode, 'osm', origin);
     }
-    layer.setParams({ roadMode: 'tomtom' }, { origin: 'voice' });
-    assert.equal(layer.getParams().roadMode, 'tomtom');
+    layer.setParams({ roadMode: 'mapbox' }, { origin: 'voice' });
+    assert.equal(layer.getParams().roadMode, 'mapbox');
     layer.setParams({ roadMode: null }, { origin: 'local-restore' });
     assert.equal(layer.getParams().roadMode, null);
   } finally {
@@ -343,11 +343,11 @@ test('only explicit origins clear the query override; restores keep it', () => {
   }
 });
 
-test('TomTom and Hybrid loads skip the OSM snapshot cache; TomTom skips the detail pass', async () => {
+test('Mapbox and Hybrid loads skip the OSM snapshot cache; Mapbox skips the detail pass', async () => {
   const { createIngestion } = await import('./ingestion.js');
   for (const [roadMode, roadSource, perLoad] of [
-    [null, 'TomTom + OpenStreetMap', [true, false]],
-    ['tomtom', 'TomTom', [true]],
+    [null, 'Mapbox + OpenStreetMap', [true, false]],
+    ['mapbox', 'Mapbox', [true]],
   ]) {
     const state = {
       _loadGeneration: 0,
@@ -419,7 +419,7 @@ test('a first keyed load whose flow fails never caches simulated fill as OSM roa
           state._flowStatusKnown = true;
           throw Object.assign(new Error('flow'), { status: 502 });
         },
-        deriveTrafficFlowError: () => 'TomTom upstream unreachable',
+        deriveTrafficFlowError: () => 'Mapbox upstream unreachable',
         applyFlowThenRender: async () => true,
       },
     },
@@ -471,10 +471,10 @@ test('a flow snapshot that misses the pass deadline cannot hold roads', async ()
   assert.equal(hybrid.roadMode, 'hybrid');
   assert.equal(hybrid.roadSource, 'OpenStreetMap');
   assert.ok(hybrid.roads.every((road) => road.simulatedOnly));
-  await assert.rejects(request('tomtom', true), /TomTom flow timed out/);
+  await assert.rejects(request('mapbox', true), /Mapbox flow timed out/);
 });
 
-test('frontage roads beside a TomTom motorway survive; same-class duplicates do not', () => {
+test('frontage roads beside a Mapbox motorway survive; same-class duplicates do not', () => {
   const offset = (road, metres, extra = {}) => ({
     ...road,
     ...extra,
@@ -483,7 +483,7 @@ test('frontage roads beside a TomTom motorway survive; same-class duplicates do 
       lat + metres / 111320,
     ]),
   });
-  const motorwayLine = { ...flow, roadType: 'Motorway' };
+  const motorwayLine = { ...flow, roadType: 'motorway' };
   const osmMotorway = { ...main, type: 'motorway' };
   const roads = selectTrafficRoads(
     [
@@ -521,8 +521,8 @@ test('frontage roads beside a TomTom motorway survive; same-class duplicates do 
   // Same class, uncertain 25 m overlap: the OpenStreetMap copy goes.
   assert.equal(
     selectTrafficRoads(
-      [offset(main, 25, { type: 'residential' })],
-      [{ ...flow, roadType: 'Local road' }],
+      [offset(main, 25)],
+      [{ ...flow, roadType: 'primary' }],
       'hybrid',
     ).length,
     1,
@@ -550,5 +550,5 @@ test('private, parking, walking and unknown flow never animate or suppress a pub
   );
   const road = flowSegmentsToRoads([flow])[0];
   assert.equal(road.drivable, true);
-  assert.equal(road.roadClass, 'Major road');
+  assert.equal(road.roadClass, 'primary');
 });
