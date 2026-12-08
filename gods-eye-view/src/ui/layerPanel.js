@@ -206,6 +206,9 @@ export function setRowText(element, text) {
 /**
  * Whether a layer row survives the S4 search filter: the query matches any
  * part of the layer's translated name, English name, id or source label.
+ * The haystack carries BOTH the live source and the declared one: a layer
+ * with several sources (lightning: nowCOAST + WWLLN) must stay findable by
+ * any of them, not only by whichever source is active right now.
  * An empty query matches everything.
  * @param {object} layer Row from the layer manager's getAll().
  * @param {string} query Raw search text.
@@ -219,6 +222,7 @@ export function layerMatchesFilter(layer, query) {
     englishPanelLabel(layer),
     layer.id,
     sourceLabel(layer.stats?.source || layer.source),
+    sourceLabel(layer.source),
   ]
     .join(' ')
     .toLowerCase();
