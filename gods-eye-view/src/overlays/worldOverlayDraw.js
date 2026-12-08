@@ -859,6 +859,20 @@ export function paintLabel(ctx, entry, placement, alpha = 1) {
     placement.rect.x + 6,
     placement.rect.y + 4,
   );
+  // Details are measured into the label's height (see measureOverlayEntry:
+  // padY + titleH + details * lineH) but were never drawn, so a label with
+  // details rendered as a tall empty card. Paint each detail line under the
+  // title, at the measured offsets, so countdowns and subtitles are visible.
+  const details = Array.isArray(entry.details) ? entry.details : [];
+  if (details.length > 0) {
+    ctx.fillStyle = WORLD_OVERLAY_STYLE.detail;
+    ctx.font = WORLD_OVERLAY_STYLE.fontDetail;
+    let y = placement.rect.y + 4 + 11;
+    for (let i = 0; i < details.length; i++) {
+      ctx.fillText(String(details[i]), placement.rect.x + 6, y);
+      y += 13;
+    }
+  }
   ctx.restore();
   return placement.rect;
 }
