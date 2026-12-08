@@ -29,6 +29,10 @@ import {
   getCyberSonarControlState,
   setCyberSonarControls,
 } from './cyberSonarControls.js';
+import {
+  resumeContinuousRender,
+  suspendContinuousRender,
+} from '../renderGovernor.js';
 
 import * as Cesium from 'cesium';
 
@@ -866,6 +870,14 @@ export class StyleManager extends ShellFacade {
       onSheetsClosed: () => this._syncShareState(),
       onTabOpened: (sheet) => {
         void this._onMobileTabOpened(sheet);
+      },
+      // S3: a sheet covers the globe, so pause per-frame rendering while
+      // one is open — the phone stops burning battery on animation nobody
+      // can see, and the sheet scrolls smoothly. Camera flights and tile
+      // loads still render (idle mode), and closing the sheet resumes.
+      onSheetChanged: (sheet) => {
+        if (sheet) suspendContinuousRender('mobile-sheet');
+        else resumeContinuousRender('mobile-sheet');
       },
     });
   }
