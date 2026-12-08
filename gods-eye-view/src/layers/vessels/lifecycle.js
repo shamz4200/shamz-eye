@@ -103,6 +103,7 @@ export function createLifecycle({
     state.feed.lastUpdate = null;
     state.feed.count = 0;
     state.feed.newestPositionAt = null;
+    state.feed.lastSuccessAt = null;
     state.feed.transportStatus = null;
     state.feed.nextAttemptAt = null;
     state.feed.lastMessageAt = null;
