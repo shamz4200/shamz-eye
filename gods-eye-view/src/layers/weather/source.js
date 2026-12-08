@@ -12,8 +12,10 @@ const WEATHER_PRODUCTS = Object.freeze([
 ]);
 
 /** Radar imagery sources: NOAA nowCOAST (CONUS, geographic tiles) and
- * RainViewer (worldwide, Mercator tiles). Only radar has a second source. */
-const WEATHER_SOURCES = Object.freeze(['nowcoast', 'rainviewer']);
+ * RainViewer (worldwide, Mercator tiles). Only radar has a second source.
+ * Lightning imagery sources: NOAA nowCOAST (Americas + Pacific density) and
+ * WWLLN (worldwide individual strokes, rasterized server-side). */
+const WEATHER_SOURCES = Object.freeze(['nowcoast', 'rainviewer', 'wwlln']);
 
 /** Only bounded, explicit observations may become imagery requests. */
 export function validateWeatherSnapshot(value, product) {
@@ -114,8 +116,10 @@ export function weatherTileUrl(product, time, { size, source } = {}) {
     throw new Error('Invalid weather source');
   if (source === 'rainviewer' && product !== 'radar')
     throw new Error('Invalid weather source');
+  if (source === 'wwlln' && product !== 'lightning')
+    throw new Error('Invalid weather source');
   // Construct locally; never accept a manifest-provided host or template.
-  return `/api/weather/tile?product=${product}&time=${encodeURIComponent(time)}&z={z}&x={x}&y={y}${size === undefined ? '' : `&size=${size}`}${source === 'rainviewer' ? '&source=rainviewer' : ''}`;
+  return `/api/weather/tile?product=${product}&time=${encodeURIComponent(time)}&z={z}&x={x}&y={y}${size === undefined ? '' : `&size=${size}`}${source && source !== 'nowcoast' ? `&source=${source}` : ''}`;
 }
 
 /** Acquisition is lazy and shares the application's existing source contract. */
@@ -131,6 +135,8 @@ export function createWeatherSource({
         throw new Error('Unknown weather source');
       if (source === 'rainviewer' && product !== 'radar')
         throw new Error('Unknown weather source');
+      if (source === 'wwlln' && product !== 'lightning')
+        throw new Error('Unknown weather source');
       const controller = new AbortController();
       const abort = () => controller.abort(signal.reason);
       signal?.addEventListener('abort', abort, { once: true });
@@ -141,7 +147,7 @@ export function createWeatherSource({
       try {
         signal?.throwIfAborted();
         const response = await fetchImpl(
-          `/api/weather/manifest?product=${product}${source === 'rainviewer' ? '&source=rainviewer' : ''}`,
+          `/api/weather/manifest?product=${product}${source === 'nowcoast' ? '' : `&source=${source}`}`,
           { signal: controller.signal, cache: 'no-store', redirect: 'error' },
         );
         if (!response.ok) throw new Error(`Weather HTTP ${response.status}`);
