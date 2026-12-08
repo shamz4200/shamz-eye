@@ -429,3 +429,49 @@ test('development and preview mount the same transit service and close it on shu
     plugin.closeBundle();
   }
 });
+
+test('a TfL snapshot without lat/lon asks for the feed centre, not 0,0', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: 1_700_000_000_000 });
+  const stops = {
+    stopPoints: [
+      {
+        id: '490020287E',
+        naptanId: '490020287E',
+        lat: 51.50126,
+        lon: -0.1161,
+        commonName: 'Addington Street',
+        lines: [{ id: '341' }],
+      },
+    ],
+  };
+  const arrivals = [
+    {
+      vehicleId: 'LJ75WBV',
+      naptanId: '490020287E',
+      lineId: '341',
+      tripId: 't1',
+      timeToStation: 120,
+      timestamp: '2026-12-07T21:00:00Z',
+      bearing: '90',
+    },
+  ];
+  const { fetchImpl, calls } = scriptedUpstream([
+    (url) =>
+      upstreamResponse({
+        bytes: Buffer.from(
+          JSON.stringify(url.includes('/StopPoint?') ? stops : arrivals),
+        ),
+      }),
+  ]);
+  const call = install(transitProxy({ fetchImpl }));
+  const res = await call('/vehicles/tfl-london');
+  assert.equal(res.status, 200);
+  assert.equal(JSON.parse(res.body).count, 1);
+  // Number(null) is 0: a missing lat/lon used to sail past the fallback and
+  // ask TfL for stops at 0,0, which TfL 400s — the layer never sends lat/lon,
+  // so every layer-driven refresh failed until the centre was used.
+  assert.match(
+    calls[0].url,
+    /StopPoint\?lat=51\.5074&lon=-0\.1278&radius=2000/,
+  );
+});
