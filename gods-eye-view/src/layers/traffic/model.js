@@ -226,7 +226,7 @@ export function createModel({ state: layerState, services, parts, source }) {
    *    the colors on screen are simulated. Never a stale "LIVE · N% cov".
    *
    * @param {Object} [input]
-   * @param {boolean} [input.liveMode] - `/api/tomtom/status` reported a key.
+   * @param {boolean} [input.liveMode] - `/api/mapbox/status` reported a key.
    * @param {boolean} [input.fetching] - A viewport load is in flight.
    * @param {string|null} [input.flowError] - `deriveTrafficFlowError` result, if any.
    * @param {number} [input.coveragePct] - Share of shown dots on matched roads, 0–100.
@@ -251,15 +251,15 @@ export function createModel({ state: layerState, services, parts, source }) {
       // One string for both fields. The manager's meta line renders `error` and
       // drops `loadingLabel` in its error branch, so the owner's SIMULATED copy
       // has to BE the error text or the steady state reverts to a bare
-      // "TomTom daily budget reached" that never says what is on screen.
+      // "Mapbox daily budget reached" that never says what is on screen.
       // The reason is ours (flow.js marks it) or carries an HTTP code.
       const degraded = t('SIMULATED — {reason}', {
         reason: translateKnown(flowError),
       });
       return { mode, error: degraded, loadingLabel: degraded };
     }
-    // TomTom and Hybrid name their geometry; OpenStreetMap keeps its match copy.
-    if (liveMode && roadSource === 'TomTom') {
+    // Mapbox and Hybrid name their geometry; OpenStreetMap keeps its match copy.
+    if (liveMode && roadSource === 'Mapbox') {
       return {
         mode,
         error: null,
@@ -274,7 +274,7 @@ export function createModel({ state: layerState, services, parts, source }) {
               }),
       };
     }
-    if (liveMode && roadSource === 'TomTom + OpenStreetMap') {
+    if (liveMode && roadSource === 'Mapbox + OpenStreetMap') {
       return {
         mode,
         error: null,
@@ -297,23 +297,23 @@ export function createModel({ state: layerState, services, parts, source }) {
         error: null,
         loadingLabel: fetching
           ? t(
-              'Syncing flow · Roads: OpenStreetMap · Flow: TomTom · Unmatched: simulated',
+              'Syncing flow · Roads: OpenStreetMap · Flow: Mapbox · Unmatched: simulated',
             )
           : coveragePct > 0
             ? coveragePct < 100
               ? t(
-                  'LIVE · Roads: OpenStreetMap · Flow: TomTom · {percent}% cov · Unmatched: simulated',
+                  'LIVE · Roads: OpenStreetMap · Flow: Mapbox · {percent}% cov · Unmatched: simulated',
                   {
                     percent: coveragePct,
                   },
                 )
               : t(
-                  'LIVE · Roads: OpenStreetMap · Flow: TomTom · {percent}% cov',
+                  'LIVE · Roads: OpenStreetMap · Flow: Mapbox · {percent}% cov',
                   {
                     percent: coveragePct,
                   },
                 )
-            : t('SIMULATED · Roads: OpenStreetMap · Flow: TomTom (no matches)'),
+            : t('SIMULATED · Roads: OpenStreetMap · Flow: Mapbox (no matches)'),
       };
     }
     // Keyless simulation — one terse line that names the mode and the remedy
@@ -324,7 +324,7 @@ export function createModel({ state: layerState, services, parts, source }) {
       error: null,
       loadingLabel: statusUnavailable
         ? t('SIMULATED — traffic service unreachable')
-        : t('SIMULATED — add TomTom key for live'),
+        : t('SIMULATED — add Mapbox key for live'),
     };
   }
 
