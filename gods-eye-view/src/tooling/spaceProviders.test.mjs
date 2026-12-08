@@ -279,7 +279,6 @@ test('space providers honor Retry-After, gate groups, preserve stale dates and r
 });
 
 test('Space Missions reads the active catalog through the real proxy while unknown groups stay rejected', async (t) => {
-  isolateDisk(t);
   const tle = 'ISS\n1 25544U fixture\n2 25544 fixture\n';
   const fetched = [];
   t.mock.method(globalThis, 'fetch', async (url) => {
@@ -301,6 +300,74 @@ test('Space Missions reads the active catalog through the real proxy while unkno
   for (const group of ['/not-a-group', '/active-extra', '/../active'])
     assert.equal((await request('/api/celestrak', group)).status, 400);
   assert.deepEqual(fetched, ['active'], 'rejected groups never reach upstream');
+});
+
+test('the CelesTrak proxy admits every picker group and rejects names CelesTrak never published', async (t) => {
+  isolateDisk(t);
+  const fetched = [];
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    fetched.push(new URL(url).searchParams.get('GROUP'));
+    return new Response('SAT\n1 10000U fixture\n2 10000 fixture\n');
+  });
+  const request = install(celestrakProxy());
+  // Every group the picker offers must pass the whitelist.
+  for (const group of [
+    'weather',
+    'goes',
+    'resource',
+    'sarsat',
+    'dmc',
+    'tdrss',
+    'argos',
+    'planet',
+    'spire',
+    'science',
+    'analyst',
+    'intelsat',
+    'ses',
+    'iridium-NEXT',
+    'oneweb',
+    'orbcomm',
+    'globalstar',
+    'amateur',
+    'satnogs',
+    'cubesat',
+    'beidou',
+    'sbas',
+  ]) {
+    const res = await request('/api/celestrak', `/${group}`);
+    assert.equal(res.status, 200, `${group} must be admitted`);
+  }
+  assert.deepEqual(fetched, [
+    'weather',
+    'goes',
+    'resource',
+    'sarsat',
+    'dmc',
+    'tdrss',
+    'argos',
+    'planet',
+    'spire',
+    'science',
+    'analyst',
+    'intelsat',
+    'ses',
+    'iridium-NEXT',
+    'oneweb',
+    'orbcomm',
+    'globalstar',
+    'amateur',
+    'satnogs',
+    'cubesat',
+    'beidou',
+    'sbas',
+  ]);
+  // CelesTrak answers "GROUP=… not found" for these — the proxy must refuse
+  // them before any upstream call, so a bad group can never 200 with an
+  // error page the layer would parse as zero satellites.
+  for (const group of ['/noaa', '/iridium', '/cubesats', '/last-30-days'])
+    assert.equal((await request('/api/celestrak', group)).status, 400);
+  assert.equal(fetched.length, 22, 'rejected groups never reach upstream');
 });
 
 test('CelesTrak admits a same-origin request behind the documented reverse proxy and refuses foreign origins', async (t) => {
