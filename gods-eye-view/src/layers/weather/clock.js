@@ -2,6 +2,9 @@ export const RADAR_MAX_GAP_MS = 30 * 60_000;
 export const REGIONAL_INFRARED_MAX_GAP_MS = 30 * 60_000;
 export const GLOBAL_INFRARED_MAX_GAP_MS = 3 * 60 * 60_000;
 export const LIGHTNING_MAX_GAP_MS = 30 * 60_000;
+/** WWLLN's public feed ends ~6 h ago by design, so its frames need a gap
+ * that still selects the latest hour in history mode. */
+export const LIGHTNING_WWLLN_MAX_GAP_MS = 7 * 60 * 60_000;
 
 /** Transient observed time. Products must honor the signal before installing a frame. */
 export function createWeatherClock({
