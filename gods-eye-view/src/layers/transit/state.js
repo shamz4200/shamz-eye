@@ -93,6 +93,10 @@ export function createState({ services }) {
   /** @type {string|null} */
   state._selectedKey = null;
   state._selectedCardAt = 0;
+  /** Live departures board for the selected vehicle's stop (null: none fetched yet). */
+  state._selectedDepartures = null;
+  /** Sequence invalidating in-flight departures fetches on reselect/clear. */
+  state._departuresSeq = 0;
   /** The card text last published, so an unchanged card is not re-sent. */
   state._selectedCardText = null;
   /**
