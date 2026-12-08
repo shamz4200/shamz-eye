@@ -410,7 +410,7 @@ export const DATA_CREDITS = [
   },
   {
     key: 'weather-lightning',
-    html: 'Lightning density: NOAA/NWS nowCOAST · derived from Vaisala NLDN/GLD360. <a href="https://ocean.weather.gov/lightning/lightning_pdd.php" target="_blank" rel="noopener">Public derived density product</a>, not raw detections.',
+    html: 'Lightning density: NOAA/NWS nowCOAST · derived from Vaisala NLDN/GLD360. <a href="https://ocean.weather.gov/lightning/lightning_pdd.php" target="_blank" rel="noopener">Public derived density product</a>, not raw detections. Worldwide strokes: <a href="https://wwlln.net/" target="_blank" rel="noopener">WWLLN</a>, University of Washington (free, no key).',
   },
   {
     key: 'wind-gfs',
