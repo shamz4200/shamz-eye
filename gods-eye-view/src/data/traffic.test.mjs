@@ -15,8 +15,8 @@ import { DataLayerManager, layerFeedState } from './manager.js';
 
 /**
  * The app's live markers. Case-SENSITIVE on purpose: uppercase LIVE/GPS is
- * how this UI asserts a real feed ("LIVE · TomTom flow", the old "initiating
- * global GPS sync"), while lowercase "add TomTom key for live" names the
+ * how this UI asserts a real feed ("LIVE · Mapbox flow", the old "initiating
+ * global GPS sync"), while lowercase "add Mapbox key for live" names the
  * remedy without claiming one.
  */
 const LIVE_CLAIM = /\bLIVE\b|\bGPS\b|\breal[- ]?time\b/;
@@ -29,12 +29,12 @@ test('a superseded flow fetch is not an outage', () => {
 
 test('flow failures map onto short, specific reasons', () => {
   const reason = (message) => deriveTrafficFlowError(new Error(message));
-  assert.equal(reason('flow tile 12/1/1: HTTP 503'), 'TomTom key unavailable');
-  assert.equal(reason('flow tile 12/1/1: HTTP 429'), 'TomTom daily budget reached');
-  assert.equal(reason('flow tile 12/1/1: HTTP 502'), 'TomTom upstream unreachable');
-  assert.equal(reason('flow tile 12/1/1: HTTP 504'), 'TomTom upstream unreachable');
-  assert.equal(reason('flow tile 12/1/1: HTTP 418'), 'TomTom flow error (HTTP 418)');
-  assert.equal(reason('flow fetch failed'), 'TomTom flow unavailable');
+  assert.equal(reason('flow tile 12/1/1: HTTP 503'), 'Mapbox key unavailable');
+  assert.equal(reason('flow tile 12/1/1: HTTP 429'), 'Mapbox daily budget reached');
+  assert.equal(reason('flow tile 12/1/1: HTTP 502'), 'Mapbox upstream unreachable');
+  assert.equal(reason('flow tile 12/1/1: HTTP 504'), 'Mapbox upstream unreachable');
+  assert.equal(reason('flow tile 12/1/1: HTTP 418'), 'Mapbox flow error (HTTP 418)');
+  assert.equal(reason('flow fetch failed'), 'Mapbox flow unavailable');
 });
 
 test('keyless traffic names the mode and the remedy, loading or idle', () => {
@@ -47,8 +47,8 @@ test('keyless traffic names the mode and the remedy, loading or idle', () => {
   assert.equal(idle.error, null);
   assert.equal(loading.error, null);
   // One terse line in both states; the chip's progress text carries "working".
-  assert.equal(idle.loadingLabel, 'SIMULATED — add TomTom key for live');
-  assert.equal(loading.loadingLabel, 'SIMULATED — add TomTom key for live');
+  assert.equal(idle.loadingLabel, 'SIMULATED — add Mapbox key for live');
+  assert.equal(loading.loadingLabel, 'SIMULATED — add Mapbox key for live');
 });
 
 test('no keyless label ever implies a live feed', () => {
@@ -56,8 +56,8 @@ test('no keyless label ever implies a live feed', () => {
     trafficFeedPresentation({ liveMode: false, fetching: false }),
     trafficFeedPresentation({ liveMode: false, fetching: true }),
     trafficFeedPresentation({ statusUnavailable: true }),
-    trafficFeedPresentation({ liveMode: true, flowError: 'TomTom flow unavailable' }),
-    trafficFeedPresentation({ liveMode: true, fetching: true, flowError: 'TomTom flow unavailable' }),
+    trafficFeedPresentation({ liveMode: true, flowError: 'Mapbox flow unavailable' }),
+    trafficFeedPresentation({ liveMode: true, fetching: true, flowError: 'Mapbox flow unavailable' }),
   ].map((feed) => feed.loadingLabel);
   for (const label of labels) {
     assert.ok(!LIVE_CLAIM.test(label), `label implies live data: ${label}`);
@@ -76,29 +76,29 @@ test('a healthy keyed layer reports live flow with its real coverage', () => {
   assert.deepEqual(idle, {
     mode: 'live',
     error: null,
-    loadingLabel: 'LIVE · Roads: OpenStreetMap · Flow: TomTom · 87% cov · Unmatched: simulated',
+    loadingLabel: 'LIVE · Roads: OpenStreetMap · Flow: Mapbox · 87% cov · Unmatched: simulated',
   });
   assert.equal(
     trafficFeedPresentation({ liveMode: true, fetching: true }).loadingLabel,
-    'Syncing flow · Roads: OpenStreetMap · Flow: TomTom · Unmatched: simulated',
+    'Syncing flow · Roads: OpenStreetMap · Flow: Mapbox · Unmatched: simulated',
   );
 });
 
 test('a mid-session flow outage degrades instead of reporting stale live coverage', () => {
   const down = trafficFeedPresentation({
     liveMode: true,
-    flowError: 'TomTom daily budget reached',
+    flowError: 'Mapbox daily budget reached',
     coveragePct: 87, // last-good number — must not be presented as current
   });
   // error and loadingLabel are ONE string: the manager's error branch renders
   // `error` and drops `loadingLabel`, so the copy has to live in both.
-  assert.equal(down.error, 'SIMULATED — TomTom daily budget reached');
+  assert.equal(down.error, 'SIMULATED — Mapbox daily budget reached');
   assert.equal(down.loadingLabel, down.error);
   assert.ok(!down.loadingLabel.includes('87'));
   const busy = trafficFeedPresentation({
     liveMode: true,
     fetching: true,
-    flowError: 'TomTom daily budget reached',
+    flowError: 'Mapbox daily budget reached',
   });
   assert.deepEqual(busy, down, 'the degraded state reads the same whether or not a load is in flight');
 });
@@ -111,17 +111,17 @@ test('the rendered steady-state meta line carries the SIMULATED copy', () => {
       source: 'OpenStreetMap',
       stats: stats(trafficFeedPresentation({ liveMode: false })),
     }),
-    'FALLBACK · OpenStreetMap · SIMULATED — add TomTom key for live',
+    'FALLBACK · OpenStreetMap · SIMULATED — add Mapbox key for live',
   );
   assert.equal(
     mgr._buildMetaText({
       source: 'OpenStreetMap',
       stats: stats(trafficFeedPresentation({
         liveMode: true,
-        flowError: 'TomTom daily budget reached',
+        flowError: 'Mapbox daily budget reached',
       })),
     }),
-    'DEGRADED · OpenStreetMap · SIMULATED — TomTom daily budget reached',
+    'DEGRADED · OpenStreetMap · SIMULATED — Mapbox daily budget reached',
   );
 });
 
@@ -138,7 +138,7 @@ test('the manager reads keyless as FALLBACK and an outage as DEGRADED', () => {
   assert.equal(
     layerFeedState({
       ...settled,
-      ...trafficFeedPresentation({ liveMode: true, flowError: 'TomTom flow unavailable' }),
+      ...trafficFeedPresentation({ liveMode: true, flowError: 'Mapbox flow unavailable' }),
     }),
     'degraded',
   );
@@ -164,6 +164,6 @@ test('zero matched dots never claims live coverage', () => {
   const feed = trafficFeedPresentation({ liveMode: true, coveragePct: 0 });
   assert.equal(feed.mode, 'live');
   assert.match(feed.loadingLabel, /^SIMULATED/);
-  assert.match(feed.loadingLabel, /TomTom \(no matches\)/);
+  assert.match(feed.loadingLabel, /Mapbox \(no matches\)/);
   assert.ok(!LIVE_CLAIM.test(feed.loadingLabel));
 });
