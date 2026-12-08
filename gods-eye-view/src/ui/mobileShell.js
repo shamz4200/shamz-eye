@@ -155,6 +155,9 @@ function buildChrome(documentRef) {
  *   and its panels are put back (e.g. to refresh the share link).
  * @param {(sheet: string) => void} [input.onTabOpened] Runs only when the user
  *   opens a sheet from its tab, never on close or programmatic presentation.
+ * @param {(sheet: string|null) => void} [input.onSheetChanged] Runs on every
+ *   sheet change, open or close, including programmatic ones (S3: the app
+ *   pauses the render loop while a sheet is open).
  * @returns {{ destroy: () => void, setSheet: (sheet: string|null) => void, getSheet: () => string|null, sharedCollapsed: (panelId: string) => boolean|undefined }}
  */
 export function initMobileShell({
@@ -166,6 +169,7 @@ export function initMobileShell({
   requestFrame = globalThis.requestAnimationFrame?.bind(globalThis),
   onSheetsClosed = () => {},
   onTabOpened = () => {},
+  onSheetChanged = () => {},
 } = {}) {
   const body = documentRef.body;
   const { backdrop, tabBar } = buildChrome(documentRef);
@@ -269,6 +273,7 @@ export function initMobileShell({
         String(button.dataset.mobileSheet === sheet),
       );
     measureSheet();
+    onSheetChanged(sheet);
   };
 
   // Body-mounted tool panels, borrowed into the left rail while the Layers
