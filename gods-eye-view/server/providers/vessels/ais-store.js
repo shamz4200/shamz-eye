@@ -371,7 +371,21 @@ function pruneAisStreamCache() {
 }
 
 export function newestAisPositionAt(rows) {
-  return rows[0]?.last_position_UTC || null;
+  // The newest position across ALL rows, not rows[0]: the store returns rows
+  // in insertion order, so rows[0] is an arbitrary (often minutes-old)
+  // vessel — round 4 measured rows[0] 168–270 s old on healthy polls while
+  // the true newest was 73–130 s old. The field's name promises the newest.
+  let newestMs = null;
+  let newestUtc = null;
+  for (const row of rows || []) {
+    const ms = Date.parse(row?.last_position_UTC || '');
+    if (!Number.isFinite(ms)) continue;
+    if (newestMs == null || ms > newestMs) {
+      newestMs = ms;
+      newestUtc = row.last_position_UTC;
+    }
+  }
+  return newestUtc;
 }
 
 function stringValue(value) {
