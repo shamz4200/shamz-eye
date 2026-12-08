@@ -14,11 +14,11 @@
  * --tour measures Austin, London, Dubai, San Diego, Tokyo and São Paulo, then
  * revisits Austin, with all three layers enabled. CDP records requests, decoded
  * response-body bytes and transferred bytes (including headers), split by provider.
- * Uses real tile responses. A second isolated page overrides only TomTom key
+ * Uses real tile responses. A second isolated page overrides only Mapbox key
  * availability to check OpenFreeMap roads on the Google mesh. The default run
  * also draws an area annotation and requires zero console errors and, when no
  * Overpass instance is configured, zero /api/overpass queries.
- * --compare captures the TomTom, OpenStreetMap and Hybrid road sources at five
+ * --compare captures the Mapbox, OpenStreetMap and Hybrid road sources at five
  * fixed tilted photoreal views (Twin Peaks, Lombard Street, Loop 360, Dubai,
  * Shibuya): first-dot ms, dots in view, dots within -3/+25 m of the rendered
  * surface, floaters and sinkers, with qa-shots/compare-<view>-<mode>.png.
@@ -39,7 +39,7 @@ if (args.includes('--names')) {
 }
 if (args.includes('--help') || args.includes('-h')) {
   console.log(
-    'Usage: node scripts/qa-overpass-offload.mjs [--url] <dev-server-url> [--headful] [--software-gl] [--tour | --pan | --compare | --profile | --coverage | --names]\nChecks street-level mesh alignment for OpenFreeMap roads with/without TomTom flow, ALPR, Camp Mabry, Fort Cavazos, source labels and zero external Overpass/Nominatim requests. With --tour, measures a six-city session plus Austin revisit. The --pan mode checks twenty moves and the --profile mode measures cold/warm phases; --coverage checks the London ALPR row. The --compare mode captures three road sources at five identical tilted photoreal views. All modes record per-view provider requests/bytes and cache hits in qa-shots/overpass-offload-result.json (also a mode-specific result). Writes qa-shots/. Uses platform ANGLE by default; --software-gl opts into slower SwiftShader.',
+    'Usage: node scripts/qa-overpass-offload.mjs [--url] <dev-server-url> [--headful] [--software-gl] [--tour | --pan | --compare | --profile | --coverage | --names]\nChecks street-level mesh alignment for OpenFreeMap roads with/without Mapbox flow, ALPR, Camp Mabry, Fort Cavazos, source labels and zero external Overpass/Nominatim requests. With --tour, measures a six-city session plus Austin revisit. The --pan mode checks twenty moves and the --profile mode measures cold/warm phases; --coverage checks the London ALPR row. The --compare mode captures three road sources at five identical tilted photoreal views. All modes record per-view provider requests/bytes and cache hits in qa-shots/overpass-offload-result.json (also a mode-specific result). Writes qa-shots/. Uses platform ANGLE by default; --software-gl opts into slower SwiftShader.',
   );
   process.exit(0);
 }
@@ -104,7 +104,7 @@ const categories = [
   'ofmTiles',
   'alprTileJSON',
   'alprTiles',
-  'tomtom',
+  'mapbox',
   'api',
 ];
 const requests = [];
@@ -126,9 +126,9 @@ function categoryFor(target) {
     return target.pathname.endsWith('.json') ? 'alprTileJSON' : 'alprTiles';
   if (
     target.origin === new URL(url).origin &&
-    target.pathname.startsWith('/api/tomtom/')
+    target.pathname.startsWith('/api/mapbox/')
   )
-    return 'tomtom';
+    return 'mapbox';
   if (
     target.origin === new URL(url).origin &&
     target.pathname.startsWith('/api/')
@@ -160,7 +160,7 @@ async function observeNetwork(targetPage) {
       view: currentView.name,
       category,
       target: target.origin + target.pathname,
-      flowTile: target.pathname.startsWith('/api/tomtom/flow/'),
+      flowTile: target.pathname.startsWith('/api/mapbox/flow/'),
       responseBytes: 0,
       transferBytes: 0,
       cached: false,
@@ -250,7 +250,7 @@ function footprintSummary() {
     byteUnits:
       'MB = 1,000,000 bytes; responseBytes = decoded body; transferBytes = CDP encoded transfer including headers, zero for browser cache hits',
     scope:
-      'Browser requests only; TomTom counts local /api responses, not upstream calls behind the server cache/budget. Fresh browser session; existing server caches retained.',
+      'Browser requests only; Mapbox counts local /api responses, not upstream calls behind the server cache/budget. Fresh browser session; existing server caches retained.',
     views: measured,
     tourTable: measured
       .filter((v) => v.surface)
@@ -284,7 +284,7 @@ function footprintSummary() {
     'OFM tiles req/MB': cell(view.ofmTiles),
     'ALPR JSON req/MB': cell(view.alprTileJSON),
     'ALPR tiles req/MB': cell(view.alprTiles),
-    'TomTom req/MB': cell(view.tomtom),
+    'Mapbox req/MB': cell(view.mapbox),
     'Total req/MB': cell(view.total),
     'Transfer MB': (view.total.transferBytes / 1e6).toFixed(3),
     'Cache hits': view.total.cacheHits,
@@ -592,10 +592,10 @@ try {
     }
     const traffic = view.layers.find((layer) => layer.id === 'traffic');
     assert.ok(traffic.count > 0, `${name}: road dots rendered`);
-    // Hybrid names OpenStreetMap alone where TomTom has no roads (Tokyo).
+    // Hybrid names OpenStreetMap alone where Mapbox has no roads (Tokyo).
     assert.ok(
       (traffic.mode === 'live'
-        ? ['TomTom + OpenStreetMap', 'OpenStreetMap']
+        ? ['Mapbox + OpenStreetMap', 'OpenStreetMap']
         : ['OpenStreetMap']
       ).includes(traffic.roadSource),
       `${name}: road source ${traffic.roadSource}`,
@@ -678,7 +678,7 @@ try {
       ['dubai', 25.1972, 55.2744, 450, -35],
       ['shibuya', 35.6595, 139.7005, 450, -35],
     ];
-    const modes = ['hybrid', 'osm', 'tomtom'];
+    const modes = ['hybrid', 'osm', 'mapbox'];
     for (const [
       index,
       [name, lat, lon, height, pitch],
@@ -942,7 +942,7 @@ try {
         ofmRequests: roadRequests.length,
         ofmBytes: roadRequests.reduce((n, r) => n + r.responseBytes, 0),
         flowRequests: batch.filter((r) => r.flowTile).length,
-        apiCalls: batch.filter((r) => ['api', 'tomtom'].includes(r.category))
+        apiCalls: batch.filter((r) => ['api', 'mapbox'].includes(r.category))
           .length,
         dots: state.count,
       };
@@ -958,7 +958,7 @@ try {
     const flow = requests.filter((r) => r.flowTile).length;
     assert.ok(
       flow <= sessionBudget,
-      `TomTom ${flow} requests <= ${sessionBudget} session budget`,
+      `Mapbox ${flow} requests <= ${sessionBudget} session budget`,
     );
     result.pan = {
       sessionBudget,
@@ -1059,10 +1059,10 @@ try {
     assert.equal(
       austin.traffic.roadSource,
       austin.traffic.mode === 'live'
-        ? 'TomTom + OpenStreetMap'
+        ? 'Mapbox + OpenStreetMap'
         : 'OpenStreetMap',
     );
-    assert.match(austin.sourceLabel, /Roads: (TomTom \+ )?OpenStreetMap/);
+    assert.match(austin.sourceLabel, /Roads: (Mapbox \+ )?OpenStreetMap/);
     await shot('austin');
     async function checkStreetSurface(name) {
       await waitForSources();
@@ -1094,17 +1094,17 @@ try {
       assert.equal(
         measured.stats.roadSource,
         measured.stats.mode === 'live'
-          ? 'TomTom + OpenStreetMap'
+          ? 'Mapbox + OpenStreetMap'
           : 'OpenStreetMap',
       );
       if (measured.stats.mode === 'live') {
         assert.ok(
           measured.stats.flowCoveragePct > 0,
-          'Austin has matched TomTom flow',
+          'Austin has matched Mapbox flow',
         );
         assert.match(
           measured.stats.loadingLabel,
-          /LIVE · Roads: TomTom \+ OpenStreetMap · Flow/,
+          /LIVE · Roads: Mapbox \+ OpenStreetMap · Flow/,
         );
       } else {
         assert.equal(measured.stats.flowCoveragePct, 0);
@@ -1172,7 +1172,7 @@ try {
     );
     await checkStreetSurface('traffic-street');
     if (result.traffic.mode === 'live') {
-      // A second isolated page models Google configured / TomTom absent. Geometry and mesh are real responses.
+      // A second isolated page models Google configured / Mapbox absent. Geometry and mesh are real responses.
       await waitForSources();
       const keyedPage = page;
       beginView('keyless-startup');
@@ -1183,7 +1183,7 @@ try {
         const original = window.fetch;
         window.fetch = (input, init) =>
           new URL(typeof input === 'string' ? input : input.url, location.href)
-            .pathname === '/api/tomtom/status'
+            .pathname === '/api/mapbox/status'
             ? Promise.resolve(
                 new Response(JSON.stringify({ hasKey: false }), {
                   headers: { 'content-type': 'application/json' },
@@ -1194,7 +1194,7 @@ try {
       page.on('pageerror', (error) => result.errors.push(error.message));
       await observeNetwork(page);
       const fallbackUrl = new URL(navigationUrl);
-      fallbackUrl.searchParams.set('trafficRoads', 'tomtom');
+      fallbackUrl.searchParams.set('trafficRoads', 'mapbox');
       await page.goto(fallbackUrl.href, {
         waitUntil: 'domcontentloaded',
         timeout: 60_000,
@@ -1220,7 +1220,7 @@ try {
         heading: 0,
         pitch: -75,
       });
-      console.log('Checking OpenFreeMap roads without TomTom flow...');
+      console.log('Checking OpenFreeMap roads without Mapbox flow...');
       await fly(30.2672, -97.7431);
       await enableTrafficTimed('keylessFirstDotsMs');
       await checkStreetSurface('traffic-street-ofm');
@@ -1230,7 +1230,7 @@ try {
       );
       assert.match(
         result['traffic-street-ofm'].stats.loadingLabel,
-        /TomTom roads need a TomTom key/,
+        /Mapbox roads need a Mapbox key/,
       );
       await waitForSources();
       await page.close();
