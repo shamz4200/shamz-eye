@@ -9,4 +9,11 @@ export { adsbLolFallbackAnchor, openSkyProxy } from './aircraft/opensky.js';
 export { adsbLolProxy } from './aircraft/adsb-lol.js';
 export { adsbdbProxy } from './aircraft/enrichment.js';
 export { trackBackfillProxies } from './aircraft/tracks.js';
-export { aisLiveProxy } from './vessels/ais-live.js';
+export {
+  aisLiveProxy,
+  pollOpenWaters,
+  parseOpenWatersBbox,
+  bboxFromArea,
+  splitOpenWatersBbox,
+  resetOpenWatersPollerForTest,
+} from './vessels/ais-live.js';
