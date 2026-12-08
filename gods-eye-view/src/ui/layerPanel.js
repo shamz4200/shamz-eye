@@ -203,7 +203,27 @@ export function setRowText(element, text) {
   for (const span of spans) element.appendChild(span);
 }
 
-/** Layer row presentation over supplied state and actions; no layer imports. */
+/**
+ * Whether a layer row survives the S4 search filter: the query matches any
+ * part of the layer's translated name, English name, id or source label.
+ * An empty query matches everything.
+ * @param {object} layer Row from the layer manager's getAll().
+ * @param {string} query Raw search text.
+ * @returns {boolean}
+ */
+export function layerMatchesFilter(layer, query) {
+  const needle = String(query ?? '').trim().toLowerCase();
+  if (!needle) return true;
+  const haystack = [
+    panelLabel(layer),
+    englishPanelLabel(layer),
+    layer.id,
+    sourceLabel(layer.stats?.source || layer.source),
+  ]
+    .join(' ')
+    .toLowerCase();
+  return haystack.includes(needle);
+}
 export class LayerPanel {
   constructor({
     getLayers,
@@ -229,6 +249,12 @@ export class LayerPanel {
     this._removers = [];
     this._destroyed = false;
     this._cancelRowControlsRefresh = null;
+    // S4: the layer-list search query. The search box lives in the panel
+    // template OUTSIDE the toggle list, so re-renders never wipe it or
+    // steal its focus; the query survives them.
+    this._filterQuery = '';
+    this._layerSearchInput = null;
+    this._layerSearchHandler = null;
     this._recentImageryFactory = null;
     this._recentImageryPanel = null;
     // A gated restore usually finishes before this panel mounts, so the
@@ -252,6 +278,7 @@ export class LayerPanel {
     if (this._destroyed) return;
     this._releaseBindings();
     this._toggleContainer = container;
+    this._bindLayerSearch(container);
     this._weatherPanel?.destroy();
     this._weatherPanel = createWeatherPanel({
       clock: this.weatherClock,
@@ -261,6 +288,26 @@ export class LayerPanel {
     });
     this._mountRecentImagery();
     this._renderToggles();
+  }
+  /**
+   * Bind the layer-list search box (S4). The box is template markup outside
+   * the toggle list, so _renderToggles never rebuilds it — but mount() runs
+   * on every remount, so the listener is attached once per element (the
+   * dataset flag) and removed on destroy. Typing re-renders the list with
+   * the filter applied; the box itself keeps focus and text throughout.
+   */
+  _bindLayerSearch(container) {
+    const doc = container?.ownerDocument;
+    const input = doc?.getElementById?.('data-layer-search');
+    if (!input || input.dataset.layerSearchBound) return;
+    input.dataset.layerSearchBound = 'true';
+    this._layerSearchInput = input;
+    this._layerSearchHandler = (event) => {
+      if (this._destroyed) return;
+      this._filterQuery = String(event?.target?.value ?? '');
+      this._renderToggles();
+    };
+    input.addEventListener('input', this._layerSearchHandler);
   }
   /**
    * Host the Recent Imagery readout in its rail body, like the weather
@@ -295,6 +342,12 @@ export class LayerPanel {
   destroy() {
     if (this._destroyed) return;
     this._destroyed = true;
+    this._layerSearchInput?.removeEventListener?.(
+      'input',
+      this._layerSearchHandler,
+    );
+    this._layerSearchInput = null;
+    this._layerSearchHandler = null;
     this._mobileHeldBackTarget?.removeEventListener(
       MOBILE_LAYERS_HELD_BACK_EVENT,
       this._onMobileLayersHeldBack,
@@ -331,8 +384,13 @@ export class LayerPanel {
           (PANEL_POSITIONS.get(b.id) ?? PANEL_ORDER.length),
       );
     let previousGroup = '';
+    let renderedRows = 0;
     for (const layer of layers) {
       if (!layer.showInTogglePanel) continue;
+      // S4: the search filter hides non-matching rows — and a group heading
+      // only renders when at least one row in its group survives, so a
+      // filtered list never shows an empty heading.
+      if (!layerMatchesFilter(layer, this._filterQuery)) continue;
       const group =
         PANEL_ORDER[PANEL_POSITIONS.get(layer.id)]?.label ??
         msg('Other layers');
@@ -419,6 +477,15 @@ export class LayerPanel {
       this._ensureRowControls(row, layer, readout);
 
       this._toggleContainer.appendChild(row);
+      renderedRows += 1;
+    }
+    // S4: a query with no matches says so, instead of leaving a blank list
+    // that reads as a broken panel.
+    if (this._filterQuery.trim() && renderedRows === 0) {
+      const empty = document.createElement('p');
+      empty.className = 'data-layer-search-empty';
+      empty.textContent = t('No layers match your search');
+      this._toggleContainer.appendChild(empty);
     }
     this._refreshWeatherPanel();
   }
@@ -479,6 +546,26 @@ export class LayerPanel {
         this.setLayerParams(layer.id, chip.params, { origin: 'user' });
     });
     row.appendChild(controls);
+    // A search box between the chips and the list, for a layer whose row
+    // carries a filterable sequence (bikeshare stations). Created once and
+    // reconciled in place, like the chips: the panel refreshes on every
+    // stats tick, and rebuilding the node would drop keyboard focus and
+    // the text mid-query. Typing writes the descriptor's param through
+    // setLayerParams; the layer owns the value, the panel only echoes it.
+    const search = document.createElement('input');
+    search.className = 'data-row-search';
+    search.type = 'search';
+    search.hidden = true;
+    this._bind(search, 'input', (event) => {
+      const descriptor = this._rowControlsFor(layer.id)?.search;
+      if (!descriptor?.param || !this.isEnabled(layer.id)) return;
+      this.setLayerParams(
+        layer.id,
+        { [descriptor.param]: event.target.value },
+        { origin: 'user' },
+      );
+    });
+    row.appendChild(search);
     // An ordered list below the chips, for a layer whose row carries a
     // sequence (turn-by-turn directions). Its own delegated listener, its
     // own container — the chip row stays a chip row.
@@ -496,7 +583,7 @@ export class LayerPanel {
     });
     row.appendChild(list);
     row.dataset.rowControlsAttached = 'true';
-    this._syncRowControls(controls, layer, list);
+    this._syncRowControls(controls, layer, list, search);
   }
 
   _scheduleRowControlsRefresh() {
@@ -583,18 +670,20 @@ export class LayerPanel {
    * @param {object} layer Registered layer entry.
    * @param {HTMLElement|null} [listContainer] The row's `.data-row-list` node.
    */
-  _syncRowControls(container, layer, listContainer = null) {
+  _syncRowControls(container, layer, listContainer = null, searchContainer = null) {
     if (!container) return;
     const controls = layer.enabled ? this._rowControlsFor(layer.id) : null;
     if (controls?.readout) {
       container.remove();
       listContainer?.remove();
+      searchContainer?.remove();
       return;
     }
     const chips = controls?.chips || [];
     const legend = controls?.legend || [];
     const infoText = controls?.info;
     this._syncRowList(listContainer, controls?.list || null);
+    this._syncRowSearch(searchContainer, controls?.search || null);
     container.hidden = chips.length === 0 && legend.length === 0 && !infoText;
 
     const info = container._rowControlsInfo || null;
@@ -664,6 +753,37 @@ export class LayerPanel {
     syncRowList(container, list);
   }
 
+  /**
+   * Reconcile a row's search box against its descriptor.
+   *
+   * The value is only written back while the box is NOT focused: this runs
+   * on every panel refresh — including the one the layer's own notify fires
+   * after each keystroke — and overwriting the value under the user's
+   * cursor would eat the character they just typed. A focused box keeps
+   * exactly what the user typed; the layer already received it through
+   * the input event, so the two cannot drift.
+   * @param {HTMLElement|null} container The row's `.data-row-search` node.
+   * @param {{ id?: string, placeholder?: string, value?: string }|null} search Descriptor.
+   */
+  _syncRowSearch(container, search) {
+    if (!container) return;
+    const hasSearch = Boolean(search?.param);
+    container.hidden = !hasSearch;
+    if (!hasSearch) return;
+    const placeholder = String(search.placeholder || '');
+    if (container.placeholder !== placeholder) {
+      container.placeholder = placeholder;
+    }
+    const label = String(search.ariaLabel || placeholder);
+    if (container.getAttribute('aria-label') !== label) {
+      container.setAttribute('aria-label', label);
+    }
+    const doc = container.ownerDocument ?? globalThis.document;
+    const focused = doc?.activeElement === container;
+    const value = String(search.value ?? '');
+    if (!focused && container.value !== value) container.value = value;
+  }
+
   _refreshTogglePanel() {
     if (this._destroyed || !this._toggleContainer) return;
     // Skip DOM churn while hidden; visibilitychange (main.js) triggers one
@@ -701,6 +821,7 @@ export class LayerPanel {
         row.querySelector('.data-toggle-controls'),
         layer,
         row.querySelector('.data-row-list'),
+        row.querySelector('.data-row-search'),
       );
     }
     this._refreshWeatherPanel();
