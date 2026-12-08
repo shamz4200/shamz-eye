@@ -1837,9 +1837,9 @@ test('layer feed states distinguish unavailable, fallback, stale, and degraded c
 test('layer metadata names degraded state instead of presenting an ordinary age', () => {
   const mgr = new DataLayerManager({});
   assert.match(mgr._buildMetaText({
-    source: 'AISStream',
+    source: 'Open Waters AIS',
     stats: { stale: true, count: 20, lastUpdate: Date.now() - 10_000 },
-  }), /^STALE · AISStream · /);
+  }), /^STALE · Open Waters AIS · /);
   assert.equal(mgr._buildMetaText({
     source: 'Mapbox',
     stats: { mode: 'sim', count: 120, lastUpdate: 1, loadingLabel: 'simulated traffic' },
