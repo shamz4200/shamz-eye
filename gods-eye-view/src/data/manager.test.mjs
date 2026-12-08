@@ -1841,9 +1841,9 @@ test('layer metadata names degraded state instead of presenting an ordinary age'
     stats: { stale: true, count: 20, lastUpdate: Date.now() - 10_000 },
   }), /^STALE · AISStream · /);
   assert.equal(mgr._buildMetaText({
-    source: 'TomTom',
+    source: 'Mapbox',
     stats: { mode: 'sim', count: 120, lastUpdate: 1, loadingLabel: 'simulated traffic' },
-  }), 'FALLBACK · TomTom · simulated traffic');
+  }), 'FALLBACK · Mapbox · simulated traffic');
   assert.equal(mgr._buildMetaText({
     source: 'CelesTrak',
     stats: { error: 'CelesTrak unreachable', count: 0, lastUpdate: null },
