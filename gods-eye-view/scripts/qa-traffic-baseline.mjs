@@ -15,7 +15,7 @@
  * The degraded leg delays request release in Puppeteer; it exercises the same
  * fetch-start→response boundary without adding a failure switch to the
  * application or proxy. Pass `--degraded-delay-ms 0` to skip that leg.
- * TomTom status is intercepted as keyless so no live-flow key is required and
+ * Mapbox status is intercepted as keyless so no live-flow key is required and
  * the capture isolates the OSM road-to-visible-dot chain.
  *
  * Measurement caveat: durations include instrumentation overhead (observer
@@ -327,7 +327,7 @@ async function main() {
     // degraded proxy/upstream. No server key or proxy debug endpoint is needed.
     await page.setRequestInterception(true);
     page.on('request', async (request) => {
-      if (request.url().includes('/api/tomtom/status')) {
+      if (request.url().includes('/api/mapbox/status')) {
         await request.respond({
           status: 200,
           contentType: 'application/json',
