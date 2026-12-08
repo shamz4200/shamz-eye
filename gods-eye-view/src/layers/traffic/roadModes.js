@@ -3,9 +3,9 @@ import { createFlowSegmentIndex } from '../../data/flowMatch.js';
 /**
  * @file Street Traffic road-source modes: which geometry the dots run on.
  *
- * - `tomtom`: TomTom flow-tile lines only, each coloured by its own flow.
- * - `osm`: OpenFreeMap (OpenStreetMap) lines, TomTom flow matched onto them.
- * - `hybrid`: TomTom lines where TomTom has a road, OpenFreeMap lines only
+ * - `mapbox`: Mapbox flow-tile lines only, each coloured by its own flow.
+ * - `osm`: OpenFreeMap (OpenStreetMap) lines, Mapbox flow matched onto them.
+ * - `hybrid`: Mapbox lines where Mapbox has a road, OpenFreeMap lines only
  *   where it does not (simulated).
  *
  * Pure and Cesium-free so selection and dedupe are unit-testable.
@@ -13,16 +13,16 @@ import { createFlowSegmentIndex } from '../../data/flowMatch.js';
  * @module layers/traffic/roadModes
  */
 
-export const TRAFFIC_ROAD_MODES = Object.freeze(['tomtom', 'osm', 'hybrid']);
+export const TRAFFIC_ROAD_MODES = Object.freeze(['mapbox', 'osm', 'hybrid']);
 
 /** Status-line names for the geometry each mode draws. */
 export const ROAD_SOURCE_LABELS = Object.freeze({
-  tomtom: 'TomTom',
+  mapbox: 'Mapbox',
   osm: 'OpenStreetMap',
-  hybrid: 'TomTom + OpenStreetMap',
+  hybrid: 'Mapbox + OpenStreetMap',
 });
 
-/** Sample spacing along OpenFreeMap roads when testing TomTom overlap. */
+/** Sample spacing along OpenFreeMap roads when testing Mapbox overlap. */
 const DEDUPE_STEP_M = 10;
 /** A partly duplicated road keeps only uncovered stretches at least this long. */
 const MIN_FILL_M = 40;
@@ -35,38 +35,41 @@ const MIN_FILL_M = 40;
  * Same-class overlap keeps the full 35 m matcher radius.
  */
 const CLASS_MISMATCH_RADIUS_M = 15;
-const CONTROLLED_ACCESS_FLOW = new Set(['Motorway', 'International road']);
+const CONTROLLED_ACCESS_FLOW = new Set(['motorway', 'trunk']);
 const CONTROLLED_ACCESS_OSM = new Set(['motorway', 'trunk']);
 
 /**
  * Validate an explicit choice.
  * @param {*} value - Candidate mode.
- * @returns {'tomtom'|'osm'|'hybrid'|null} Null means "use the default".
+ * @returns {'mapbox'|'osm'|'hybrid'|null} Null means "use the default".
  */
 export function normalizeRoadMode(value) {
   return TRAFFIC_ROAD_MODES.includes(value) ? value : null;
 }
 
 /**
- * Resolve the mode actually drawn. Without a TomTom key every choice draws
+ * Resolve the mode actually drawn. Without a Mapbox key every choice draws
  * OpenStreetMap roads; with one, an explicit choice wins over Hybrid.
  * @param {*} value - Requested mode (null for the default).
- * @param {boolean} hasKey - The server reported a TomTom key.
- * @returns {'tomtom'|'osm'|'hybrid'}
+ * @param {boolean} hasKey - The server reported a Mapbox key.
+ * @returns {'mapbox'|'osm'|'hybrid'}
  */
 export function resolveRoadMode(value, hasKey) {
   return hasKey ? normalizeRoadMode(value) || 'hybrid' : 'osm';
 }
 
+/** Mapbox traffic `class` values → OpenStreetMap road type. Link variants share their parent's type; `tertiary` covers the minor roads the congestion tileset occasionally carries. */
 const FLOW_ROAD_TYPES = Object.freeze({
-  Motorway: 'motorway',
-  'International road': 'trunk',
-  'Major road': 'primary',
-  'Secondary road': 'secondary',
-  'Connecting road': 'tertiary',
-  'Major local road': 'tertiary',
-  'Local road': 'residential',
-  'Minor local road': 'residential',
+  motorway: 'motorway',
+  motorway_link: 'motorway',
+  trunk: 'trunk',
+  trunk_link: 'trunk',
+  primary: 'primary',
+  primary_link: 'primary',
+  secondary: 'secondary',
+  secondary_link: 'secondary',
+  tertiary: 'tertiary',
+  tertiary_link: 'tertiary',
 });
 
 /** Unknown/private/parking/walking categories never become vehicles or suppress OSM fill. */
@@ -86,7 +89,7 @@ export function isDrivableFlowSegment(segment) {
 }
 
 /**
- * Convert decoded TomTom flow lines into road records that carry their own
+ * Convert decoded Mapbox flow lines into road records that carry their own
  * flow. A line with `coverage: 'full'` describes both travel directions;
  * `one_side` lines describe the direction they are drawn in.
  * @param {Array<{coords:number[][], trafficLevel:number, roadType:string, closure:boolean, coverage?:string}>} segments
@@ -137,12 +140,12 @@ function slicePolyline(coords, cum, from, to) {
 }
 
 /**
- * Stretches of one travel direction of an OpenFreeMap road that no TomTom
- * line covers. A sample is covered when a TomTom line lies within the flow
+ * Stretches of one travel direction of an OpenFreeMap road that no Mapbox
+ * line covers. A sample is covered when a Mapbox line lies within the flow
  * matcher's 35 m radius (15 m across a controlled-access class mismatch)
  * and agrees with its travel bearing (30 degrees).
  * Flow values are ignored: any geometric overlap counts, so an uncertain
- * duplicate is dropped from OpenFreeMap, never from TomTom.
+ * duplicate is dropped from OpenFreeMap, never from Mapbox.
  * @returns {number[][][]|'all'} Uncovered polylines, or 'all' when untouched.
  */
 function uncoveredStretches(coords, direction, index, radiusFor) {
@@ -193,10 +196,10 @@ function uncoveredStretches(coords, direction, index, radiusFor) {
 }
 
 /**
- * Build the Hybrid OpenFreeMap fill for a set of TomTom flow lines: every
- * OpenFreeMap road or travel direction that TomTom does not already draw,
+ * Build the Hybrid OpenFreeMap fill for a set of Mapbox flow lines: every
+ * OpenFreeMap road or travel direction that Mapbox does not already draw,
  * marked simulated. Returns a function so callers can memoize per road.
- * @param {Array<object>} segments - Decoded TomTom flow lines.
+ * @param {Array<object>} segments - Decoded Mapbox flow lines.
  * @returns {(road:object) => Array<object>} Fill records for one OSM road.
  */
 export function createHybridFill(segments) {
@@ -234,14 +237,14 @@ export function createHybridFill(segments) {
 /**
  * Select the roads a mode draws from already-fetched inputs.
  * @param {Array<object>} osmRoads - OpenFreeMap road records.
- * @param {Array<object>} segments - Decoded TomTom flow lines.
- * @param {'tomtom'|'osm'|'hybrid'} mode - Resolved mode.
+ * @param {Array<object>} segments - Decoded Mapbox flow lines.
+ * @param {'mapbox'|'osm'|'hybrid'} mode - Resolved mode.
  * @returns {Array<object>} Road records for `parseRoads`.
  */
 export function selectTrafficRoads(osmRoads, segments, mode) {
   if (mode === 'osm') return osmRoads;
-  const tomtom = flowSegmentsToRoads(segments);
-  if (mode === 'tomtom') return tomtom;
+  const mapbox = flowSegmentsToRoads(segments);
+  if (mode === 'mapbox') return mapbox;
   const fill = createHybridFill(segments);
-  return [...tomtom, ...osmRoads.flatMap(fill)];
+  return [...mapbox, ...osmRoads.flatMap(fill)];
 }
