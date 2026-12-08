@@ -941,6 +941,37 @@ html:not([lang='en'])
   display: none;
 }
 
+/* Optional per-layer search box: the bikeshare station filter, between the
+   chips and the results list. Same mono voice as the list, one size up so
+   typing stays legible at rail scale. */
+.data-row-search {
+  display: block;
+  width: calc(100% - 26px);
+  margin: 4px 0 0 26px;
+  padding: 3px 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.4px;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+  outline: none;
+}
+
+.data-row-search::placeholder {
+  color: var(--text-dim);
+}
+
+.data-row-search:focus-visible {
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.data-row-search[hidden] {
+  display: none;
+}
+
 .data-row-list-item {
   counter-increment: gev-step;
   display: flex;
