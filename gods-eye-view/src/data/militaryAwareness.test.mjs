@@ -3458,7 +3458,7 @@ test('the contacts window reports exactly the counts the panel renders', () => {
       {
         id: 'ais-live-vessels',
         label: 'AIS vessels',
-        source: 'AISStream',
+        source: 'Open Waters AIS',
         summary: {
           relationship: 'unknown',
           count: null,
