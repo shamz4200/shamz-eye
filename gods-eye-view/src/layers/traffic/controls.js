@@ -19,21 +19,21 @@ export function createControls({ state: layerState, services, parts, source }) {
     const notes = [feed.loadingLabel];
     if (!layerState._liveMode || feed.error)
       notes.push(t('Roads: {source}', { source }));
-    // An explicit TomTom or Hybrid choice without a key draws OpenStreetMap.
+    // An explicit Mapbox or Hybrid choice without a key draws OpenStreetMap.
     if (
       !layerState._liveMode &&
-      ['tomtom', 'hybrid'].includes(layerState._roadMode)
+      ['mapbox', 'hybrid'].includes(layerState._roadMode)
     )
       notes.push(
         layerState._flowStatusUnavailable
-          ? layerState._roadMode === 'tomtom'
+          ? layerState._roadMode === 'mapbox'
             ? t(
-                'TomTom roads unavailable while the traffic service is unreachable',
+                'Mapbox roads unavailable while the traffic service is unreachable',
               )
             : t('Hybrid unavailable while the traffic service is unreachable')
-          : layerState._roadMode === 'tomtom'
-            ? t('TomTom roads need a TomTom key')
-            : t('Hybrid needs a TomTom key'),
+          : layerState._roadMode === 'mapbox'
+            ? t('Mapbox roads need a Mapbox key')
+            : t('Hybrid needs a Mapbox key'),
       );
     if (layerState._surfacePending)
       notes.push(t('Local surface still loading'));
@@ -56,7 +56,7 @@ export function createControls({ state: layerState, services, parts, source }) {
 
     icon: '🚗',
 
-    source: 'OpenStreetMap / TomTom',
+    source: 'OpenStreetMap / Mapbox',
 
     /** @type {number} Zero — layer is self-managed via camera listener + preRender */
     updateInterval: 0,
@@ -65,7 +65,7 @@ export function createControls({ state: layerState, services, parts, source }) {
      * Update user-adjustable parameters (road source, density and speed scaling).
      *
      * @param {Object}  [params]
-     * @param {'tomtom'|'osm'|'hybrid'|null} [params.roadMode] - Road source; null = default.
+     * @param {'mapbox'|'osm'|'hybrid'|null} [params.roadMode] - Road source; null = default.
      * @param {number}  [params.densityScale] - Dot density multiplier (clamped 0.2–2.5).
      * @param {number}  [params.speedScale]   - Dot speed multiplier (clamped 0.3–3.0).
      * @param {{origin?:string}} [options] - Intent origin; restores never beat `?trafficRoads=`.
@@ -127,7 +127,7 @@ export function createControls({ state: layerState, services, parts, source }) {
           layerState._lastRenderAltitude,
           'Density',
         );
-      // Live-mode treatment of roads TomTom has no flow data for:
+      // Live-mode treatment of roads Mapbox has no flow data for:
       // 'sim' (default) keeps them as today's white ambient dots — colored =
       // real data, white = simulation; 'hide' spawns nothing on them (strict
       // data-integrity view). Owner-explorable; re-render applies on the next
@@ -167,26 +167,26 @@ export function createControls({ state: layerState, services, parts, source }) {
       };
     },
 
-    /** Road-source chips on the Street Traffic row (TomTom / OSM / Hybrid). */
+    /** Road-source chips on the Street Traffic row (Mapbox / OSM / Hybrid). */
     getRowControls() {
       const selected =
         layerState._roadMode || resolveRoadMode(null, layerState._liveMode);
       const live = layerState._liveMode;
       const titles = {
-        tomtom: live
-          ? t('TomTom roads only, each with its live flow')
+        mapbox: live
+          ? t('Mapbox roads only, each with its live flow')
           : t(
-              'TomTom roads only, each with its live flow (needs a TomTom key)',
+              'Mapbox roads only, each with its live flow (needs a Mapbox key)',
             ),
-        osm: t('OpenStreetMap roads, with TomTom flow matched when available'),
+        osm: t('OpenStreetMap roads, with Mapbox flow matched when available'),
         hybrid: live
-          ? t('TomTom roads first; OpenStreetMap fills the rest, simulated')
+          ? t('Mapbox roads first; OpenStreetMap fills the rest, simulated')
           : t(
-              'TomTom roads first; OpenStreetMap fills the rest, simulated (needs a TomTom key)',
+              'Mapbox roads first; OpenStreetMap fills the rest, simulated (needs a Mapbox key)',
             ),
       };
-      // TomTom and OSM are provider names and stay as they are.
-      const labels = { tomtom: 'TomTom', osm: 'OSM', hybrid: t('Hybrid') };
+      // Mapbox and OSM are provider names and stay as they are.
+      const labels = { mapbox: 'Mapbox', osm: 'OSM', hybrid: t('Hybrid') };
       return {
         chips: TRAFFIC_ROAD_MODES.map((mode) => ({
           id: `roads-${mode}`,
@@ -254,7 +254,7 @@ export function createControls({ state: layerState, services, parts, source }) {
 
     /**
      * Return current layer statistics for UI status chips.
-     * `mode` is the CONFIGURED source — 'live' (a TomTom key is present) or
+     * `mode` is the CONFIGURED source — 'live' (a Mapbox key is present) or
      * 'sim' (keyless simulation, which the manager renders as a FALLBACK chip);
      * `error` carries this instant's health, so a live-configured layer whose
      * flow feed went down reads DEGRADED with the reason instead of a stale
@@ -294,7 +294,7 @@ export function createControls({ state: layerState, services, parts, source }) {
 
     getStats() {
       // Outstanding flow work counts as loading: the paint race can leave a
-      // TomTom request in flight after the roads have settled, and the shared
+      // Mapbox request in flight after the roads have settled, and the shared
       // loading batch has to stay open long enough to announce its failure.
       const loading =
         layerState._fetching ||
