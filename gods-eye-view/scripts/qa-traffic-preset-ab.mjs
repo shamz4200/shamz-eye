@@ -153,9 +153,9 @@ async function main() {
     process.exitCode = 2;
     return;
   }
-  const status = await fetch(`${APP_URL}/api/tomtom/status`).then((r) => r.json()).catch(() => null);
+  const status = await fetch(`${APP_URL}/api/mapbox/status`).then((r) => r.json()).catch(() => null);
   if (!status?.hasKey) {
-    console.error('Server has no TomTom key — the A/B needs live flow.');
+    console.error('Server has no Mapbox key — the A/B needs live flow.');
     process.exitCode = 2;
     return;
   }
@@ -189,7 +189,7 @@ async function main() {
     for (const view of VIEWS) {
       console.log(`\n── ${view.label} (${view.id})`);
       const settled = await settleTraffic(page, view);
-      // `mode` only says a TomTom key is configured; `error` says whether the
+      // `mode` only says a Mapbox key is configured; `error` says whether the
       // flow feed is actually up. A degraded run renders simulated white dots
       // and must not pass as a live styling capture — and a wait that timed
       // out never rendered this view at all.
