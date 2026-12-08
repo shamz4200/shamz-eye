@@ -33,11 +33,19 @@ export function createIngestion({
     try {
       // Combine the layer's teardown-abort with a hard timeout so a hung upstream
       // can't wedge the poll indefinitely (parity with the track fetch + flights).
+      // 30 s, not 10 s: a cold viewport poll legitimately takes ~6.5 s with a
+      // fast upstream (measured 2026-12-08: two sequential tiles at ~1.6-2.6 s
+      // each plus ingest), and materially longer from a slow network — the
+      // server's own per-tile timeout is 10 s, so two tiles can take up to
+      // 20 s server-side. At 10 s the client aborted every cold viewport poll
+      // ("The signal timed out.") before the server could ever answer. 30 s
+      // matches the first-connect grace (AIS_FIRST_CONNECT_GRACE_MS), so a
+      // slow-but-alive poll still settles inside the grace window.
       const signal =
         typeof AbortSignal.any === 'function'
           ? AbortSignal.any([
               requestController.signal,
-              AbortSignal.timeout(10000),
+              AbortSignal.timeout(30000),
             ])
           : requestController.signal;
       // Ask for the vessels in view; a wide view asks for every vessel.
