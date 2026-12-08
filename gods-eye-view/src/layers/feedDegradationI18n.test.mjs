@@ -44,10 +44,10 @@ test('traffic "SIMULATED — <reason>" is localized in es', () => {
     });
     const degraded = trafficFeedPresentation({
       liveMode: true,
-      flowError: 'TomTom daily budget reached',
+      flowError: 'Mapbox daily budget reached',
     });
     const shown = translateKnown(degraded.error);
-    assert.notEqual(shown, 'SIMULATED — TomTom daily budget reached');
+    assert.notEqual(shown, 'SIMULATED — Mapbox daily budget reached');
     assert.ok(!shown.startsWith('SIMULATED'), `still English: ${shown}`);
   } finally {
     setLocale('en');
@@ -77,8 +77,8 @@ test('English degraded-feed wording is unchanged', () => {
   assert.equal(
     trafficFeedPresentation({
       liveMode: true,
-      flowError: 'TomTom daily budget reached',
+      flowError: 'Mapbox daily budget reached',
     }).error,
-    'SIMULATED — TomTom daily budget reached',
+    'SIMULATED — Mapbox daily budget reached',
   );
 });
