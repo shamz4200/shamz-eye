@@ -674,6 +674,9 @@ test('narrow-screen rails pin every hosted panel glow inside its panel box', () 
           /\boverflow(?:-y)?:\s*(?:auto|scroll)\b/.test(declarations),
         )
         .flatMap(([selectors]) => selectors)
+        // S5 (2026-12-07): the narrow fallback rails are scoped under
+        // body:not(.mobile-shell); strip that prefix before matching the ID.
+        .map((selector) => selector.replace(/^body:not\(\.mobile-shell\) /, ''))
         .filter((selector) =>
           /^#(?:left-panel-stack|right-context-rail)$/.test(selector),
         ),
