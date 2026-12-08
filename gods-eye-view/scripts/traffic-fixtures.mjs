@@ -20,22 +20,22 @@ export function trafficFixtureTile(zoom, flow = false) {
     3,
     (_, layer) => {
       layer.writeVarintField(15, 2);
-      layer.writeStringField(1, flow ? 'Traffic flow' : 'transportation');
+      layer.writeStringField(1, flow ? 'traffic' : 'transportation');
       layer.writeVarintField(5, 4096);
-      layer.writeStringField(3, flow ? 'traffic_level' : 'class');
+      layer.writeStringField(3, flow ? 'congestion' : 'class');
       layer.writeMessage(
         4,
         (_, value) => {
-          if (flow) value.writeDoubleField(3, 0.6);
+          if (flow) value.writeStringField(1, 'moderate');
           else value.writeStringField(1, 'primary');
         },
         null,
       );
       if (flow) {
-        layer.writeStringField(3, 'road_type');
+        layer.writeStringField(3, 'class');
         layer.writeMessage(
           4,
-          (_, value) => value.writeStringField(1, 'Major road'),
+          (_, value) => value.writeStringField(1, 'primary'),
           null,
         );
       }
@@ -87,10 +87,10 @@ export function trafficFixtureResponse(request) {
       };
     throw new Error(`Unexpected terrain fixture request: ${url.pathname}`);
   }
-  if (url.pathname === '/api/tomtom/status')
+  if (url.pathname === '/api/mapbox/status')
     return json({ hasKey: true, dailyCount: 0 });
   const flow = url.pathname.match(
-    /^\/api\/tomtom\/flow\/(\d+)\/\d+\/\d+\.pbf$/,
+    /^\/api\/mapbox\/flow\/(\d+)\/\d+\/\d+\.pbf$/,
   );
   if (flow)
     return {
@@ -131,8 +131,8 @@ export async function installTrafficRoutes(
 ) {
   const session = await page.createCDPSession();
   const patterns = [
-    `${origin}/api/tomtom/status*`,
-    `${origin}/api/tomtom/flow/*`,
+    `${origin}/api/mapbox/status*`,
+    `${origin}/api/mapbox/flow/*`,
     ...(fixtures
       ? ['https://tiles.openfreemap.org/*', 'https://terrain.reearth.land/*']
       : []),
@@ -141,9 +141,9 @@ export async function installTrafficRoutes(
     try {
       const url = new URL(request.url);
       let response;
-      if (keyless && url.pathname === '/api/tomtom/status') {
+      if (keyless && url.pathname === '/api/mapbox/status') {
         response = json({ hasKey: false });
-      } else if (keyless && url.pathname.startsWith('/api/tomtom/flow/')) {
+      } else if (keyless && url.pathname.startsWith('/api/mapbox/flow/')) {
         onFlow(request.url);
         response = { ...json({ error: 'no_key' }), status: 503 };
       } else if (fixtures) {
