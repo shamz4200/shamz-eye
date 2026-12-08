@@ -26,7 +26,12 @@ import { clampInt } from '../common/query.js';
 // user-controlled URL, so there is no SSRF surface.
 export const OPENWATERS_SOURCE = 'Open Waters AIS';
 const OPENWATERS_URL = 'https://ais.openwaters.io/v1/vessels';
-const OPENWATERS_FETCH_TIMEOUT_MS = 10_000;
+// 20 s, not 10 s: a 1-tile poll measured 9.75 s from Render (2026-12-08),
+// against 1.2-1.8 s from this VM — 10 s is marginal there and trips
+// spurious 'down' flaps on the regional sweep. The layer's client timeout
+// is 30 s and viewport tiles poll in parallel, so a cold viewport still
+// answers inside it.
+const OPENWATERS_FETCH_TIMEOUT_MS = 20_000;
 /** Freshness window: a poll older than this reads stale. */
 const OPENWATERS_STALE_MS = 120_000;
 /** Per-bbox upstream cache: repeated viewport requests stay far under 120/min. */
