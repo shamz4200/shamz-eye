@@ -265,7 +265,7 @@ export function reduceTrafficSyncFeedback(
     // The settled flash carries NO progress number. A settled chip is 100% by
     // definition — the value never varied — and printing it beside a label
     // that already ends in a real measurement produced the self-contradicting
-    // "LIVE · TomTom flow · 0% cov  100%". Coverage is the honest number, so
+    // "LIVE · Mapbox flow · 0% cov  100%". Coverage is the honest number, so
     // it is the only one left standing; the progress slot belongs to work in
     // flight.
     progressText: '',
