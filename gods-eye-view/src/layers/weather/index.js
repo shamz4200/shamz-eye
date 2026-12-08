@@ -819,7 +819,10 @@ export function createWeatherLayer({
                 },
                 {
                   id: 'source-wwlln',
-                  label: t('Worldwide'),
+                  // The chip names the network, not just its coverage: a
+                  // user looking for WWLLN must see the word in the UI,
+                  // and the coverage already shows in the card badge.
+                  label: t('WWLLN'),
                   active: source === 'wwlln',
                   params: { source: 'wwlln' },
                   title: t(
