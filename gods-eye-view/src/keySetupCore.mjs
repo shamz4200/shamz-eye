@@ -90,11 +90,11 @@ export const KEY_SETUP_KEYS = Object.freeze([
     tier: 'free',
   }),
   Object.freeze({
-    id: 'tomtom',
-    title: 'TOMTOM', // i18n-ignore: provider product name
+    id: 'mapbox',
+    title: 'MAPBOX', // i18n-ignore: provider product name
     unlocks: msg('Real live traffic (keyless runs a simulation)'),
-    getUrl: 'https://my.tomtom.com/keys',
-    envVars: Object.freeze(['TOMTOM_API_KEY']),
+    getUrl: 'https://account.mapbox.com/',
+    envVars: Object.freeze(['MAPBOX_ACCESS_TOKEN']),
     tier: 'free',
   }),
   Object.freeze({
