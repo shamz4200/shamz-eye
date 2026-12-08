@@ -19,7 +19,7 @@ test('traffic fixtures provide aligned current road tiles and partial flow cover
     const flow = decodeFlowTile(trafficFixtureTile(z, true), z, 935, 1686);
     assert.ok(roads.length > flow.length && flow.length > 0);
     for (const segment of flow) {
-      assert.equal(segment.trafficLevel, 0.6);
+      assert.equal(segment.trafficLevel, 0.7);
       assert.equal(isDrivableFlowSegment(segment), true);
       assert.ok(
         roads.some(
@@ -45,7 +45,7 @@ test('fixture TileJSON and every road/flow request stay on intercepted sources',
   );
   assert.ok(
     decodeFlowTile(
-      request('http://localhost/api/tomtom/flow/12/935/1686.pbf').body,
+      request('http://localhost/api/mapbox/flow/12/935/1686.pbf').body,
       12,
       935,
       1686,
@@ -110,8 +110,8 @@ test('fixture interception targets provider URLs and leaves app workers alone', 
   );
   const patterns = sent[0].args.patterns.map((p) => p.urlPattern);
   assert.deepEqual(patterns, [
-    'http://localhost:4173/api/tomtom/status*',
-    'http://localhost:4173/api/tomtom/flow/*',
+    'http://localhost:4173/api/mapbox/status*',
+    'http://localhost:4173/api/mapbox/flow/*',
     'https://tiles.openfreemap.org/*',
     'https://terrain.reearth.land/*',
   ]);
@@ -156,14 +156,14 @@ test('keyless interception refuses and records unexpected flow requests', async 
   );
   await paused({
     requestId: 'status',
-    request: { url: 'http://localhost:4173/api/tomtom/status' },
+    request: { url: 'http://localhost:4173/api/mapbox/status' },
   });
   assert.deepEqual(JSON.parse(Buffer.from(sent.at(-1).args.body, 'base64')), {
     hasKey: false,
   });
   await paused({
     requestId: 'flow',
-    request: { url: 'http://localhost:4173/api/tomtom/flow/12/1/1.pbf' },
+    request: { url: 'http://localhost:4173/api/mapbox/flow/12/1/1.pbf' },
   });
   assert.equal(sent.at(-1).args.responseCode, 503);
   assert.equal(flows.length, 1);
