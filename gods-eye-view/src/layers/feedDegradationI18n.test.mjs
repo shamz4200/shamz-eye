@@ -14,12 +14,12 @@ test('AIS degraded-feed reasons are localized in es', () => {
         { status: 'down', reconnectAttempt: 3 },
         'feed down — retrying slowly (attempt 3)',
       ],
-      [{ status: 'missing-key' }, 'AISSTREAM_API_KEY not set'],
+      [{ status: 'error' }, 'feed down'],
       [
         { status: 'stale', silentForMs: 90000 },
         'feed silent 90s — no AIS data',
       ],
-      [{ status: 'auth-failed' }, 'API key rejected — check AISSTREAM_API_KEY'],
+      [{ status: 'reconnecting' }, 'reconnecting to feed…'],
       [{ status: 'connecting' }, 'connecting to feed…'],
       [{ status: 'closed' }, 'feed disconnected'],
     ];
@@ -65,8 +65,8 @@ test('English degraded-feed wording is unchanged', () => {
     'reconnecting to feed…',
   );
   assert.equal(
-    deriveAisFeedError({ status: 'missing-key' }, 0),
-    'AISSTREAM_API_KEY not set',
+    deriveAisFeedError({ status: 'error' }, 0),
+    'feed down',
   );
   const { trafficFeedPresentation } = createModel({
     state: {},
