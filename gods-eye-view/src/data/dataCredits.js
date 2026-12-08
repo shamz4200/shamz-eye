@@ -127,10 +127,10 @@ export const DATA_CREDITS = [
       'explicit permission of David J Taylor, Edinburgh',
   },
   {
-    key: 'aisstream',
+    key: 'openwaters',
     html:
       'Live vessels (AIS): ' +
-      '<a href="https://aisstream.io" target="_blank" rel="noopener">AISStream.io</a>',
+      '<a href="https://openwaters.io" target="_blank" rel="noopener">Open Waters AIS</a>',
   },
   {
     key: 'celestrak',
