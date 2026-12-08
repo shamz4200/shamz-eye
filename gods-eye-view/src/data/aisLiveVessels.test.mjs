@@ -145,6 +145,69 @@ test("'live' is the healthy status and reads exactly like the older 'open'", () 
   );
 });
 
+// --- empty viewport (round-2 vessels fix, 2026-12-08) ---------------------
+// The default view is Austin, TX at 600 m — inland — so a completed poll
+// legitimately returns zero vessels. That is a healthy empty viewport, not
+// a broken feed: the layer must settle ready with 0 vessels and say so,
+// instead of going UNAVAILABLE with "awaiting usable AIS positions…".
+
+test('a healthy empty viewport classifies as empty coverage, not an error', () => {
+  // Production-shaped payload: vesselSnapshot reports complete true and
+  // freshness 'unknown' for an empty answer, and the server sends
+  // lastMessageAt as an ISO string.
+  const snapshot = classifyAisFeedSnapshot({
+    status: 'live',
+    lastMessageAt: '2026-12-08T14:24:01.022Z',
+    rows: [],
+    rawRowCount: 0,
+    complete: true,
+    freshness: 'unknown',
+  });
+  assert.equal(snapshot.emptyCoverage, true);
+  assert.equal(snapshot.acceptedRowCount, 0);
+  assert.equal(snapshot.error, null);
+});
+
+test('an empty viewport with no received message is not empty coverage', () => {
+  const snapshot = classifyAisFeedSnapshot({
+    status: 'live',
+    lastMessageAt: null,
+    rows: [],
+    rawRowCount: 0,
+    complete: true,
+    freshness: 'unknown',
+  });
+  assert.equal(snapshot.emptyCoverage, false);
+  assert.equal(snapshot.error, 'awaiting first AIS message…');
+});
+
+test('an empty viewport on a down feed is not empty coverage', () => {
+  const snapshot = classifyAisFeedSnapshot({
+    status: 'down',
+    lastMessageAt: '2026-12-08T14:24:01.022Z',
+    reconnectAttempt: 1,
+    rows: [],
+    rawRowCount: 0,
+    complete: true,
+    freshness: 'unknown',
+  });
+  assert.equal(snapshot.emptyCoverage, false);
+  assert.equal(snapshot.error, 'feed down — retrying slowly (attempt 1)');
+});
+
+test('an empty snapshot without a completeness proof is not empty coverage', () => {
+  // Synthetic payloads (like the grace-period tests) carry no `complete`
+  // flag, so they keep the old behaviour: preserve warm data and report
+  // the feed is not delivering usable positions.
+  const snapshot = classifyAisFeedSnapshot({
+    status: 'open',
+    lastMessageAt: 13,
+    rows: [],
+  });
+  assert.equal(snapshot.emptyCoverage, false);
+  assert.equal(snapshot.error, 'awaiting usable AIS positions…');
+});
+
 test('a stale feed is surfaced even though cached vessels are still on screen', () => {
   assert.equal(
     deriveAisFeedError({ status: 'stale', silentForMs: 184_000, lastMessageAt: 5 }, 4_812),
@@ -461,6 +524,44 @@ test('first accepted position ends grace and warm data survives later open silen
     assert.equal(feed.firstConnectPhase, 'ready');
     assert.equal(feed.stale, true);
     assert.equal(feed.error, 'awaiting usable AIS positions…');
+  } finally {
+    _setVesselStateForTest({ enabled: false });
+    _setVesselOverlayHostForTest();
+    _setAisRuntimeForTest();
+  }
+});
+
+test('a first-load empty viewport settles ready with zero vessels and guidance', () => {
+  const clock = makeFakeAisRuntime(1000);
+  _setAisRuntimeForTest(clock.runtime);
+  _setVesselOverlayHostForTest({
+    setEntries() {},
+    setVisible() {},
+    clearSource() {},
+  });
+  _setVesselStateForTest({ viewer: {}, records: [] });
+  try {
+    _beginAisSessionForTest();
+    const result = _applyAisFeedSnapshotForTest({}, {
+      status: 'live',
+      lastMessageAt: '2026-12-08T14:24:01.022Z',
+      rows: [],
+      rawRowCount: 0,
+      complete: true,
+      freshness: 'unknown',
+    });
+    assert.equal(result.reconciled, true);
+    const feed = _getVesselFeedStateForTest();
+    assert.equal(feed.count, 0);
+    assert.equal(feed.firstConnectPhase, 'ready');
+    assert.equal(feed.error, null);
+    assert.equal(feed.stale, false);
+    assert.equal(feed.loading, false);
+    assert.equal(clock.activeCount(), 0);
+    const stats = aisLiveVesselsLayer.getStats();
+    assert.equal(stats.status, 'empty');
+    assert.equal(stats.statusMessage, 'No vessels in view — move to a coast');
+    assert.equal(layerFeedState(stats), 'nominal');
   } finally {
     _setVesselStateForTest({ enabled: false });
     _setVesselOverlayHostForTest();
