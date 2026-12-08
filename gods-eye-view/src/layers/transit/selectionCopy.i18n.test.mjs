@@ -59,6 +59,91 @@ test('a report 90 seconds old reads as 1 minute, not 2', () => {
   assert.equal(line(120_000), 'Reported 2 min ago');
 });
 
+const boardDepartures = {
+  feedId: 'tfl-london',
+  stop: '490020287E',
+  fetchedAt: Math.floor(now / 1000),
+  departures: [
+    {
+      lineId: '341',
+      lineName: '341',
+      destination: 'Meridian Water',
+      timeToStation: 329,
+    },
+    {
+      lineId: '15',
+      lineName: '15',
+      destination: 'Blackwall',
+      timeToStation: 45,
+    },
+    { lineId: '76', lineName: '76', destination: 'Tottenham Hale', timeToStation: 698 },
+    { lineId: '26', lineName: '26', destination: 'Hackney Wick', timeToStation: 900 },
+    { lineId: '8', lineName: '8', destination: 'Bow Church', timeToStation: 1200 },
+    { lineId: '11', lineName: '11', destination: 'Liverpool Street', timeToStation: 1500 },
+    { lineId: '23', lineName: '23', destination: 'Westbourne Park', timeToStation: 1800 },
+  ],
+};
+
+test('en: a fetched board lists the next departures at the vehicle stop', () => {
+  setLocale('en');
+  const copy = buildTransitSelectionCopy(
+    feed,
+    record,
+    'bus',
+    now,
+    null,
+    null,
+    t,
+    boardDepartures,
+  );
+  const start = copy.details.indexOf('Departures at stop 490020287E');
+  const board = copy.details.slice(start, start + 6);
+  assert.deepEqual(board, [
+    'Departures at stop 490020287E',
+    '341 to Meridian Water · 5 min',
+    '15 to Blackwall · due',
+    '76 to Tottenham Hale · 11 min',
+    '26 to Hackney Wick · 15 min',
+    '8 to Bow Church · 20 min',
+  ]);
+});
+
+test('es: the board follows the UI language', () => {
+  setLocale('es');
+  const copy = buildTransitSelectionCopy(
+    feed,
+    record,
+    'bus',
+    now,
+    null,
+    null,
+    t,
+    boardDepartures,
+  );
+  const board = copy.details.slice(
+    copy.details.indexOf('Salidas en la parada 490020287E'),
+  );
+  assert.deepEqual(board.slice(0, 3), [
+    'Salidas en la parada 490020287E',
+    '341 a Meridian Water · 5 min',
+    '15 a Blackwall · llegando',
+  ]);
+  setLocale('en');
+});
+
+test('a board with no usable rows adds no header', () => {
+  setLocale('en');
+  const copy = buildTransitSelectionCopy(feed, record, 'bus', now, null, null, t, {
+    feedId: 'tfl-london',
+    stop: '490020287E',
+    departures: [{ lineId: '341' }],
+  });
+  assert.equal(
+    copy.details.some((line) => line.startsWith('Departures at stop')),
+    false,
+  );
+});
+
 for (const locale of ['es', 'ru']) {
   test(`${locale}: the Transit card is in the UI language`, () => {
     setLocale(locale);
