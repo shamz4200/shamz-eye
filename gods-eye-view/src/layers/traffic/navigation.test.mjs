@@ -265,7 +265,7 @@ test('an unclassified road failure keeps the general line', async (t) => {
   assert.equal(layer.getStats().error, 'OpenFreeMap tiles unavailable');
 });
 
-test('a stalled TomTom status never blocks road acquisition or first simulated dots', async (t) => {
+test('a stalled Mapbox status never blocks road acquisition or first simulated dots', async (t) => {
   let calls = 0;
   const { layer, viewer, tick } = setup(
     t,
