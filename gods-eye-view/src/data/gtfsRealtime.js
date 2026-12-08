@@ -4,7 +4,7 @@
  *
  * Decodes only what the Transit layer needs from a `FeedMessage` — the header
  * and every entity's `VehiclePosition` — straight from the protobuf wire
- * format with `pbf` (already a dependency via the TomTom flow tiles). No
+ * format with `pbf` (already a dependency via the Mapbox flow tiles). No
  * `gtfs-realtime-bindings`, no protobufjs, no generated code: the GTFS-RT
  * schema is stable, and field numbers are the contract.
  *
