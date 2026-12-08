@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
+import { deflateRawSync } from 'node:zlib';
 import {
   weatherProxy,
   parseRainViewerFrames,
@@ -55,9 +56,12 @@ function install(options = {}, preview = false) {
       },
     },
   });
-  const begin = (url, method = 'GET') => {
+  const begin = (url, method = 'GET', headers) => {
     const res = new EventEmitter();
     res.headers = {};
+    res.setHeader = (name, value) => {
+      res.headers[name] = value;
+    };
     res.writeHead = (status, headers) => {
       res.statusCode = status;
       res.headers = headers;
@@ -65,10 +69,13 @@ function install(options = {}, preview = false) {
     res.end = (body) => {
       res.body = body;
     };
-    const done = handler({ url, method }, res).then(() => res);
+    const done = handler({ url, method, headers }, res).then(() => res);
     return { res, done };
   };
-  return { begin, request: (url, method) => begin(url, method).done };
+  return {
+    begin,
+    request: (url, method, headers) => begin(url, method, headers).done,
+  };
 }
 function fakeFetch(calls = []) {
   return async (url, options) => {
@@ -1366,4 +1373,284 @@ test('rainviewer upstream failure serves an honest unavailable manifest', async 
   assert.equal(manifest.tilingScheme, 'mercator');
   assert.equal(manifest.tileTemplate, null);
   assert.equal(manifest.imageUrl, null);
+});
+
+const WWLLN_KML = `<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+  <Folder>
+    <name>WWLLN Data</name>
+<Placemark>
+<name>2026/09/15 20:40 UTC</name>
+<description><![CDATA[<ul>
+<li>Lat: -1.0130</li>
+<li>Lon: 113.5160</li>
+<li>Residual: 18.5000 us</li>
+<li>Stroke detected at 8 WWLLN stations</li>
+</ul>
+]]></description>
+<styleUrl>#r6</styleUrl>
+<Point>
+<coordinates>113.516000,-1.013000,10000</coordinates>
+</Point>
+</Placemark>
+<Placemark>
+<name>2026/09/15 21:05 UTC</name>
+<description><![CDATA[<ul>
+<li>Lat: -2.4711</li>
+<li>Lon: -55.7800</li>
+<li>Residual: 6.7000 us</li>
+<li>Stroke detected at 6 WWLLN stations</li>
+</ul>
+]]></description>
+<styleUrl>#r4</styleUrl>
+<Point>
+<coordinates>-55.780000,-2.471100,10000</coordinates>
+</Point>
+</Placemark>
+<Placemark>
+<name>2026/09/15 21:39 UTC</name>
+<description><![CDATA[<ul>
+<li>Lat: 0.2774</li>
+<li>Lon: -78.6018</li>
+<li>Residual: 7.3000 us</li>
+<li>Stroke detected at 6 WWLLN stations</li>
+</ul>
+]]></description>
+<styleUrl>#r1</styleUrl>
+<Point>
+<coordinates>-78.601800,0.277400,10000</coordinates>
+</Point>
+</Placemark>
+  </Folder>
+</Document>
+</kml>`;
+const WWLLN_LATEST = '2026-09-15T21:40:00.000Z';
+/** One deflated .kml entry in a minimal ZIP, as published by wwlln.org. */
+function wwllnKmz(kml = WWLLN_KML) {
+  const name = Buffer.from('lightning_src.kml', 'utf-8');
+  const data = Buffer.from(kml, 'utf-8');
+  const payload = deflateRawSync(data);
+  const local = Buffer.alloc(30);
+  local.writeUInt32LE(0x04034b50, 0);
+  local.writeUInt16LE(20, 4);
+  local.writeUInt16LE(8, 8);
+  local.writeUInt32LE(payload.length, 18);
+  local.writeUInt32LE(data.length, 22);
+  local.writeUInt16LE(name.length, 26);
+  const central = Buffer.alloc(46);
+  central.writeUInt32LE(0x02014b50, 0);
+  central.writeUInt16LE(20, 4);
+  central.writeUInt16LE(20, 6);
+  central.writeUInt16LE(8, 10);
+  central.writeUInt32LE(payload.length, 20);
+  central.writeUInt32LE(data.length, 24);
+  central.writeUInt16LE(name.length, 28);
+  const end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0);
+  end.writeUInt16LE(1, 10);
+  end.writeUInt32LE(central.length + name.length, 12);
+  end.writeUInt32LE(local.length + name.length + payload.length, 16);
+  return Buffer.concat([local, name, payload, central, name, end]);
+}
+function wwllnFetch(calls = [], { fail = false } = {}) {
+  return async (url) => {
+    calls.push({ url: new URL(url) });
+    if (fail) return new Response(null, { status: 500 });
+    if (url === 'http://wwlln.org/WWLLN.kmz')
+      return new Response(wwllnKmz(), {
+        headers: { 'Content-Type': 'application/vnd.google-earth.kmz' },
+      });
+    return image();
+  };
+}
+const pngDims = (bytes) => ({
+  width: bytes.readUInt32BE(16),
+  height: bytes.readUInt32BE(20),
+});
+
+test('wwlln manifest advertises six band ends, global bounds and stroke copy', async () => {
+  const calls = [];
+  const { request } = install({ fetchImpl: wwllnFetch(calls) });
+  const manifest = body(
+    await request('/manifest?product=lightning&source=wwlln'),
+  );
+  assert.equal(manifest.product, 'lightning');
+  assert.equal(manifest.sourceKey, 'wwlln');
+  assert.equal(manifest.source, 'WWLLN, University of Washington');
+  assert.equal(manifest.attribution, 'WWLLN (wwlln.net), University of Washington');
+  assert.equal(manifest.tilingScheme, 'geographic');
+  assert.equal(manifest.tileSize, 256);
+  assert.equal(manifest.maxLevel, 6);
+  assert.deepEqual(manifest.bounds, {
+    west: -180,
+    south: -90,
+    east: 180,
+    north: 90,
+  });
+  assert.deepEqual(manifest.times, [
+    '2026-09-15T20:50:00.000Z',
+    '2026-09-15T21:00:00.000Z',
+    '2026-09-15T21:10:00.000Z',
+    '2026-09-15T21:20:00.000Z',
+    '2026-09-15T21:30:00.000Z',
+    WWLLN_LATEST,
+  ]);
+  assert.equal(manifest.latest, WWLLN_LATEST);
+  assert.equal(manifest.stale, false);
+  assert.equal(manifest.unavailable, false);
+  assert.match(manifest.coverage, /Global/);
+  assert.match(manifest.description, /10-minute bands/);
+  assert.match(manifest.tileTemplate, /source=wwlln/);
+  assert.match(manifest.imageUrl, /source=wwlln/);
+  assert.deepEqual(manifest.imageSize, { width: 4096, height: 2048 });
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url.href, 'http://wwlln.org/WWLLN.kmz');
+  // A second manifest within the TTL reuses the parsed strokes.
+  await request('/manifest?product=lightning&source=wwlln');
+  assert.equal(calls.length, 1);
+});
+
+test('wwlln tiles and whole images are rasterized strokes, not upstream WMS', async () => {
+  const calls = [];
+  const { request } = install({ fetchImpl: wwllnFetch(calls) });
+  const time = encodeURIComponent(WWLLN_LATEST);
+  const tileRes = await request(
+    `/tile?product=lightning&time=${time}&z=0&x=0&y=0&source=wwlln`,
+  );
+  assert.equal(tileRes.statusCode, 200);
+  assert.equal(tileRes.headers['Content-Type'], 'image/png');
+  assert.deepEqual(
+    [...tileRes.body.subarray(0, 8)],
+    [137, 80, 78, 71, 13, 10, 26, 10],
+  );
+  assert.deepEqual(pngDims(tileRes.body), { width: 256, height: 256 });
+  assert.equal(tileRes.body.length > 100, true);
+  // The same tile again is served from the cache without another KMZ fetch.
+  await request(
+    `/tile?product=lightning&time=${time}&z=0&x=0&y=0&source=wwlln`,
+  );
+  assert.equal(calls.length, 1);
+  const imageRes = await request(
+    `/image?product=lightning&time=${time}&source=wwlln`,
+  );
+  assert.equal(imageRes.statusCode, 200);
+  assert.deepEqual(pngDims(imageRes.body), { width: 4096, height: 2048 });
+});
+
+test('wwlln rejects other products, unknown times and out-of-range tiles', async () => {
+  const { request } = install({ fetchImpl: wwllnFetch() });
+  assert.deepEqual(
+    body(await request('/manifest?product=radar&source=wwlln')),
+    { error: 'invalid_weather_source' },
+  );
+  assert.equal(
+    (
+      await request(
+        `/tile?product=lightning&time=${encodeURIComponent('2026-09-15T21:00:00.000Z')}&z=0&x=0&y=0&source=wwlln`,
+      )
+    ).statusCode,
+    200,
+    'an earlier band end is a valid frame',
+  );
+  assert.equal(
+    (
+      await request(
+        `/tile?product=lightning&time=${encodeURIComponent('2026-09-15T21:05:00.000Z')}&z=0&x=0&y=0&source=wwlln`,
+      )
+    ).statusCode,
+    400,
+    'a mid-band minute is not a frame',
+  );
+  assert.equal(
+    (
+      await request(
+        `/tile?product=lightning&time=${encodeURIComponent(WWLLN_LATEST)}&z=2&x=8&y=0&source=wwlln`,
+      )
+    ).statusCode,
+    400,
+  );
+});
+
+test('wwlln requests use the keyless gate: cross-site refused, same-origin admitted', async () => {
+  const { request } = install({ fetchImpl: wwllnFetch() });
+  const url = '/manifest?product=lightning&source=wwlln';
+  const refused = await request(url, 'GET', {
+    host: 'localhost:4174',
+    origin: 'https://evil.example',
+    'sec-fetch-site': 'cross-site',
+  });
+  assert.equal(refused.statusCode, 403);
+  assert.deepEqual(body(refused), {
+    error: 'Cross-site requests are not accepted',
+  });
+  const admitted = await request(url, 'GET', {
+    host: 'localhost:4174',
+    origin: 'http://localhost:4174',
+    'sec-fetch-site': 'same-origin',
+  });
+  assert.equal(admitted.statusCode, 200);
+  assert.equal(body(admitted).sourceKey, 'wwlln');
+  // A proxied request behind Render still passes: X-Forwarded-* headers are
+  // not proxy signals for a keyless route.
+  const proxied = await request(url, 'GET', {
+    host: 'shamz-eye.onrender.com',
+    origin: 'https://shamz-eye.onrender.com',
+    'sec-fetch-site': 'same-origin',
+    'x-forwarded-for': '203.0.113.7',
+    'x-forwarded-proto': 'https',
+  });
+  assert.equal(proxied.statusCode, 200);
+});
+
+test('wwlln upstream failure serves an honest unavailable manifest', async () => {
+  const { request } = install({ fetchImpl: wwllnFetch([], { fail: true }) });
+  const manifest = body(
+    await request('/manifest?product=lightning&source=wwlln'),
+  );
+  assert.equal(manifest.unavailable, true);
+  assert.equal(manifest.sourceKey, 'wwlln');
+  assert.deepEqual(manifest.times, []);
+  assert.equal(manifest.tileTemplate, null);
+  assert.equal(manifest.imageUrl, null);
+});
+
+test('stale wwlln strokes still render exact-time tiles; expired data goes unavailable', async () => {
+  let clock = NOW;
+  let fail = false;
+  const calls = [];
+  const { request } = install({
+    now: () => clock,
+    fetchImpl: async (url) => {
+      calls.push(url);
+      if (fail) return new Response(null, { status: 500 });
+      return wwllnFetch() (url);
+    },
+  });
+  const time = encodeURIComponent(WWLLN_LATEST);
+  assert.equal(
+    (await request(`/tile?product=lightning&time=${time}&z=0&x=0&y=0&source=wwlln`))
+      .statusCode,
+    200,
+  );
+  clock += 600_001;
+  fail = true;
+  const stale = body(
+    await request('/manifest?product=lightning&source=wwlln'),
+  );
+  assert.equal(stale.stale, true);
+  assert.equal(stale.unavailable, false);
+  // A tile never rendered before still renders from the stale parse: the
+  // rasterizer uses the exact requested time, so no frame is substituted.
+  assert.equal(
+    (await request(`/tile?product=lightning&time=${time}&z=0&x=1&y=0&source=wwlln`))
+      .statusCode,
+    200,
+  );
+  clock += 3600_001;
+  const unavailable = body(
+    await request('/manifest?product=lightning&source=wwlln'),
+  );
+  assert.equal(unavailable.unavailable, true);
+  assert.equal(calls.filter((url) => url.includes('wwlln.org')).length, 3);
 });
