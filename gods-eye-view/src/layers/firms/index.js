@@ -6,6 +6,7 @@ import { createSelection } from './selection.js';
 import { createViewport } from './viewport.js';
 import { createLifecycle } from './lifecycle.js';
 import { createQueries } from './queries.js';
+import { createControls } from './controls.js';
 import { createFirmsState } from './state.js';
 
 export function createFirmsHelpers({ services }) {
@@ -28,11 +29,13 @@ export function createFirmsHeatmapLayer({ services, feed, ...config }) {
   components.viewport = createViewport(context);
   components.lifecycle = createLifecycle(context);
   components.queries = createQueries(context);
+  components.controls = createControls(context);
   return Object.assign(
     {},
     components.queries.methods,
     components.lifecycle.methods,
     components.ingestion.methods,
+    components.controls.methods,
   );
 }
 
