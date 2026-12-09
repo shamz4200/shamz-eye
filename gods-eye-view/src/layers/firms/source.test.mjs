@@ -43,3 +43,21 @@ test('response-body completion honors cancellation without replacing records', a
     name: 'AbortError',
   });
 });
+
+test('the snapshot source asks the proxy for the requested window', async () => {
+  const requested = [];
+  const source = createFirmsSource({
+    fetchImpl: async (url) => {
+      requested.push(String(url));
+      return { ok: true, json: async () => ({ fires: [] }) };
+    },
+  });
+  await source.getSnapshot();
+  await source.getSnapshot({ window: '7d' });
+  await source.getSnapshot({ window: 'bogus' });
+  assert.deepEqual(requested, [
+    '/api/firms?window=24h',
+    '/api/firms?window=7d',
+    '/api/firms?window=24h',
+  ]);
+});
