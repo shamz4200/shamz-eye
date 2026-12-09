@@ -89,6 +89,9 @@ export function createQueries({
         lastUpdate: layerState._lastUpdate,
         loading: layerState._loading,
         stale: layerState._stale,
+        // The panel meta line reads stats.window, so it shows the active
+        // trailing window (24h / 7d) instead of the static descriptor text.
+        window: layerState._window,
         // The machine-readable half of the keyless state, ahead of the human
         // strings below: without it "no key configured" is indistinguishable
         // from a broken feed, and the row reads as a fault instead of a step
