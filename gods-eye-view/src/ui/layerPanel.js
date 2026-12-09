@@ -850,6 +850,16 @@ export class LayerPanel {
         { source },
       );
     }
+    // A switched-off layer reports no feed state: its stats keep the last
+    // error from when it was on, and that stale line must not sit under
+    // the OFF row. Only an explicitly disabled layer takes this branch —
+    // callers that omit `enabled` keep the old behaviour.
+    if (layer.enabled === false && lifecycleState === 'disabled') {
+      return t('{source} · {ago}', {
+        source,
+        ago: stats.lastUpdate ? this._timeAgo(stats.lastUpdate) : t('never'),
+      });
+    }
     const presentedError = translateFeedError(
       stats.error || stats.lastError || stats.managerRefreshError,
     );
