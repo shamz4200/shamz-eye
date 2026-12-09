@@ -1,4 +1,5 @@
 import { militaryOsmKey } from '../../data/militaryNames.js';
+import { mergeWikidataBases } from '../../data/wikidataInstallations.js';
 import { isUnavailableCapability } from '../../sources/capability.js';
 import { msg } from '../../i18n/index.js';
 /** Keep named point coverage until its matching polygon takes over. */
@@ -233,6 +234,16 @@ export function createIngestion({
           return;
         if (!payload.wide)
           records = retainNamedHandoff(layerState.records, records, box);
+        // Wikidata enrichment: merge verified SPARQL types/countries into
+        // the OSM records (same-name match enriches the polygon; the rest
+        // become point records). Re-runs on every publish, so the late
+        // enrichment republish and the tile-enrichment republish both keep
+        // the Wikidata bases instead of dropping them.
+        const wikidataBases = (layerState.wikidataBases || []).filter(
+          (base) => parts.model.installationWithinViewport(base, box),
+        );
+        if (wikidataBases.length)
+          records = mergeWikidataBases(records, wikidataBases);
         layerState.namedInView =
           payload.namedInView ?? records.filter((r) => r.namedArea).length;
         layerState.wide = Boolean(payload.wide);
@@ -266,6 +277,28 @@ export function createIngestion({
         );
       };
       publish(payload, records);
+      // Wikidata enrichment, best-effort and AFTER the OSM publish: SPARQL
+      // answers a viewport in ~3.5 s live but must never delay or fail the
+      // mapped load. Wide views skip it (the proxy rejects >10° boxes and
+      // wide views use the bundled names anyway). A later publish merges
+      // the bases in; the next camera load re-asks.
+      if (!payload.wide) {
+        void source
+          .getWikidataBases(box, { signal: requestAbort.signal })
+          .then((bases) => {
+            if (
+              requestAbort.signal.aborted ||
+              layerState.abort !== requestAbort ||
+              !layerState.enabled
+            )
+              return;
+            layerState.wikidataBases = bases;
+            if (bases.length) publish(payload, records);
+          })
+          .catch(() => {
+            // SPARQL unreachable: the OSM sites already published stand alone.
+          });
+      }
       payload.enrichment?.then((enriched) => {
         if (
           !enriched ||
