@@ -302,3 +302,58 @@ test('partial incident details render only the facts that exist', () => {
     'Catron County · $85K to date',
   ]);
 });
+
+test('an EFFIS burnt-area row names the source, not a containment line', () => {
+  const card = buildIncidentCard(
+    {
+      stableId: 'effis:11212904',
+      source: 'effis',
+      name: null,
+      acres: 197 * 2.47105,
+      containedPct: null,
+      state: null,
+      category: null,
+      discoveredTime: Date.parse('2026-12-01T12:29:00Z'),
+      updatedTime: Date.parse('2026-12-03T12:38:00Z'),
+      cause: null,
+      behavior: null,
+      personnel: null,
+      county: null,
+      costToDate: null,
+      complexity: null,
+      complexName: null,
+    },
+    Date.parse('2026-12-09T18:00:00Z'),
+  );
+  assert.equal(card.title, 'FIRE · Burnt area');
+  assert.deepEqual(card.details, [
+    '487 ac · EFFIS',
+    'discovered 8d ago · updated 6d ago',
+  ]);
+});
+
+test('a CWFIS estimate row keeps the containment-unknown line and names the source', () => {
+  const card = buildIncidentCard(
+    {
+      stableId: 'cwfis:m3_polygons_current.42',
+      source: 'cwfis',
+      name: 'Fixture Lake',
+      acres: null,
+      containedPct: null,
+      state: null,
+      category: null,
+      discoveredTime: null,
+      updatedTime: null,
+      cause: null,
+      behavior: null,
+      personnel: null,
+      county: null,
+      costToDate: null,
+      complexity: null,
+      complexName: null,
+    },
+    Date.parse('2026-12-09T18:00:00Z'),
+  );
+  assert.equal(card.title, 'FIRE · Fixture Lake');
+  assert.deepEqual(card.details, ['containment unknown · CWFIS']);
+});
