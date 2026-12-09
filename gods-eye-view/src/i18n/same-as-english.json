@@ -170,7 +170,9 @@
     "USGS",
     "EMSC",
     "M2.5+",
-    "M1+"
+    "M1+",
+    "EFFIS",
+    "CWFIS"
   ],
   "ru": [
     "AIS: --",
@@ -231,7 +233,9 @@
     "USGS",
     "EMSC",
     "M2.5+",
-    "M1+"
+    "M1+",
+    "EFFIS",
+    "CWFIS"
   ],
   "zh-CN": [
     "1090 MHz",
@@ -331,6 +335,8 @@
     "USGS",
     "EMSC",
     "M2.5+",
-    "M1+"
+    "M1+",
+    "EFFIS",
+    "CWFIS"
   ]
 }
