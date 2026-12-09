@@ -46,6 +46,11 @@ test('a truncated response pages until the feed is complete', async () => {
   let handler;
   const plugin = firePerimetersProxy({
     fetchImpl: async (url) => {
+      // The merged snapshot fetches three hosts; only the WFIGS pages are
+      // counted here. EFFIS/CWFIS answer empty so the merge stays WFIGS-only.
+      if (!String(url).includes('arcgis.com')) {
+        return Response.json({ features: [] });
+      }
       requests.push(new URL(String(url)).searchParams.get('resultOffset'));
       const page = requests.length;
       return Response.json({
@@ -79,6 +84,32 @@ test('a truncated response pages until the feed is complete', async () => {
     ['fire-1', 'fire-2', 'fire-3'],
   );
   assert.deepEqual(requests, [null, '1', '2']);
+  assert.deepEqual(payload.sources, [
+    { source: 'wfigs', ok: true, count: 3 },
+    { source: 'effis', ok: true, count: 0 },
+    { source: 'cwfis', ok: true, count: 0 },
+  ]);
+});
+
+test('the client source keeps the last per-source status for the layer stats', async () => {
+  const source = createWfigsPerimeterSource({
+    fetchImpl: async () => Response.json({
+      rows: normalizeFirePerimeterSnapshot(validPayload),
+      sources: [
+        { source: 'wfigs', ok: true, count: 1 },
+        { source: 'effis', ok: true, count: 0 },
+        { source: 'cwfis', ok: false, count: 0 },
+      ],
+    }),
+  });
+  assert.equal(source.getSourceStatus(), null);
+  const rows = await source.getSnapshot();
+  assert.equal(rows.length, 1);
+  assert.deepEqual(source.getSourceStatus(), [
+    { source: 'wfigs', ok: true, count: 1 },
+    { source: 'effis', ok: true, count: 0 },
+    { source: 'cwfis', ok: false, count: 0 },
+  ]);
 });
 
 test('an upstream failure surfaces its HTTP status', async () => {
