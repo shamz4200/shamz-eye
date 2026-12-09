@@ -88,6 +88,15 @@ export function createState({ services }) {
 
   layerState._geoLoadDone = 0;
 
+  // Slow-enable fix (2026-12-09): true while the background stream is still
+  // draining the remainder of the catalog after the initial capped phase
+  // settled the layer to ON. _geoRemainder holds the not-yet-queued tail
+  // between the two phases.
+
+  layerState._geoStreaming = false;
+
+  layerState._geoRemainder = [];
+
   layerState._geoProgressNotifier = null;
 
   // One-shot completion latch for shared floor resolution: the enable-time queue
