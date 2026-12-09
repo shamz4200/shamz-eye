@@ -90,6 +90,10 @@ export function osintPanelSlot(index, viewportWidth, viewportHeight) {
 /** Position one panel in its desktop grid slot. No-op off-desktop. */
 export function placeOsintPanel(panel, index) {
   if (!panel || typeof globalThis.window === 'undefined') return false;
+  // A panel the user dragged keeps its own position: the grid must not yank
+  // it back to its slot on resize or re-init (ui/panelDrag.js sets the flag
+  // when it floats a panel and clears it when the panel docks).
+  if (panel.dataset?.panelDragged === '1') return false;
   const { innerWidth, innerHeight } = globalThis.window;
   if (innerWidth < OSINT_PANEL_DESKTOP_MIN_WIDTH) return false;
   const slot = osintPanelSlot(index, innerWidth, innerHeight);
