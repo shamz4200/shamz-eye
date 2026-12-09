@@ -157,6 +157,8 @@ function formatAge(deltaMs) {
 export function buildIncidentCard(row, nowMs, { link = null } = {}) {
   // The row keeps WFIGS values as sent (AI tools read them); the card translates
   // the known cause, behavior and complexity values and the wording around them.
+  // EFFIS rows are burnt-area polygons, not incident reports: they carry no
+  // containment, so the card names the source instead of a containment line.
   const facts = [];
   if (Number.isFinite(row.acres)) {
     const acres = Math.round(row.acres);
@@ -164,11 +166,18 @@ export function buildIncidentCard(row, nowMs, { link = null } = {}) {
       tn(acres, '{acres} ac', '{acres} ac', { acres: formatNumber(acres) }),
     );
   }
-  facts.push(
-    Number.isFinite(row.containedPct)
-      ? t('{percent}% contained', { percent: Math.round(row.containedPct) })
-      : t('containment unknown'),
-  );
+  if (row.source === 'effis') {
+    facts.push(t('EFFIS'));
+  } else {
+    facts.push(
+      Number.isFinite(row.containedPct)
+        ? t('{percent}% contained', {
+            percent: Math.round(row.containedPct),
+          })
+        : t('containment unknown'),
+    );
+    if (row.source === 'cwfis') facts.push(t('CWFIS'));
+  }
   if (row.state) facts.push(row.state);
   else if (row.category) facts.push(row.category);
 
@@ -212,7 +221,9 @@ export function buildIncidentCard(row, nowMs, { link = null } = {}) {
   if (link) details.push(t('InciWeb ↗ · click card to open'));
 
   const title = t('FIRE · {name}', {
-    name: row.name || t('Unnamed incident'),
+    name:
+      row.name ||
+      (row.source === 'effis' ? t('Burnt area') : t('Unnamed incident')),
   });
   return {
     id: `fire-perimeter-card:${row.stableId}`,
