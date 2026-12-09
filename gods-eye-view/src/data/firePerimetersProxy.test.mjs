@@ -64,6 +64,11 @@ for (const hook of ['configureServer', 'configurePreviewServer']) {
       {
         now: () => 1234,
         fetchImpl: async (url, options) => {
+          // Only the WFIGS pages are counted: the merged snapshot also
+          // fetches EFFIS/CWFIS, which answer empty here.
+          if (!String(url).includes('arcgis.com')) {
+            return Response.json({ features: [] });
+          }
           calls.push(new URL(url));
           assert.ok(options.signal instanceof AbortSignal);
           assert.equal(options.redirect, 'error');
@@ -101,7 +106,9 @@ test('an explicit transfer-limit false stops paging; a fresh cache does not fetc
   });
   const first = await request();
   assert.deepEqual((await request()).body, first.body);
-  assert.equal(calls, 1);
+  // One merged refresh is three upstream fetches (WFIGS + EFFIS + CWFIS);
+  // the second request is served from cache and fetches nothing.
+  assert.equal(calls, 3);
 });
 
 test('a failed refresh serves the last good perimeter snapshot as stale', async () => {
@@ -161,7 +168,8 @@ test('malformed WFIGS data does not become a cached empty snapshot', async () =>
   });
   assert.equal((await request()).status, 502);
   assert.equal((await request()).status, 502);
-  assert.equal(calls, 2);
+  // Two requests × three merged sources (WFIGS + EFFIS + CWFIS), none cached.
+  assert.equal(calls, 6);
 });
 
 test('concurrent requests share one upstream operation for every route', async () => {
@@ -186,11 +194,16 @@ test('concurrent requests share one upstream operation for every route', async (
     });
     const responses = [request(path), request(path)];
     await new Promise(setImmediate);
-    assert.equal(calls, 1);
+    // The '/' route merges three sources, so one shared upstream operation
+    // is three fetches (one per host); the other routes fetch once.
+    assert.equal(calls, path === '/' ? 3 : 1);
     release();
     for (const res of await Promise.all(responses))
       assert.equal(res.status, 200);
-    assert.equal(calls, path.includes('/publication/') ? 2 : 1);
+    assert.equal(
+      calls,
+      path.includes('/publication/') ? 2 : path === '/' ? 3 : 1,
+    );
   }
 });
 
@@ -290,7 +303,8 @@ test('the per-client limit stops a loop while another client can read the cache'
   for (let i = 0; i < 60; i++) assert.equal((await request()).status, 200);
   assert.equal((await request()).status, 429);
   assert.equal((await request('/', 'GET', 'another-client')).status, 200);
-  assert.equal(calls, 1);
+  // One merged refresh is three upstream fetches (WFIGS + EFFIS + CWFIS).
+  assert.equal(calls, 3);
 });
 
 test('publication redirects share a signal, cancel the redirect body and force HTTPS', async () => {
@@ -407,4 +421,64 @@ test('publication HTML streams are capped at 2 MiB', async () => {
   });
   assert.equal((await request('/inciweb/publication/42')).status, 502);
   assert.equal(cancelled, true);
+});
+
+test('a dead CWFIS never blanks WFIGS and EFFIS, and the payload says so', async () => {
+  const effisRing = [
+    [16.78, 40.52],
+    [16.79, 40.52],
+    [16.79, 40.53],
+    [16.78, 40.52],
+  ];
+  const request = install({
+    now: () => Date.UTC(2026, 11, 9, 18),
+    fetchImpl: async (url) => {
+      const host = String(url);
+      if (host.includes('wild-fire.eu')) {
+        return Response.json({
+          type: 'FeatureCollection',
+          features: [
+            {
+              type: 'Feature',
+              properties: {
+                id: '11212904',
+                fire_id: '11212904',
+                initialdate: '2026-12-01 12:29:00',
+                finaldate: '2026-12-03 12:38:00',
+                area: '197',
+              },
+              geometry: { type: 'Polygon', coordinates: [effisRing] },
+            },
+          ],
+        });
+      }
+      if (host.includes('cwfis.cfs.nrcan.gc.ca')) {
+        // The live CWFIS GeoServer answered 502 from this VM (2026-12-09).
+        return new Response('Bad Gateway', { status: 502 });
+      }
+      return Response.json({ features: [feature()] });
+    },
+  });
+  const res = await request();
+  assert.equal(res.status, 200);
+  assert.deepEqual(
+    res.body.rows.map((row) => row.stableId),
+    ['fire', 'effis:11212904'],
+  );
+  assert.deepEqual(res.body.sources, [
+    { source: 'wfigs', ok: true, count: 1 },
+    { source: 'effis', ok: true, count: 1 },
+    { source: 'cwfis', ok: false, count: 0 },
+  ]);
+});
+
+test('all three perimeter sources failing still produces a sanitized 502', async () => {
+  const request = install({
+    fetchImpl: async () => {
+      throw new Error('upstream down');
+    },
+  });
+  const res = await request();
+  assert.equal(res.status, 502);
+  assert.deepEqual(res.body, { error: 'fire_perimeters_unavailable' });
 });
