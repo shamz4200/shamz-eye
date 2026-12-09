@@ -207,6 +207,10 @@ export function createPresentation({
       error: layerState._lastError,
       loading: {
         active: layerState._geoLoading,
+        // Slow-enable fix: true while the background stream is still draining
+        // the remainder after the initial phase settled the layer to ON.
+        // loaded/total keep advancing until the stream finishes.
+        streaming: layerState._geoStreaming,
         loaded: Math.min(layerState._geoLoadDone, layerState._geoLoadTotal),
         total: layerState._geoLoadTotal,
       },
