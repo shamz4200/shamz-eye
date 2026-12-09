@@ -54,6 +54,11 @@ COPY --from=build --chown=node:node /build/gods-eye-view /app/gods-eye-view
 # OSINT Framework data file (read-only, served from disk, cached in memory).
 COPY --chown=node:node osint/arf-trimmed.json /app/osint/arf-trimmed.json
 COPY --chown=node:node osint/webcams.json /app/osint/webcams.json
+# Holehe selective-retry script (item 12, 2026-12-09): the provider shells
+# out to this file at /app/osint/holehe-retry.py with the OSINT venv
+# python. Without this COPY the retry path 503s live (the file is not
+# part of the venv rebuild below).
+COPY --chown=node:node osint/holehe-retry.py /app/osint/holehe-retry.py
 
 # Rebuild the OSINT venv in the image — never copy the host venv (it embeds
 # host paths and is ~185 MB). Versions pinned to what is verified live:
