@@ -3,6 +3,7 @@ import { t, msg } from '../i18n/index.js';
 import { displayPanelScroller } from './displayPanelScroll.js';
 import { PanelPositionControls } from './panelPositionControls.js';
 import { PanelLayoutController } from './panelLayoutController.js';
+import { PanelDragController } from './panelDrag.js';
 import {
   bindPanelDisclosure,
   collapsePanelOnEscape,
@@ -78,6 +79,9 @@ export class PanelChrome {
           ? this._standardDisplayScrollTop
           : displayPanelScroller(this._ppToggles)?.scrollTop || 0,
     });
+    // Draggable panels (desktop): rail panels + body layer panels move by
+    // their header, persist per panel, and dock back on double-click.
+    this._panelDrag = new PanelDragController();
   }
   get hud() {
     return this.readHud();
@@ -147,6 +151,7 @@ export class PanelChrome {
     });
     this._initCommandDockPins();
     this._initCommandDockTrayMetrics();
+    this._panelDrag.init();
     this._maybeNotifyLayoutReset();
   }
 
@@ -664,6 +669,7 @@ export class PanelChrome {
     if (this._disposed) return;
     this._disposed = true;
     this._lifetime.destroy();
+    this._panelDrag.destroy();
     this._panelLayout.destroy();
     for (const control of this._panelDisclosureControls || [])
       control.destroy();
