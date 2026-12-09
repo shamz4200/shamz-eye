@@ -1,4 +1,8 @@
-import { normalizeFirePerimeterSnapshot } from '../../src/layers/perimeters/records.js';
+import {
+  normalizeCwfisSnapshot,
+  normalizeEffisSnapshot,
+  normalizeFirePerimeterSnapshot,
+} from '../../src/layers/perimeters/records.js';
 import {
   readResponseJsonCapped,
   readResponseTextCapped,
@@ -83,6 +87,121 @@ export function firePerimetersProxy({
     }
     const rows = normalizeFirePerimeterSnapshot({ features });
     return { fetchedAt: now(), rows };
+  }
+
+  // EFFIS (European Forest Fire Information System, Copernicus EMS) — free,
+  // keyless, CC BY 4.0. MapServer WFS, layer `nrt.ba.poly` (near-real-time
+  // burnt-area polygons). Verified live 2026-12-09: `outputFormat=geojson`
+  // works; `application/json` is refused by the server. The WFS cannot
+  // filter by date server-side (CQL_FILTER is silently ignored), so the
+  // normalizer keeps only the trailing 365 days. Bbox covers EFFIS's
+  // European/Mediterranean extent (-18° for the Canaries, 71°N North Cape).
+  const EFFIS_WFS_URL =
+    'https://maps.wild-fire.eu/gwis?service=WFS&version=1.1.0&request=GetFeature' +
+    '&typeName=nrt.ba.poly&bbox=-18,35,32,71&outputFormat=geojson&maxfeatures=5000';
+  const EFFIS_MAX_FEATURES = 5000;
+
+  // CWFIS (Canadian Wildland Fire Information System, Natural Resources
+  // Canada) — free, keyless, Open Government Licence – Canada. GeoServer
+  // WFS, layer `public:m3_polygons_current` (current-day fire perimeter
+  // estimate from buffered season-to-date hotspots). The endpoint is
+  // documented in CWFIS's own data-services pages and WMS capabilities, but
+  // was returning 502 from this VM when the layer was built — see
+  // fire-perimeters-build/NOTES.md. A dead CWFIS must never blank the other
+  // sources, so the merge below treats every source as optional.
+  const CWFIS_WFS_URL =
+    'https://cwfis.cfs.nrcan.gc.ca/geoserver/ows?service=WFS&version=1.1.0' +
+    '&request=GetFeature&typeName=public:m3_polygons_current' +
+    '&outputFormat=application/json&srsName=EPSG:4326&maxFeatures=5000';
+
+  /** Cap rows per source so one continent's season cannot flood the globe. */
+  const SOURCE_ROW_CAP = 2000;
+
+  async function fetchEffis() {
+    const payload = await upstream(EFFIS_WFS_URL, 16 * MIB, 60_000);
+    if (!Array.isArray(payload?.features))
+      throw new Error('invalid_snapshot');
+    const rows = normalizeEffisSnapshot(payload, { nowMs: now() });
+    if (!rows) throw new Error('invalid_snapshot');
+    return {
+      source: 'effis',
+      ok: true,
+      count: Math.min(rows.length, SOURCE_ROW_CAP),
+      truncated:
+        payload.features.length >= EFFIS_MAX_FEATURES ||
+        rows.length > SOURCE_ROW_CAP,
+      rows: rows.slice(0, SOURCE_ROW_CAP),
+    };
+  }
+
+  async function fetchCwfis() {
+    const payload = await upstream(CWFIS_WFS_URL, 16 * MIB, 30_000);
+    if (!Array.isArray(payload?.features))
+      throw new Error('invalid_snapshot');
+    const rows = normalizeCwfisSnapshot(payload);
+    if (!rows) throw new Error('invalid_snapshot');
+    return {
+      source: 'cwfis',
+      ok: true,
+      count: Math.min(rows.length, SOURCE_ROW_CAP),
+      truncated: rows.length > SOURCE_ROW_CAP,
+      rows: rows.slice(0, SOURCE_ROW_CAP),
+    };
+  }
+
+  /**
+   * Merge the three continental sources into one snapshot. Each source is
+   * attempted independently (different hosts); a failed source reports
+   * ok:false and contributes nothing, so one dead upstream never blanks
+   * the layer. Only a total failure throws, preserving the old 502.
+   */
+  async function fetchMergedSnapshot() {
+    const [wfigs, effis, cwfis] = await Promise.all([
+      fetchPerimeters()
+        .then(({ rows }) => ({
+          source: 'wfigs',
+          ok: true,
+          count: rows.length,
+          truncated: false,
+          rows,
+        }))
+        .catch(() => ({
+          source: 'wfigs',
+          ok: false,
+          count: 0,
+          truncated: false,
+          rows: [],
+        })),
+      fetchEffis().catch(() => ({
+        source: 'effis',
+        ok: false,
+        count: 0,
+        truncated: false,
+        rows: [],
+      })),
+      fetchCwfis().catch(() => ({
+        source: 'cwfis',
+        ok: false,
+        count: 0,
+        truncated: false,
+        rows: [],
+      })),
+    ]);
+    const parts = [wfigs, effis, cwfis];
+    if (!parts.some((part) => part.ok))
+      throw new Error('all perimeter sources failed');
+    const rows = [];
+    for (const part of parts) rows.push(...part.rows);
+    return {
+      fetchedAt: now(),
+      rows,
+      sources: parts.map(({ source, ok, count, truncated }) => ({
+        source,
+        ok,
+        count,
+        ...(truncated ? { truncated: true } : {}),
+      })),
+    };
   }
 
   async function fetchIndex() {
@@ -191,7 +310,7 @@ export function firePerimetersProxy({
     if (path === '/' || path === '') {
       key = 'perimeters';
       ttl = 300_000;
-      load = fetchPerimeters;
+      load = fetchMergedSnapshot;
     } else if (path === '/inciweb/index') {
       key = 'index';
       ttl = 3_600_000;
