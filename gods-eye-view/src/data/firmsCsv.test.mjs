@@ -181,3 +181,25 @@ for (const fixture of contractCases) {
     );
   });
 }
+
+test('filterTrailing24h with a 7-day window keeps 3-day-old detections', () => {
+  const now = Date.UTC(2026, 6, 16, 12, 0); // 2026-07-16 12:00Z
+  const rec = (acqDate, acqTime) => ({ acqDate, acqTime });
+  const records = [
+    rec('2026-07-08', '1159'), // 8d + 1min old → out
+    rec('2026-07-09', '1200'), // exactly 7d old → in (inclusive)
+    rec('2026-07-13', '1200'), // 3d old → in
+    rec('2026-07-16', '1130'), // recent → in
+    rec('2026-07-16', '1401'), // beyond forward slack → out
+  ];
+  const kept = filterTrailing24h(records, now, 7 * 24 * 3600_000);
+  assert.deepEqual(
+    kept.map((r) => `${r.acqDate} ${r.acqTime}`),
+    ['2026-07-09 1200', '2026-07-13 1200', '2026-07-16 1130'],
+  );
+  // The default window still drops the 3-day-old record.
+  assert.deepEqual(
+    filterTrailing24h(records, now).map((r) => `${r.acqDate} ${r.acqTime}`),
+    ['2026-07-16 1130'],
+  );
+});
