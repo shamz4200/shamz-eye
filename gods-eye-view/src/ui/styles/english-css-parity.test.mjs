@@ -50,6 +50,17 @@ test('Directions steps keep one line with an ellipsis in English', () => {
   assert.equal(declaration(rule, 'text-overflow'), 'ellipsis');
 });
 
+test('note list lines wrap instead of clipping in English', () => {
+  const [rule] = unguardedRules(
+    css('radio.css'),
+    '.data-row-list-item.note .data-row-list-text',
+  );
+  assert.ok(rule);
+  assert.equal(declaration(rule, 'white-space'), 'normal');
+  assert.equal(declaration(rule, 'overflow'), 'visible');
+  assert.equal(declaration(rule, 'text-overflow'), 'clip');
+});
+
 test('count-line layout is not reachable from an unguarded selector', () => {
   const source = css('radio.css');
   assert.equal(
