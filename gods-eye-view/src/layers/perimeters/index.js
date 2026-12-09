@@ -12,6 +12,10 @@ import {
 } from './inciweb.js';
 import { msg, t } from '../../i18n/index.js';
 export { normalizeFirePerimeterSnapshot } from './records.js';
+export {
+  normalizeCwfisSnapshot,
+  normalizeEffisSnapshot,
+} from './records.js';
 export { createWfigsPerimeterSource } from './source.js';
 export * from './cards.js';
 export * from './inciweb.js';
@@ -247,7 +251,7 @@ export function createFirePerimetersLayer({
     id: 'fire-perimeters',
     name: 'Fire Perimeters',
     icon: '🔥',
-    source: 'NIFC WFIGS',
+    source: 'NIFC WFIGS · EFFIS · CWFIS',
     updateInterval: 300000,
 
     init(viewer) {
@@ -443,6 +447,12 @@ export function createFirePerimetersLayer({
         count: _count,
         lastUpdate: _lastUpdate,
         error: _lastError,
+        // Per-source health from the last snapshot (null before the first
+        // fetch): [{source:'wfigs'|'effis'|'cwfis', ok, count}].
+        sources:
+          typeof source?.getSourceStatus === 'function'
+            ? source.getSourceStatus()
+            : null,
       };
     },
   };
