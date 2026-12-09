@@ -1,0 +1,98 @@
+/* Draggable layer panels (desktop) — see src/ui/panelDrag.js.
+   Rail panels dragged out of their stack land in #panel-float-layer; body
+   layer panels float in place. Phone sheets/rails are untouched: below
+   720px the float layer hides and the controller docks rail panels back. */
+
+/* Floating layer for rail panels that left their stack. The layer itself is
+   pointer-transparent over the globe; only the panels take pointer input. */
+#panel-float-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  pointer-events: none;
+}
+
+#panel-float-layer > * {
+  pointer-events: auto;
+}
+
+/* A floated rail panel: fixed at its dragged spot, capped so it can never
+   run off the bottom of the viewport, and long tokens/URLs wrap inside it
+   instead of spilling over its neighbours. */
+.panel-floating {
+  position: fixed;
+  max-height: 80vh;
+  overflow-wrap: anywhere;
+}
+
+/* A floated panel keeps its own internal scroller (the rail-scoped
+   overflow rules stop matching once the panel leaves its rail). */
+.panel-floating
+  > :is(
+    .data-panel-inner,
+    .cctv-panel-inner,
+    .scene-panel-inner,
+    .street-level-panel-inner,
+    .weather-panel-inner,
+    .recent-imagery-panel-inner,
+    .global-context-panel-inner
+  ) {
+  max-height: 80vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* A collapsed floated panel shows only its header. Collapse is otherwise
+   per-panel and rail-scoped, so the float state needs its own generic rule.
+   (Inner list mirrors FLOAT_COLLAPSE_INNER_SELECTOR in panelDrag.js.) */
+.panel-floating.collapsed
+  > :is(
+    .data-panel-inner,
+    .cctv-panel-inner,
+    .scene-panel-inner,
+    .street-level-panel-inner,
+    .weather-panel-inner,
+    .recent-imagery-panel-inner,
+    .global-context-panel-inner
+  )
+  > :not(.panel-header) {
+  display: none;
+}
+
+/* pp-toggles has no inner wrapper: its header row is a direct child. */
+#pp-toggles.panel-floating.collapsed > .pp-panel-body {
+  display: none;
+}
+
+/* A body layer panel holding a user position: long strings wrap inside it
+   instead of overflowing its neighbours. */
+.panel-user-positioned {
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 721px) {
+  /* The header is the drag handle on desktop. touch-action:none keeps a
+     touch-drag from starting a scroll instead. */
+  .panel-drag-handle {
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .panel-dragging,
+  .panel-dragging .panel-drag-handle {
+    cursor: grabbing;
+  }
+
+  body.panel-drag-active {
+    user-select: none;
+  }
+}
+
+@media (max-width: 720px) {
+  /* Belt and braces: the controller docks rail panels back on entering
+     mobile, but nothing floating may ever show over a phone sheet. */
+  #panel-float-layer {
+    display: none;
+  }
+}
