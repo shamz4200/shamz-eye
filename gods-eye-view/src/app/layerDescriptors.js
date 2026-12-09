@@ -62,9 +62,9 @@ export const LAYER_DESCRIPTORS = Object.freeze([
   }),
   Object.freeze({
     id: 'earthquakes',
-    name: 'Earthquakes (24h)',
+    name: 'Earthquakes',
     icon: '🌋',
-    source: 'USGS',
+    source: 'USGS · EMSC',
     showInTogglePanel: true,
     requiresKeyId: null,
   }),
