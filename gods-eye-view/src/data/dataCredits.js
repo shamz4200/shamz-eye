@@ -165,7 +165,11 @@ export const DATA_CREDITS = [
       'Wildfire perimeters: ' +
       '<a href="https://data-nifc.opendata.arcgis.com/" target="_blank" rel="noopener">National Interagency Fire Center (WFIGS)</a>' +
       ' · Incident information: ' +
-      '<a href="https://inciweb.wildfire.gov/" target="_blank" rel="noopener">InciWeb</a>',
+      '<a href="https://inciweb.wildfire.gov/" target="_blank" rel="noopener">InciWeb</a>' +
+      ' · European burnt areas: ' +
+      '<a href="https://forest-fire.emergency.copernicus.eu/" target="_blank" rel="noopener">European Forest Fire Information System (EFFIS)</a>, Copernicus Emergency Management Service, © European Union, CC BY 4.0' +
+      ' · Canadian perimeter estimates: ' +
+      '<a href="https://cwfis.cfs.nrcan.gc.ca/" target="_blank" rel="noopener">Canadian Wildland Fire Information System (CWFIS)</a>, Natural Resources Canada (Open Government Licence – Canada)',
   },
   OSM_CREDIT,
   OPENMAPTILES_CREDIT,
