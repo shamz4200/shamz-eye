@@ -39,6 +39,20 @@ const WINDOW_MS = 24 * HOUR_MS;
 const FORWARD_SLACK_MS = 2 * HOUR_MS;
 
 /**
+ * Trailing windows the FIRMS panel offers, in milliseconds. The provider
+ * fetches `days=2` for 24h and `days=5` for 7d (the FIRMS area API caps days
+ * at 5 — verified live 2026-12-09), then clamps with
+ * {@link filterTrailing24h}; the 7-day view unions each 5-day pull with the
+ * previous 7-day cache so coverage grows to a true 7 days. The client asks
+ * for one by `?window=`.
+ */
+export const FIRMS_WINDOW_MS = Object.freeze({
+  '24h': 24 * HOUR_MS,
+  '7d': 7 * 24 * HOUR_MS,
+});
+export const FIRMS_WINDOWS = Object.freeze(['24h', '7d']);
+
+/**
  * Cheap "is this actually FIRMS CSV?" check. HTML error pages (first
  * non-whitespace char `<`) and text errors like "Invalid MAP_KEY" fail it;
  * any payload whose first line carries the expected header fields passes.
@@ -173,17 +187,22 @@ export function acquisitionMsUtc(acqDate, acqTime) {
 }
 
 /**
- * Keep only records acquired within `[nowMs − 24 h, nowMs + 2 h]` (inclusive).
+ * Keep only records acquired within `[nowMs − windowMs, nowMs + 2 h]` (inclusive).
  * The 2 h forward slack absorbs upstream/local clock skew; records with an
  * unparseable acquisition time are dropped. Timestamps are memoized per
- * unique date:time pair — granule timestamps repeat heavily.
+ * unique date:time pair — granule timestamps repeat heavily. `windowMs`
+ * defaults to the trailing 24 h; pass `FIRMS_WINDOW_MS['7d']` for the 7-day
+ * view (the provider fetches `days=5` for that window and unions with the
+ * previous 7-day cache, so the clamp never has to reach past what upstream
+ * sent plus what the cache accumulated).
  * @param {Array<{acqDate: string, acqTime: string|number}>} records - Parser records.
  * @param {number} nowMs - Reference epoch milliseconds.
+ * @param {number} [windowMs] - Trailing window size in milliseconds.
  * @returns {Array<Object>} Filtered records (original objects, order preserved).
  */
-export function filterTrailing24h(records, nowMs) {
+export function filterTrailing24h(records, nowMs, windowMs = WINDOW_MS) {
   if (!Array.isArray(records) || !Number.isFinite(nowMs)) return [];
-  const oldest = nowMs - WINDOW_MS;
+  const oldest = nowMs - (Number.isFinite(windowMs) ? windowMs : WINDOW_MS);
   const newest = nowMs + FORWARD_SLACK_MS;
   const memo = new Map();
   return records.filter((record) => {
