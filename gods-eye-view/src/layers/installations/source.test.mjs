@@ -206,6 +206,52 @@ test('too-wide tile views use bundled named points without requesting tiles', as
   assert.deepEqual(fetched, [9]);
 });
 
+test('an unreachable tile host degrades to bundled named sites, not unavailable', async () => {
+  // Overpass not configured AND the tile host unreachable (offline, or a
+  // browser with no egress): the layer must still show real named sites
+  // from the bundled pack instead of reporting unavailable.
+  const source = createInstallationSource({
+    fetchImpl: async () =>
+      Response.json({ code: 'OVERPASS_NOT_CONFIGURED', retryable: false }),
+    mapTiles: {
+      clear() {},
+      async fetchBounds() {
+        throw new TypeError('Failed to fetch');
+      },
+    },
+  });
+  const payload = await source.getMappedSites({
+    south: 30,
+    west: -98.2,
+    north: 31.4,
+    east: -96.8,
+  });
+  assert.equal(payload.status, 'ready');
+  assert.equal(payload.wide, true);
+  assert.ok(payload.records.some((r) => r.name === 'Fort Hood'));
+  assert.ok(payload.records.every((r) => r.namedArea));
+  // A second load retries tiles rather than sticking to the degradation.
+  let tileTried = false;
+  const retrying = createInstallationSource({
+    fetchImpl: async () =>
+      Response.json({ code: 'OVERPASS_NOT_CONFIGURED', retryable: false }),
+    mapTiles: {
+      clear() {},
+      async fetchBounds() {
+        tileTried = true;
+        return { tiles: [], partial: false };
+      },
+    },
+  });
+  await retrying.getMappedSites({
+    south: 30,
+    west: -98.2,
+    north: 31.4,
+    east: -96.8,
+  });
+  assert.equal(tileTried, true);
+});
+
 test('the military-only decoder keeps Camp Mabry and skips road geometry', () => {
   const bytes = readFileSync(
     new URL(
