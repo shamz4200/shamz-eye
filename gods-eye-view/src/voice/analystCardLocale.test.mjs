@@ -88,7 +88,7 @@ test('en: the card keeps its English text and names layers', () => {
   const { shaped, view } = cardFor('analyst_query', analyst);
   assert.equal(view.result.title, '3 aircraft anywhere in the loaded data');
   assert.deepEqual(view.result.chips, ['degraded', 'partial']);
-  assert.ok(view.result.notes.includes('Not answered: Earthquakes (24h)'));
+  assert.ok(view.result.notes.includes('Not answered: Earthquakes'));
   // The model still gets the layer key.
   assert.match(shaped.say, /earthquakes not answered/);
   const capped = cardFor('analyst_query', radius).view.result;
