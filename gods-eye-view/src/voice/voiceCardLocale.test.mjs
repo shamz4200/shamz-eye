@@ -91,7 +91,7 @@ test('en: layer switch, distance and plan labels in English', () => {
       layerId: 'earthquakes',
       enabled: true,
     }),
-    'Earthquakes (24h) on',
+    'Earthquakes on',
   );
 });
 
