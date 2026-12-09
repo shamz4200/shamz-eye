@@ -35,6 +35,15 @@ export function createFirmsState({ services, config }) {
 
   layerState._stale = false;
 
+  /** Trailing window the panel offers ('24h' | '7d'); the proxy caches each
+   * window apart, and ingestion passes this through to the snapshot source. */
+
+  layerState._window = '24h';
+
+  /** The Layers panel's "row controls changed" callback, or null. */
+
+  layerState._rowControlsListener = null;
+
   /** Surfaced error string when the live fetch failed outright. */
 
   layerState._error = null;
