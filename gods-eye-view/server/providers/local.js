@@ -6,6 +6,7 @@ import { terrainHeightsProxy } from './terrain.js';
 import { adsbdbProxy } from './aircraft/enrichment.js';
 import { overpassProxy } from './overpass.js';
 import { militaryInstallationsProxy } from './military-installations.js';
+import { installationsWikidataProxy } from './installations-wikidata.js';
 import { regionalBriefProxy } from './regional/briefing.js';
 import { geocodeProxy } from './regional/place.js';
 import { weatherEffectsProxy } from './regional/weather-effects.js';
@@ -57,6 +58,7 @@ function localProviderPlugins({ realtime, gemini } = {}) {
     adsbdbProxy(),
     overpassProxy(),
     militaryInstallationsProxy(),
+    installationsWikidataProxy(),
     regionalBriefProxy(),
     geocodeProxy(),
     weatherEffectsProxy(),
