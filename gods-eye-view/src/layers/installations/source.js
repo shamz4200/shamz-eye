@@ -247,6 +247,40 @@ export function createInstallationSource({
         saturated: installationResponseSaturated(body),
       };
     },
+    /**
+     * Wikidata military bases in the viewport, with verified type + country.
+     * Best-effort enrichment: the caller never lets this fail the OSM load.
+     * @param {{south:number, west:number, north:number, east:number}} box
+     * @returns {Promise<Array<object>>} Normalized bases (see
+     *   src/data/wikidataInstallations.js), [] when SPARQL is unreachable.
+     */
+    async getWikidataBases(box, { signal } = {}) {
+      const { south, west, north, east } = box || {};
+      if (
+        ![south, west, north, east].every(Number.isFinite) ||
+        north <= south ||
+        east <= west
+      )
+        throw new TypeError('A bounded installation viewport is required');
+      signal?.throwIfAborted();
+      const query = new URLSearchParams(
+        Object.entries({ south, west, north, east }).map(([key, value]) => [
+          key,
+          value.toFixed(5),
+        ]),
+      );
+      const response = await fetchImpl(
+        `/api/installations/wikidata?${query}`,
+        { signal },
+      );
+      const body = await response.json();
+      signal?.throwIfAborted();
+      if (!response.ok)
+        throw new Error(body?.error || 'Wikidata bases unavailable');
+      if (!Array.isArray(body?.bases))
+        throw new Error('Malformed Wikidata bases snapshot');
+      return body.bases;
+    },
     async searchNearby({ latitude, longitude, radiusM }, { signal } = {}) {
       if (
         ![latitude, longitude, radiusM].every(Number.isFinite) ||
