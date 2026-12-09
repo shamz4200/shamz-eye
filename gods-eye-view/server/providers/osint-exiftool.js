@@ -4,13 +4,22 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// OSINT photo metadata: run exiftool (12.76, verified 2026-12-05) on an
-// uploaded photo and return only the fields Shamz Eye pins on the globe:
-// GPS position, capture date, camera make/model, file facts. The photo
-// itself is never stored: it is written to a workspace temp file, read
-// by exiftool, and deleted in a finally block. No face data is ever
-// read, matched, or returned — this tool is metadata only.
-const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+// OSINT file metadata: run exiftool (12.76, verified 2026-12-05) on
+// uploaded files and return only the fields Shamz Eye pins on the
+// globe: GPS position, capture date, camera make/model, file facts.
+// Photos, PDFs and videos are all read by the same binary — PDFs
+// carry CreateDate/Title/Author, videos carry CreateDate/Duration and
+// sometimes GPS. A file itself is never stored: it is written to a
+// workspace temp file, read by exiftool, and deleted in a finally
+// block. No face data is ever read, matched, or returned — this tool
+// is metadata only.
+//
+// Two shapes: the original single-photo {image} (kept for compat) and
+// a batch {files: [dataUrl, ...]} of up to 10 files, answered with
+// per-file results.
+const MAX_FILE_BYTES = 10 * 1024 * 1024;
+const MAX_FILES = 10;
+const MAX_BODY_BYTES = MAX_FILES * MAX_FILE_BYTES + 1024;
 const EXIFTOOL_TIMEOUT_MS = 15_000;
 const ALLOWED_MIME = new Set([
   'image/jpeg',
@@ -19,7 +28,27 @@ const ALLOWED_MIME = new Set([
   'image/heif',
   'image/webp',
   'image/tiff',
+  'application/pdf',
+  'video/mp4',
+  'video/quicktime',
+  'video/x-msvideo',
+  'video/x-matroska',
+  'video/webm',
 ]);
+const EXT_BY_MIME = {
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/heic': 'heic',
+  'image/heif': 'heif',
+  'image/webp': 'webp',
+  'image/tiff': 'tiff',
+  'application/pdf': 'pdf',
+  'video/mp4': 'mp4',
+  'video/quicktime': 'mov',
+  'video/x-msvideo': 'avi',
+  'video/x-matroska': 'mkv',
+  'video/webm': 'webm',
+};
 
 const tmpDir = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -31,8 +60,10 @@ function runExiftool(filePath) {
     execFile(
       'exiftool',
       ['-j', '-n', '-GPSLatitude', '-GPSLongitude', '-GPSAltitude',
-        '-DateTimeOriginal', '-CreateDate', '-Make', '-Model', '-FileName',
-        '-MIMEType', '-FileSize', '-ImageWidth', '-ImageHeight', filePath],
+        '-DateTimeOriginal', '-CreateDate', '-MediaCreateDate', '-Make',
+        '-Model', '-FileName', '-MIMEType', '-FileSize', '-ImageWidth',
+        '-ImageHeight', '-Duration', '-PageCount', '-Title', '-Author',
+        filePath],
       { timeout: EXIFTOOL_TIMEOUT_MS, maxBuffer: 4 * 1024 * 1024 },
       (error, stdout) => {
         if (error) return reject(error);
@@ -51,7 +82,7 @@ function finiteNumber(value) {
   return Number.isFinite(n) ? n : null;
 }
 
-function pickMetadata(raw) {
+export function pickMetadata(raw) {
   const lat = finiteNumber(raw?.GPSLatitude);
   const lon = finiteNumber(raw?.GPSLongitude);
   const hasGps =
@@ -67,11 +98,17 @@ function pickMetadata(raw) {
         ? raw.DateTimeOriginal
         : typeof raw?.CreateDate === 'string'
           ? raw.CreateDate
-          : null,
+          : typeof raw?.MediaCreateDate === 'string'
+            ? raw.MediaCreateDate
+            : null,
     camera:
       typeof raw?.Make === 'string' || typeof raw?.Model === 'string'
         ? [raw.Make, raw.Model].filter(Boolean).join(' ').trim() || null
         : null,
+    duration: finiteNumber(raw?.Duration),
+    pages: finiteNumber(raw?.PageCount),
+    title: typeof raw?.Title === 'string' ? raw.Title : null,
+    author: typeof raw?.Author === 'string' ? raw.Author : null,
     pin: hasGps
       ? {
           lat,
@@ -80,6 +117,42 @@ function pickMetadata(raw) {
         }
       : null,
   };
+}
+
+/** Split a data URL into its MIME type and bytes, or return an error code. */
+export function parseDataUrl(dataUrl) {
+  if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:')) {
+    return { error: 'invalid_file' };
+  }
+  const [header, base64] = dataUrl.split(',', 2);
+  const mime = header?.slice(5, header.indexOf(';')) ?? '';
+  if (!ALLOWED_MIME.has(mime) || !base64) {
+    return { error: 'unsupported_file_type' };
+  }
+  const bytes = Buffer.from(base64, 'base64');
+  if (bytes.length === 0 || bytes.length > MAX_FILE_BYTES) {
+    return { error: 'file_too_large' };
+  }
+  return { mime, bytes };
+}
+
+async function analyseOne(dataUrl) {
+  const parsed = parseDataUrl(dataUrl);
+  if (parsed.error) return { metadata: null, error: parsed.error };
+  await mkdir(tmpDir, { recursive: true });
+  const ext = EXT_BY_MIME[parsed.mime] ?? 'bin';
+  const filePath = path.join(tmpDir, `${randomUUID()}.${ext}`);
+  try {
+    await writeFile(filePath, parsed.bytes);
+    const result = await runExiftool(filePath);
+    const raw = Array.isArray(result) ? result[0] : null;
+    if (!raw || typeof raw !== 'object') {
+      return { metadata: null, error: 'exiftool_no_output' };
+    }
+    return { metadata: pickMetadata(raw), error: null };
+  } finally {
+    await rm(filePath, { force: true });
+  }
 }
 
 export function osintExiftoolProxy() {
@@ -97,7 +170,7 @@ export function osintExiftoolProxy() {
     try {
       for await (const chunk of req) {
         size += chunk.length;
-        if (size > MAX_IMAGE_BYTES + 1024) {
+        if (size > MAX_BODY_BYTES) {
           return json(413, { error: 'image_too_large' });
         }
         chunks.push(chunk);
@@ -108,34 +181,41 @@ export function osintExiftoolProxy() {
       } catch {
         return json(400, { error: 'invalid_json' });
       }
+      if (Array.isArray(payload?.files)) {
+        // Batch: up to 10 files, answered with per-file results.
+        // One bad file fails only itself, never the whole batch.
+        const files = payload.files;
+        if (files.length === 0 || files.length > MAX_FILES) {
+          return json(400, { error: 'too_many_files' });
+        }
+        const results = [];
+        for (const file of files) {
+          try {
+            results.push(await analyseOne(file));
+          } catch {
+            results.push({ metadata: null, error: 'exiftool_unavailable' });
+          }
+        }
+        return json(200, { results, error: null });
+      }
+      // Legacy single-photo shape, kept exactly as before.
       const image = payload?.image;
       if (typeof image !== 'string' || !image.startsWith('data:image/')) {
         return json(400, { error: 'invalid_image' });
       }
-      const [header, base64] = image.split(',', 2);
-      const mime = header?.slice(5, header.indexOf(';')) ?? '';
-      if (!ALLOWED_MIME.has(mime) || !base64) {
+      const parsed = parseDataUrl(image);
+      if (parsed.error === 'unsupported_file_type') {
         return json(400, { error: 'unsupported_image_type' });
       }
-      const bytes = Buffer.from(base64, 'base64');
-      if (bytes.length === 0 || bytes.length > MAX_IMAGE_BYTES) {
+      if (parsed.error) {
         return json(413, { error: 'image_too_large' });
       }
-      await mkdir(tmpDir, { recursive: true });
-      const ext = mime === 'image/png' ? 'png' : mime === 'image/webp' ? 'webp' : 'jpg';
-      const filePath = path.join(tmpDir, `${randomUUID()}.${ext}`);
       try {
-        await writeFile(filePath, bytes);
-        const parsed = await runExiftool(filePath);
-        const raw = Array.isArray(parsed) ? parsed[0] : null;
-        if (!raw || typeof raw !== 'object') {
-          return json(200, { metadata: null, error: 'exiftool_no_output' });
-        }
-        return json(200, { metadata: pickMetadata(raw), error: null });
-      } finally {
-        await rm(filePath, { force: true });
+        return json(200, await analyseOne(image));
+      } catch {
+        return json(200, { metadata: null, error: 'exiftool_unavailable' });
       }
-    } catch (error) {
+    } catch {
       return json(200, { metadata: null, error: 'exiftool_unavailable' });
     }
   }
