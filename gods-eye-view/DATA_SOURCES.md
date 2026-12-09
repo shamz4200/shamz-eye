@@ -38,6 +38,8 @@ How to read this:
 | **Environment and Climate Change Canada** (MSC GeoMet OGC API) | Air quality (AQHI) — Canadian station observations | [ECCC Data Servers End-use Licence](https://eccc-msc.github.io/open-data/licence/readme_en/) (open, attribution required, no endorsement implied) | "Contains information licensed under the Environment and Climate Change Canada Data Servers End-use Licence" |
 | **NASA GIBS** (WMTS tiles + Worldview Snapshots) and **NASA CMR** (granule catalog) | Recent Imagery layer: HLS S30/L30 (Sentinel-2, Landsat 8/9) and VIIRS true-colour tiles draped on the map, per-day thumbnails and PNG exports; the HLS granule catalog (dates, cloud, footprints) for a selected box | U.S. public domain (NASA data); keyless, browser-direct (CORS `*`); no bulk use — one 30-day catalog query per box, tiles bounded to the box, six tile requests in flight | "We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS)." — [gibs.earthdata.nasa.gov](https://gibs.earthdata.nasa.gov), [HLS](https://lpdaac.usgs.gov/products/hlss30v002/) |
 | **NIFC WFIGS** (Wildland Fire Interagency Geospatial Services, ArcGIS feature service) | Fire Perimeters layer: current interagency wildfire incident perimeters, containment, and incident facts | U.S. public domain (interagency wildland-fire data published through the [NIFC Open Data portal](https://data-nifc.opendata.arcgis.com/)); fetched keyless through `/api/fire-perimeters` (5-minute server cache) with `exceededTransferLimit` paging | "Wildfire perimeters: National Interagency Fire Center (WFIGS)" |
+| **EFFIS** (European Forest Fire Information System, Copernicus Emergency Management Service) | Fire Perimeters layer: near-real-time burnt-area polygons for Europe (trailing 365 days) | © European Union, Copernicus EMS, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free to republish with attribution; fetched keyless through `/api/fire-perimeters` (MapServer WFS `nrt.ba.poly`, `outputFormat=geojson`, 5-minute server cache; dates filtered locally, the WFS cannot filter by date) | "Data: European Forest Fire Information System (EFFIS), Copernicus Emergency Management Service, © European Union, CC BY 4.0" |
+| **CWFIS** (Canadian Wildland Fire Information System, Natural Resources Canada) | Fire Perimeters layer: current-day fire perimeter estimates for Canada (M3 buffered-hotspot polygons) | [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada) (free to republish with the required citation); fetched keyless through `/api/fire-perimeters` (GeoServer WFS `public:m3_polygons_current`, 5-minute server cache). NOTE: the CWFIS GeoServer was returning 502 from the dev VM when this was wired (2026-12-09); a dead CWFIS never blanks the other sources and the payload reports it as `ok:false` | "Canadian Forest Service. Canadian Wildland Fire Information System (CWFIS), Natural Resources Canada, Canadian Forest Service, Northern Forestry Centre, Edmonton, Alberta. http://cwfis.cfs.nrcan.gc.ca" |
 | **InciWeb** (inciweb.wildfire.gov)                                    | Per-incident "InciWeb ↗" card links to official incident pages (narratives, evacuation/closure notices) | U.S. government public incident information. Links are matched best-effort by incident name and state, with incident page origin and update times checked on selection. Same-origin `/api/fire-perimeters/inciweb` routes cache the catalog for 1 hour and publication metadata for 30 minutes; linked pages remain InciWeb content | "Incident information: InciWeb (inciweb.wildfire.gov)" |
 | **OpenFreeMap / OpenMapTiles** | Vector tiles | OpenStreetMap data under ODbL 1.0 | OpenFreeMap © OpenMapTiles |
 | **Overture Maps Foundation** | Military area names pack | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | Overture Maps Foundation |
@@ -255,8 +257,14 @@ Bundled OSM-derived data is distributed under [ODbL 1.0](https://opendatacommons
 
 FIRMS active fires are **fetched live at runtime** (CC0 / U.S. public domain data): the
 `/api/firms` server-side proxy merges the three VIIRS NRT sources (NOAA-20, NOAA-21,
-Suomi-NPP) and MODIS NRT (Terra + Aqua), clamped to the trailing 24 h, cached 30 min to respect the shared MAP_KEY
-transaction quota. Requires a free `FIRMS_MAP_KEY`
+Suomi-NPP) and MODIS NRT (Terra + Aqua), clamped to the trailing window the panel asks for
+(24 h by default, 7 days on the 7D chip — `?window=24h|7d`, separate cache per window),
+cached 30 min to respect the shared MAP_KEY
+transaction quota. The FIRMS area API caps the day range at 5, so the 7-day
+view fetches `days=5` and unions each pull with the previous 7-day cache
+(deduped, clamped to the trailing 7 days); coverage starts at 5 days on
+first load and reaches a true 7 days once the cache has lived ~2 days, and
+the payload reports the actual span as `coverageDays`. Requires a free `FIRMS_MAP_KEY`
 (https://firms.modaps.eosdis.nasa.gov/api/map_key/); the layer is empty without it.
 The former bundled 2026-05-25 snapshot was removed 2026-07-16.
 
