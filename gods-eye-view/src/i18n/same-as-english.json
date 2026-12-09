@@ -166,7 +166,11 @@
     "SatNOGS",
     "CubeSats",
     "BeiDou",
-    "SBAS"
+    "SBAS",
+    "USGS",
+    "EMSC",
+    "M2.5+",
+    "M1+"
   ],
   "ru": [
     "AIS: --",
@@ -223,7 +227,11 @@
     "SatNOGS",
     "CubeSats",
     "BeiDou",
-    "SBAS"
+    "SBAS",
+    "USGS",
+    "EMSC",
+    "M2.5+",
+    "M1+"
   ],
   "zh-CN": [
     "1090 MHz",
@@ -319,6 +327,10 @@
     "SatNOGS",
     "CubeSats",
     "BeiDou",
-    "SBAS"
+    "SBAS",
+    "USGS",
+    "EMSC",
+    "M2.5+",
+    "M1+"
   ]
 }
