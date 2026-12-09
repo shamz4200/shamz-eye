@@ -93,6 +93,32 @@ test('partial feed controls distinguish incomplete records from stale data and o
   assert.equal(button.textContent, 'OFF');
 });
 
+test('a switched-off layer clears its stale feed error from the row subtext', async () => {
+  const { LayerPanel } = await import('./layerPanel.js');
+  const panel = LayerPanel.prototype;
+  // The CapMetro case: the feed went unavailable while Transit was on, so
+  // the stats still carry the error after the layer is switched off.
+  const stale = {
+    id: 'transit',
+    name: 'Transit',
+    source: 'GTFS-RT',
+    enabled: false,
+    stats: {
+      status: 'unavailable',
+      error: 'CapMetro feed unavailable',
+      retryInSec: 202,
+      count: 0,
+      lastUpdate: null,
+    },
+  };
+  assert.equal(panel._buildMetaText(stale), 'GTFS-RT · never');
+  assert.equal(
+    panel._buildMetaText({ ...stale, enabled: true }),
+    'UNAVAILABLE · GTFS-RT · CapMetro feed unavailable · retry 202s',
+    'the same stats still report the fault while the layer is on',
+  );
+});
+
 test('readout rows contain only toggles and metadata; ordinary rows retain controls', async () => {
   const { LayerPanel } = await import('./layerPanel.js');
   const { railFixture } = await import('./railTestFixture.mjs');
