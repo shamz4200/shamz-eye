@@ -80,7 +80,7 @@ export const LAYER_DESCRIPTORS = Object.freeze([
     id: 'fire-perimeters',
     name: 'Fire Perimeters',
     icon: '🔥',
-    source: 'NIFC WFIGS',
+    source: 'NIFC WFIGS · EFFIS · CWFIS',
     showInTogglePanel: true,
     requiresKeyId: null,
   }),
