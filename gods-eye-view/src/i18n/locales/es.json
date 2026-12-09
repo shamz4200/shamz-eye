@@ -3259,5 +3259,11 @@
   "⚠️ Not renting": "⚠️ No alquila",
   "⚠️ Not returning": "⚠️ No admite devoluciones",
   "📍 Location: --": "📍 Ubicación: --",
-  "🚲 {bikes} avail · {docks} docks · {capacity} cap": "🚲 {bikes} disp · {docks} anclajes · {capacity} cap"
+  "🚲 {bikes} avail · {docks} docks · {capacity} cap": "🚲 {bikes} disp · {docks} anclajes · {capacity} cap",
+  "7D": "7 d",
+  "Show the last 24 hours of active fires": "Mostrar los incendios activos de las últimas 24 horas",
+  "Show the last 7 days of active fires": "Mostrar los incendios activos de los últimos 7 días",
+  "Burnt area": "Zona quemada",
+  "EFFIS": "EFFIS",
+  "CWFIS": "CWFIS"
 }
