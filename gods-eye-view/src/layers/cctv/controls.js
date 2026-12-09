@@ -233,8 +233,9 @@ export function createControls({ state: layerState, services, parts, source }) {
 
     /**
      * Returns basic layer statistics, including initial-load progress while
-     * the staggered geometry queue is draining.
-     * @returns {{ count: number, lastUpdate: number|null, error: string|null, loading: boolean, loadingLoaded: number, loadingTotal: number }}
+     * the staggered geometry queue is draining, and whether the background
+     * stream is still draining the remainder after the layer settled to ON.
+     * @returns {{ count: number, lastUpdate: number|null, error: string|null, loading: boolean, streaming: boolean, loadingLoaded: number, loadingTotal: number }}
      */
     getStats() {
       return {
@@ -242,6 +243,7 @@ export function createControls({ state: layerState, services, parts, source }) {
         lastUpdate: layerState._lastUpdate,
         error: layerState._lastError,
         loading: layerState._geoLoading,
+        streaming: layerState._geoStreaming,
         loadingLoaded: Math.min(
           layerState._geoLoadDone,
           layerState._geoLoadTotal,
