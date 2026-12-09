@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeFirePerimeterSnapshot } from './records.js';
+import {
+  normalizeCwfisSnapshot,
+  normalizeEffisSnapshot,
+  normalizeFirePerimeterSnapshot,
+} from './records.js';
 
 const ring = [
   [-108.1, 35.2],
@@ -52,6 +56,7 @@ test('a valid snapshot yields one row per incident with polygons preserved', () 
   assert.equal(rows.length, 2);
   assert.deepEqual(rows[0], {
     stableId: '2026-NMGNF-000123',
+    source: 'wfigs',
     name: 'Fixture Fire',
     acres: 512.5,
     containedPct: 40,
@@ -198,4 +203,142 @@ test('a perimeter with no rings is skipped rather than rendered empty', () => {
   });
   assert.equal(rows.length, 1);
   assert.equal(rows[0].stableId, 'other');
+});
+
+const NOW = Date.UTC(2026, 11, 9, 18, 0);
+
+// EFFIS fixture shape is a real live response (maps.wild-fire.eu, 2026-12-09):
+// fire_id 11212904, initialdate "2022-08-03 12:29:00", area "197" (hectares).
+function effisFeature(overrides = {}) {
+  return {
+    type: 'Feature',
+    properties: {
+      id: '11212904',
+      fire_id: '11212904',
+      initialdate: '2026-12-01 12:29:00',
+      finaldate: '2026-12-03 12:38:00',
+      area: '197',
+      ...overrides.properties,
+    },
+    geometry: { type: 'Polygon', coordinates: [ring] },
+    ...overrides,
+  };
+}
+
+test('EFFIS perimeters normalize to rows with hectares converted to acres', () => {
+  const rows = normalizeEffisSnapshot(
+    { type: 'FeatureCollection', features: [effisFeature()] },
+    { nowMs: NOW },
+  );
+  assert.equal(rows.length, 1);
+  assert.deepEqual(rows[0], {
+    stableId: 'effis:11212904',
+    source: 'effis',
+    name: null,
+    acres: 197 * 2.47105,
+    containedPct: null,
+    state: null,
+    category: null,
+    discoveredTime: Date.parse('2026-12-01T12:29:00Z'),
+    updatedTime: Date.parse('2026-12-03T12:38:00Z'),
+    cause: null,
+    behavior: null,
+    personnel: null,
+    county: null,
+    costToDate: null,
+    complexity: null,
+    complexName: null,
+    polygons: [[ring]],
+  });
+});
+
+test('EFFIS drops history outside the trailing year and undated features', () => {
+  const rows = normalizeEffisSnapshot(
+    {
+      type: 'FeatureCollection',
+      features: [
+        effisFeature(), // 2026-12-01: current
+        effisFeature({
+          properties: { fire_id: '384188', initialdate: '2012-06-18 01:00:00', area: '160' },
+        }),
+        effisFeature({
+          properties: { fire_id: 'nodate', initialdate: null, area: '10' },
+        }),
+        effisFeature({
+          properties: { fire_id: 'nodate2', initialdate: 'not-a-date', area: '10' },
+        }),
+      ],
+    },
+    { nowMs: NOW },
+  );
+  assert.deepEqual(
+    rows.map((row) => row.stableId),
+    ['effis:11212904'],
+  );
+});
+
+test('EFFIS rejects a non-collection and dedupes by fire id', () => {
+  assert.equal(normalizeEffisSnapshot({}, { nowMs: NOW }), null);
+  assert.equal(normalizeEffisSnapshot(null, { nowMs: NOW }), null);
+  const rows = normalizeEffisSnapshot(
+    {
+      type: 'FeatureCollection',
+      features: [effisFeature(), effisFeature()],
+    },
+    { nowMs: NOW },
+  );
+  assert.equal(rows.length, 1);
+});
+
+// CWFIS fixture is SHAPE-ASSUMED, not a live capture: the CWFIS GeoServer
+// WFS returned 502 from this VM when the layer was built, and the M3
+// metadata PDF path has moved, so the feature property names are unverified.
+// What the test pins is the geometry-first contract: a polygon with a
+// GeoServer feature id is a row, display fields are best-effort, and area is
+// never guessed from unknown units.
+function cwfisFeature(overrides = {}) {
+  return {
+    type: 'Feature',
+    id: 'm3_polygons_current.42',
+    properties: {
+      fire_name: 'Fixture Lake',
+      ...overrides.properties,
+    },
+    geometry: { type: 'Polygon', coordinates: [ring] },
+    ...overrides,
+  };
+}
+
+test('CWFIS perimeters normalize geometry-first with best-effort fields', () => {
+  const rows = normalizeCwfisSnapshot({
+    type: 'FeatureCollection',
+    features: [cwfisFeature()],
+  });
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].stableId, 'cwfis:m3_polygons_current.42');
+  assert.equal(rows[0].source, 'cwfis');
+  assert.equal(rows[0].name, 'Fixture Lake');
+  assert.equal(rows[0].acres, null);
+  assert.equal(rows[0].containedPct, null);
+  assert.deepEqual(rows[0].polygons, [[ring]]);
+});
+
+test('CWFIS drops features without geometry or without a feature id', () => {
+  const rows = normalizeCwfisSnapshot({
+    type: 'FeatureCollection',
+    features: [
+      cwfisFeature(),
+      cwfisFeature({ id: null }),
+      cwfisFeature({ geometry: null }),
+      cwfisFeature({ id: 'm3_polygons_current.43', properties: {} }),
+    ],
+  });
+  // The nameless feature still counts: name is optional, identity is not.
+  assert.deepEqual(
+    rows.map((row) => row.stableId),
+    ['cwfis:m3_polygons_current.42', 'cwfis:m3_polygons_current.43'],
+  );
+  assert.equal(rows[0].name, 'Fixture Lake');
+  assert.equal(rows[1].name, null);
+  assert.equal(normalizeCwfisSnapshot({}), null);
 });
