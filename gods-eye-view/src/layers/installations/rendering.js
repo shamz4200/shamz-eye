@@ -1,4 +1,5 @@
 import { installationClassLabel, installationTitle } from './classLabel.js';
+import { installationTypeOf } from '../../data/wikidataInstallations.js';
 import * as Cesium from 'cesium';
 import { t } from '../../i18n/index.js';
 import { LAYER_ID, MAX_RENDERED, COLOR_BY_CLASS } from './policy.js';
@@ -146,8 +147,13 @@ export function createRendering({
    */
 
   function renderableRecords() {
+    // Panel type filter (item 17): a Wikidata-typed base uses its verified
+    // type; an OSM record falls back to its class. The selected record is
+    // still appended below even when the filter hides it.
+    const filter = layerState.typeFilter || 'all';
     const rendered = layerState.records
       .filter((r) => !r.pointOnly)
+      .filter((r) => filter === 'all' || installationTypeOf(r) === filter)
       .slice(0, MAX_RENDERED);
     if (!layerState.selectedId) return rendered;
     if (rendered.some((record) => record.id === layerState.selectedId))
