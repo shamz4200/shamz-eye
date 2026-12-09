@@ -145,13 +145,13 @@ export function createInstallationSource({
       result = await mapTiles.fetchBounds(box, { zoom, signal });
     } catch (error) {
       if (error?.name === 'AbortError' || signal?.aborted) throw error;
-      // Name the tile source: an Overpass reason here would be untrue.
-      throw Object.assign(
-        error instanceof Error ? error : new Error(String(error)),
-        {
-          failureReason: 'tiles_unavailable',
-        },
-      );
+      // The tile host is unreachable (offline, or the browser has no egress):
+      // degrade to the bundled named sites rather than reporting the layer
+      // unavailable. The named pack is real OSM data, and the next load
+      // retries tiles, so this is a per-load degradation, not a sticky one.
+      // If the names pack also fails, getNamedSites throws names_unavailable
+      // and the layer honestly reports unavailable.
+      return getNamedSites(box, signal, thinned);
     }
     signal?.throwIfAborted();
     const snapshot = (names) => {
