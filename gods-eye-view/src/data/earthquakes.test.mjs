@@ -40,7 +40,16 @@ test('earthquake analyst record: full record maps every contract field', () => {
     lon: -150.41,
     timeMs: 1_753_600_000_000,
     place: '42 km SW of Anchorage, Alaska',
+    tsunami: false,
+    source: null,
   });
+});
+
+test('earthquake analyst record: tsunami flag and feed source carry through', () => {
+  const r = mapAnalystRecord({ ...FULL_RAW, tsunami: true, source: 'emsc' }, 0);
+  assert.equal(r.tsunami, true);
+  assert.equal(r.source, 'emsc');
+  assert.equal(mapAnalystRecord(FULL_RAW, 0).tsunami, false);
 });
 
 test('earthquake analyst record: missing USGS id falls back to index-based id', () => {
