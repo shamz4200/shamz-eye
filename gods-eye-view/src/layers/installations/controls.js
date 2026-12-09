@@ -1,5 +1,7 @@
 import * as Cesium from 'cesium';
 import { describeInstallationFeedback } from '../../data/installationFeedback.js';
+import { WIKIDATA_TYPE_FILTERS } from '../../data/wikidataInstallations.js';
+import { installationClassLabel } from './classLabel.js';
 import {
   LAYER_ID,
   DISTANCE_PREFILTER_MARGIN_M,
@@ -41,7 +43,7 @@ export function createControls({ state: layerState, services, parts, source }) {
 
     icon: '⌖',
 
-    source: 'OpenStreetMap + optional Google Maps Places',
+    source: 'OpenStreetMap + Wikidata + optional Google Maps Places',
 
     updateInterval: 0,
 
@@ -55,6 +57,87 @@ export function createControls({ state: layerState, services, parts, source }) {
     searchNearby() {
       layerState.googleSearchRequested = true;
       return parts.ingestion.loadInstallations();
+    },
+
+    /**
+     * Runtime params (DataLayerManager.setLayerParams path, FIRMS chip
+     * pattern). An unknown type filter is rejected so the panel can never
+     * put the layer in a state it cannot render.
+     * @param {{ typeFilter?: string }} [params]
+     * @returns {boolean} Whether every supplied param was accepted.
+     */
+    setParams(params = {}, { origin = 'programmatic' } = {}) {
+      void origin;
+      if (params.typeFilter !== undefined) {
+        if (!WIKIDATA_TYPE_FILTERS.includes(params.typeFilter)) return false;
+        if (params.typeFilter !== layerState.typeFilter) {
+          layerState.typeFilter = params.typeFilter;
+          layerState._rowControlsListener?.();
+          parts.rendering.renderRecords();
+        }
+      }
+      return true;
+    },
+
+    /** @returns {{ typeFilter: string }} Current runtime params. */
+    getParams() {
+      return { typeFilter: layerState.typeFilter || 'all' };
+    },
+
+    /**
+     * Layer-row sub-controls: base-type chips (All / Airfield / Naval base /
+     * Barracks / Other). Labels reuse the existing installation class labels
+     * so no new i18n keys are needed. A Wikidata-typed base uses its
+     * verified type; an OSM record falls back to its class.
+     * @returns {{ chips: Array<object> }} Row controls.
+     */
+    getRowControls() {
+      const active = layerState.typeFilter || 'all';
+      return {
+        chips: [
+          {
+            id: 'type-all',
+            label: t('All'),
+            active: active === 'all',
+            params: { typeFilter: 'all' },
+          },
+          {
+            id: 'type-airbase',
+            label: installationClassLabel('airfield'),
+            active: active === 'airbase',
+            params: { typeFilter: 'airbase' },
+          },
+          {
+            id: 'type-naval',
+            label: installationClassLabel('naval_base'),
+            active: active === 'naval',
+            params: { typeFilter: 'naval' },
+          },
+          {
+            id: 'type-army',
+            label: installationClassLabel('barracks'),
+            active: active === 'army',
+            params: { typeFilter: 'army' },
+          },
+          {
+            id: 'type-other',
+            label: t('Other'),
+            active: active === 'other',
+            params: { typeFilter: 'other' },
+          },
+        ],
+      };
+    },
+
+    /**
+     * Install the manager's "row controls changed" callback. A param change
+     * pushes a re-render through this; nothing else would repaint the row
+     * before the next scheduled refresh.
+     * @param {(() => void)|null} listener Callback, or null to detach.
+     */
+    setRowControlsListener(listener) {
+      layerState._rowControlsListener =
+        typeof listener === 'function' ? listener : null;
     },
 
     /**
