@@ -75,6 +75,11 @@ test('infrastructure factory preserves identity and creates independent state wi
       count: 0,
       lastUpdate: null,
       error: null,
+      snapshotDate: '2026-10-25',
+      source:
+        index === 0
+          ? 'Local · snapshot 2026-10-25'
+          : 'USACE · snapshot 2026-10-25',
     });
     second[index].destroy();
   });
