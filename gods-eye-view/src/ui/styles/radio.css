@@ -1058,6 +1058,18 @@ html:not([lang='en']) .data-row-list-text {
   font-style: italic;
 }
 
+/* A note line states a fact, not an action: its whole sentence shows,
+   wrapping under itself instead of clipping at the panel edge ("No
+   departures feed c…"). Real steps keep the one-line ellipsis — the
+   parity test pins .data-row-list-text as nowrap/ellipsis. */
+.data-row-list-item.note .data-row-list-text {
+  min-width: 0;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .data-toggle-controls-info {
   flex-basis: 100%;
   font-family: var(--font-mono);
