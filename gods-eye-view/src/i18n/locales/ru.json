@@ -3327,5 +3327,11 @@
   "⚠️ Not renting": "⚠️ Не выдаёт",
   "⚠️ Not returning": "⚠️ Не принимает",
   "📍 Location: --": "📍 Место: --",
-  "🚲 {bikes} avail · {docks} docks · {capacity} cap": "🚲 доступно {bikes} · своб. мест {docks} · вмест. {capacity}"
+  "🚲 {bikes} avail · {docks} docks · {capacity} cap": "🚲 доступно {bikes} · своб. мест {docks} · вмест. {capacity}",
+  "7D": "7 дн",
+  "Show the last 24 hours of active fires": "Показать активные пожары за последние 24 часа",
+  "Show the last 7 days of active fires": "Показать активные пожары за последние 7 дней",
+  "Burnt area": "Выгоревшая территория",
+  "EFFIS": "EFFIS",
+  "CWFIS": "CWFIS"
 }
