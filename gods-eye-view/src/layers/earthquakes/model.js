@@ -18,12 +18,15 @@ export function depthColor(depthKm) {
 /**
  * Build the source-owned presentation for one ambient magnitude label.
  * Magnitude formatting deliberately remains here instead of moving into the
- * shared renderer.
+ * shared renderer. A tsunami-flagged quake carries a wave badge on its
+ * label — the badge is part of the title because the overlay entry contract
+ * has no separate badge field.
  * @param {object} input
  * @param {string} input.id Stable USGS or deterministic fallback id.
  * @param {Cesium.Cartesian3} input.position Ground anchor shared with the pulse.
  * @param {number} input.magnitude USGS magnitude.
  * @param {string} input.accent Source-owned depth-band color.
+ * @param {boolean} [input.tsunami] Whether the USGS feed flagged tsunami potential.
  * @returns {object}
  */
 export function createEarthquakeOverlayEntry({
@@ -31,13 +34,14 @@ export function createEarthquakeOverlayEntry({
   position,
   magnitude,
   accent,
+  tsunami = false,
 }) {
   const mag = Number(magnitude);
   return {
     id: String(id),
     position,
     variant: 'label',
-    title: `M${mag.toFixed(1)}`,
+    title: `M${mag.toFixed(1)}${tsunami === true ? ' 🌊' : ''}`,
     accent,
     priority: Math.round(mag * 1000),
     collisionGroup: 'ambient-label',
@@ -77,10 +81,11 @@ export function selectEarthquakeOverlayCohort(
  * fields are null, never NaN/undefined. Falls back to an index-based id
  * when the USGS event id is absent.
  * @param {Object|null|undefined} raw - Plain values pulled off the entity:
- *   {id, mag, place, time, depth, lat, lon}.
+ *   {id, mag, place, time, depth, lat, lon, tsunami, source}.
  * @param {number} [index=0] - Position in the snapshot (fallback id only).
  * @returns {{id: string, magnitude: number|null, depthKm: number|null,
- *   lat: number|null, lon: number|null, timeMs: number|null, place: string|null}}
+ *   lat: number|null, lon: number|null, timeMs: number|null, place: string|null,
+ *   tsunami: boolean, source: string|null}}
  */
 export function mapAnalystRecord(raw, index = 0) {
   const num = (v) => (Number.isFinite(v) ? v : null);
@@ -96,7 +101,12 @@ export function mapAnalystRecord(raw, index = 0) {
     lon: num(raw?.lon),
     timeMs: num(raw?.time), // USGS epoch ms
     place: text(raw?.place),
+    tsunami: raw?.tsunami === true,
+    source: text(raw?.source),
   };
 }
 
-export { normalizeEarthquakeSnapshot } from './records.js';
+export {
+  normalizeEarthquakeSnapshot,
+  normalizeEmscSnapshot,
+} from './records.js';
