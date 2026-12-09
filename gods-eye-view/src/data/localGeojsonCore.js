@@ -306,6 +306,10 @@ export function createLocalGeoJsonLayer(
     color,
     icon = '📍',
     source = 'Local JSONL',
+    // Date the bundled snapshot was taken/bundled (YYYY-MM-DD), or null
+    // when the layer is live. Surfaced in getStats().source so the Layers
+    // panel status line reads e.g. "Local · snapshot 2026-10-25".
+    snapshotDate = null,
     osmDerived = false,
     labels = true,
     labelMax = DEFAULT_LABEL_MAX,
@@ -500,7 +504,15 @@ export function createLocalGeoJsonLayer(
      *   silent zero count as nominal.
      */
     getStats: () => {
-      return { count: _count, lastUpdate: _lastUpdate, error: _error };
+      return {
+        count: _count,
+        lastUpdate: _lastUpdate,
+        error: _error,
+        snapshotDate,
+        // The panel status line renders stats.source when present, so the
+        // snapshot date is visible on the row, not only in the docs.
+        source: snapshotDate ? `${source} · snapshot ${snapshotDate}` : source,
+      };
     },
 
     /**
