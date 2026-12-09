@@ -6,6 +6,7 @@ import {
   GEO_TRACKING_BATCH_DELAY_MS,
   GEO_LOAD_BATCH_SIZE,
   GEO_LOAD_BATCH_DELAY_MS,
+  GEO_INITIAL_LOAD_CAP,
 } from './policy.js';
 
 export function createGeometryQueue({
@@ -26,6 +27,10 @@ export function createGeometryQueue({
       layerState._geoQueueTimer = 0;
     }
     layerState._geoQueue = [];
+    // A stop ends BOTH drain phases: the background stream never outlives a
+    // disable/destroy/re-init, and a fresh start rebuilds the remainder.
+    layerState._geoRemainder = [];
+    layerState._geoStreaming = false;
     layerState._geoProgressNotifier = null;
     if (clearProgress) {
       layerState._geoLoading = false;
@@ -190,8 +195,12 @@ export function createGeometryQueue({
   /**
    * Processes one batch (GEO_LOAD_BATCH_SIZE records) of the geometry queue:
    * full ground-sampled coverage geometry per record, then yields back to the
-   * event loop before the next batch so tile rendering never stalls. When the
-   * initial-load pass completes it clears the loading flag and refreshes styles.
+   * event loop before the next batch so tile rendering never stalls. The drain
+   * runs in TWO phases (slow-enable fix 2026-12-09): the initial capped phase
+   * clears the loading flag so the layer settles to ON, then the background
+   * stream drains the remainder without blocking the layer state. The
+   * completion handler below owns the phase transition; the ad-hoc
+   * re-enqueue drain (tiles-ready completion pass) takes neither phase.
    */
 
   function processGeometryBatch() {
@@ -223,8 +232,10 @@ export function createGeometryQueue({
             err?.message || err,
           );
         }
+        // Progress counts through BOTH phases: the initial phase settles the
+        // layer, but loaded/total keep advancing until the stream finishes.
         if (
-          layerState._geoLoading &&
+          (layerState._geoLoading || layerState._geoStreaming) &&
           layerState._geoLoadDone < layerState._geoLoadTotal
         ) {
           layerState._geoLoadDone += 1;
@@ -233,9 +244,14 @@ export function createGeometryQueue({
       progress: () => layerState._geoProgressNotifier?.progress(),
       complete: () => {
         const wasInitialLoad = layerState._geoLoading;
-        layerState._geoLoading = false;
+        const wasStreaming = layerState._geoStreaming;
         if (wasInitialLoad) {
-          layerState._geoLoadDone = layerState._geoLoadTotal;
+          // Initial capped phase settled: the layer is ON from here — the
+          // row, the chip and the card tiers all read the settled state —
+          // while the remainder streams in the background at the same
+          // staggered pacing. _geoLoadDone keeps its phase-1 count (never
+          // forced to total here: the catalog is not fully loaded yet).
+          layerState._geoLoading = false;
           if (layerState._enabled) {
             parts.rendering.refreshCoverageStyles();
             // Geometry refinement may have replaced record.position objects — the
@@ -243,9 +259,39 @@ export function createGeometryQueue({
             // not a per-frame or timer pass).
             parts.cards.refreshAmbientCards();
           }
+          // Completion is never coalesced: subscribers must observe the
+          // settled loading state even if the last progress tick just fired.
+          layerState._geoProgressNotifier?.finish();
+          if (layerState._geoRemainder.length) {
+            layerState._geoStreaming = true;
+            layerState._geoQueue = layerState._geoRemainder;
+            layerState._geoRemainder = [];
+            layerState._geoProgressNotifier =
+              createGeometryProgressNotifier(
+                parts.presentation.notifyListeners,
+              );
+            layerState._geoQueueTimer = setTimeout(processGeometryBatch, 0);
+          } else {
+            layerState._geoLoadDone = layerState._geoLoadTotal;
+            layerState._geoProgressNotifier = null;
+          }
+          return;
         }
-        // Completion is never coalesced: subscribers must observe the final
-        // loading state even if the last progress tick just happened.
+        if (wasStreaming) {
+          // Background stream finished: the full catalog is loaded now, and
+          // only now does loaded reach total.
+          layerState._geoStreaming = false;
+          layerState._geoLoadDone = layerState._geoLoadTotal;
+          if (layerState._enabled) {
+            parts.rendering.refreshCoverageStyles();
+            parts.cards.refreshAmbientCards();
+          }
+          layerState._geoProgressNotifier?.finish();
+          layerState._geoProgressNotifier = null;
+          return;
+        }
+        // Ad-hoc re-enqueue drain (the tiles-ready completion pass after the
+        // main drain finished): just publish the final state.
         layerState._geoProgressNotifier?.finish();
         layerState._geoProgressNotifier = null;
       },
@@ -270,7 +316,13 @@ export function createGeometryQueue({
 
   function enqueueGeometryRefresh(records) {
     for (const record of records) {
-      if (!layerState._geoQueue.includes(record)) {
+      // Records still waiting in the background-stream remainder are NOT
+      // re-enqueued here: the stream visits them in turn, and duplicating
+      // them into the live queue would double-visit (and double-count) them.
+      if (
+        !layerState._geoQueue.includes(record) &&
+        !layerState._geoRemainder.includes(record)
+      ) {
         layerState._geoQueue.push(record);
       }
     }
@@ -283,10 +335,14 @@ export function createGeometryQueue({
   }
 
   /**
-   * Starts the initial staggered load: orders all records active-camera-first,
-   * then by distance from the current viewer position (nearest first, so
-   * cameras likely in view refine before off-screen ones), and exposes
-   * loaded/total progress through uiState()/getStats() while running.
+   * Starts the staggered load in TWO phases (slow-enable fix 2026-12-09):
+   * the initial phase drains only the first GEO_INITIAL_LOAD_CAP records —
+   * active camera first, then nearest-to-viewer, so the cameras the operator
+   * can see settle first — and clearing the loading flag at its end settles
+   * the layer to ON in seconds. The remainder then streams in the background
+   * (see processGeometryBatch) at the same staggered pacing, and the full
+   * catalog still reaches _geoLoadTotal. Progress is exposed through
+   * uiState()/getStats() while either phase runs.
    */
 
   function startGeometryLoadQueue() {
@@ -303,7 +359,7 @@ export function createGeometryQueue({
     const refLon = carto
       ? Cesium.Math.toDegrees(carto.longitude)
       : (active?.camera.lon ?? 0);
-    const pending = layerState._records
+    const ordered = layerState._records
       .filter((record) => record !== active)
       .map((record) => ({
         record,
@@ -316,10 +372,13 @@ export function createGeometryQueue({
       }))
       .sort((a, b) => a.distKm - b.distKm)
       .map((entry) => entry.record);
-    layerState._geoQueue = active ? [active, ...pending] : pending;
-    layerState._geoLoadTotal = layerState._geoQueue.length;
+    const all = active ? [active, ...ordered] : ordered;
+    layerState._geoQueue = all.slice(0, GEO_INITIAL_LOAD_CAP);
+    layerState._geoRemainder = all.slice(GEO_INITIAL_LOAD_CAP);
+    layerState._geoLoadTotal = all.length;
     layerState._geoLoadDone = 0;
     layerState._geoLoading = true;
+    layerState._geoStreaming = false;
     layerState._geoProgressNotifier = createGeometryProgressNotifier(
       parts.presentation.notifyListeners,
     );
