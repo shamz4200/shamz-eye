@@ -22,7 +22,10 @@ export function createIngestion({
     layerState._loading = true;
 
     try {
-      const payload = await feed.getSnapshot({ signal: request.signal });
+      const payload = await feed.getSnapshot({
+        signal: request.signal,
+        window: layerState._window,
+      });
       if (
         request.signal.aborted ||
         layerState.request !== request ||
