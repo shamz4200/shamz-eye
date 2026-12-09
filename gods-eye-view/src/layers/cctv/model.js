@@ -510,8 +510,12 @@ export function createModel({ state: layerState, services, parts, source }) {
       // The cold-fill burst yields to the staggered geometry drain: 4 concurrent
       // image fetch+decodes mid-drain starve the mesh-floor queue on weak GPUs
       // (qa-cctv-v2 drain-budget regression). Steady 1/s trickle still runs;
-      // the burst fires the moment the drain completes.
-      coldFill: coldFill && !layerState._geoLoading,
+      // the burst fires the moment the drain completes — including the
+      // background stream, not just the initial phase.
+      coldFill:
+        coldFill &&
+        !layerState._geoLoading &&
+        !layerState._geoStreaming,
       inFlight: layerState._cardFetchInFlightCount,
       sinceLastLaunchMs:
         layerState._cardLastFetchAt > 0
