@@ -52,6 +52,13 @@ export const GEO_LOAD_BATCH_SIZE = 4;
 
 export const GEO_LOAD_BATCH_DELAY_MS = 120;
 
+// Slow-enable fix (2026-12-09): the enable-time geometry drain covers only
+// the active camera + nearest-to-viewer cameras up to this cap, so enable
+// settles to ON in seconds; the remainder streams in the background at the
+// same staggered pacing (see geometryQueue.js). The full catalog still drains
+// to _geoLoadTotal — the cap changes WHEN records load, never WHETHER.
+export const GEO_INITIAL_LOAD_CAP = 120;
+
 export const GEO_TRACKING_BATCH_SIZE = 2;
 
 export const GEO_TRACKING_BATCH_DELAY_MS = 250;
