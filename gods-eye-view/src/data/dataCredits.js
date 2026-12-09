@@ -185,6 +185,12 @@ export const DATA_CREDITS = [
     html: 'Military area names: <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps Foundation</a> (ODbL)',
   },
   {
+    key: 'wikidata-installations',
+    html:
+      'Base types + countries: <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> ' +
+      '(<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>) via SPARQL',
+  },
+  {
     key: 'photon-geocoder',
     html: 'Keyless place search: <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon</a> (komoot)',
   },
