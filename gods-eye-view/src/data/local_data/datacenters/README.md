@@ -16,3 +16,7 @@ ODbL 1.0 with the required OpenStreetMap attribution.
 
 The original extraction date and query were not recorded alongside this
 snapshot. Future refreshes should record both before replacing the file.
+
+Snapshot date: 2026-10-25 — the bundled state as shipped with upstream
+commit 496d024 (fork clone date). This is the bundle date, not a
+re-extraction date; the panel shows it as "Local · snapshot 2026-10-25".
