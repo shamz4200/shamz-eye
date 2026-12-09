@@ -624,7 +624,6 @@
   "Earlier observation": "Более раннее наблюдение",
   "Earth resources": "Ресурсы Земли",
   "Earthquake source unavailable": "Источник данных о землетрясениях недоступен",
-  "Earthquakes (24h)": "Землетрясения (24 ч)",
   "East offset from catalog position (m) — click to type": "Смещение на восток от позиции каталога (м) — нажмите для ввода",
   "Edge Thickness": "Толщина контуров",
   "Edit scene details": "Изменить параметры сцены",
@@ -3288,5 +3287,18 @@
   "⚠️ Not renting": "⚠️ Не выдаёт",
   "⚠️ Not returning": "⚠️ Не принимает",
   "📍 Location: --": "📍 Место: --",
-  "🚲 {bikes} avail · {docks} docks · {capacity} cap": "🚲 доступно {bikes} · своб. мест {docks} · вмест. {capacity}"
+  "🚲 {bikes} avail · {docks} docks · {capacity} cap": "🚲 доступно {bikes} · своб. мест {docks} · вмест. {capacity}",
+  "Earthquakes": "Землетрясения",
+  "24H": "24 ч",
+  "30D": "30 дн",
+  "M2.5+": "M2.5+",
+  "M1+": "M1+",
+  "USGS": "USGS",
+  "EMSC": "EMSC",
+  "Show the last 24 hours of earthquakes": "Показать землетрясения за последние 24 часа",
+  "Show the last 30 days of earthquakes": "Показать землетрясения за последние 30 дней",
+  "Show magnitude 2.5 and above only": "Показывать только магнитуду 2.5 и выше",
+  "Show magnitude 1.0 and above": "Показывать магнитуду 1.0 и выше",
+  "Use the USGS feed": "Использовать ленту USGS",
+  "Use the EMSC feed": "Использовать ленту EMSC"
 }
