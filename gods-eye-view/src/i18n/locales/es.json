@@ -619,7 +619,6 @@
   "Earlier observation": "Observación anterior",
   "Earth resources": "Recursos terrestres",
   "Earthquake source unavailable": "Fuente de terremotos no disponible",
-  "Earthquakes (24h)": "Terremotos (24 h)",
   "East offset from catalog position (m) — click to type": "Desplazamiento al este desde la posición del catálogo (m) — clic para escribir",
   "Edge Thickness": "Grosor de bordes",
   "Edit scene details": "Editar los detalles de la escena",
@@ -3220,5 +3219,18 @@
   "⚠️ Not renting": "⚠️ No alquila",
   "⚠️ Not returning": "⚠️ No admite devoluciones",
   "📍 Location: --": "📍 Ubicación: --",
-  "🚲 {bikes} avail · {docks} docks · {capacity} cap": "🚲 {bikes} disp · {docks} anclajes · {capacity} cap"
+  "🚲 {bikes} avail · {docks} docks · {capacity} cap": "🚲 {bikes} disp · {docks} anclajes · {capacity} cap",
+  "Earthquakes": "Terremotos",
+  "24H": "24 h",
+  "30D": "30 d",
+  "M2.5+": "M2.5+",
+  "M1+": "M1+",
+  "USGS": "USGS",
+  "EMSC": "EMSC",
+  "Show the last 24 hours of earthquakes": "Mostrar los terremotos de las últimas 24 horas",
+  "Show the last 30 days of earthquakes": "Mostrar los terremotos de los últimos 30 días",
+  "Show magnitude 2.5 and above only": "Mostrar solo magnitud 2.5 o superior",
+  "Show magnitude 1.0 and above": "Mostrar magnitud 1.0 o superior",
+  "Use the USGS feed": "Usar el feed de USGS",
+  "Use the EMSC feed": "Usar el feed de EMSC"
 }
