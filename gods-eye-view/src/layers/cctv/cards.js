@@ -153,12 +153,13 @@ export function createCards({ state: layerState, services, parts, source }) {
     // Like the cold-fill burst, card density yields to the staggered geometry
     // drain: painting the raised 20/28/40 budget per frame starves the
     // frame-paced mesh-floor queue on weak GPUs (qa-cctv-v2 N=800 drain-budget
-    // regression). During the initial load the budget holds at the low tier;
-    // full density arrives the moment the drain completes (which triggers its
-    // own refreshAmbientCards pass).
-    const cardLimit = layerState._geoLoading
-      ? Math.min(budgets.cardLimit, CCTV_AMBIENT_CARD_DRAIN_CAP)
-      : budgets.cardLimit;
+    // regression). During the initial load AND the background stream the
+    // budget holds at the low tier; full density arrives the moment the drain
+    // completes (which triggers its own refreshAmbientCards pass).
+    const cardLimit =
+      layerState._geoLoading || layerState._geoStreaming
+        ? Math.min(budgets.cardLimit, CCTV_AMBIENT_CARD_DRAIN_CAP)
+        : budgets.cardLimit;
     const decluttered = declutterCctvCards(
       cardIds
         .filter((id) => screenById.has(id))
