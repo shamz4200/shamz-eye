@@ -5,6 +5,7 @@ import {
   OSINT_PANEL_ORDER,
   osintPanelColumns,
   osintPanelSlot,
+  placeOsintPanel,
 } from './osint-panel-layout.js';
 
 // Every slot must be fully inside the viewport: the panel is 300px wide,
@@ -98,6 +99,24 @@ test('the bottom row clears the collapsed command dock (Fix 6)', () => {
       bottom <= dockTop(height) - 16,
       `grid bottom ${bottom} clears dock top ${dockTop(height)} by <16px at ${width}x${height}`,
     );
+  }
+});
+
+test('placeOsintPanel skips a panel the user dragged (it keeps its own spot)', () => {
+  // placeOsintPanel reads the live viewport; stub it for this test only.
+  const previousWindow = globalThis.window;
+  globalThis.window = { innerWidth: 1440, innerHeight: 900 };
+  try {
+    const dragged = { dataset: { panelDragged: '1' }, style: {} };
+    assert.equal(placeOsintPanel(dragged, 0), false);
+    assert.equal(dragged.style.right, undefined);
+    const free = { dataset: {}, style: {} };
+    assert.equal(placeOsintPanel(free, 0), true);
+    assert.equal(free.style.right, '964px');
+    assert.equal(free.style.top, '16px');
+  } finally {
+    if (previousWindow === undefined) delete globalThis.window;
+    else globalThis.window = previousWindow;
   }
 });
 
