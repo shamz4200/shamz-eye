@@ -104,7 +104,13 @@ for (const phase of ['fetch', 'text', 'parse', 'add']) {
     assert.equal(env.listeners.size, 0);
     assert.equal(env.handlers(), 0);
     assert.equal(getContextStore().entities.size, 0);
-    assert.deepEqual(env.layer.getStats(), { count: 0, lastUpdate: null, error: null });
+    assert.deepEqual(env.layer.getStats(), {
+      count: 0,
+      lastUpdate: null,
+      error: null,
+      snapshotDate: null,
+      source: 'Local JSONL',
+    });
   });
 }
 
