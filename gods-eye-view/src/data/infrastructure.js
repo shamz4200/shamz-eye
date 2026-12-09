@@ -17,6 +17,12 @@ export function createInfrastructureLayers(services) {
       color: '#00ffff', // Cyan
       icon: '▣',
       source: 'Local',
+      // Bundled OSM extract as shipped with upstream commit 496d024 (fork
+      // clone 2026-10-25). The original extraction date was not recorded
+      // upstream; this is the bundle date, not a re-extraction. Live
+      // Overpass refresh is wired for the viewport but the mirror is
+      // currently banned/unavailable from this VM (see STATE.md item 17).
+      snapshotDate: '2026-10-25',
       osmDerived: true,
       labels: true,
       labelMax: 700,
@@ -33,6 +39,12 @@ export function createInfrastructureLayers(services) {
       color: '#0088ff', // Blue
       icon: '▰',
       source: 'USACE',
+      // Bundled OSM/OpenInfraMap extract as shipped with upstream commit
+      // 496d024 (fork clone 2026-10-25). The original extraction date was
+      // not recorded upstream; this is the bundle date, not a re-extraction.
+      // Live Overpass refresh is wired for the viewport but the mirror is
+      // currently banned/unavailable from this VM (see STATE.md item 17).
+      snapshotDate: '2026-10-25',
       osmDerived: true,
       labels: true,
       labelMax: 900,
