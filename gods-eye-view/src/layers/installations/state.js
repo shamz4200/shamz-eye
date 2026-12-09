@@ -40,6 +40,12 @@ export function createState({ services }) {
     coverage: { kind: 'viewport' },
     /** Per-record geometry keys of the rendered entities, for in-place updates. */
     renderedKeys: new Map(),
+    /** Panel type filter: 'all' | 'airbase' | 'naval' | 'army' | 'other'. */
+    typeFilter: 'all',
+    /** Raw Wikidata bases for the current view (best-effort, SPARQL). */
+    wikidataBases: [],
+    /** Layers-panel "row controls changed" callback (FIRMS chip pattern). */
+    _rowControlsListener: null,
   });
   return state;
 }
