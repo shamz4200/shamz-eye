@@ -277,7 +277,13 @@ export function _updateCctvSyncChip(loading, enabled) {
     return;
   const total = Number(loading?.total) || 0;
   const loaded = Math.max(0, Math.min(Number(loading?.loaded) || 0, total));
-  const busy = !!enabled && !!loading?.active && total > 0;
+  // Slow-enable fix (2026-12-09): the chip stays on "loading frames" while
+  // the background stream drains the remainder — the row already reads ON,
+  // but the counter is the honest signal that frames are still arriving.
+  // The "camera grid ready" flash fires only when BOTH phases are done, so
+  // its total/total count is true.
+  const busy =
+    !!enabled && (!!loading?.active || !!loading?.streaming) && total > 0;
 
   if (busy) {
     clearTimeout(this._cctvChipHideTimer);
