@@ -45,10 +45,11 @@
   letter-spacing: 0.12em;
 }
 #radio-enable-btn {
-  grid-row: 1 / span 2;
+  grid-row: 1 / span 4;
   min-height: 36px;
 }
-#radio-filter {
+#radio-filter,
+#radio-bitrate {
   /* Radio owns its compact density and arrow space; shared fields paint the
      palette and disabled state, including this intentional theme exception. */
   padding: 7px 24px 7px 8px;
@@ -58,6 +59,73 @@
   --gev-field-color: #c5faff;
   --gev-field-background: rgba(5, 24, 31, 0.88);
   --gev-field-disabled-opacity: 0.42;
+}
+.radio-list-row {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid rgba(65, 220, 231, 0.14);
+  border-radius: 7px;
+  background: rgba(2, 15, 20, 0.32);
+}
+.radio-list-row[hidden] {
+  display: none;
+}
+.radio-list-label {
+  color: var(--text-dim);
+  font: 7px/1 var(--font-mono);
+  letter-spacing: 0.12em;
+}
+.radio-station-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.radio-station-list button {
+  max-width: 100%;
+  padding: 4px 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border: 1px solid rgba(65, 220, 231, 0.28);
+  border-radius: 12px;
+  color: #c5faff;
+  background: rgba(5, 24, 31, 0.88);
+  font: 8px/1.2 var(--font-mono);
+  cursor: pointer;
+}
+.radio-station-list button:hover,
+.radio-station-list button:focus-visible {
+  border-color: #65f7ff;
+  outline: none;
+}
+.radio-station-list button.is-selected {
+  border-color: #65f7ff;
+  color: #e8feff;
+}
+#radio-now-playing {
+  color: #a5f3c0;
+}
+#radio-now-playing[hidden] {
+  display: none;
+}
+#radio-favourite-btn {
+  justify-self: start;
+  padding: 4px 8px;
+  border: 1px solid rgba(65, 220, 231, 0.28);
+  border-radius: 12px;
+  color: #c5faff;
+  background: none;
+  font: 8px/1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+#radio-favourite-btn[hidden] {
+  display: none;
+}
+#radio-favourite-btn[aria-pressed='true'] {
+  border-color: #ffd166;
+  color: #ffd166;
 }
 .radio-station-card {
   display: grid;
