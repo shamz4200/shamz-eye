@@ -573,6 +573,39 @@ export function bindRadioControls() {
     this._radioTunerPool = [];
     refreshTunerBand({ force: true });
   });
+  this.listen(this._radioBitrate, 'change', () => {
+    const presentation = this.radio.getUIState();
+    if (!presentation) return;
+    if (!presentation.presentationActive) {
+      this._radioBitrate.value = String(presentation.bitrateMinimum ?? 0);
+      return;
+    }
+    if (
+      !this.actions.setParams(
+        {
+          bitrate: Number(this._radioBitrate.value),
+        },
+        { origin: 'user' },
+      )
+    ) {
+      this._radioBitrate.value = String(
+        this.radio.getUIState().bitrateMinimum ?? 0,
+      );
+    }
+  });
+  this.listen(this._radioFavouriteBtn, 'click', () => {
+    const selectedId = this.radio.getUIState()?.selected?.id;
+    if (!selectedId) return;
+    this.radio.toggleFavourite(selectedId);
+  });
+  const selectListedStation = (event) => {
+    const button = event.target?.closest?.('[data-radio-station-id]');
+    const stationId = button?.dataset?.radioStationId;
+    if (!stationId) return;
+    this.radio.selectStation(stationId, { autoplay: true, origin: 'user' });
+  };
+  this.listen(this._radioFavouritesList, 'click', selectListedStation);
+  this.listen(this._radioRecentList, 'click', selectListedStation);
   this.listen(this._radioPrevBtn, 'click', () => cycleRadio(-1));
   this.listen(this._radioNextBtn, 'click', () => cycleRadio(1));
   this.listen(
