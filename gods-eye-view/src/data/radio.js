@@ -5,7 +5,7 @@ import { createRadioSource } from '../layers/radio/source.js';
 
 const sourceSlot = createSourceSlot(
   createRadioSource(),
-  ['getDirectory', 'recordClick'],
+  ['getDirectory', 'recordClick', 'getNowPlaying'],
   'Radio source',
 );
 export const configureRadioSource = sourceSlot.configure;
@@ -49,6 +49,9 @@ export const buildRadioTunerBand = layer.buildRadioTunerBand;
 export const radioTuningStaticShouldPlay = layer.radioTuningStaticShouldPlay;
 export const getRadioAcceptedCatalogSnapshot =
   layer.getRadioAcceptedCatalogSnapshot;
+export const setRadioBitrateFilter = layer.setRadioBitrateFilter;
+export const toggleRadioFavourite = layer.toggleRadioFavourite;
+export const updateRadioNowPlaying = layer.updateRadioNowPlaying;
 export const getRadioUIState = layer.getRadioUIState;
 export const radioCameraNavigationAllowed = layer.radioCameraNavigationAllowed;
 export const confirmRadioPlayback = layer.confirmRadioPlayback;
