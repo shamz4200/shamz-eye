@@ -124,11 +124,29 @@
               <select class="gev-field" id="radio-filter" aria-label="Filter stations by station tag" disabled data-i18n-aria-label>
                 <option value="all" data-i18n>All</option>
               </select>
+              <label class="radio-filter-label" for="radio-bitrate" data-i18n>BITRATE</label>
+              <select class="gev-field" id="radio-bitrate" aria-label="Filter stations by minimum bitrate" disabled data-i18n-aria-label>
+                <option value="0" data-i18n>Any bitrate</option>
+                <option translate="no" value="64">64+ kbps</option>
+                <option translate="no" value="128">128+ kbps</option>
+                <option translate="no" value="192">192+ kbps</option>
+                <option translate="no" value="320">320+ kbps</option>
+              </select>
             </div>
             <div id="radio-station-card" class="radio-station-card" aria-live="polite">
               <strong id="radio-station-name" data-i18n>NO STATION SELECTED</strong>
               <span id="radio-station-meta" data-i18n>Enable Radio, then choose a globe marker or use next.</span>
+              <span id="radio-now-playing" hidden></span>
               <span id="radio-station-tags"></span>
+              <button id="radio-favourite-btn" type="button" aria-pressed="false" aria-label="Save station as favourite" hidden data-i18n-aria-label>☆ <span data-i18n>FAVOURITE</span></button>
+            </div>
+            <div id="radio-favourites-row" class="radio-list-row" hidden>
+              <span class="radio-list-label" data-i18n>FAVOURITES</span>
+              <div id="radio-favourites-list" class="radio-station-list" role="group" aria-label="Favourite radio stations" data-i18n-aria-label></div>
+            </div>
+            <div id="radio-recent-row" class="radio-list-row" hidden>
+              <span class="radio-list-label" data-i18n>RECENT</span>
+              <div id="radio-recent-list" class="radio-station-list" role="group" aria-label="Recently played radio stations" data-i18n-aria-label></div>
             </div>
             <div id="radio-tuner" class="radio-tuner" hidden>
               <div class="radio-tuner-header">
