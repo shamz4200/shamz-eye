@@ -16,6 +16,8 @@ import { createSelection } from './selection.js';
 import { createControls } from './controls.js';
 import { createLifecycle } from './lifecycle.js';
 import { createIngestion } from './ingestion.js';
+import { createLibrary } from './library.js';
+import { createNowPlaying } from './nowPlaying.js';
 import { createState } from './state.js';
 
 /** Construct one layer with its own scene state and supplied application services. */
@@ -38,6 +40,8 @@ export function createRadioLayer({ services, source }) {
   parts.presentation = createPresentation(context);
   parts.playback = createPlayback(context);
   parts.selection = createSelection(context);
+  parts.library = createLibrary(context);
+  parts.nowPlaying = createNowPlaying(context);
   parts.controls = createControls(context);
   parts.lifecycle = createLifecycle(context);
   parts.ingestion = createIngestion(context);
@@ -113,6 +117,9 @@ export function createRadioLayer({ services, source }) {
       cycleRadioStation: parts.selection.cycleRadioStation,
       selectRequestedRadioStation: parts.selection.selectRequestedRadioStation,
       setRadioFilter: parts.selection.setRadioFilter,
+      setRadioBitrateFilter: parts.library.setRadioBitrateFilter,
+      toggleRadioFavourite: parts.library.toggleRadioFavourite,
+      updateRadioNowPlaying: parts.nowPlaying.updateNowPlaying,
       retainRadioClusterIdentitiesForStations:
         parts.clustering.retainRadioClusterIdentitiesForStations,
     },
