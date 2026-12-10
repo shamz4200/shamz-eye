@@ -2,6 +2,7 @@ import * as Cesium from 'cesium';
 import {
   RADIO_OVERLAY_SOURCE_ID,
   DEFAULT_RADIO_VOLUME,
+  DEFAULT_RADIO_BITRATE_MINIMUM,
   EMPTY_ACCEPTED_CATALOG_SNAPSHOT,
   DEFAULT_RADIO_FILTER,
 } from './policy.js';
@@ -19,6 +20,7 @@ export function createLifecycle({
     init(viewer) {
       layerState._sessionGeneration += 1;
       layerState._viewer = viewer;
+      parts.library.loadRadioLibrary();
       parts.clustering.resetRadioClusterOverlayIdentities();
       parts.playback.installAudio();
       if (!layerState._dataSource) {
@@ -36,12 +38,14 @@ export function createLifecycle({
       layerState._enabled = true;
       parts.interaction.syncRadioLifecyclePresentation();
       parts.presentation.emitState();
+      parts.nowPlaying.startNowPlayingRefresh();
     },
 
     /** Hide the layer and stop playback without forgetting the selected station. */
     disable() {
       layerState._sessionGeneration += 1;
       layerState._enabled = false;
+      parts.nowPlaying.stopNowPlayingRefresh();
       parts.navigation.invalidateRadioCameraNavigation();
       layerState._requestGeneration += 1;
       layerState._abortController?.abort();
@@ -73,6 +77,7 @@ export function createLifecycle({
     /** Release rendering, event, request, and playback resources. */
     destroy() {
       this.disable();
+      parts.nowPlaying.stopNowPlayingRefresh();
       parts.volume.cancelRadioVolumeTransition();
       layerState._voiceDucked = false;
       layerState._voiceRestoring = false;
@@ -94,6 +99,10 @@ export function createLifecycle({
       layerState._stationById.clear();
       layerState._categories = Object.freeze([]);
       layerState._filter = DEFAULT_RADIO_FILTER;
+      layerState._bitrateMinimum = DEFAULT_RADIO_BITRATE_MINIMUM;
+      layerState._nowPlaying = new Map();
+      layerState._nowPlayingUpdatedAt = null;
+      layerState._nowPlayingStale = false;
       layerState._renderById.clear();
       parts.clustering.resetRadioClusterOverlayIdentities();
       layerState._lastHorizonCameraPosition = null;
