@@ -170,6 +170,9 @@ export function createIngestion({
           : layerState._degraded
             ? ERROR_COVERAGE_DEGRADED
             : null;
+        // A fresh directory can change which stations are in view; refresh
+        // the now-playing songs for the new list.
+        void parts.nowPlaying?.updateNowPlaying?.();
       } catch (error) {
         if (
           error?.name === 'AbortError' ||
