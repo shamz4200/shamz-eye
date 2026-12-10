@@ -191,6 +191,45 @@ export function renderRadioState(state) {
       ? t('TAGS · {tags}', { tags: tags.join(' · ') })
       : '';
   }
+  if (this._radioNowPlaying) {
+    const song = state.nowPlaying || '';
+    this._radioNowPlaying.hidden = !song;
+    if (song)
+      this._radioNowPlaying.textContent = t('NOW PLAYING · {song}', { song });
+    else this._radioNowPlaying.textContent = '';
+  }
+  if (this._radioFavouriteBtn) {
+    const button = this._radioFavouriteBtn;
+    button.hidden = !selected;
+    button.disabled = !interactive || !selected;
+    button.setAttribute(
+      'aria-pressed',
+      String(Boolean(state.selectedIsFavourite)),
+    );
+    button.setAttribute(
+      'aria-label',
+      state.selectedIsFavourite
+        ? t('Remove station from favourites')
+        : t('Save station as favourite'),
+    );
+    button.firstChild.textContent = state.selectedIsFavourite ? '★ ' : '☆ ';
+  }
+  if (this._radioBitrate) {
+    this._radioBitrate.value = String(state.bitrateMinimum ?? 0);
+    this._radioBitrate.disabled = !interactive || !state.stationCount;
+  }
+  this._renderRadioStationList?.(
+    this._radioFavouritesRow,
+    this._radioFavouritesList,
+    state.favourites || [],
+    state.selected?.id,
+  );
+  this._renderRadioStationList?.(
+    this._radioRecentRow,
+    this._radioRecentList,
+    state.recent || [],
+    state.selected?.id,
+  );
   if (this._radioStationHomepage) {
     const homepage = selected?.homepage || '';
     this._radioStationHomepage.hidden = !homepage;
