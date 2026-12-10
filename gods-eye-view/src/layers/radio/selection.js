@@ -1,5 +1,8 @@
 import { normalizeRadioFilter } from '../../data/layerState.js';
-import { RADIO_TUNER_DIRECTORY_LIMIT } from './policy.js';
+import {
+  DEFAULT_RADIO_BITRATE_MINIMUM,
+  RADIO_TUNER_DIRECTORY_LIMIT,
+} from './policy.js';
 
 export function createSelection({
   state: layerState,
@@ -29,6 +32,16 @@ export function createSelection({
     let changed = false;
     let filterChanged = false;
     let clearedCancelledPresentation = false;
+    const nextBitrate = Object.hasOwn(params, 'bitrate')
+      ? Number(params.bitrate)
+      : null;
+    if (Object.hasOwn(params, 'bitrate') && !Number.isFinite(nextBitrate))
+      return false;
+    if (nextBitrate !== null) {
+      const previousBitrate = layerState._bitrateMinimum;
+      if (!parts.library.setRadioBitrateFilter(nextBitrate)) return false;
+      changed ||= nextBitrate !== previousBitrate;
+    }
     if (nextFilter !== null) {
       filterChanged = nextFilter !== layerState._filter;
       if (
@@ -70,7 +83,16 @@ export function createSelection({
   }
 
   function getRadioParams() {
-    return { filter: layerState._filter, volume: layerState._userVolume };
+    // Durable params omit defaults, like every other layer: a stored state
+    // without bitrate reads back as "any bitrate", so the default stays out
+    // of share links and stored state instead of pinning a redundant 0.
+    return {
+      filter: layerState._filter,
+      ...(layerState._bitrateMinimum !== DEFAULT_RADIO_BITRATE_MINIMUM
+        ? { bitrate: layerState._bitrateMinimum }
+        : {}),
+      volume: layerState._userVolume,
+    };
   }
 
   /** Select a station. Playback occurs only when autoplay is explicitly true. */
@@ -121,6 +143,7 @@ export function createSelection({
     }, 1300);
     if (focus) parts.navigation.focusStation(station);
     parts.presentation.emitState();
+    void parts.nowPlaying.updateNowPlaying();
     if (autoplay) void parts.playback.playSelectedRadio({ origin, attemptId });
     return true;
   }
