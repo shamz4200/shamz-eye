@@ -102,6 +102,7 @@ export function createQueries({ state: layerState, services, parts, source }) {
     return parts.categories.filterRadioStations(
       layerState._stations,
       layerState._filter,
+      layerState._bitrateMinimum,
     );
   }
 
