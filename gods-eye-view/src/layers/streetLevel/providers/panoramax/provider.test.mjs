@@ -232,6 +232,18 @@ test('the nearest picture within 50 m that passes the filter; filters go to the 
   assert.equal(await instance.nearestImage(east(300)), null, 'none near');
 });
 
+test('the nearest picture widens to the fallback radius when asked', async () => {
+  const items = [...sequence('far', 1, { offset: 80 })];
+  const { instance, source } = setup({ items });
+  assert.equal(await instance.nearestImage(east(300)), null, 'none within 50 m');
+  assert.equal(
+    await instance.nearestImage(east(300), { radiusM: 250 }),
+    'far-0',
+    'the 250 m step reaches the picture 220 m away',
+  );
+  assert.equal(source.calls.nearest.at(-1).radius, 250);
+});
+
 test('a click on a line opens that sequence’s picture nearest the click, not another’s', async () => {
   const items = [
     ...sequence('other', 2, { offset: 0 }),
