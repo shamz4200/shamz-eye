@@ -56,7 +56,7 @@ export const COCKPIT_BRIEF_PAGES = [
     kickerKey: msg('REGIONAL NEWS'),
     subtitleKey: msg('LATEST LOCATION-MATCHED REPORTING'),
     sourceKey: msg('{source} · LOCATION QUERY · RECENT'),
-    sourceName: 'GOOGLE NEWS RSS', // i18n-ignore: provider name
+    sourceName: 'GDELT PROJECT', // i18n-ignore: provider name
   },
   {
     id: 'local',
