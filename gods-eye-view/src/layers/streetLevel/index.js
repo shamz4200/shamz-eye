@@ -20,7 +20,7 @@ import { msg, t, translateKnown } from '../../i18n/index.js';
 import {
   AIM_AT_GROUND_MESSAGE,
   keyStatusLabel,
-  NEAREST_RADIUS_M,
+  NEAREST_RADIUS_STEPS_M,
   POSITION_PICK_ID,
   STREET_LEVEL_LAYER_ID,
 } from './policy.js';
@@ -645,26 +645,33 @@ export function createStreetLevelLayer({
         typeof entry.instance.nearestImage === 'function' &&
         providerAvailable(entry);
       const entries = activeEntries().filter(asked);
-      for (const entry of entries) {
-        let imageId = null;
-        try {
-          imageId = await entry.instance.nearestImage(
-            { lat: view.lat, lon: view.lon },
-            { signal },
-          );
-        } catch (error) {
-          // Overtaken: whatever replaced it owns the panel, errors included.
+      // Fallback chain: every lit provider at 50 m, then the whole chain
+      // again at 250 m and 1 km. A provider that ignores the radius keeps
+      // its own; a provider that fails must not hide the others.
+      for (const radiusM of NEAREST_RADIUS_STEPS_M) {
+        for (const entry of entries) {
+          let imageId = null;
+          try {
+            imageId = await entry.instance.nearestImage(
+              { lat: view.lat, lon: view.lon },
+              { signal, radiusM },
+            );
+          } catch (error) {
+            // Overtaken: whatever replaced it owns the panel, errors included.
+            if (signal.aborted) return false;
+            // One provider failing (no key, offline) must not hide the others.
+            lastError = error;
+            continue;
+          }
           if (signal.aborted) return false;
-          // One provider failing (no key, offline) must not hide the others.
-          lastError = error;
-          continue;
+          if (!state.enabled) break;
+          // Switched off, or its map left, while it looked: try the next.
+          if (!imageId || !entry.on || !providerAvailable(entry)) continue;
+          nearestLookup = null;
+          state.street.nearestRadiusM = radiusM;
+          return openImage(entry.def.id, imageId, { frame });
         }
-        if (signal.aborted) return false;
         if (!state.enabled) break;
-        // Switched off, or its map left, while it looked: try the next.
-        if (!imageId || !entry.on || !providerAvailable(entry)) continue;
-        nearestLookup = null;
-        return openImage(entry.def.id, imageId, { frame });
       }
       if (nearestLookup === lookup) nearestLookup = null;
       // Switched off while it looked: nothing to open, nothing to report.
@@ -673,16 +680,20 @@ export function createStreetLevelLayer({
       );
       // A provider's own refusal is English data that the panel translates;
       // the core's refusal is built here, for the panel only, in the language.
+      // The search ran the whole fallback chain, so the radius named is the
+      // widest one tried, not the first.
+      const searchedRadiusM =
+        NEAREST_RADIUS_STEPS_M[NEAREST_RADIUS_STEPS_M.length - 1];
       if (state.enabled && stillOn)
         state.street.error =
           lastError?.message ||
           (point
             ? t('No street-level imagery within {radius} m of that point', {
-                radius: NEAREST_RADIUS_M,
+                radius: searchedRadiusM,
               })
             : t(
                 'No street-level imagery within {radius} m of the view centre',
-                { radius: NEAREST_RADIUS_M },
+                { radius: searchedRadiusM },
               ));
       state.street.loading = false;
       notify();
