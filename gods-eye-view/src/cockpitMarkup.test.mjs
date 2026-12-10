@@ -1284,6 +1284,17 @@ test('cockpit briefing cycle control keeps its state as the accessible name', ()
   assert.doesNotMatch(update, /setAttribute\('aria-label', help\)/);
 });
 
+test('cockpit Local Info page carries the Open-Meteo forecast block', () => {
+  assert.match(html, /id="cockpit-local-forecast"/);
+  assert.match(html, /id="cockpit-forecast-hourly"/);
+  assert.match(html, /id="cockpit-forecast-daily"/);
+  assert.match(html, /id="cockpit-forecast-status"/);
+  assert.match(html, />FORECAST UNAVAILABLE</);
+  assert.match(css, /\.cockpit-forecast-hourly\s*\{/);
+  assert.match(css, /\.cockpit-forecast-daily\s*\{/);
+  assert.match(css, /\.cockpit-forecast-status\s*\{/);
+});
+
 test('voice Cockpit entry honours a requested contact layer before it enters', () => {
   // Field case (mic test 01:43:23): enter with targetLayer:"military" reported
   // ok:true on a FLIGHTS subject — the requested layer was read only by
