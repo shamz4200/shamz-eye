@@ -29,6 +29,7 @@ import {
   maybeRefreshRegionalBrief,
   renderRegionalBriefStatus,
   renderRegionalBrief,
+  renderLocalForecast,
 } from './cockpitBriefing.js';
 import {
   handleSignalClick,
@@ -193,6 +194,10 @@ export class CockpitViewController {
     this.localPrecipitation = document.getElementById(
       'cockpit-local-precipitation',
     );
+    this.localForecast = document.getElementById('cockpit-local-forecast');
+    this.forecastStatus = document.getElementById('cockpit-forecast-status');
+    this.forecastHourly = document.getElementById('cockpit-forecast-hourly');
+    this.forecastDaily = document.getElementById('cockpit-forecast-daily');
     this.signalCollapsed = false;
     this.signalUserCollapsed = false;
     this.signalItems = [];
@@ -375,6 +380,9 @@ export class CockpitViewController {
   }
   renderRegionalBrief(payload, info) {
     return renderRegionalBrief.call(this, payload, info);
+  }
+  renderLocalForecast(forecast) {
+    return renderLocalForecast.call(this, forecast);
   }
   renderCockpitSignals() {
     return renderCockpitSignals.call(this);
