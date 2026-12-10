@@ -541,8 +541,12 @@ export function createKartaViewProvider({
          * null. Many photos are archived (their files answer 409) or have no
          * file at all, so the nearest few are tried in turn.
          */
-        async nearestImage({ lat, lon }, { signal } = {}) {
+        async nearestImage({ lat, lon }, { signal, radiusM } = {}) {
           const filter = context.getFilter();
+          const searchRadius =
+            Number.isFinite(radiusM) && radiusM > 0
+              ? radiusM
+              : NEAREST_RADIUS_M;
           const records = await source.nearestPhotos(
             { lat, lon, filter },
             { signal },
@@ -553,7 +557,7 @@ export function createKartaViewProvider({
             const photo = remember(record);
             if (!photo?.urls.view) continue;
             const metres = metresBetween({ lat, lon }, photo);
-            if (metres > NEAREST_RADIUS_M) continue;
+            if (metres > searchRadius) continue;
             if (!passesKartaViewFilter(photo, filter)) filteredOut++;
             else near.push({ photo, metres });
           }
