@@ -265,6 +265,15 @@
             <div><span data-i18n>SKY</span><strong id="cockpit-local-condition" data-i18n>UNKNOWN</strong><small id="cockpit-local-cloud">—</small></div>
             <div><span data-i18n>PRECIP</span><strong id="cockpit-local-precipitation">—</strong><small data-i18n>MM</small></div>
           </div>
+          <div id="cockpit-local-forecast" class="cockpit-local-forecast">
+            <div class="cockpit-local-forecast-heading">
+              <span data-i18n>FORECAST</span>
+              <small translate="no">OPEN-METEO · UTC</small>
+            </div>
+            <ol id="cockpit-forecast-hourly" class="cockpit-forecast-hourly" aria-label="Next 12 hours forecast" data-i18n-aria-label></ol>
+            <ol id="cockpit-forecast-daily" class="cockpit-forecast-daily" aria-label="7-day forecast" data-i18n-aria-label></ol>
+          </div>
+          <div id="cockpit-forecast-status" class="cockpit-forecast-status" data-i18n hidden>FORECAST UNAVAILABLE</div>
           <a class="cockpit-weather-credit" href="https://open-meteo.com/" target="_blank" rel="noopener" data-i18n>Weather data by Open-Meteo.com</a>
         </section>
       </div>
