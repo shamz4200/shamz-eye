@@ -26,7 +26,10 @@ import {
   RADIO_UUID_RE,
   RADIO_FALLBACK_MIRRORS,
   RADIO_REJECTED_STATION_COUNT_MAX,
+  RADIO_ICECAST_BODY_MAX_BYTES,
+  RADIO_ICECAST_MAX_REQUESTS,
 } from './constants.js';
+import { createIcecastNowPlaying } from './icecast.js';
 async function mapRadioConcurrent(values, concurrency, mapper) {
   const results = new Array(values.length);
   let cursor = 0;
@@ -47,6 +50,7 @@ async function mapRadioConcurrent(values, concurrency, mapper) {
 /** Create the testable Connect middleware backing `/api/radio`. */
 export function createRadioProxyMiddleware({
   fetchImpl = null,
+  icecastFetchImpl = null,
   lookupImpl = lookupDns,
   now = Date.now,
 } = {}) {
@@ -54,6 +58,12 @@ export function createRadioProxyMiddleware({
   let mirrorPromise = null;
   let catalogCache = null;
   let catalogGeneration = 0;
+  // Icecast now-playing shares the proxy's fetch injection in tests; in
+  // production it uses the global fetch (the directory is keyless).
+  const icecast = createIcecastNowPlaying({
+    fetchImpl: icecastFetchImpl || fetchImpl,
+    now,
+  });
   // The generation counter is process-local, so it restarts from 1 with the
   // server. The instance token scopes each generation sequence: a client that
   // sees a new instance must treat the catalog as a fresh sequence, never as a
@@ -346,6 +356,92 @@ export function createRadioProxyMiddleware({
     res.end(JSON.stringify(body));
   }
 
+  /**
+   * Read and validate the now-playing request body: an array of at most
+   * RADIO_ICECAST_MAX_REQUESTS stations, each a stream URL with an optional
+   * name for the name-fallback match. Anything else is a 400, not a 503.
+   */
+  function readNowPlayingBody(req) {
+    return new Promise((resolve, reject) => {
+      const chunks = [];
+      let total = 0;
+      let tooLarge = false;
+      req.on('data', (chunk) => {
+        total += chunk.length;
+        if (total > RADIO_ICECAST_BODY_MAX_BYTES) {
+          // Oversized: stop storing, keep draining so the 400 below can
+          // still be sent on the same connection (destroying the socket
+          // would reset it before the client sees the answer).
+          tooLarge = true;
+          return;
+        }
+        chunks.push(chunk);
+      });
+      req.on('end', () => {
+        if (tooLarge) {
+          const error = new Error('Now-playing request body is too large');
+          error.radioNowPlayingBadRequest = true;
+          reject(error);
+          return;
+        }
+        try {
+          const body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+          const requests = body?.stations;
+          if (!Array.isArray(requests) || requests.length === 0) {
+            const error = new Error('No stations requested');
+            error.radioNowPlayingBadRequest = true;
+            reject(error);
+            return;
+          }
+          if (requests.length > RADIO_ICECAST_MAX_REQUESTS) {
+            const error = new Error('Too many stations requested');
+            error.radioNowPlayingBadRequest = true;
+            reject(error);
+            return;
+          }
+          for (const request of requests) {
+            if (
+              !request ||
+              typeof request !== 'object' ||
+              Array.isArray(request) ||
+              typeof request.url !== 'string' ||
+              !request.url ||
+              request.url.length > 2048 ||
+              (request.name !== undefined &&
+                typeof request.name !== 'string')
+            ) {
+              const error = new Error('Malformed station request');
+              error.radioNowPlayingBadRequest = true;
+              reject(error);
+              return;
+            }
+          }
+          resolve(
+            requests.map((request) => ({
+              url: request.url,
+              // Names are fallback-match keys only: over-long directory
+              // names are truncated, not rejected (Radio Browser names can
+              // exceed the catalog's 140-char cap upstream).
+              name:
+                typeof request.name === 'string'
+                  ? request.name.slice(0, 140)
+                  : request.name,
+            })),
+          );
+        } catch (error) {
+          if (error?.radioNowPlayingBadRequest) {
+            reject(error);
+            return;
+          }
+          const badRequest = new Error('Malformed now-playing request');
+          badRequest.radioNowPlayingBadRequest = true;
+          reject(badRequest);
+        }
+      });
+      req.on('error', reject);
+    });
+  }
+
   return async function radioProxyMiddleware(req, res) {
     const requestUrl = new URL(req.url || '/', 'http://localhost');
     if (requestUrl.pathname === '/stations') {
@@ -372,6 +468,33 @@ export function createRadioProxyMiddleware({
           error: 'Radio directory is temporarily unavailable',
           degraded: Boolean(error?.radioCatalogDegraded),
           degradedReason: error?.radioDegradedReason || null,
+        });
+      }
+      return;
+    }
+
+    const nowPlayingMatch = requestUrl.pathname === '/now-playing';
+    if (nowPlayingMatch) {
+      if (req.method !== 'POST') {
+        res.writeHead(405, { Allow: 'POST', 'Cache-Control': 'no-store' });
+        res.end();
+        return;
+      }
+      try {
+        const requests = await readNowPlayingBody(req);
+        const result = await icecast.getNowPlaying(requests);
+        sendJson(res, 200, {
+          songs: result.songs,
+          updatedAt: result.updatedAt,
+          stale: result.stale,
+        });
+      } catch (error) {
+        if (error?.radioNowPlayingBadRequest) {
+          sendJson(res, 400, { error: error.message });
+          return;
+        }
+        sendJson(res, 503, {
+          error: 'Icecast directory is temporarily unavailable',
         });
       }
       return;
