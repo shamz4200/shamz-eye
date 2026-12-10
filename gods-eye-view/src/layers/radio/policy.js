@@ -2,6 +2,24 @@ export const RADIO_PREFIX = 'radio:';
 
 export const DIRECTORY_ENDPOINT = '/api/radio/stations';
 
+export const NOW_PLAYING_ENDPOINT = '/api/radio/now-playing';
+
+/** Icecast now-playing refreshes once a minute while Radio is enabled. */
+export const RADIO_NOW_PLAYING_REFRESH_MS = 60 * 1000;
+
+/** Stations sent per now-playing request; the selected station goes first. */
+export const RADIO_NOW_PLAYING_MAX_STATIONS = 100;
+
+/** Favourites and recently played persist in localStorage, per browser. */
+export const RADIO_FAVOURITES_STORAGE_KEY = 'shamz-eye:radio:favourites';
+export const RADIO_RECENT_STORAGE_KEY = 'shamz-eye:radio:recent';
+export const RADIO_FAVOURITES_MAX = 200;
+export const RADIO_RECENT_MAX = 20;
+
+/** Bitrate filter bands, as minimum kbps (0 = any bitrate). */
+export const RADIO_BITRATE_MINIMUMS = Object.freeze([0, 64, 128, 192, 320]);
+export const DEFAULT_RADIO_BITRATE_MINIMUM = 0;
+
 export const HORIZON_TICK_MS = 250;
 
 export const HORIZON_CAMERA_MOVE_EPSILON_M = 1;
