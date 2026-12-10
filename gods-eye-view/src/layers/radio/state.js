@@ -2,6 +2,7 @@ import * as Cesium from 'cesium';
 import {
   EMPTY_ACCEPTED_CATALOG_SNAPSHOT,
   DEFAULT_RADIO_FILTER,
+  DEFAULT_RADIO_BITRATE_MINIMUM,
   DEFAULT_RADIO_VOLUME,
 } from './policy.js';
 
@@ -42,6 +43,22 @@ export function createState({ services }) {
   layerState._renderById = new Map();
 
   layerState._filter = DEFAULT_RADIO_FILTER;
+
+  layerState._bitrateMinimum = DEFAULT_RADIO_BITRATE_MINIMUM;
+
+  layerState._favourites = new Set();
+
+  layerState._recentlyPlayed = [];
+
+  layerState._nowPlaying = new Map();
+
+  layerState._nowPlayingUpdatedAt = null;
+
+  layerState._nowPlayingStale = false;
+
+  layerState._nowPlayingTimer = null;
+
+  layerState._nowPlayingRequestGeneration = 0;
 
   layerState._selectedId = null;
 
