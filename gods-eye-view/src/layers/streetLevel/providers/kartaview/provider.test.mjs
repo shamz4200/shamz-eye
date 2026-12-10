@@ -203,6 +203,27 @@ test('the nearest photo is the closest within 50 m, and opening it asks nothing 
   );
 });
 
+test('the nearest photo widens to the fallback radius when asked', async () => {
+  const at = { lat: 42.3314, lon: -83.0458 };
+  const { instance } = setup({
+    nearest: [
+      photoRecord('far', { metres: 800 }),
+      photoRecord('mid', { metres: 200 }),
+    ],
+  });
+  assert.equal(await instance.nearestImage(at), null, 'nothing within 50 m');
+  assert.equal(
+    await instance.nearestImage(at, { radiusM: 250 }),
+    'mid',
+    'the 250 m step finds the mid photo',
+  );
+  assert.equal(
+    await instance.nearestImage(at, { radiusM: 1000 }),
+    'mid',
+    'the wider step still takes the closest',
+  );
+});
+
 test('the nearest photo passes the imagery filter by its upload date, as KartaView filters; none passing says so', async () => {
   const since = Date.now() - 86_400_000;
   const filter = { pano: 'pano', sinceMs: since };
