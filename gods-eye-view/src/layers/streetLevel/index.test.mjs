@@ -565,6 +565,37 @@ test('closing the viewer or switching the layer off retires a nearest lookup', a
   assert.equal(lookups[1].signal?.aborted, true, 'layer off aborts it too');
 });
 
+test('openNearest retries the provider chain at wider radii before giving up', async (t) => {
+  const radii = [];
+  const provider = posingProvider({
+    nearestImage: async (point, { radiusM } = {}) => {
+      radii.push(radiusM);
+      return radiusM >= 250 ? 'far-img' : null;
+    },
+  });
+  const { layer } = await enabledLayer(t, [provider]);
+  layer.attachViewerHost({});
+  assert.equal(await layer.openNearest({ lat: 38.58, lon: -121.49 }), true);
+  assert.deepEqual(radii, [50, 250]);
+  assert.deepEqual(provider.calls.open, ['far-img']);
+  assert.equal(layer.getUIState().street.nearestRadiusM, 250);
+});
+
+test('openNearest names the widest radius searched when nothing is found', async (t) => {
+  const radii = [];
+  const provider = fakeProvider({
+    nearestImage: async (point, { radiusM } = {}) => {
+      radii.push(radiusM);
+      return null;
+    },
+  });
+  const { layer } = await enabledLayer(t, [provider]);
+  layer.attachViewerHost({});
+  assert.equal(await layer.openNearest({ lat: 38.58, lon: -121.49 }), false);
+  assert.deepEqual(radii, [50, 250, 1000]);
+  assert.match(layer.getUIState().street.error, /within 1000 m/);
+});
+
 function initialisedLayer(t, providers) {
   const saved = globalThis.document;
   const drawing = new Proxy({}, { get: () => () => ({ addColorStop() {} }) });
@@ -864,7 +895,7 @@ test('a lookup for the click-to-open providers asks only them and reports "that 
   assert.deepEqual(mapillaryLookups, [], 'Mapillary was not asked');
   assert.equal(
     layer.getUIState().street.error,
-    'No street-level imagery within 50 m of that point',
+    'No street-level imagery within 1000 m of that point',
   );
 });
 
@@ -879,8 +910,11 @@ test('the nearest-image refusal is written in the language of the page', async (
       { providerIds: ['google'], frame: false },
     );
     const error = layer.getUIState().street.error;
-    assert.notEqual(error, 'No street-level imagery within 50 m of that point');
-    assert.match(error, /50/, 'keeps the radius');
+    assert.notEqual(
+      error,
+      'No street-level imagery within 1000 m of that point',
+    );
+    assert.match(error, /1000/, 'keeps the radius');
   } finally {
     setLocale('en');
   }
@@ -939,9 +973,12 @@ test('the button’s “centre of the view” is the ground under the middle of 
     globalThis.document = saved;
   });
   await layer.openNearest(undefined, { aim: 'screen-centre' });
-  assert.equal(lookups.length, 1);
-  assert.ok(Math.abs(lookups[0].lat - 38.5799) < 1e-9);
-  assert.ok(Math.abs(lookups[0].lon - -121.4937) < 1e-9);
+  // One lookup per fallback radius, all at the same ground point.
+  assert.equal(lookups.length, 3);
+  for (const lookup of lookups) {
+    assert.ok(Math.abs(lookup.lat - 38.5799) < 1e-9);
+    assert.ok(Math.abs(lookup.lon - -121.4937) < 1e-9);
+  }
 });
 
 test('the button aimed at the sky opens nothing, and says to aim at a street', async (t) => {
