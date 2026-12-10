@@ -216,12 +216,117 @@ export function renderRegionalBriefStatus(status, info) {
         ? t('ACQUIRING REGIONAL NEWS')
         : t('REGIONAL NEWS UNAVAILABLE');
   }
-  if (status === 'unavailable') this.newsList?.replaceChildren();
+  if (status === 'unavailable') {
+    this.newsList?.replaceChildren();
+    this.renderLocalForecast(null);
+  }
   if (this.localPlace && status === 'loading')
     this.localPlace.textContent = t('RESOLVING REGION');
   if (this.localPlace && status === 'unavailable')
     this.localPlace.textContent = t('REGION UNAVAILABLE');
   this.updateLocalPosition(info);
+}
+
+/**
+ * An Open-Meteo forecast hour as HH:MM in UTC, or null when it is not a
+ * time. Forecast times are ISO UTC strings (see openMeteoTimeIso), so the
+ * hour reads straight off the string with no locale involved.
+ */
+function formatForecastHour(time) {
+  const parsed = Date.parse(time);
+  if (!Number.isFinite(parsed)) return null;
+  return new Date(parsed).toISOString().slice(11, 16);
+}
+
+/**
+ * A forecast date as a short weekday + day + month in the viewer's locale,
+ * or null when it is not a date. Dates are plain YYYY-MM-DD, so the weekday
+ * is computed in UTC and only the label is localised.
+ */
+function formatForecastDay(date) {
+  const parsed = Date.parse(`${date}T00:00:00Z`);
+  if (!Number.isFinite(parsed)) return null;
+  return new Intl.DateTimeFormat(undefined, {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  }).format(parsed);
+}
+
+function forecastConditionLabel(code) {
+  const condition = this.services.weatherCodeLabel(code);
+  const conditionKey = WEATHER_CONDITION_KEYS[condition];
+  return conditionKey ? t(conditionKey) : condition;
+}
+
+/**
+ * Render the Open-Meteo forecast that rides with the current conditions:
+ * the next 12 hours as a strip and a 7-day outlook as rows. A null forecast
+ * clears the lists and shows FORECAST UNAVAILABLE instead — current
+ * conditions are unaffected, they render from the same payload.
+ */
+export function renderLocalForecast(forecast) {
+  const hourly = Array.isArray(forecast?.hourly) ? forecast.hourly : [];
+  const daily = Array.isArray(forecast?.daily) ? forecast.daily : [];
+  const hasForecast = hourly.length > 0 || daily.length > 0;
+  if (this.localForecast) this.localForecast.hidden = !hasForecast;
+  if (this.forecastStatus) this.forecastStatus.hidden = hasForecast;
+  if (this.forecastHourly) {
+    this.forecastHourly.replaceChildren(
+      ...hourly.map((row) => {
+        const item = document.createElement('li');
+        const time = document.createElement('span');
+        time.className = 'cockpit-forecast-time';
+        time.textContent = formatForecastHour(row.time) ?? '—';
+        const temperature = document.createElement('strong');
+        temperature.textContent = Number.isFinite(row.temperatureC)
+          ? `${Math.round(row.temperatureC)}°C`
+          : '—';
+        const condition = document.createElement('span');
+        condition.className = 'cockpit-forecast-condition';
+        condition.textContent = forecastConditionLabel.call(this, row.weatherCode);
+        const precipitation = document.createElement('small');
+        precipitation.className = 'cockpit-forecast-precipitation';
+        precipitation.textContent = Number.isFinite(
+          row.precipitationProbabilityPct,
+        )
+          ? `${Math.round(row.precipitationProbabilityPct)}%`
+          : '—';
+        item.append(time, temperature, condition, precipitation);
+        return item;
+      }),
+    );
+  }
+  if (this.forecastDaily) {
+    this.forecastDaily.replaceChildren(
+      ...daily.map((row) => {
+        const item = document.createElement('li');
+        const date = document.createElement('span');
+        date.className = 'cockpit-forecast-date';
+        date.textContent = formatForecastDay(row.date) ?? row.date ?? '—';
+        const temperatures = document.createElement('strong');
+        temperatures.textContent =
+          Number.isFinite(row.temperatureMaxC) &&
+          Number.isFinite(row.temperatureMinC)
+            ? `${Math.round(row.temperatureMaxC)}° / ${Math.round(row.temperatureMinC)}°`
+            : '—';
+        const condition = document.createElement('span');
+        condition.className = 'cockpit-forecast-condition';
+        condition.textContent = forecastConditionLabel.call(this, row.weatherCode);
+        const precipitation = document.createElement('small');
+        precipitation.className = 'cockpit-forecast-precipitation';
+        precipitation.textContent = Number.isFinite(
+          row.precipitationProbabilityMaxPct,
+        )
+          ? `${Math.round(row.precipitationProbabilityMaxPct)}%`
+          : '—';
+        item.append(date, temperatures, condition, precipitation);
+        return item;
+      }),
+    );
+  }
+  this.scheduleContextLayout();
 }
 
 export function renderRegionalBrief(payload, info) {
@@ -301,6 +406,7 @@ export function renderRegionalBrief(payload, info) {
         })
       : '—';
   }
+  this.renderLocalForecast(weather?.forecast);
   if (this.signalStream)
     this.signalStream.dataset.regionalStatus = payload?.status || 'partial';
   if (this.briefPageIndex === 1 && this.briefSource) {
