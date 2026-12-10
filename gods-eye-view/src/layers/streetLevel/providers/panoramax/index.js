@@ -538,14 +538,18 @@ export function createPanoramaxProvider({
          * imagery filter, or null. After a click on a line, that line's
          * sequence is asked first.
          */
-        async nearestImage({ lat, lon }, { signal } = {}) {
+        async nearestImage({ lat, lon }, { signal, radiusM } = {}) {
           const point = { lat, lon };
           const filter = context.getFilter();
+          const searchRadius =
+            Number.isFinite(radiusM) && radiusM > 0
+              ? radiusM
+              : NEAREST_RADIUS_M;
           // Only the lookup the click itself asked for (the same point).
           const wanted =
             preferred && metresBetween(preferred, point) < 1 ? preferred : null;
           preferred = null;
-          const ask = (collections, radius = NEAREST_RADIUS_M) =>
+          const ask = (collections, radius = searchRadius) =>
             source.nearestItems(
               {
                 lat,
@@ -566,7 +570,7 @@ export function createPanoramaxProvider({
             );
             if (hit) return hit.id;
           }
-          return nearestOf(await ask(null), point)?.id ?? null;
+          return nearestOf(await ask(null), point, searchRadius)?.id ?? null;
         },
 
         viewer,
