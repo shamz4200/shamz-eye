@@ -29,6 +29,8 @@ export function freshStreet() {
     externalUrl: null,
     loading: false,
     error: null,
+    /** The fallback-chain radius (m) that found the open image, or null. */
+    nearestRadiusM: null,
   };
 }
 
