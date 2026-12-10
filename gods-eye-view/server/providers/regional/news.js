@@ -1,86 +1,23 @@
-import { fetchRegionalText, fetchRegionalJson } from './http.js';
+import { fetchRegionalJson } from './http.js';
 import { normalizeRegionalArticles } from '../../../src/data/regionalModel.js';
 
-function decodeRssText(value) {
-  return String(value || '')
-    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-    .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function rssTag(block, tag) {
-  return decodeRssText(
-    new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tag}>`, 'i').exec(
-      block,
-    )?.[1] || '',
-  );
-}
-
-function normalizeRssArticles(xml, limit = 5) {
-  const seen = new Set();
-  const articles = [];
-  for (const match of String(xml || '').matchAll(
-    /<item>([\s\S]*?)<\/item>/gi,
-  )) {
-    const item = match[1];
-    const title = rssTag(item, 'title').slice(0, 180);
-    const url = rssTag(item, 'link');
-    let parsedUrl;
-    try {
-      parsedUrl = new URL(url);
-    } catch {
-      continue;
-    }
-    if (!title || !['http:', 'https:'].includes(parsedUrl.protocol)) continue;
-    const source = rssTag(item, 'source');
-    const signature = `${title.toLowerCase()}|${source.toLowerCase() || parsedUrl.hostname}`;
-    if (seen.has(signature)) continue;
-    seen.add(signature);
-    const rawDate = rssTag(item, 'pubDate');
-    articles.push({
-      title,
-      url: parsedUrl.href,
-      domain: source || parsedUrl.hostname.replace(/^www\./, ''),
-      publishedAt: Number.isNaN(Date.parse(rawDate))
-        ? null
-        : new Date(rawDate).toISOString(),
-      sourceCountry: null,
-    });
-    if (articles.length >= limit) break;
-  }
-  return articles;
-}
-
+// Regional headlines come from the GDELT Project DOC 2.0 API only.
+//
+// GDELT's Terms of Use (https://www.gdeltproject.org/about.html#termsofuse,
+// verified live 2026-12-10) release its datasets "for unlimited and
+// unrestricted use for any academic, commercial, or governmental use of any
+// kind without fee", with a citation and a link to the GDELT Project
+// required — so it is safe to display in the app. The previous primary,
+// Google News RSS, is NOT: its feed states it is "made available solely for
+// the purpose of rendering Google News results within a personal feed reader
+// for personal, non-commercial use" and that any other use "is expressly
+// prohibited", so it was removed entirely rather than kept as a fallback.
+// Article links still point at the original publishers and retain
+// publisher terms; GDELT is only the index.
 async function fetchRegionalNews(place) {
   const query = place?.locality || place?.region || place?.country;
   if (!query)
     return { status: 'unavailable', query: null, articles: [], source: null };
-  const rssParams = new URLSearchParams({
-    q: String(query).replace(/["\\]/g, ' ').trim(),
-    hl: 'en-US',
-    gl: 'US',
-    ceid: 'US:en',
-  });
-  try {
-    const xml = await fetchRegionalText(
-      `https://news.google.com/rss/search?${rssParams}`,
-      {
-        headers: { 'User-Agent': 'GodsEyeView/0.1' },
-        timeoutMs: 12_000,
-      },
-    );
-    const articles = normalizeRssArticles(xml, 5);
-    if (articles.length)
-      return { status: 'ready', query, articles, source: 'Google News RSS' };
-  } catch {
-    /* fall through to the existing free index */
-  }
   const params = new URLSearchParams({
     query: `"${String(query).replace(/["\\]/g, ' ').trim()}"`,
     mode: 'artlist',
@@ -102,7 +39,7 @@ async function fetchRegionalNews(place) {
       status: articles.length ? 'ready' : 'empty',
       query,
       articles,
-      source: 'GDELT fallback',
+      source: 'GDELT Project',
     };
   } catch {
     return { status: 'unavailable', query, articles: [], source: null };
