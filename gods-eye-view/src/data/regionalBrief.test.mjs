@@ -53,6 +53,83 @@ test('zone-naive Open-Meteo timestamps are pinned to UTC, zoned ones pass throug
   assert.equal(invalid.observedAt, null);
 });
 
+test('normalizes the Open-Meteo forecast: 12 hours from the observation hour, 7 days', () => {
+  const hours = Array.from(
+    { length: 24 },
+    (_, index) => `2026-07-22T${String(index).padStart(2, '0')}:00`,
+  );
+  const days = Array.from(
+    { length: 10 },
+    (_, index) => `2026-07-${String(22 + index).padStart(2, '0')}`,
+  );
+  const weather = normalizeRegionalWeather({
+    current: {
+      time: '2026-07-22T08:15:00Z', temperature_2m: 21.4, weather_code: 2,
+    },
+    hourly: {
+      time: hours,
+      temperature_2m: hours.map((_, index) => 18 + index * 0.5),
+      weather_code: hours.map(() => 2),
+      precipitation_probability: hours.map((_, index) => index * 3),
+    },
+    daily: {
+      time: days,
+      weather_code: days.map(() => 3),
+      temperature_2m_max: days.map((_, index) => 24 - index),
+      temperature_2m_min: days.map((_, index) => 14 - index),
+      precipitation_probability_max: days.map(() => 40),
+    },
+  });
+  assert.equal(weather.temperatureC, 21.4);
+  // Sliced to the next 12 hours starting at the observation hour, and the
+  // zone-naive hourly stamps are pinned to UTC like observedAt.
+  assert.equal(weather.forecast.hourly.length, 12);
+  assert.equal(weather.forecast.hourly[0].time, '2026-07-22T08:00:00.000Z');
+  assert.equal(weather.forecast.hourly[11].time, '2026-07-22T19:00:00.000Z');
+  assert.equal(weather.forecast.hourly[0].temperatureC, 22);
+  assert.equal(weather.forecast.hourly[0].weatherCode, 2);
+  assert.equal(weather.forecast.hourly[0].precipitationProbabilityPct, 24);
+  // Sliced to the first 7 days.
+  assert.equal(weather.forecast.daily.length, 7);
+  assert.equal(weather.forecast.daily[0].date, '2026-07-22');
+  assert.equal(weather.forecast.daily[6].date, '2026-07-28');
+  assert.equal(weather.forecast.daily[0].temperatureMaxC, 24);
+  assert.equal(weather.forecast.daily[0].temperatureMinC, 14);
+  assert.equal(weather.forecast.daily[0].precipitationProbabilityMaxPct, 40);
+});
+
+test('a missing or unusable forecast series leaves current conditions intact', () => {
+  const base = {
+    current: {
+      time: '2026-07-22T08:15:00Z', temperature_2m: 21.4, weather_code: 2,
+    },
+  };
+  assert.equal(normalizeRegionalWeather(base).forecast, null);
+  assert.equal(
+    normalizeRegionalWeather({
+      ...base,
+      hourly: { time: [] },
+      daily: { time: [] },
+    }).forecast,
+    null,
+  );
+  // Daily highs missing: the daily series is unusable, so no forecast, but
+  // the current temperature still normalizes.
+  const noMax = normalizeRegionalWeather({
+    ...base,
+    hourly: {
+      time: ['2026-07-22T08:00'], temperature_2m: [21],
+      weather_code: [2], precipitation_probability: [10],
+    },
+    daily: {
+      time: ['2026-07-22'], weather_code: [3],
+      temperature_2m_min: [14], precipitation_probability_max: [40],
+    },
+  });
+  assert.equal(noMax.forecast, null);
+  assert.equal(noMax.temperatureC, 21.4);
+});
+
 test('regional distance handles nearby movement and missing positions', () => {
   const distance = regionalDistanceM(
     { latitude: 38.5, longitude: -121.7 },
