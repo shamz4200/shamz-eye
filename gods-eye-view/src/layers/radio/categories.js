@@ -104,9 +104,18 @@ export function createCategories({
 
   /** Filter stations without changing the active stream or selection. */
 
-  function filterRadioStations(stations, categoryId = 'all') {
-    return (Array.isArray(stations) ? stations : []).filter((station) =>
-      stationMatchesRadioCategory(station, categoryId),
+  function filterRadioStations(
+    stations,
+    categoryId = 'all',
+    bitrateMinimum = 0,
+  ) {
+    const matchesBitrate =
+      parts.library?.stationMatchesRadioBitrate ||
+      (() => true);
+    return (Array.isArray(stations) ? stations : []).filter(
+      (station) =>
+        stationMatchesRadioCategory(station, categoryId) &&
+        matchesBitrate(station, bitrateMinimum),
     );
   }
 
