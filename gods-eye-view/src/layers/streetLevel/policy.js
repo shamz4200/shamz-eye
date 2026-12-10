@@ -40,6 +40,13 @@ export const FILTER_DEFAULT = Object.freeze({ pano: 'all', sinceDays: 0 });
 /** Nearest-image search radius in metres. */
 export const NEAREST_RADIUS_M = 50;
 
+/**
+ * Nearest-image fallback chain: when no provider finds imagery within the
+ * first radius, the whole provider chain is retried at each wider radius
+ * before giving up. The last step is still a walkable distance.
+ */
+export const NEAREST_RADIUS_STEPS_M = Object.freeze([50, 250, 1000]);
+
 /** The Google 3D map stack: Street View may be shown only on it. */
 export const GOOGLE_3D_MAP_STACK_ID = 'photoreal';
 
