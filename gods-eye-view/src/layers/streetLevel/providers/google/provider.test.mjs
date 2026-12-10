@@ -107,6 +107,27 @@ test('the nearest lookup asks Google for its own outdoor imagery within 50 m', a
   assert.equal(request.preference, 'nearest');
 });
 
+test('the nearest lookup widens its radius when the fallback chain asks', async () => {
+  const { instance, fake } = setup();
+  assert.equal(
+    await instance.nearestImage(
+      { lat: 38.58, lon: -121.49 },
+      { radiusM: 1000 },
+    ),
+    'fresh',
+  );
+  assert.equal(fake.lookups[0].radius, 1000);
+  // A bogus radius falls back to the default 50 m, never to Google unbounded.
+  assert.equal(
+    await instance.nearestImage(
+      { lat: 38.58, lon: -121.49 },
+      { radiusM: -5 },
+    ),
+    'fresh',
+  );
+  assert.equal(fake.lookups[1].radius, 50);
+});
+
 test('no panorama nearby is null; the imagery filters (Mapillary\u2019s) do not apply', async () => {
   const none = setup({ nearest: () => null });
   assert.equal(await none.instance.nearestImage({ lat: 0, lon: 0 }), null);
