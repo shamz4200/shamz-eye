@@ -1875,6 +1875,117 @@ html:not([lang='en']) #cockpit-brief-auto {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+.cockpit-local-forecast {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(244, 251, 255, 0.08);
+}
+.cockpit-local-forecast-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cockpit-local-forecast-heading span {
+  color: var(--cockpit-accent);
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+.cockpit-local-forecast-heading small {
+  color: rgba(244, 251, 255, 0.35);
+  font-size: 6px;
+  letter-spacing: 0.07em;
+}
+.cockpit-forecast-status {
+  padding: 8px 0;
+  color: #d5a863;
+  font-size: 7px;
+  letter-spacing: 0.13em;
+  text-align: center;
+}
+.cockpit-forecast-hourly {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: rgba(244, 251, 255, 0.07);
+}
+.cockpit-forecast-hourly li {
+  display: grid;
+  gap: 2px;
+  padding: 5px 3px;
+  background: rgba(0, 7, 12, 0.76);
+  text-align: center;
+}
+.cockpit-forecast-time {
+  color: rgba(244, 251, 255, 0.55);
+  font-size: 6px;
+  letter-spacing: 0.05em;
+}
+.cockpit-forecast-hourly strong {
+  color: #fff;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+.cockpit-forecast-condition {
+  overflow: hidden;
+  color: rgba(244, 251, 255, 0.66);
+  font-size: 6px;
+  letter-spacing: 0.04em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.cockpit-forecast-precipitation {
+  color: color-mix(
+    in srgb,
+    var(--cockpit-accent) 65%,
+    rgba(244, 251, 255, 0.42)
+  );
+  font-size: 6px;
+  letter-spacing: 0.04em;
+}
+.cockpit-forecast-daily {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cockpit-forecast-daily li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 2px;
+  border-top: 1px solid rgba(244, 251, 255, 0.06);
+  color: rgba(244, 251, 255, 0.88);
+  font-size: 7px;
+  letter-spacing: 0.05em;
+}
+.cockpit-forecast-daily li:first-child {
+  border-top: 0;
+}
+.cockpit-forecast-date {
+  color: var(--cockpit-accent);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cockpit-forecast-daily strong {
+  color: #fff;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.cockpit-forecast-daily .cockpit-forecast-precipitation {
+  text-align: right;
+}
 .cockpit-signal-footer {
   display: flex;
   align-items: center;
