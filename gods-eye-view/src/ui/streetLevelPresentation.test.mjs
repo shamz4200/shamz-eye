@@ -246,6 +246,39 @@ test('an empty view says so, and whether the filter emptied it', () => {
   assert.equal(meta({ coverage: { error: 'Tile HTTP 502' } }), '');
 });
 
+test('a coverage gap at street zoom names the gap and points at the nearest photo', () => {
+  const view = (overrides) =>
+    presentStreetLevelPanel(snapshot({ enabled: true, ...overrides }));
+  // At street zoom with a lit provider and nothing in view: the gap is real,
+  // and the nearest-photo button is the way out.
+  const gap = view({ groundClickReady: true });
+  assert.equal(
+    gap.meta,
+    'No street imagery here — open the nearest photo',
+  );
+  assert.deepEqual(gap.coverageGap, {
+    active: true,
+    label: 'No street imagery here — open the nearest photo',
+  });
+  // Not a gap while still zoomed out, loading, or key-gated: those have
+  // their own lines.
+  assert.equal(view({}).meta, 'No coverage in view');
+  assert.deepEqual(view({}).coverageGap, { active: false, label: '' });
+  assert.equal(view({ coverage: { loading: true } }).meta, '');
+  assert.equal(
+    view({ groundClickReady: true, coverage: { count: 3 } }).coverageGap
+      .active,
+    false,
+  );
+  assert.equal(
+    view({
+      groundClickReady: true,
+      filter: { pano: 'flat', sinceDays: 0 },
+    }).meta,
+    'No sequences in view match the filter',
+  );
+});
+
 test('viewer caption reads "Image by" left, date right, and links to Mapillary', () => {
   const view = presentStreetLevelPanel(
     snapshot({
