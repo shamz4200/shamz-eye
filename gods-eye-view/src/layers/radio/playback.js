@@ -200,6 +200,7 @@ export function createPlayback({ state: layerState, services, parts, source }) {
       layerState._playFallbackOrigin = 'programmatic';
       layerState._playFallbackAttemptId = null;
       recordDirectoryClick(station.id);
+      parts.library.recordRadioRecent(station.id);
       parts.presentation.emitState();
       if (origin === 'user')
         parts.presentation.emitPlaybackControl('play', origin, ownedAttemptId);
