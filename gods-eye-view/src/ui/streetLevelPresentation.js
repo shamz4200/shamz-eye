@@ -228,6 +228,32 @@ function translateHint(hint) {
   return hint ? hint.split(' · ').map(translateKnown).join(' · ') : '';
 }
 
+/**
+ * The coverage gap: Street Level is on, a provider is lit, the camera is
+ * low enough for street imagery — and there is genuinely none in view.
+ * This is different from "zoom in to see coverage" (not at street zoom yet)
+ * and from a loading or key error: the gap is the state where the nearest
+ * photo is the only way forward, so the panel points at it.
+ */
+export function coverageGap(state) {
+  const providers = state.providers || [];
+  const active =
+    state.enabled === true &&
+    providers.some((provider) => provider.on) &&
+    state.coverage != null &&
+    state.coverage.count === 0 &&
+    !state.coverage.loading &&
+    !state.coverage.error &&
+    !state.keyRequired &&
+    state.groundClickReady === true;
+  return {
+    active,
+    label: active
+      ? t('No street imagery here — open the nearest photo')
+      : '',
+  };
+}
+
 function presentMeta(state) {
   const providers = state.providers || [];
   if (providers.length === 0) return translateHint(state.coverage.hint);
@@ -261,9 +287,14 @@ function presentMeta(state) {
   if (state.coverage.loading || state.keyRequired || state.coverage.error)
     return '';
   const filter = state.filter || {};
-  return (filter.pano || 'all') !== 'all' || Number(filter.sinceDays) > 0
-    ? t('No sequences in view match the filter')
-    : t('No coverage in view');
+  // A filter can hide imagery that is really there: say so, not "no imagery".
+  if ((filter.pano || 'all') !== 'all' || Number(filter.sinceDays) > 0)
+    return t('No sequences in view match the filter');
+  // At street zoom with nothing in view: name the gap and point at the
+  // nearest-photo fallback instead of the bare "no coverage" line.
+  const gap = coverageGap(state);
+  if (gap.active) return gap.label;
+  return t('No coverage in view');
 }
 
 /**
@@ -328,6 +359,7 @@ export function presentStreetLevelPanel(state, { now = Date.now() } = {}) {
     sinceNote: state.sinceNote || null,
     viewer: presentViewer(state),
     meta: presentMeta(state),
+    coverageGap: coverageGap(state),
     nearest: presentNearest(state),
   };
 }
