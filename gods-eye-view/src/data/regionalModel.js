@@ -116,15 +116,9 @@ export function normalizeRegionalWeather(payload) {
   const numberOrNull = observedNumber;
   // Open-Meteo reports zone-naive timestamps ("2026-08-17T00:15") that are UTC,
   // but JS parses zoneless date-times as LOCAL — pin them to UTC explicitly.
-  const observedRaw =
-    typeof current.time === 'string' &&
-    !/(?:[zZ]|[+-]\d\d:?\d\d)$/.test(current.time)
-      ? `${current.time}Z`
-      : current.time;
+  const observedAt = openMeteoTimeIso(current.time);
   return {
-    observedAt: Number.isNaN(Date.parse(observedRaw))
-      ? null
-      : new Date(observedRaw).toISOString(),
+    observedAt,
     temperatureC: numberOrNull(current.temperature_2m),
     apparentTemperatureC: numberOrNull(current.apparent_temperature),
     precipitationMm: numberOrNull(current.precipitation),
@@ -133,7 +127,114 @@ export function normalizeRegionalWeather(payload) {
     windDirectionDeg: numberOrNull(current.wind_direction_10m),
     visibilityM: numberOrNull(current.visibility),
     weatherCode: numberOrNull(current.weather_code),
+    forecast: normalizeRegionalForecast(payload, observedAt),
   };
+}
+
+/**
+ * An Open-Meteo timestamp as an ISO string in UTC, or null when it is not a
+ * time. Zone-naive values ("2026-12-10T02:00") are UTC by contract and are
+ * pinned with a Z so JS does not read them as host-local.
+ */
+function openMeteoTimeIso(value) {
+  if (typeof value !== 'string') return null;
+  const pinned = /(?:[zZ]|[+-]\d\d:?\d\d)$/.test(value)
+    ? value
+    : `${value}Z`;
+  return Number.isNaN(Date.parse(pinned))
+    ? null
+    : new Date(pinned).toISOString();
+}
+
+const FORECAST_HOURLY_COUNT = 12;
+
+const FORECAST_DAILY_COUNT = 7;
+
+/**
+ * Normalize the Open-Meteo hourly + daily forecast that rides with the
+ * current conditions into the cockpit Local Info forecast: the next 12 hours
+ * from the observation hour, and a 7-day outlook. Returns null when either
+ * series is missing or unusable, so current conditions still display.
+ */
+export function normalizeRegionalForecast(payload, observedAt) {
+  const hourly = payload?.hourly;
+  const daily = payload?.daily;
+  if (!hourly || !daily) return null;
+  const times = Array.isArray(hourly.time) ? hourly.time : [];
+  const temperatures = Array.isArray(hourly.temperature_2m)
+    ? hourly.temperature_2m
+    : [];
+  const codes = Array.isArray(hourly.weather_code)
+    ? hourly.weather_code
+    : [];
+  const probabilities = Array.isArray(hourly.precipitation_probability)
+    ? hourly.precipitation_probability
+    : [];
+  // Start at the hour the observation falls in, so the first row is "now".
+  let startIndex = 0;
+  const observedMs = observedAt ? Date.parse(observedAt) : Number.NaN;
+  if (Number.isFinite(observedMs)) {
+    const hourStartMs = Math.floor(observedMs / 3_600_000) * 3_600_000;
+    const found = times.findIndex((time) => {
+      const iso = openMeteoTimeIso(time);
+      return iso !== null && Date.parse(iso) >= hourStartMs;
+    });
+    startIndex = found === -1 ? 0 : found;
+  }
+  const hourlyForecast = [];
+  for (
+    let index = startIndex;
+    index < times.length && hourlyForecast.length < FORECAST_HOURLY_COUNT;
+    index += 1
+  ) {
+    const time = openMeteoTimeIso(times[index]);
+    const temperatureC = observedNumber(temperatures[index]);
+    if (time === null || temperatureC == null) continue;
+    hourlyForecast.push({
+      time,
+      temperatureC,
+      weatherCode: observedNumber(codes[index]),
+      precipitationProbabilityPct: observedNumber(probabilities[index]),
+    });
+  }
+  const dates = Array.isArray(daily.time) ? daily.time : [];
+  const dailyCodes = Array.isArray(daily.weather_code)
+    ? daily.weather_code
+    : [];
+  const maxTemperatures = Array.isArray(daily.temperature_2m_max)
+    ? daily.temperature_2m_max
+    : [];
+  const minTemperatures = Array.isArray(daily.temperature_2m_min)
+    ? daily.temperature_2m_min
+    : [];
+  const dailyProbabilities = Array.isArray(daily.precipitation_probability_max)
+    ? daily.precipitation_probability_max
+    : [];
+  const dailyForecast = [];
+  for (
+    let index = 0;
+    index < dates.length && dailyForecast.length < FORECAST_DAILY_COUNT;
+    index += 1
+  ) {
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(String(dates[index] || ''))
+      ? String(dates[index])
+      : null;
+    const temperatureMaxC = observedNumber(maxTemperatures[index]);
+    const temperatureMinC = observedNumber(minTemperatures[index]);
+    if (date === null || temperatureMaxC == null || temperatureMinC == null)
+      continue;
+    dailyForecast.push({
+      date,
+      weatherCode: observedNumber(dailyCodes[index]),
+      temperatureMaxC,
+      temperatureMinC,
+      precipitationProbabilityMaxPct: observedNumber(
+        dailyProbabilities[index],
+      ),
+    });
+  }
+  if (!hourlyForecast.length || !dailyForecast.length) return null;
+  return { hourly: hourlyForecast, daily: dailyForecast };
 }
 
 /** Translate the WMO weather code used by Open-Meteo into concise cockpit copy. */
