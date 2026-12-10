@@ -94,6 +94,12 @@ export function createControls({ state: layerState, services, parts, source }) {
 
     setFilter: parts.selection.setRadioFilter,
 
+    setBitrateFilter: parts.library.setRadioBitrateFilter,
+
+    toggleFavourite: parts.library.toggleRadioFavourite,
+
+    updateNowPlaying: parts.nowPlaying.updateNowPlaying,
+
     selectStation: parts.selection.selectRadioStation,
 
     selectRequestedStation: parts.selection.selectRequestedRadioStation,
