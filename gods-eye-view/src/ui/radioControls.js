@@ -52,6 +52,43 @@ export class RadioControls {
   }
 
   /**
+   * Sync a favourites/recent chip list: rebuild only when the station ids
+   * change, and keep the click target (the station id) on each button.
+   */
+  _renderRadioStationList(row, list, stations, selectedId) {
+    if (!row || !list) return;
+    const signature = stations.map((station) => station.id).join('|');
+    row.hidden = stations.length === 0;
+    if (stations.length === 0) {
+      list.replaceChildren();
+      this._radioStationListSignatures?.delete(list);
+      return;
+    }
+    this._radioStationListSignatures ||= new Map();
+    if (this._radioStationListSignatures.get(list) === signature) {
+      for (const button of list.querySelectorAll('button')) {
+        button.classList.toggle(
+          'is-selected',
+          button.dataset.radioStationId === selectedId,
+        );
+      }
+      return;
+    }
+    this._radioStationListSignatures.set(list, signature);
+    list.replaceChildren(
+      ...stations.map((station) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.radioStationId = station.id;
+        button.textContent = station.name;
+        button.title = station.name;
+        button.classList.toggle('is-selected', station.id === selectedId);
+        return button;
+      }),
+    );
+  }
+
+  /**
    * Reveal the newly enabled directory and transport inside Context without
    * moving focus, the page, or the globe. Only the expanded Enable path calls
    * this helper.
