@@ -24,6 +24,19 @@ export function createPresentation({
       error: layerState._error,
       updatedAt: layerState._updatedAt,
       filter: layerState._filter,
+      bitrateMinimum: layerState._bitrateMinimum,
+      nowPlaying: parts.nowPlaying.selectedNowPlayingSong(),
+      nowPlayingUpdatedAt: layerState._nowPlayingUpdatedAt,
+      nowPlayingStale: layerState._nowPlayingStale,
+      selectedIsFavourite: selected
+        ? parts.library.isRadioFavourite(selected.id)
+        : false,
+      favourites: parts.library
+        .favouriteRadioStations()
+        .map((station) => ({ id: station.id, name: station.name })),
+      recent: parts.library
+        .recentRadioStations()
+        .map((station) => ({ id: station.id, name: station.name })),
       categories: layerState._categories,
       acceptedCatalogGeneration: layerState._acceptedCatalogSnapshot.generation,
       presentationActive: parts.interaction.radioPresentationAllowed(),
