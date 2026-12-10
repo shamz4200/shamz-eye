@@ -75,7 +75,7 @@ test('the regional brief returns place, weather and at most ten headlines', asyn
           kind: 'natural',
         },
         weather: conditions,
-        newsSource: 'Google News RSS',
+        newsSource: 'GDELT Project',
         articles: Array.from({ length: 12 }, (_, index) => ({
           title: `Story ${index}`,
           url: `https://news.example/${index}`,
@@ -93,6 +93,7 @@ test('the regional brief returns place, weather and at most ten headlines', asyn
     'Edwards Plateau: overcast, 26°C, wind 5 km/h; 10 recent headlines.',
   );
   assert.equal(result.data.articles.length, 10);
+  assert.equal(result.data.news_source, 'GDELT Project');
   assert.deepEqual(result.data.articles[0], {
     title: 'Story 0',
     url: 'https://news.example/0',
