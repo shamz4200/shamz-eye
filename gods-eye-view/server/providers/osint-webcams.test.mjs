@@ -109,17 +109,33 @@ async function callHandler(handler, opts) {
 
 test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', () => {
   assert.deepEqual(Object.keys(WINDY_REGIONS).sort(), [
+    'aberdeen',
     'amsterdam',
+    'belfast',
     'berlin',
     'birmingham',
+    'brighton',
+    'bristol',
+    'cambridge',
+    'cardiff',
     'dubai',
+    'edinburgh',
+    'glasgow',
+    'leeds',
+    'leicester',
+    'liverpool',
     'london',
     'losangeles',
     'manchester',
+    'newcastle',
     'newyork',
+    'nottingham',
+    'oxford',
     'paris',
     'reading',
+    'sheffield',
     'singapore',
+    'southampton',
     'sydney',
     'tokyo',
     'toronto',
@@ -133,6 +149,10 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
   assert.deepEqual(WINDY_REGIONS.reading, { lat: 51.4543, lon: -0.9781, radius: 50 });
   assert.deepEqual(WINDY_REGIONS.newyork, { lat: 40.7128, lon: -74.006, radius: 50 });
   assert.deepEqual(WINDY_REGIONS.tokyo, { lat: 35.6762, lon: 139.6503, radius: 50 });
+  // UK expansion 2026-12-11: spot-pin two of the 16 new centres
+  // (the loop below pins every region's radius/finite coords).
+  assert.deepEqual(WINDY_REGIONS.edinburgh, { lat: 55.9533, lon: -3.1883, radius: 50 });
+  assert.deepEqual(WINDY_REGIONS.belfast, { lat: 54.5973, lon: -5.9301, radius: 50 });
   // Every region is a fixed 50 km circle with finite coordinates.
   for (const [key, region] of Object.entries(WINDY_REGIONS)) {
     assert.equal(Number.isFinite(region.lat), true, `${key} lat`);
@@ -313,6 +333,46 @@ test('webcams provider serves a world region through the same stubbed path', asy
     assert.equal(res.body.region, 'tokyo');
     assert.ok(seenUrl.includes('nearby=35.6762,139.6503,50'));
     assert.ok(!JSON.stringify(res.body).includes('test-key'));
+  } finally {
+    globalThis.fetch = savedFetch;
+    if (savedKey !== undefined) process.env.WINDY_API_KEY = savedKey;
+    else delete process.env.WINDY_API_KEY;
+  }
+});
+
+test('every UK-expansion region flows through the stubbed handler', async () => {
+  // 2026-12-11 UK batch: each new region must be accepted by the enum
+  // and query Windy at its own centre — a typo'd key or centre would
+  // 400 or silently serve the wrong city.
+  const handler = captureHandler();
+  const savedKey = process.env.WINDY_API_KEY;
+  const savedFetch = globalThis.fetch;
+  process.env.WINDY_API_KEY = 'test-key';
+  let seenUrl = null;
+  globalThis.fetch = async (url) => {
+    seenUrl = String(url);
+    return { ok: true, json: async () => CANNED };
+  };
+  try {
+    for (const key of [
+      'leeds', 'liverpool', 'sheffield', 'newcastle', 'nottingham',
+      'leicester', 'bristol', 'cardiff', 'edinburgh', 'glasgow',
+      'aberdeen', 'belfast', 'southampton', 'brighton', 'oxford',
+      'cambridge',
+    ]) {
+      const res = await callHandler(handler, {
+        url: `/windy?region=${key}`,
+        method: 'GET',
+      });
+      assert.equal(res.status, 200, key);
+      assert.equal(res.body.region, key);
+      const { lat, lon, radius } = WINDY_REGIONS[key];
+      assert.ok(
+        seenUrl.includes(`nearby=${lat},${lon},${radius}`),
+        `${key} nearby URL`,
+      );
+      assert.ok(!JSON.stringify(res.body).includes('test-key'), key);
+    }
   } finally {
     globalThis.fetch = savedFetch;
     if (savedKey !== undefined) process.env.WINDY_API_KEY = savedKey;
