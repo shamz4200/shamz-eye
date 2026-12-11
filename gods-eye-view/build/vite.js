@@ -1,4 +1,9 @@
 import { statSync } from 'node:fs';
+import {
+  brotliCompressSync,
+  constants as zlibConstants,
+  gzipSync,
+} from 'node:zlib';
 import { resolve, sep } from 'node:path';
 import { applicationHtmlPlugin } from './application-html.js';
 import cesium from 'vite-plugin-cesium';
@@ -201,6 +206,300 @@ export function immutableAssetCachePlugin() {
   };
 }
 
+
+/**
+ * Cache-Control for unhashed static files in the preview output (the
+ * /cesium/ tree and public images/models/fonts). These change only on a
+ * redeploy, and the document that references them stays `no-cache`, so a
+ * one-day cache cuts repeat-visit bandwidth (Cesium.js alone is 5.7 MB)
+ * while a redeploy is still picked up within a day at worst. Hashed
+ * /assets/ files keep the stronger immutable rule above and are excluded
+ * here so this never overwrites it.
+ */
+export const STATIC_CACHE_CONTROL = 'public, max-age=86400';
+
+const STATIC_CACHE_EXTENSIONS =
+  /\.(?:png|jpe?g|webp|gif|svg|ico|glb|gltf|wasm|woff2?)$/i;
+
+/** Whether a preview path is an unhashed static file worth a day cache. */
+export function isStaticCachePath(url) {
+  const path = String(url || '')
+    .trim()
+    .split(/[?#]/, 1)[0]
+    .replace(/\\/g, '/');
+  if (/^\/assets\//.test(path) || /^\/api(?:$|[/.])/i.test(path))
+    return false;
+  return /^\/cesium\/.+/.test(path) || STATIC_CACHE_EXTENSIONS.test(path);
+}
+
+/**
+ * Vite plugin that gives unhashed static files a one-day cache on the
+ * preview server. Like the immutable-asset plugin it only sets the header
+ * when the file actually exists in the output directory, so SPA-fallback
+ * documents never get cached as static files. Preview only.
+ */
+export function staticCachePlugin() {
+  const install = (server) => {
+    const outDir = resolve(server.config.root, server.config.build.outDir);
+    server.middlewares.use((req, res, next) => {
+      if (!isStaticCachePath(req.url)) return next();
+      let pathname;
+      try {
+        pathname = decodeURIComponent(
+          String(req.url).trim().split(/[?#]/, 1)[0].replace(/\\/g, '/'),
+        );
+      } catch {
+        return next();
+      }
+      const absolute = resolve(outDir, `.${pathname}`);
+      if (!absolute.startsWith(`${outDir}${sep}`)) return next();
+      let stats;
+      try {
+        stats = statSync(absolute);
+      } catch {
+        return next();
+      }
+      if (!stats.isFile()) return next();
+      res.setHeader('Cache-Control', STATIC_CACHE_CONTROL);
+      next();
+    });
+  };
+  return {
+    name: 'static-cache',
+    enforce: 'pre',
+    configurePreviewServer: install,
+  };
+}
+
+/** Smallest body worth compressing; below this the header costs more. */
+export const COMPRESSION_MIN_BYTES = 1024;
+
+/** Largest body buffered for compression; larger answers stream raw. */
+export const COMPRESSION_MAX_BYTES = 20 * 1024 * 1024;
+
+const COMPRESSIBLE_CONTENT_TYPES = new Set([
+  'text/html',
+  'text/css',
+  'text/javascript',
+  'application/javascript',
+  'application/json',
+  'application/geo+json',
+  'application/manifest+json',
+  'application/xml',
+  'text/xml',
+  'text/plain',
+  'image/svg+xml',
+]);
+
+/** Whether a Content-Type is text-like enough that compression pays. */
+export function isCompressibleContentType(contentType) {
+  const type = String(contentType || '')
+    .split(';', 1)[0]
+    .trim()
+    .toLowerCase();
+  return COMPRESSIBLE_CONTENT_TYPES.has(type);
+}
+
+/**
+ * Pick a content encoding from an Accept-Encoding header: brotli first
+ * (smallest for the multi-MB bundle), then gzip. A `q=0` refusal is
+ * honoured; anything else (including `*`) does not opt in by itself.
+ */
+export function pickContentEncoding(header) {
+  const accepted = new Map();
+  for (const part of String(header || '').split(',')) {
+    const [name, ...params] = part.trim().split(';');
+    if (!name) continue;
+    let quality = 1;
+    for (const param of params) {
+      const match = /^q=([0-9.]+)$/.exec(param.trim());
+      if (match) quality = Number(match[1]);
+    }
+    accepted.set(name.trim().toLowerCase(), quality);
+  }
+  if (accepted.get('br') > 0) return 'br';
+  if (accepted.get('gzip') > 0) return 'gzip';
+  return null;
+}
+
+function compressBody(body, encoding, quality) {
+  return encoding === 'br'
+    ? brotliCompressSync(body, {
+        params: { [zlibConstants.BROTLI_PARAM_QUALITY]: quality },
+      })
+    : gzipSync(body, { level: 6 });
+}
+
+/**
+ * Vite plugin that compresses text-like preview responses (the server
+ * Render runs). Vite already gzips static files there, but provider
+ * (API) answers end before that middleware and went out identity
+ * (/api/cctv/sources ~209 KB, /api/osint/framework ~111 KB per visitor),
+ * and nothing offered brotli (Cesium.js 5.7 MB identity, 1.70 MB gzip,
+ * 1.52 MB brotli). Compressed static variants are cached in memory
+ * keyed by URL + encoding and validated against the origin ETag, so the
+ * CPU cost is paid once per file per deploy, not per visitor.
+ *
+ * Safety rails: GET only; never a Range answer, an already-encoded body,
+ * a non-200, a streaming/media type (video, audio, images, SSE are not
+ * in the allowlist), a `no-transform` response, or a body outside
+ * 1 KB..20 MB (larger answers flush through raw). The ETag gains an
+ * encoding suffix and Vary is set, so shared caches never serve a brotli
+ * body to a gzip-only client; the suffix is stripped from incoming
+ * If-None-Match so origin 304 revalidation keeps working. Preview only:
+ * the dev server serves transformed modules and HMR traffic.
+ */
+export function compressionPlugin() {
+  const cache = new Map();
+  let cacheBytes = 0;
+  const CACHE_MAX_ENTRIES = 64;
+  const CACHE_MAX_BYTES = 64 * 1024 * 1024;
+  const install = (server) => {
+    server.middlewares.use((req, res, next) => {
+      const encoding =
+        req.method === 'GET' && !req.headers.range
+          ? pickContentEncoding(req.headers['accept-encoding'])
+          : null;
+      if (!encoding) return next();
+      // Vite's preview server already gzips static files, but provider
+      // (API) answers end before that middleware and went out identity,
+      // and nothing offered brotli. When brotli is chosen, hide
+      // Accept-Encoding downstream so static files arrive identity and
+      // this plugin brotli-compresses them; gzip-only clients keep the
+      // downstream gzip for static files and get gzip here for APIs.
+      if (encoding === 'br') delete req.headers['accept-encoding'];
+      const ifNoneMatch = req.headers['if-none-match'];
+      if (ifNoneMatch)
+        req.headers['if-none-match'] = String(ifNoneMatch).replace(
+          /-(?:br|gzip)"/g,
+          '"',
+        );
+      const chunks = [];
+      let total = 0;
+      let passthrough = false;
+      const write = res.write.bind(res);
+      const end = res.end.bind(res);
+      const flushHeaders = res.flushHeaders?.bind(res);
+      const writeHead = res.writeHead.bind(res);
+      let headersSentByUs = false;
+      // Node's implicit-header path calls this.writeHead, which is the
+      // interceptor below, so the real header line must be sent through
+      // the saved original before the first real write/end.
+      const sendHeaders = () => {
+        if (headersSentByUs || res.headersSent) return;
+        headersSentByUs = true;
+        writeHead(res.statusCode);
+      };
+      // Hold writeHead back: Node marks headers sent the moment it is
+      // called, which would block adding Content-Encoding at end time.
+      // Status and headers are recorded instead; the implicit header on
+      // the first real write/end sends exactly the same line and fields.
+      res.writeHead = (statusCode, ...args) => {
+        res.statusCode = statusCode;
+        const headers = args.find(
+          (arg) => arg && typeof arg === 'object',
+        );
+        if (Array.isArray(headers)) {
+          for (let i = 0; i + 1 < headers.length; i += 2)
+            res.setHeader(headers[i], headers[i + 1]);
+        } else if (headers) {
+          for (const [name, value] of Object.entries(headers))
+            if (value !== undefined) res.setHeader(name, value);
+        }
+        return res;
+      };
+      if (flushHeaders)
+        res.flushHeaders = () => {
+          if (!passthrough) flushRaw();
+          flushHeaders();
+        };
+      const flushRaw = () => {
+        passthrough = true;
+        sendHeaders();
+        for (const chunk of chunks) write(chunk);
+        chunks.length = 0;
+      };
+      res.write = (chunk, chunkEncoding, callback) => {
+        if (passthrough) return write(chunk, chunkEncoding, callback);
+        const buffer = Buffer.isBuffer(chunk)
+          ? chunk
+          : Buffer.from(chunk, typeof chunkEncoding === 'string' ? chunkEncoding : undefined);
+        chunks.push(buffer);
+        total += buffer.length;
+        if (total > COMPRESSION_MAX_BYTES) flushRaw();
+        const done = typeof chunkEncoding === 'function' ? chunkEncoding : callback;
+        done?.();
+        return true;
+      };
+      res.end = (chunk, chunkEncoding, callback) => {
+        if (passthrough) return end(chunk, chunkEncoding, callback);
+        const done = typeof chunkEncoding === 'function' ? chunkEncoding : callback;
+        if (chunk !== undefined && chunk !== null && typeof chunk !== 'function') {
+          const buffer = Buffer.isBuffer(chunk)
+            ? chunk
+            : Buffer.from(chunk, typeof chunkEncoding === 'string' ? chunkEncoding : undefined);
+          chunks.push(buffer);
+          total += buffer.length;
+        }
+        const body = Buffer.concat(chunks, total);
+        const cacheControl = String(res.getHeader('cache-control') || '');
+        const compressible =
+          res.statusCode === 200 &&
+          !res.headersSent &&
+          total >= COMPRESSION_MIN_BYTES &&
+          total <= COMPRESSION_MAX_BYTES &&
+          !res.getHeader('content-encoding') &&
+          !res.getHeader('content-range') &&
+          !/no-transform/i.test(cacheControl) &&
+          isCompressibleContentType(res.getHeader('content-type'));
+        if (!compressible) { sendHeaders(); return end(body, done); }
+        const isApi = isApiPath(req.url);
+        const etag = res.getHeader('etag');
+        const cacheKey = !isApi && etag ? `${req.url}\n${encoding}` : null;
+        let compressed = null;
+        if (cacheKey) {
+          const hit = cache.get(cacheKey);
+          if (hit && hit.etag === etag) compressed = hit.body;
+        }
+        if (!compressed) {
+          compressed = compressBody(body, encoding, isApi ? 4 : 5);
+          if (cacheKey && compressed.length < body.length) {
+            const previous = cache.get(cacheKey);
+            if (previous) cacheBytes -= previous.body.length;
+            cache.set(cacheKey, { etag, body: compressed });
+            cacheBytes += compressed.length;
+            while (
+              cache.size > CACHE_MAX_ENTRIES ||
+              cacheBytes > CACHE_MAX_BYTES
+            ) {
+              const oldest = cache.keys().next().value;
+              if (oldest === undefined) break;
+              cacheBytes -= cache.get(oldest).body.length;
+              cache.delete(oldest);
+            }
+          }
+        }
+        if (compressed.length >= body.length) { sendHeaders(); return end(body, done); }
+        res.setHeader('Content-Encoding', encoding);
+        res.setHeader('Content-Length', compressed.length);
+        const vary = String(res.getHeader('vary') || '');
+        if (!/accept-encoding/i.test(vary))
+          res.setHeader('Vary', vary ? `${vary}, Accept-Encoding` : 'Accept-Encoding');
+        if (etag)
+          res.setHeader('ETag', String(etag).replace(/"$/, `-${encoding}"`));
+        sendHeaders();
+        return end(compressed, done);
+      };
+      next();
+    });
+  };
+  return {
+    name: 'response-compression',
+    enforce: 'pre',
+    configurePreviewServer: install,
+  };
+}
+
 /** Build browser assets with explicit inputs; never load environment or providers. */
 export function createBrowserViteConfig({
   plugins = [],
@@ -222,6 +521,10 @@ export function createBrowserViteConfig({
       // Next, so a refused Host never gets a cacheable answer, and the
       // immutable header is set before the preview static middleware.
       immutableAssetCachePlugin(),
+      // Next, the one-day cache for unhashed static files (never /assets/).
+      staticCachePlugin(),
+      // Next, compression wraps every later middleware's response.
+      compressionPlugin(),
       cesium(),
       applicationHtmlPlugin(),
       ...plugins,
