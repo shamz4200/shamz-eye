@@ -198,7 +198,7 @@ export const LAYER_DESCRIPTORS = Object.freeze([
     id: 'military-installations',
     name: 'Mapped Installations',
     icon: '⌖',
-    source: 'OpenStreetMap + optional Google Maps Places',
+    source: 'OpenStreetMap + Wikidata + optional Google Maps Places',
     showInTogglePanel: true,
     requiresKeyId: null,
   }),
