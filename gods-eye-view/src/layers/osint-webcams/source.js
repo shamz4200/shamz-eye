@@ -19,7 +19,9 @@ export function createOsintWebcamsSource({
      * london, reading, birmingham, manchester, leeds, liverpool,
      * sheffield, newcastle, nottingham, leicester, bristol,
      * cardiff, edinburgh, glasgow, aberdeen, belfast,
-     * southampton, brighton, oxford, cambridge — plus paris,
+     * southampton, brighton, oxford, cambridge, york, exeter,
+     * plymouth, swansea, norwich, coventry, inverness, dundee,
+     * derry — plus paris,
      * berlin, amsterdam, newyork, losangeles, toronto, tokyo,
      * sydney, singapore, dubai).
      * Every call re-hits the Windy API server-side — free-tier image
