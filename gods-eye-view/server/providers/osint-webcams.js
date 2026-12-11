@@ -27,6 +27,7 @@
 // so the client never has to guess the page size. The region total
 // bounds what can actually be shown: offset >= total returns an
 // empty page with nextOffset null.
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -244,8 +245,24 @@ export function osintWebcamsProxy() {
     const parts = url.pathname.split('/').filter(Boolean);
     if (parts.length === 0) {
       try {
+        // Curated static list only: cacheable. The Windy route below
+        // stays no-store because its image URLs are tokenised.
         const list = await loadList();
-        return json(200, list);
+        const text = JSON.stringify(list);
+        const etag = `W/"osint-webcams-${createHash('sha1').update(text).digest('hex')}"`;
+        if (req.headers?.['if-none-match'] === etag) {
+          res.writeHead(304, {
+            ETag: etag,
+            'Cache-Control': 'public, max-age=300',
+          });
+          return res.end();
+        }
+        res.writeHead(200, {
+          'Content-Type': 'application/json',
+          'Cache-Control': 'public, max-age=300',
+          ETag: etag,
+        });
+        return res.end(text);
       } catch {
         return json(503, { error: 'webcams_unavailable' });
       }
