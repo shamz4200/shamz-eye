@@ -6,6 +6,7 @@
 // and cached in memory; no code from the framework is executed.
 // The framework itself lives at https://osintframework.com/ — the
 // panel links out to it.
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,7 +21,14 @@ let cached = null;
 async function loadTree() {
   if (cached) return cached;
   const raw = await readFile(TREE_PATH, 'utf8');
-  cached = JSON.parse(raw);
+  const tree = JSON.parse(raw);
+  // Pre-serialise once: the tree is a static file (~111 KB), so the body
+  // and its ETag never change until the file on disk does.
+  const text = JSON.stringify({ source: 'https://osintframework.com/', tree });
+  cached = {
+    text,
+    etag: `W/"osint-framework-${createHash('sha1').update(text).digest('hex')}"`,
+  };
   return cached;
 }
 
@@ -35,8 +43,20 @@ export function osintFrameworkProxy() {
     };
     if (req.method !== 'GET') return json(405, { error: 'method_not_allowed' });
     try {
-      const tree = await loadTree();
-      return json(200, { source: 'https://osintframework.com/', tree });
+      const { text, etag } = await loadTree();
+      if (req.headers?.['if-none-match'] === etag) {
+        res.writeHead(304, {
+          ETag: etag,
+          'Cache-Control': 'public, max-age=3600',
+        });
+        return res.end();
+      }
+      res.writeHead(200, {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'public, max-age=3600',
+        ETag: etag,
+      });
+      return res.end(text);
     } catch {
       return json(503, { error: 'framework_unavailable' });
     }
