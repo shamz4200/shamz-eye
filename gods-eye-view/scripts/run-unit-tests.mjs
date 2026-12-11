@@ -71,6 +71,28 @@ export function allocationTestArgs(file) {
   return ['--expose-gc', '--test', '--test-concurrency=1', file];
 }
 
+/**
+ * Build the main parallel Node invocation, honouring an opt-in concurrency cap.
+ *
+ * Default (GEV_TEST_CONCURRENCY unset/empty) is exactly the historical
+ * invocation: no flag, Node's own parallelism. On memory/CPU-starved hosts
+ * (the 2026-12-11 VM: analystEngine's 400 ms ranking budget flaked in suites
+ * 123/125/126 under full parallelism while passing alone), setting
+ * GEV_TEST_CONCURRENCY to a positive integer caps how many test files run at
+ * once via --test-concurrency, trading wall-clock for a quieter machine.
+ * It changes scheduling only: every file still runs, no budget is touched.
+ */
+export function parallelTestArgs(files, env = process.env) {
+  const raw = env.GEV_TEST_CONCURRENCY;
+  if (raw === undefined || raw === '') return ['--test', ...files];
+  if (!/^[1-9]\d*$/.test(String(raw).trim())) {
+    throw new Error(
+      `GEV_TEST_CONCURRENCY must be a positive integer; received ${JSON.stringify(raw)}`,
+    );
+  }
+  return ['--test', `--test-concurrency=${String(raw).trim()}`, ...files];
+}
+
 function runTests(args) {
   const result = spawnSync(process.execPath, args, {
     cwd: process.cwd(),
@@ -83,7 +105,7 @@ function runTests(args) {
 
 export function runUnitTests() {
   const plan = buildUnitTestPlan(discoverUnitTestFiles());
-  const parallelStatus = runTests(['--test', ...plan.parallel]);
+  const parallelStatus = runTests(parallelTestArgs(plan.parallel));
   if (parallelStatus !== 0) return parallelStatus;
 
   // The GC-bracketed budgets are calibrated on Node 24 and are meaningless on
