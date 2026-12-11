@@ -3145,5 +3145,21 @@
   "NOAA NHC / CPHC · JTWC": "NOAA NHC / CPHC · JTWC",
   "Heavy layers held back on mobile — enable them below when you need them.": "移动设备上已暂缓加载重型图层——需要时可在下方开启。",
   "No layers match your search": "没有与搜索匹配的图层",
-  "Search layers": "搜索图层"
+  "Search layers": "搜索图层",
+  "Leeds": "利兹",
+  "Liverpool": "利物浦",
+  "Sheffield": "谢菲尔德",
+  "Newcastle": "纽卡斯尔",
+  "Nottingham": "诺丁汉",
+  "Leicester": "莱斯特",
+  "Bristol": "布里斯托尔",
+  "Cardiff": "卡迪夫",
+  "Edinburgh": "爱丁堡",
+  "Glasgow": "格拉斯哥",
+  "Aberdeen": "阿伯丁",
+  "Belfast": "贝尔法斯特",
+  "Southampton": "南安普顿",
+  "Brighton": "布莱顿",
+  "Oxford": "牛津",
+  "Cambridge": "剑桥"
 }
