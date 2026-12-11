@@ -11,6 +11,7 @@ import {
   buildUnitTestPlan,
   discoverUnitTestFiles,
   isCalibratedAllocationRuntime,
+  parallelTestArgs,
 } from '../scripts/run-unit-tests.mjs';
 
 const repositoryRoot = fileURLToPath(new URL('..', import.meta.url));
@@ -114,4 +115,27 @@ test('npm test stays green on every supported engine, not only the calibrated on
   const runner = readFileSync(new URL('../scripts/run-unit-tests.mjs', import.meta.url), 'utf8');
   assert.match(runner, /GEV_REQUIRE_ALLOCATION_GATE/);
   assert.match(runner, /SKIPPED .*allocation microbenchmarks/);
+});
+
+test('parallel concurrency cap is opt-in and default behaviour is unchanged', () => {
+  const files = ['src/a.test.mjs', 'src/b.test.mjs'];
+  // Unset/empty: exactly the historical invocation, no flag.
+  assert.deepEqual(parallelTestArgs(files, {}), ['--test', ...files]);
+  assert.deepEqual(parallelTestArgs(files, { GEV_TEST_CONCURRENCY: '' }), ['--test', ...files]);
+  // Set: caps file-level parallelism, every file still runs.
+  assert.deepEqual(
+    parallelTestArgs(files, { GEV_TEST_CONCURRENCY: '2' }),
+    ['--test', '--test-concurrency=2', ...files],
+  );
+  assert.deepEqual(
+    parallelTestArgs(files, { GEV_TEST_CONCURRENCY: ' 1 ' }),
+    ['--test', '--test-concurrency=1', ...files],
+  );
+  // Garbage is a hard error, never a silent fallback.
+  for (const bad of ['0', '-1', '2.5', 'abc', '2x']) {
+    assert.throws(
+      () => parallelTestArgs(files, { GEV_TEST_CONCURRENCY: bad }),
+      /GEV_TEST_CONCURRENCY must be a positive integer/,
+    );
+  }
 });
