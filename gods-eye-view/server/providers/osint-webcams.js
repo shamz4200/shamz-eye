@@ -72,6 +72,17 @@ export const WINDY_REGIONS = Object.freeze({
   brighton: Object.freeze({ lat: 50.8225, lon: -0.1372, radius: 50 }),
   oxford: Object.freeze({ lat: 51.752, lon: -1.2577, radius: 50 }),
   cambridge: Object.freeze({ lat: 52.2053, lon: 0.1218, radius: 50 }),
+  // UK completion (2026-12-11, CCTV rolling programme): the
+  // remaining 9 UK cities, same fixed 50 km circle.
+  york: Object.freeze({ lat: 53.959, lon: -1.0815, radius: 50 }),
+  exeter: Object.freeze({ lat: 50.7184, lon: -3.5339, radius: 50 }),
+  plymouth: Object.freeze({ lat: 50.3755, lon: -4.1427, radius: 50 }),
+  swansea: Object.freeze({ lat: 51.6214, lon: -3.9436, radius: 50 }),
+  norwich: Object.freeze({ lat: 52.6309, lon: 1.2974, radius: 50 }),
+  coventry: Object.freeze({ lat: 52.4068, lon: -1.5197, radius: 50 }),
+  inverness: Object.freeze({ lat: 57.4778, lon: -4.2247, radius: 50 }),
+  dundee: Object.freeze({ lat: 56.462, lon: -2.9707, radius: 50 }),
+  derry: Object.freeze({ lat: 54.9966, lon: -7.3086, radius: 50 }),
   paris: Object.freeze({ lat: 48.8566, lon: 2.3522, radius: 50 }),
   berlin: Object.freeze({ lat: 52.52, lon: 13.405, radius: 50 }),
   amsterdam: Object.freeze({ lat: 52.3676, lon: 4.9041, radius: 50 }),
