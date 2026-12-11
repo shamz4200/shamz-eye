@@ -111,27 +111,37 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
   assert.deepEqual(Object.keys(WINDY_REGIONS).sort(), [
     'aberdeen',
     'amsterdam',
+    'bangkok',
     'belfast',
     'berlin',
     'birmingham',
     'brighton',
     'bristol',
+    'cairo',
     'cambridge',
+    'capetown',
     'cardiff',
+    'chicago',
     'coventry',
     'derry',
     'dubai',
+    'dublin',
     'dundee',
     'edinburgh',
     'exeter',
     'glasgow',
+    'hongkong',
     'inverness',
     'leeds',
     'leicester',
     'liverpool',
     'london',
     'losangeles',
+    'madrid',
     'manchester',
+    'melbourne',
+    'mexicocity',
+    'miami',
     'newcastle',
     'newyork',
     'norwich',
@@ -139,7 +149,11 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'oxford',
     'paris',
     'plymouth',
+    'prague',
     'reading',
+    'rome',
+    'saopaulo',
+    'seoul',
     'sheffield',
     'singapore',
     'southampton',
@@ -147,6 +161,8 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'sydney',
     'tokyo',
     'toronto',
+    'vienna',
+    'warsaw',
     'york',
   ]);
   assert.deepEqual(WINDY_REGIONS.london, { lat: 51.5074, lon: -0.1278, radius: 50 });
@@ -165,6 +181,9 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
   // UK completion 2026-12-11: spot-pin two of the 9 new centres.
   assert.deepEqual(WINDY_REGIONS.inverness, { lat: 57.4778, lon: -4.2247, radius: 50 });
   assert.deepEqual(WINDY_REGIONS.derry, { lat: 54.9966, lon: -7.3086, radius: 50 });
+  // Worldwide expansion 2026-12-11: spot-pin two of the 16 new centres.
+  assert.deepEqual(WINDY_REGIONS.madrid, { lat: 40.4168, lon: -3.7038, radius: 50 });
+  assert.deepEqual(WINDY_REGIONS.saopaulo, { lat: -23.5505, lon: -46.6333, radius: 50 });
   // Every region is a fixed 50 km circle with finite coordinates.
   for (const [key, region] of Object.entries(WINDY_REGIONS)) {
     assert.equal(Number.isFinite(region.lat), true, `${key} lat`);
@@ -352,7 +371,7 @@ test('webcams provider serves a world region through the same stubbed path', asy
   }
 });
 
-test('every UK-expansion region flows through the stubbed handler', async () => {
+test('every expansion region flows through the stubbed handler', async () => {
   // 2026-12-11 UK batch: each new region must be accepted by the enum
   // and query Windy at its own centre — a typo'd key or centre would
   // 400 or silently serve the wrong city.
@@ -374,6 +393,10 @@ test('every UK-expansion region flows through the stubbed handler', async () => 
       // UK completion 2026-12-11 (push 77 candidate).
       'york', 'exeter', 'plymouth', 'swansea', 'norwich',
       'coventry', 'inverness', 'dundee', 'derry',
+      // Worldwide expansion 2026-12-11 (push 78 candidate).
+      'madrid', 'rome', 'dublin', 'vienna', 'prague', 'warsaw',
+      'chicago', 'miami', 'mexicocity', 'saopaulo', 'seoul',
+      'hongkong', 'bangkok', 'melbourne', 'cairo', 'capetown',
     ]) {
       const res = await callHandler(handler, {
         url: `/windy?region=${key}`,
