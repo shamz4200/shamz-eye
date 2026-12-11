@@ -107,18 +107,45 @@ export function validateValue(schema, value, path = 'arguments') {
         break;
       }
       if (schema.minLength != null || schema.maxLength != null) {
-        // Code points, as JSON Schema counts. Counting stops once both bounds
-        // are decided, so a huge argument costs no more than its limit.
-        const limit = Math.max(
-          schema.minLength ?? 0,
-          schema.maxLength != null ? schema.maxLength + 1 : 0,
-        );
-        let length = 0;
-        for (const _ of value) if (++length >= limit) break;
-        if (schema.minLength != null && length < schema.minLength)
-          fail(`must be at least ${schema.minLength} characters`);
-        if (schema.maxLength != null && length > schema.maxLength)
-          fail(`must be at most ${schema.maxLength} characters`);
+        // Code points, as JSON Schema counts. A code point is 1–2 UTF-16
+        // units, so the count lies in [ceil(len/2), len] — and when that
+        // interval already decides both bounds, the string is never read:
+        // touching a huge string flattens it (~0.1 s+ for 1e8 chars in
+        // V8, whatever the access) even to count a few code points, so
+        // counting first would blow the limit on huge arguments.
+        const len = value.length;
+        const fewest = (len + 1) >> 1;
+        const maxDecided =
+          schema.maxLength == null ||
+          len <= schema.maxLength ||
+          fewest > schema.maxLength;
+        const minDecided =
+          schema.minLength == null ||
+          fewest >= schema.minLength ||
+          len < schema.minLength;
+        if (maxDecided && minDecided) {
+          if (schema.minLength != null && len < schema.minLength)
+            fail(`must be at least ${schema.minLength} characters`);
+          if (schema.maxLength != null && fewest > schema.maxLength)
+            fail(`must be at most ${schema.maxLength} characters`);
+        } else {
+          // Counting stops once both bounds are decided, so a huge
+          // argument costs no more than its limit.
+          const limit = Math.max(
+            schema.minLength ?? 0,
+            schema.maxLength != null ? schema.maxLength + 1 : 0,
+          );
+          let length = 0;
+          let index = 0;
+          while (index < len && length < limit) {
+            index += value.codePointAt(index) > 0xffff ? 2 : 1;
+            length++;
+          }
+          if (schema.minLength != null && length < schema.minLength)
+            fail(`must be at least ${schema.minLength} characters`);
+          if (schema.maxLength != null && length > schema.maxLength)
+            fail(`must be at most ${schema.maxLength} characters`);
+        }
       }
       if (
         schema.pattern !== undefined &&
