@@ -28,7 +28,10 @@ export function createOsintWebcamsSource({
      * seoul, hongkong, bangkok, melbourne, cairo, capetown,
      * lisbon, stockholm, copenhagen, athens, sanfrancisco,
      * vancouver, buenosaires, lima, osaka, mumbai, delhi,
-     * auckland, istanbul, johannesburg, nairobi, riyadh).
+     * auckland, istanbul, johannesburg, nairobi, riyadh,
+     * brussels, zurich, oslo, helsinki, montreal, bogota,
+     * santiago, atlanta, perth, brisbane, kualalumpur,
+     * jakarta, doha, kuwaitcity, accra, casablanca).
      * Every call re-hits the Windy API server-side — free-tier image
      * URLs expire after 10 minutes, so nothing here is cached.
      * `offset` pages through the region 50 at a time (default 0);
