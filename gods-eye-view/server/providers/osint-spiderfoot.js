@@ -36,10 +36,16 @@
 // on newlines, so the `[`, commas and warning text are skipped and
 // each balanced object parses cleanly.
 // Results are grouped into emails / hosts / IPs (same shape as
-// theHarvester) plus per-type event counts. A run that finds nothing
-// returns done with empty groups — 0 results is a valid empty result
-// (exit 0), never an error. Only a non-zero exit with no events file
-// at all, or a read failure, marks the job 'error'. Jobs are state
+// theHarvester) plus per-type event counts. A run whose events group
+// to nothing returns done with empty groups — 0 grouped results is a
+// valid empty result, never an error. But 0 EVENTS is not: a real
+// scan always emits the root Internet Name / Domain Name events, and
+// SpiderFoot's CLI exits 0 even when the scan status is ERROR-FAILED
+// or ABORTED (sf.py polls scanInstanceGet and sys.exit(0) for every
+// terminal status), printing just `[]`. Suite 130 (2026-12-11) hit
+// exactly that: done with 0 events in ~10 s. A fast 0-event attempt
+// is therefore retried once, and a final 0-event run is 'error'
+// (spiderfoot_no_events), never done-empty. Jobs are state
 // files on disk under ~/workspace/shamz-eye/osint/jobs/<id>/, so a VM
 // restart does not lose completed results; a job left 'running' with
 // no live process reads back as 'interrupted'. A 4-minute kill timer
@@ -49,11 +55,19 @@
 // scan DB (~/.spiderfoot/spiderfoot.db) stays inside the job dir
 // instead of growing the shared home.
 import { spawn } from 'node:child_process';
-import { access, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import {
+  access,
+  copyFile,
+  mkdir,
+  readFile,
+  readdir,
+  stat,
+  writeFile,
+} from 'node:fs/promises';
 import { createWriteStream } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 
 // Curated passive modules (no API keys). See the header comment for
 // why this set, and what is excluded.
@@ -106,6 +120,57 @@ const CRT_HOST_RE = /(?:common_name|name_value)': '([a-z0-9.-]+)'/g;
 // partial done, never wedge the job. The previous 15-minute bound
 // let a hung scan outlive the test budget.
 const RUN_TIMEOUT_MS = 4 * 60 * 1000;
+// A 0-event attempt that ends this fast never really scanned (see the
+// header: ERROR-FAILED exits 0 with `[]`); retry it once. A 0-event
+// attempt that ran to the 4-minute cap is not retried — the retry
+// would double the worst-case job time for no evidence it helps.
+const FAST_EMPTY_RETRY_MS = 2 * 60 * 1000;
+const MAX_ATTEMPTS = 2;
+// SpiderFoot fetches the public-suffix TLD list at scan start
+// (sfscan.py: cacheGet('internet_tlds') else optValueToData of
+// https://publicsuffix.org/list/effective_tld_names.dat, and a failed
+// fetch is ERROR-FAILED before any module runs). The cache lives
+// under $HOME/.spiderfoot/cache/<sha224(label)>, and HOME is the
+// per-job dir, so every job used to re-fetch it — one transient
+// egress failure killed the whole scan in seconds. Seed each job
+// from a shared cache copy and harvest it back after the run, so
+// only the first-ever scan depends on that fetch. All cache I/O is
+// best-effort: a read-only or missing shared dir just means the scan
+// fetches as before.
+const TLD_CACHE_FILE = createHash('sha224')
+  .update('internet_tlds')
+  .digest('hex');
+const SHARED_TLD_CACHE = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../../../osint/spiderfoot-cache',
+  TLD_CACHE_FILE,
+);
+
+function jobTldCache(id) {
+  return path.join(jobDir(id), '.spiderfoot', 'cache', TLD_CACHE_FILE);
+}
+
+async function seedTldCache(id) {
+  try {
+    const info = await stat(SHARED_TLD_CACHE);
+    if (info.size === 0) return;
+    await mkdir(path.dirname(jobTldCache(id)), { recursive: true });
+    await copyFile(SHARED_TLD_CACHE, jobTldCache(id));
+  } catch {
+    // No shared cache yet; the scan fetches the list itself.
+  }
+}
+
+async function harvestTldCache(id) {
+  try {
+    const info = await stat(jobTldCache(id));
+    if (info.size === 0) return;
+    await mkdir(path.dirname(SHARED_TLD_CACHE), { recursive: true });
+    await copyFile(jobTldCache(id), SHARED_TLD_CACHE);
+  } catch {
+    // Best-effort only; never fail a job over the cache.
+  }
+}
 
 let currentJobId = null;
 let currentChild = null;
@@ -303,118 +368,172 @@ export function osintSpiderfootProxy() {
       checked: 0,
       partial: false,
       error: null,
+      attempts: 0,
     };
     await writeJob(job);
     currentJobId = id;
-    const child = spawn(
-      SPIDERFOOT_BIN,
-      ['-s', domain, '-m', SPIDERFOOT_MODULES, '-o', 'json', '-q'],
-      {
-        cwd: jobDir(id),
-        // SpiderFoot keeps its scan DB under $HOME/.spiderfoot; point
-        // HOME at the job dir so each job's DB stays inside the job.
-        env: { ...process.env, HOME: jobDir(id) },
-        // Detached process group: SpiderFoot forks multiprocessing
-        // module workers that inherit stdio. Killing only the main
-        // pid leaves them holding the pipes, so 'close' never fires
-        // and the job wedges (suite 65: a hung module worker held
-        // the scan past the 300 s test deadline and stalled the
-        // whole suite). The group lets the timeout and the exit
-        // handler kill the whole scan tree. stdin is ignored —
-        // the CLI never reads it.
-        detached: true,
-        stdio: ['ignore', 'pipe', 'pipe'],
-      },
-    );
-    currentChild = child;
-    job.pid = child.pid ?? null;
-    await writeJob(job);
-    // Stream stdout straight to the events file — a scan emits
-    // hundreds of KB of JSON; never buffer it in memory.
-    const out = createWriteStream(eventsFile(id));
-    child.stdout?.pipe(out);
-    let stderr = '';
-    child.stderr?.on('data', (chunk) => {
-      stderr += chunk.toString('utf8');
-      if (stderr.length > 64 * 1024) stderr = stderr.slice(-64 * 1024);
-    });
-    let timedOut = false;
-    let killTimer = null;
-    const timer = setTimeout(() => {
-      timedOut = true;
-      killScanGroup(child.pid, 'SIGTERM');
-      // Stragglers that ignore SIGTERM get SIGKILL after a grace
-      // period; without this a hung module worker holds stdio open
-      // and the job never settles.
-      killTimer = setTimeout(() => killScanGroup(child.pid, 'SIGKILL'), 10000);
-      killTimer.unref?.();
-    }, RUN_TIMEOUT_MS);
-    timer.unref?.();
-    let settled = false;
-    // The main process exiting does not end the scan tree: module
-    // workers may linger holding stdio, which would delay 'close'
-    // indefinitely. Terminate stragglers on exit so 'close' follows
-    // promptly and the job settles with the partial results. Workers
-    // that ignore SIGTERM get SIGKILL after the same grace period the
-    // kill timer uses; without it a stuck worker wedges the job until
-    // the 4-minute timer fires (suite 99 rerun: the main pid was dead
-    // at 243 s while the job was still 'running').
-    child.on('exit', () => {
-      killScanGroup(child.pid, 'SIGTERM');
-      killTimer = setTimeout(() => killScanGroup(child.pid, 'SIGKILL'), 10000);
-      killTimer.unref?.();
-    });
-    child.on('close', async (code) => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      if (killTimer) clearTimeout(killTimer);
-      out.end();
-      const parsed = await readResults(id, domain);
-      const unreadable = parsed === null;
-      const results = unreadable
-        ? { emails: [], hosts: [], ips: [], typeCounts: {}, eventCount: 0 }
-        : parsed;
-      const total =
-        results.emails.length + results.hosts.length + results.ips.length;
-      const ok = !unreadable && (code === 0 || total > 0 || results.eventCount > 0);
-      const done = {
-        ...job,
-        status: ok ? 'done' : 'error',
-        finishedAt: new Date().toISOString(),
-        results,
-        checked: total,
-        partial: timedOut && ok,
-        error: ok
-          ? null
-          : timedOut
-            ? 'spiderfoot_timeout'
-            : 'spiderfoot_failed',
-      };
-      await writeJob(done).catch(() => {});
-      if (currentJobId === id) {
-        currentJobId = null;
-        currentChild = null;
-      }
-      void stderr;
-    });
-    child.on('error', async () => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      if (killTimer) clearTimeout(killTimer);
-      out.end();
-      await writeJob({
-        ...job,
-        status: 'error',
-        finishedAt: new Date().toISOString(),
-        error: 'spiderfoot_failed',
-      }).catch(() => {});
-      if (currentJobId === id) {
-        currentJobId = null;
-        currentChild = null;
-      }
-    });
+
+    // One scan attempt. A fast 0-event attempt (SpiderFoot
+    // ERROR-FAILED exits 0 with `[]` — see header) relaunches once
+    // under the same job id, so the busy/409 semantics and the job
+    // the caller polls never change; only job.pid/attempts move.
+    async function launch(attempt) {
+      job.attempts = attempt;
+      await seedTldCache(id);
+      const attemptStartedAt = Date.now();
+      const child = spawn(
+        SPIDERFOOT_BIN,
+        ['-s', domain, '-m', SPIDERFOOT_MODULES, '-o', 'json', '-q'],
+        {
+          cwd: jobDir(id),
+          // SpiderFoot keeps its scan DB under $HOME/.spiderfoot; point
+          // HOME at the job dir so each job's DB stays inside the job.
+          // PYTHONUNBUFFERED: stdout is a pipe, so Python would
+          // block-buffer the event stream; a scan killed at the
+          // 4-minute cap then loses every buffered event and the
+          // partial-results design below reads an empty file and
+          // marks the job 'error' (suites 128/129 + alone rerun,
+          // 2026-12-11: 'error' at exactly 240 s, 0 events parsed,
+          // while a clean run streams ~140 KB by 20 s and finishes
+          // ~55 s). Unbuffered, events reach the file as produced.
+          env: { ...process.env, HOME: jobDir(id), PYTHONUNBUFFERED: '1' },
+          // Detached process group: SpiderFoot forks multiprocessing
+          // module workers that inherit stdio. Killing only the main
+          // pid leaves them holding the pipes, so 'close' never fires
+          // and the job wedges (suite 65: a hung module worker held
+          // the scan past the 300 s test deadline and stalled the
+          // whole suite). The group lets the timeout and the exit
+          // handler kill the whole scan tree. stdin is ignored —
+          // the CLI never reads it.
+          detached: true,
+          stdio: ['ignore', 'pipe', 'pipe'],
+        },
+      );
+      currentChild = child;
+      job.pid = child.pid ?? null;
+      await writeJob(job);
+      // Stream stdout straight to the events file — a scan emits
+      // hundreds of KB of JSON; never buffer it in memory.
+      const out = createWriteStream(eventsFile(id));
+      child.stdout?.pipe(out);
+      let stderr = '';
+      child.stderr?.on('data', (chunk) => {
+        stderr += chunk.toString('utf8');
+        if (stderr.length > 64 * 1024) stderr = stderr.slice(-64 * 1024);
+      });
+      let timedOut = false;
+      let killTimer = null;
+      const timer = setTimeout(() => {
+        timedOut = true;
+        killScanGroup(child.pid, 'SIGTERM');
+        // Stragglers that ignore SIGTERM get SIGKILL after a grace
+        // period; without this a hung module worker holds stdio open
+        // and the job never settles.
+        killTimer = setTimeout(() => killScanGroup(child.pid, 'SIGKILL'), 10000);
+        killTimer.unref?.();
+      }, RUN_TIMEOUT_MS);
+      timer.unref?.();
+      let settled = false;
+      // The main process exiting does not end the scan tree: module
+      // workers may linger holding stdio, which would delay 'close'
+      // indefinitely. Terminate stragglers on exit so 'close' follows
+      // promptly and the job settles with the partial results. Workers
+      // that ignore SIGTERM get SIGKILL after the same grace period the
+      // kill timer uses; without it a stuck worker wedges the job until
+      // the 4-minute timer fires (suite 99 rerun: the main pid was dead
+      // at 243 s while the job was still 'running').
+      child.on('exit', () => {
+        killScanGroup(child.pid, 'SIGTERM');
+        killTimer = setTimeout(() => killScanGroup(child.pid, 'SIGKILL'), 10000);
+        killTimer.unref?.();
+      });
+      child.on('close', async (code) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        if (killTimer) clearTimeout(killTimer);
+        // Wait for the events file to flush before reading it back:
+        // 'close' can fire while the write stream still holds queued
+        // chunks, and reading then parses a truncated/empty file.
+        await new Promise((resolve) => out.end(resolve));
+        await harvestTldCache(id);
+        const parsed = await readResults(id, domain);
+        const unreadable = parsed === null;
+        const results = unreadable
+          ? { emails: [], hosts: [], ips: [], typeCounts: {}, eventCount: 0 }
+          : parsed;
+        const elapsedMs = Date.now() - attemptStartedAt;
+        // Fast + 0 events = the scan never ran (ERROR-FAILED exits
+        // 0; see header). Retry once under the same job. The events
+        // file is truncated by the next attempt's write stream.
+        if (
+          attempt < MAX_ATTEMPTS &&
+          !timedOut &&
+          results.eventCount === 0 &&
+          elapsedMs < FAST_EMPTY_RETRY_MS
+        ) {
+          await launch(attempt + 1);
+          return;
+        }
+        const total =
+          results.emails.length + results.hosts.length + results.ips.length;
+        // Done requires at least one event: grouped-empty with
+        // events is a valid empty result, but 0 events means no
+        // scan happened (root events are always emitted), whatever
+        // the exit code says.
+        const ok = !unreadable && results.eventCount > 0;
+        const done = {
+          ...job,
+          status: ok ? 'done' : 'error',
+          finishedAt: new Date().toISOString(),
+          results,
+          checked: total,
+          partial: timedOut && ok,
+          exitCode: code,
+          timedOut,
+          attempts: attempt,
+          // Evidence for the next failure, capped and with the job
+          // dir path stripped; stderr used to be discarded, which
+          // left suite 130's fast fail with no trace at all.
+          stderrTail: stderr
+            .slice(-4000)
+            .split(jobDir(id))
+            .join('<job>'),
+          error: ok
+            ? null
+            : timedOut
+              ? 'spiderfoot_timeout'
+              : results.eventCount === 0
+                ? 'spiderfoot_no_events'
+                : 'spiderfoot_failed',
+        };
+        await writeJob(done).catch(() => {});
+        if (currentJobId === id) {
+          currentJobId = null;
+          currentChild = null;
+        }
+      });
+      child.on('error', async () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        if (killTimer) clearTimeout(killTimer);
+        out.end();
+        await writeJob({
+          ...job,
+          status: 'error',
+          finishedAt: new Date().toISOString(),
+          attempts: attempt,
+          error: 'spiderfoot_failed',
+        }).catch(() => {});
+        if (currentJobId === id) {
+          currentJobId = null;
+          currentChild = null;
+        }
+      });
+    }
+
+    await launch(1);
     return { busy: false, job };
   }
 
@@ -478,7 +597,7 @@ export function osintSpiderfootProxy() {
           // ~250 s). Orphaned jobs — e.g. after a VM restart, when
           // this process never spawned the scan — are the ones this
           // rewrite is for.
-          currentJobId !== id
+          currentJobId !== parts[0]
         ) {
           job.status = 'interrupted';
           await writeJob(job);
