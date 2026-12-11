@@ -200,6 +200,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   alexandria: { lat: 31.2001, lon: 29.9187 },
   kinshasa: { lat: -4.4419, lon: 15.2663 },
   telaviv: { lat: 32.0853, lon: 34.7818 },
+  seville: { lat: 37.3891, lon: -5.9845 },
+  lyon: { lat: 45.764, lon: 4.8357 },
+  turin: { lat: 45.0703, lon: 7.6869 },
+  gdansk: { lat: 54.352, lon: 18.6466 },
+  charlotte: { lat: 35.2271, lon: -80.8431 },
+  kansascity: { lat: 39.0997, lon: -94.5786 },
+  sanjose: { lat: 9.9281, lon: -84.0907 },
+  asuncion: { lat: -25.2637, lon: -57.5759 },
+  fukuoka: { lat: 33.5902, lon: 130.4017 },
+  surabaya: { lat: -7.2575, lon: 112.7521 },
+  yangon: { lat: 16.8409, lon: 96.1735 },
+  lahore: { lat: 31.5497, lon: 74.3436 },
+  durban: { lat: -29.8587, lon: 31.0218 },
+  mombasa: { lat: -4.0435, lon: 39.6682 },
+  khartoum: { lat: 15.5007, lon: 32.5599 },
+  basra: { lat: 30.5085, lon: 47.7804 },
 });
 
 function cartographicOf(position) {
