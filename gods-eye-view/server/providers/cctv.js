@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { createCctvCatalog } from './cctv/catalog.js';
 import { normalizeFeedType, isVideoFeedType } from './cctv/normalize.js';
 import {
@@ -183,11 +184,25 @@ export function cctvProxy({ sourceRoot = process.cwd() } = {}) {
               groundHeights: source.groundHeights || null,
             })),
           };
+          // The catalog changes only when a source pack refreshes, so a
+          // five-minute shared cache + ETag revalidation replaces sending
+          // the full list (~209 KB) to every visitor on every enable.
+          const text = JSON.stringify(body);
+          const etag = `W/"cctv-sources-${createHash('sha1').update(text).digest('hex')}"`;
+          if (req.headers?.['if-none-match'] === etag) {
+            res.writeHead(304, {
+              ETag: etag,
+              'Cache-Control': 'public, max-age=300',
+            });
+            res.end();
+            return;
+          }
           res.writeHead(200, {
             'Content-Type': 'application/json',
-            'Cache-Control': 'no-store',
+            'Cache-Control': 'public, max-age=300',
+            ETag: etag,
           });
-          res.end(JSON.stringify(body));
+          res.end(text);
           return;
         }
 
