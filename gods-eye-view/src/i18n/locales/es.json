@@ -3281,5 +3281,21 @@
   "NOAA NHC / CPHC · JTWC": "NOAA NHC / CPHC · JTWC",
   "Heavy layers held back on mobile — enable them below when you need them.": "Capas pesadas retenidas en el móvil: actívalas abajo cuando las necesites.",
   "No layers match your search": "Ninguna capa coincide con la búsqueda",
-  "Search layers": "Buscar capas"
+  "Search layers": "Buscar capas",
+  "Leeds": "Leeds",
+  "Liverpool": "Liverpool",
+  "Sheffield": "Sheffield",
+  "Newcastle": "Newcastle",
+  "Nottingham": "Nottingham",
+  "Leicester": "Leicester",
+  "Bristol": "Bristol",
+  "Cardiff": "Cardiff",
+  "Edinburgh": "Edimburgo",
+  "Glasgow": "Glasgow",
+  "Aberdeen": "Aberdeen",
+  "Belfast": "Belfast",
+  "Southampton": "Southampton",
+  "Brighton": "Brighton",
+  "Oxford": "Oxford",
+  "Cambridge": "Cambridge"
 }
