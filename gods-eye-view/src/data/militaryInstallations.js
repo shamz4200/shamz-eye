@@ -5,7 +5,7 @@ import { createInstallationSource } from '../layers/installations/index.js';
 
 const sourceSlot = createSourceSlot(
   createInstallationSource(),
-  ['getMappedSites', 'searchNearby'],
+  ['getMappedSites', 'searchNearby', 'getWikidataBases'],
   'Installation source',
   { destroy: () => {} },
 );
