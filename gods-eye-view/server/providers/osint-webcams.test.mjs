@@ -118,9 +118,14 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'bristol',
     'cambridge',
     'cardiff',
+    'coventry',
+    'derry',
     'dubai',
+    'dundee',
     'edinburgh',
+    'exeter',
     'glasgow',
+    'inverness',
     'leeds',
     'leicester',
     'liverpool',
@@ -129,16 +134,20 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'manchester',
     'newcastle',
     'newyork',
+    'norwich',
     'nottingham',
     'oxford',
     'paris',
+    'plymouth',
     'reading',
     'sheffield',
     'singapore',
     'southampton',
+    'swansea',
     'sydney',
     'tokyo',
     'toronto',
+    'york',
   ]);
   assert.deepEqual(WINDY_REGIONS.london, { lat: 51.5074, lon: -0.1278, radius: 50 });
   // Reading is back at 50 km (2026-12-06): the 10 km radius made the
@@ -153,6 +162,9 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
   // (the loop below pins every region's radius/finite coords).
   assert.deepEqual(WINDY_REGIONS.edinburgh, { lat: 55.9533, lon: -3.1883, radius: 50 });
   assert.deepEqual(WINDY_REGIONS.belfast, { lat: 54.5973, lon: -5.9301, radius: 50 });
+  // UK completion 2026-12-11: spot-pin two of the 9 new centres.
+  assert.deepEqual(WINDY_REGIONS.inverness, { lat: 57.4778, lon: -4.2247, radius: 50 });
+  assert.deepEqual(WINDY_REGIONS.derry, { lat: 54.9966, lon: -7.3086, radius: 50 });
   // Every region is a fixed 50 km circle with finite coordinates.
   for (const [key, region] of Object.entries(WINDY_REGIONS)) {
     assert.equal(Number.isFinite(region.lat), true, `${key} lat`);
@@ -359,6 +371,9 @@ test('every UK-expansion region flows through the stubbed handler', async () => 
       'leicester', 'bristol', 'cardiff', 'edinburgh', 'glasgow',
       'aberdeen', 'belfast', 'southampton', 'brighton', 'oxford',
       'cambridge',
+      // UK completion 2026-12-11 (push 77 candidate).
+      'york', 'exeter', 'plymouth', 'swansea', 'norwich',
+      'coventry', 'inverness', 'dundee', 'derry',
     ]) {
       const res = await callHandler(handler, {
         url: `/windy?region=${key}`,
