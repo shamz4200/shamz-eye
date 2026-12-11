@@ -354,9 +354,15 @@ export function osintSpiderfootProxy() {
     // The main process exiting does not end the scan tree: module
     // workers may linger holding stdio, which would delay 'close'
     // indefinitely. Terminate stragglers on exit so 'close' follows
-    // promptly and the job settles with the partial results.
+    // promptly and the job settles with the partial results. Workers
+    // that ignore SIGTERM get SIGKILL after the same grace period the
+    // kill timer uses; without it a stuck worker wedges the job until
+    // the 4-minute timer fires (suite 99 rerun: the main pid was dead
+    // at 243 s while the job was still 'running').
     child.on('exit', () => {
       killScanGroup(child.pid, 'SIGTERM');
+      killTimer = setTimeout(() => killScanGroup(child.pid, 'SIGKILL'), 10000);
+      killTimer.unref?.();
     });
     child.on('close', async (code) => {
       if (settled) return;
@@ -462,7 +468,17 @@ export function osintSpiderfootProxy() {
         if (
           job.status === 'running' &&
           job.pid &&
-          !childAlive(job.pid)
+          !childAlive(job.pid) &&
+          // Only a job this process does NOT own may be declared
+          // interrupted on read: an owned job's close handler / kill
+          // timer still owns settlement, and the main pid can die
+          // while module workers linger holding stdio (suite 99
+          // rerun: a poll at 243 s read 'interrupted' for a job the
+          // 4-minute timer would have settled as partial done at
+          // ~250 s). Orphaned jobs — e.g. after a VM restart, when
+          // this process never spawned the scan — are the ones this
+          // rewrite is for.
+          currentJobId !== id
         ) {
           job.status = 'interrupted';
           await writeJob(job);
