@@ -72,6 +72,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   melbourne: { lat: -37.8136, lon: 144.9631 },
   cairo: { lat: 30.0444, lon: 31.2357 },
   capetown: { lat: -33.9249, lon: 18.4241 },
+  lisbon: { lat: 38.7223, lon: -9.1393 },
+  stockholm: { lat: 59.3293, lon: 18.0686 },
+  copenhagen: { lat: 55.6761, lon: 12.5683 },
+  athens: { lat: 37.9838, lon: 23.7275 },
+  sanfrancisco: { lat: 37.7749, lon: -122.4194 },
+  vancouver: { lat: 49.2827, lon: -123.1207 },
+  buenosaires: { lat: -34.6037, lon: -58.3816 },
+  lima: { lat: -12.0464, lon: -77.0428 },
+  osaka: { lat: 34.6937, lon: 135.5023 },
+  mumbai: { lat: 19.076, lon: 72.8777 },
+  delhi: { lat: 28.7041, lon: 77.1025 },
+  auckland: { lat: -36.8485, lon: 174.7633 },
+  istanbul: { lat: 41.0082, lon: 28.9784 },
+  johannesburg: { lat: -26.2041, lon: 28.0473 },
+  nairobi: { lat: -1.2921, lon: 36.8219 },
+  riyadh: { lat: 24.7136, lon: 46.6753 },
 });
 
 function cartographicOf(position) {
