@@ -26,7 +26,11 @@ test('explicit build inputs preserve browser-only defines, plugin order and loop
   assert.equal(config.plugins[1].enforce, 'pre');
   assert.equal(config.plugins[2].name, 'immutable-asset-cache');
   assert.equal(config.plugins[2].enforce, 'pre');
-  assert.equal(config.plugins[5], plugin);
+  assert.equal(config.plugins[3].name, 'static-cache');
+  assert.equal(config.plugins[3].enforce, 'pre');
+  assert.equal(config.plugins[4].name, 'response-compression');
+  assert.equal(config.plugins[4].enforce, 'pre');
+  assert.equal(config.plugins[7], plugin);
   assert.equal(config.server.host, 'localhost');
   assert.equal(config.server.port, 4173);
   assert.deepEqual(config.server.allowedHosts, ['localhost', '127.0.0.1']);
@@ -86,7 +90,7 @@ test('build helper does not discover environment values or construct local provi
       undefined,
     );
     assert.deepEqual(
-      config.plugins.slice(4).map((plugin) => plugin.name),
+      config.plugins.slice(6).map((plugin) => plugin.name),
       ['application-component-templates', 'embed-framing', 'panel-build'],
     );
   } finally {
@@ -100,7 +104,7 @@ test('root config retains existing named exports and standalone provider order',
     assert.equal(compatibility[name], value, name);
   const config = standaloneConfig({ mode: 'test' });
   const standaloneProviders = config.plugins
-    .slice(5, -5)
+    .slice(7, -5)
     .map((plugin) => plugin.name);
   assert.equal(
     standaloneProviders.filter((name) => name === 'gemini-live-proxy').length,
@@ -469,7 +473,13 @@ test('hashed preview assets carry immutable caching while documents and unhashed
       ...base,
       plugins: [
         ...built.plugins.filter((plugin) =>
-          ['api-response-headers', 'host-check', 'immutable-asset-cache'].includes(
+          [
+              'api-response-headers',
+              'host-check',
+              'immutable-asset-cache',
+              'static-cache',
+              'response-compression',
+            ].includes(
             plugin.name,
           ),
         ),
@@ -505,17 +515,19 @@ test('hashed preview assets carry immutable caching while documents and unhashed
           immutable,
           label('/assets/style-DeF67890.css'),
         );
-        // The document stays revalidatable, and unhashed files keep the
-        // preview default, so a redeploy is picked up immediately.
+        // The document stays revalidatable so a redeploy is picked up
+        // immediately; unhashed static files (the /cesium/ tree, public
+        // images) carry a one-day cache instead of revalidating the
+        // multi-MB Cesium bundle on every visit.
         assert.equal(doc.headers['cache-control'], 'no-cache', label('/'));
         assert.equal(
           cesium.headers['cache-control'],
-          'no-cache',
+          'public, max-age=86400',
           label('/cesium/Cesium.js'),
         );
         assert.equal(
           logo.headers['cache-control'],
-          'no-cache',
+          'public, max-age=86400',
           label('/logo.png'),
         );
         // A missing asset is answered by the SPA fallback with the
@@ -548,4 +560,136 @@ test('hashed preview assets carry immutable caching while documents and unhashed
   assert.equal(plugin.name, 'immutable-asset-cache');
   assert.equal(plugin.configureServer, undefined);
   assert.equal(typeof plugin.configurePreviewServer, 'function');
+});
+
+test('preview compression negotiates brotli/gzip and honours refusals', async () => {
+  const { isCompressibleContentType, isStaticCachePath, pickContentEncoding } =
+    await import('../../build/vite.js');
+  assert.equal(pickContentEncoding('gzip, deflate, br'), 'br');
+  assert.equal(pickContentEncoding('gzip'), 'gzip');
+  assert.equal(pickContentEncoding('br;q=0, gzip'), 'gzip');
+  assert.equal(pickContentEncoding('br;q=0, gzip;q=0'), null);
+  assert.equal(pickContentEncoding('*'), null);
+  assert.equal(pickContentEncoding(''), null);
+  assert.equal(pickContentEncoding(undefined), null);
+  for (const type of [
+    'text/html; charset=utf-8',
+    'application/json',
+    'text/javascript',
+    'image/svg+xml',
+  ])
+    assert.equal(isCompressibleContentType(type), true, type);
+  for (const type of [
+    'image/png',
+    'video/mp4',
+    'text/event-stream',
+    'application/octet-stream',
+    '',
+    undefined,
+  ])
+    assert.equal(isCompressibleContentType(type), false, String(type));
+  for (const url of ['/cesium/Cesium.js', '/shamz-logo.png', '/models/x.glb'])
+    assert.equal(isStaticCachePath(url), true, url);
+  for (const url of [
+    '/',
+    '/index.html',
+    '/assets/index-AbC12345.js',
+    '/api/cctv/sources',
+    '',
+    undefined,
+  ])
+    assert.equal(isStaticCachePath(url), false, String(url));
+});
+
+test('preview server compresses large text answers and caches static variants', async (t) => {
+  const { gunzipSync, brotliDecompressSync } = await import('node:zlib');
+  const root = await makeFixtureRoot('gev-compression-');
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const big = `console.log("${'x'.repeat(20000)}");\n`;
+  await writeFile(
+    path.join(root, 'index.html'),
+    '<!doctype html><title>Fixture</title><p>x</p>',
+  );
+  const publicDir = path.join(root, 'public');
+  await mkdir(path.join(publicDir, 'cesium'), { recursive: true });
+  await writeFile(path.join(publicDir, 'cesium', 'Cesium.js'), big);
+  await writeFile(path.join(publicDir, 'logo.png'), 'not-a-png');
+  const built = createBrowserViteConfig();
+  const base = {
+    root,
+    configFile: false,
+    envFile: false,
+    publicDir,
+    logLevel: 'silent',
+  };
+  await build(base);
+  const server = await preview({
+    ...base,
+    plugins: built.plugins.filter((plugin) =>
+      [
+        'api-response-headers',
+        'host-check',
+        'immutable-asset-cache',
+        'static-cache',
+        'response-compression',
+      ].includes(plugin.name),
+    ),
+    preview: { host: '127.0.0.1', port: 0 },
+  });
+  t.after(() => server.close());
+  const { port } = server.httpServer.address();
+  const getBody = (target, headers = {}) =>
+    new Promise((resolve, reject) => {
+      const req = request(
+        {
+          host: '127.0.0.1',
+          port,
+          path: target,
+          headers: { host: `localhost:${port}`, ...headers },
+        },
+        (res) => {
+          const chunks = [];
+          res.on('data', (chunk) => chunks.push(chunk));
+          res.on('end', () =>
+            resolve({
+              status: res.statusCode,
+              headers: res.headers,
+              body: Buffer.concat(chunks),
+            }),
+          );
+        },
+      );
+      req.on('error', reject);
+      req.end();
+    });
+  const identity = await getBody('/cesium/Cesium.js');
+  assert.equal(identity.status, 200);
+  assert.equal(identity.headers['content-encoding'], undefined);
+  assert.equal(identity.body.toString(), big);
+  const brotli = await getBody('/cesium/Cesium.js', {
+    'accept-encoding': 'gzip, br',
+  });
+  assert.equal(brotli.headers['content-encoding'], 'br');
+  assert.match(brotli.headers.vary, /Accept-Encoding/);
+  assert.ok(brotli.body.length < identity.body.length / 4);
+  assert.equal(brotliDecompressSync(brotli.body).toString(), big);
+  assert.match(brotli.headers.etag, /-br"$/);
+  const gzip = await getBody('/cesium/Cesium.js', {
+    'accept-encoding': 'gzip',
+  });
+  assert.equal(gzip.headers['content-encoding'], 'gzip');
+  assert.equal(gunzipSync(gzip.body).toString(), big);
+  // Revalidation with the suffixed ETag still answers 304.
+  const revalidated = await getBody('/cesium/Cesium.js', {
+    'accept-encoding': 'br',
+    'if-none-match': brotli.headers.etag,
+  });
+  assert.equal(revalidated.status, 304);
+  assert.equal(revalidated.body.length, 0);
+  // Small and binary answers are never compressed.
+  const logo = await getBody('/logo.png', { 'accept-encoding': 'br, gzip' });
+  assert.equal(logo.headers['content-encoding'], undefined);
+  assert.equal(logo.body.toString(), 'not-a-png');
+  const doc = await getBody('/', { 'accept-encoding': 'br, gzip' });
+  assert.equal(doc.headers['content-encoding'], undefined);
 });
