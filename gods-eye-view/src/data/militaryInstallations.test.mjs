@@ -290,6 +290,11 @@ async function runInstallationLoad({
     if (href.includes('/api/terrain/heights')) {
       return { ok: true, status: 200, json: async () => ({ results: [] }) };
     }
+    if (href.includes('/api/installations/wikidata')) {
+      // Enrichment channel, not an OSM load: keep the OSM request counts
+      // exact, and answer with no bases so no republish fires.
+      return { ok: true, status: 200, json: async () => ({ bases: [] }) };
+    }
     requests.push(href);
     if (failWith) {
       return { ok: false, status: 503, json: async () => ({ error: failWith }) };
