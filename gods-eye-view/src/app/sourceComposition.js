@@ -32,7 +32,7 @@ export const CATALOG_SOURCE_CONTRACTS = Object.freeze({
   bikeshare: contract(['bikeshare'], ['getStations']),
   installations: contract(
     ['military-installations'],
-    ['getMappedSites', 'searchNearby'],
+    ['getMappedSites', 'searchNearby', 'getWikidataBases'],
   ),
   satellites: contract(['satellites'], ['readGroup']),
   launches: contract(['rocket-launches'], ['getLaunches', 'getActiveTle']),
