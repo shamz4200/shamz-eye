@@ -3349,5 +3349,21 @@
   "NOAA NHC / CPHC · JTWC": "NOAA NHC / CPHC · JTWC",
   "Heavy layers held back on mobile — enable them below when you need them.": "Тяжёлые слои отключены на мобильном — включите их ниже, когда понадобится.",
   "No layers match your search": "Нет слоёв, соответствующих запросу",
-  "Search layers": "Поиск слоёв"
+  "Search layers": "Поиск слоёв",
+  "Leeds": "Лидс",
+  "Liverpool": "Ливерпуль",
+  "Sheffield": "Шеффилд",
+  "Newcastle": "Ньюкасл",
+  "Nottingham": "Ноттингем",
+  "Leicester": "Лестер",
+  "Bristol": "Бристоль",
+  "Cardiff": "Кардифф",
+  "Edinburgh": "Эдинбург",
+  "Glasgow": "Глазго",
+  "Aberdeen": "Абердин",
+  "Belfast": "Белфаст",
+  "Southampton": "Саутгемптон",
+  "Brighton": "Брайтон",
+  "Oxford": "Оксфорд",
+  "Cambridge": "Кембридж"
 }
