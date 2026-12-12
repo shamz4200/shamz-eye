@@ -472,6 +472,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ismailia: { lat: 30.5965, lon: 32.2715 },
   faiyum: { lat: 29.3084, lon: 30.8428 },
   zagazig: { lat: 30.5877, lon: 31.502 },
+  zadar: { lat: 44.1194, lon: 15.2314 },
+  olomouc: { lat: 49.5938, lon: 17.2509 },
+  liberec: { lat: 50.7671, lon: 15.0562 },
+  banjaluka: { lat: 44.7722, lon: 17.191 },
+  greensboro: { lat: 36.0726, lon: -79.792 },
+  plano: { lat: 33.0198, lon: -96.6989 },
+  lincoln: { lat: 40.8136, lon: -96.7026 },
+  anchorage: { lat: 61.2181, lon: -149.9003 },
+  aurangabad: { lat: 19.8762, lon: 75.3433 },
+  jabalpur: { lat: 23.1815, lon: 79.9864 },
+  gwalior: { lat: 26.2183, lon: 78.1828 },
+  vijayawada: { lat: 16.5062, lon: 80.648 },
+  tanta: { lat: 30.7865, lon: 31.0004 },
+  mansoura: { lat: 31.0409, lon: 31.3785 },
+  asyut: { lat: 27.1783, lon: 31.1859 },
+  minya: { lat: 28.1099, lon: 30.7503 },
 });
 
 function cartographicOf(position) {
