@@ -312,6 +312,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   yaounde: { lat: 3.848, lon: 11.5021 },
   baghdad: { lat: 33.3152, lon: 44.3661 },
   kabul: { lat: 34.5553, lon: 69.2075 },
+  malaga: { lat: 36.7213, lon: -4.4214 },
+  verona: { lat: 45.4384, lon: 10.9916 },
+  hanover: { lat: 52.3759, lon: 9.732 },
+  malmo: { lat: 55.605, lon: 13.0038 },
+  omaha: { lat: 41.2565, lon: -95.9345 },
+  wichita: { lat: 37.6872, lon: -97.3301 },
+  curitiba: { lat: -25.4284, lon: -49.2733 },
+  recife: { lat: -8.0476, lon: -34.877 },
+  chongqing: { lat: 29.563, lon: 106.5516 },
+  kunming: { lat: 24.8801, lon: 102.8329 },
+  surat: { lat: 21.1702, lon: 72.8311 },
+  indore: { lat: 22.7196, lon: 75.8577 },
+  tehran: { lat: 35.6892, lon: 51.389 },
+  baku: { lat: 40.4093, lon: 49.8671 },
+  tashkent: { lat: 41.2995, lon: 69.2401 },
+  niamey: { lat: 13.5126, lon: 2.1128 },
 });
 
 function cartographicOf(position) {
