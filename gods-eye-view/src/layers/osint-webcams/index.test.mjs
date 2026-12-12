@@ -776,6 +776,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   eltarf: { lat: 36.7667, lon: 8.3167 },
   tissemsilt: { lat: 35.6, lon: 1.8167 },
   touggourt: { lat: 33.1, lon: 6.0667 },
+  targujiu: { lat: 45.05, lon: 23.2833 },
+  ramnicuvalcea: { lat: 45.1, lon: 24.3667 },
+  moinesti: { lat: 46.4667, lon: 26.4833 },
+  comanesti: { lat: 46.4167, lon: 26.4333 },
+  vacaville: { lat: 38.3566, lon: -121.9877 },
+  gilroy: { lat: 37.0058, lon: -121.5683 },
+  morganhill: { lat: 37.1305, lon: -121.6544 },
+  benicia: { lat: 38.0494, lon: -122.1586 },
+  washim: { lat: 20.1167, lon: 77.1333 },
+  buldhana: { lat: 20.5333, lon: 76.1833 },
+  gadchiroli: { lat: 20.1833, lon: 80.0 },
+  osmanabad: { lat: 18.1667, lon: 76.05 },
+  djanet: { lat: 24.5544, lon: 9.4839 },
+  insalah: { lat: 27.1933, lon: 2.4833 },
+  timimoun: { lat: 29.2639, lon: 0.2306 },
+  bordjbadjimokhtar: { lat: 21.3289, lon: 0.9556 },
 });
 
 function cartographicOf(position) {
