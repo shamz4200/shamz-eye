@@ -856,6 +856,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   tsabit: { lat: 28.35, lon: 0.2167 },
   sali: { lat: 27.1667, lon: 1.0333 },
   abalessa: { lat: 23.1167, lon: 4.1667 },
+  petrila: { lat: 45.45, lon: 23.4167 },
+  uricani: { lat: 45.35, lon: 23.1167 },
+  aninoasa: { lat: 45.4, lon: 23.3 },
+  geoagiu: { lat: 45.9167, lon: 23.2 },
+  saratoga: { lat: 37.2638, lon: -122.023 },
+  montesereno: { lat: 37.2364, lon: -121.993 },
+  losaltoshills: { lat: 37.3797, lon: -122.1375 },
+  newark: { lat: 37.5297, lon: -122.0408 },
+  koregaon: { lat: 17.7, lon: 74.15 },
+  dahiwadi: { lat: 17.7167, lon: 74.55 },
+  mhaswad: { lat: 17.65, lon: 74.7667 },
+  vaduj: { lat: 17.5833, lon: 74.4333 },
+  idles: { lat: 23.8, lon: 5.9 },
+  tazrouk: { lat: 23.4167, lon: 5.6167 },
+  arak: { lat: 25.2833, lon: 3.75 },
+  inekker: { lat: 24.1167, lon: 5.5833 },
 });
 
 function cartographicOf(position) {
