@@ -872,6 +872,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   tazrouk: { lat: 23.4167, lon: 5.6167 },
   arak: { lat: 25.2833, lon: 3.75 },
   inekker: { lat: 24.1167, lon: 5.5833 },
+  vinerea: { lat: 45.95, lon: 23.2667 },
+  sarmizegetusa: { lat: 45.5167, lon: 22.7833 },
+  pui: { lat: 45.5, lon: 23.0167 },
+  baru: { lat: 45.45, lon: 23.15 },
+  unioncity: { lat: 37.5934, lon: -122.0438 },
+  hillsborough: { lat: 37.5741, lon: -122.3792 },
+  willowglen: { lat: 37.307, lon: -121.899 },
+  almaden: { lat: 37.214, lon: -121.832 },
+  jaysingpur: { lat: 16.7833, lon: 74.5667 },
+  kurundwad: { lat: 16.6833, lon: 74.5833 },
+  shirol: { lat: 16.7333, lon: 74.6 },
+  hatkanangle: { lat: 16.75, lon: 74.4167 },
+  inamenas: { lat: 28.05, lon: 9.5667 },
+  ainguezzam: { lat: 19.5667, lon: 5.7667 },
+  inghar: { lat: 27.1167, lon: 4.1667 },
+  tit: { lat: 23.0333, lon: 4.9167 },
 });
 
 function cartographicOf(position) {
