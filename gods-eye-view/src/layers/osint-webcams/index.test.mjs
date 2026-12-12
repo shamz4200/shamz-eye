@@ -552,6 +552,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   khouribga: { lat: 32.8811, lon: -6.9063 },
   benimellal: { lat: 32.3394, lon: -6.3608 },
   nador: { lat: 35.1688, lon: -2.9287 },
+  presov: { lat: 48.9984, lon: 21.2393 },
+  zvolen: { lat: 48.5744, lon: 19.1255 },
+  trnava: { lat: 48.3774, lon: 17.5883 },
+  karlovac: { lat: 45.487, lon: 15.5478 },
+  brownsville: { lat: 25.9017, lon: -97.4975 },
+  modesto: { lat: 37.6391, lon: -120.9969 },
+  oxnard: { lat: 34.1975, lon: -119.1771 },
+  fontana: { lat: 34.0922, lon: -117.435 },
+  aligarh: { lat: 27.4924, lon: 78.066 },
+  moradabad: { lat: 28.8386, lon: 78.7733 },
+  saharanpur: { lat: 29.968, lon: 77.5552 },
+  gorakhpur: { lat: 26.7606, lon: 83.3732 },
+  laayoune: { lat: 27.1253, lon: -13.1625 },
+  dakhla: { lat: 23.6848, lon: -15.957 },
+  settat: { lat: 33.001, lon: 7.6166 },
+  berrechid: { lat: 33.2656, lon: -7.5874 },
 });
 
 function cartographicOf(position) {
