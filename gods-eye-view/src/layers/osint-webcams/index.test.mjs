@@ -296,6 +296,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   abuja: { lat: 9.0765, lon: 7.3986 },
   kano: { lat: 12.0022, lon: 8.592 },
   kumasi: { lat: 6.6885, lon: -1.6244 },
+  salzburg: { lat: 47.8095, lon: 13.055 },
+  innsbruck: { lat: 47.2692, lon: 11.4041 },
+  graz: { lat: 47.0707, lon: 15.4395 },
+  alicante: { lat: 38.3452, lon: -0.4815 },
+  louisville: { lat: 38.2527, lon: -85.7585 },
+  richmond: { lat: 37.5407, lon: -77.436 },
+  oklahomacity: { lat: 35.4676, lon: -97.5164 },
+  saltlakecity: { lat: 40.7608, lon: -111.891 },
+  xian: { lat: 34.3416, lon: 108.9398 },
+  suzhou: { lat: 31.2989, lon: 120.5853 },
+  changsha: { lat: 28.2282, lon: 112.9388 },
+  zhengzhou: { lat: 34.7472, lon: 113.6254 },
+  douala: { lat: 4.0511, lon: 9.7679 },
+  yaounde: { lat: 3.848, lon: 11.5021 },
+  baghdad: { lat: 33.3152, lon: 44.3661 },
+  kabul: { lat: 34.5553, lon: 69.2075 },
 });
 
 function cartographicOf(position) {
