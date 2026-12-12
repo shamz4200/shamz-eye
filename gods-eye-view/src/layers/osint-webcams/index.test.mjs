@@ -712,6 +712,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   msila: { lat: 35.7058, lon: 4.5419 },
   saida: { lat: 34.83, lon: 0.15 },
   guelma: { lat: 36.4622, lon: 7.4261 },
+  roman: { lat: 46.9167, lon: 26.9167 },
+  mangalia: { lat: 43.8167, lon: 28.5833 },
+  petrosani: { lat: 45.4167, lon: 23.3667 },
+  slatina: { lat: 44.4333, lon: 24.3667 },
+  milpitas: { lat: 37.4323, lon: -121.8996 },
+  alameda: { lat: 37.7652, lon: -122.2416 },
+  sanmateo: { lat: 37.563, lon: -122.3255 },
+  dalycity: { lat: 37.6879, lon: -122.4702 },
+  kolhapur: { lat: 16.705, lon: 74.2433 },
+  sangli: { lat: 16.8524, lon: 74.5815 },
+  akola: { lat: 20.7002, lon: 77.0082 },
+  jalgaon: { lat: 21.0077, lon: 75.5626 },
+  mila: { lat: 36.45, lon: 6.2667 },
+  khenchela: { lat: 35.4333, lon: 7.1333 },
+  tindouf: { lat: 27.6742, lon: -8.1478 },
+  illizi: { lat: 26.5, lon: 8.4667 },
 });
 
 function cartographicOf(position) {
