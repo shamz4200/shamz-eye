@@ -1048,6 +1048,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bougouni: { lat: 11.42, lon: -7.49 },
   kita: { lat: 13.04, lon: -9.49 },
   fana: { lat: 12.79, lon: -7.41 },
+  strehaia: { lat: 44.63, lon: 23.19 },
+  vanjumare: { lat: 44.43, lon: 22.85 },
+  orsova: { lat: 44.72, lon: 22.4 },
+  baiadearama: { lat: 44.99, lon: 22.85 },
+  sanmiguel: { lat: 35.74, lon: -120.7 },
+  pasorobles: { lat: 35.64, lon: -120.69 },
+  atascadero: { lat: 35.49, lon: -120.67 },
+  templeton: { lat: 35.55, lon: -120.71 },
+  raichur: { lat: 16.21, lon: 77.36 },
+  yadgir: { lat: 16.77, lon: 77.14 },
+  koppal: { lat: 15.35, lon: 76.15 },
+  gangavathi: { lat: 15.43, lon: 76.53 },
+  bafoulabe: { lat: 13.81, lon: -10.83 },
+  diema: { lat: 14.53, lon: -9.2 },
+  nioro: { lat: 15.23, lon: -9.59 },
+  yelimane: { lat: 15.12, lon: -10.57 },
 });
 
 function cartographicOf(position) {
