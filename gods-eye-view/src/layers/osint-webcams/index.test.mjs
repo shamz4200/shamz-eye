@@ -392,6 +392,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ndola: { lat: -12.9587, lon: 28.6366 },
   mwanza: { lat: -2.5164, lon: 32.9175 },
   portharcourt: { lat: 5.0159, lon: 6.9728 },
+  varna: { lat: 43.2141, lon: 27.9147 },
+  kosice: { lat: 48.7164, lon: 21.2611 },
+  szeged: { lat: 46.253, lon: 20.1414 },
+  oulu: { lat: 65.0121, lon: 25.4651 },
+  santacruz: { lat: -17.7833, lon: -63.1821 },
+  arequipa: { lat: -16.409, lon: -71.5375 },
+  trujillo: { lat: -8.1091, lon: -79.0215 },
+  cartagena: { lat: 10.391, lon: -75.4794 },
+  makassar: { lat: -5.1477, lon: 119.4327 },
+  palembang: { lat: -2.9909, lon: 104.7566 },
+  semarang: { lat: -6.9667, lon: 110.4167 },
+  sendai: { lat: 38.2682, lon: 140.8694 },
+  juba: { lat: 4.8594, lon: 31.5713 },
+  bangui: { lat: 4.3947, lon: 18.5582 },
+  arusha: { lat: -3.3869, lon: 36.683 },
+  dodoma: { lat: -6.163, lon: 35.7516 },
 });
 
 function cartographicOf(position) {
