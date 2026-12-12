@@ -634,6 +634,24 @@ export const WINDY_REGIONS = Object.freeze({
   tetouan: Object.freeze({ lat: 35.5785, lon: -5.3684, radius: 50 }),
   safi: Object.freeze({ lat: 32.2994, lon: -9.2372, radius: 50 }),
   eljadida: Object.freeze({ lat: 33.2316, lon: -8.5007, radius: 50 }),
+  // Worldwide batch 32 (2026-12-12, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  sibenik: Object.freeze({ lat: 43.735, lon: 15.8952, radius: 50 }),
+  budva: Object.freeze({ lat: 42.2864, lon: 18.84, radius: 50 }),
+  bitola: Object.freeze({ lat: 41.0314, lon: 21.3347, radius: 50 }),
+  zilina: Object.freeze({ lat: 49.2194, lon: 18.7408, radius: 50 }),
+  lafayette: Object.freeze({ lat: 30.2241, lon: -92.0198, radius: 50 }),
+  fortwayne: Object.freeze({ lat: 41.0793, lon: -85.1394, radius: 50 }),
+  greenbay: Object.freeze({ lat: 44.5133, lon: -88.0133, radius: 50 }),
+  amarillo: Object.freeze({ lat: 35.222, lon: -101.8313, radius: 50 }),
+  salem: Object.freeze({ lat: 11.6643, lon: 78.146, radius: 50 }),
+  nellore: Object.freeze({ lat: 14.4426, lon: 79.9865, radius: 50 }),
+  kakinada: Object.freeze({ lat: 16.9891, lon: 82.2475, radius: 50 }),
+  palakkad: Object.freeze({ lat: 10.7867, lon: 76.6548, radius: 50 }),
+  mohammedia: Object.freeze({ lat: 33.6861, lon: -7.3829, radius: 50 }),
+  khouribga: Object.freeze({ lat: 32.8811, lon: -6.9063, radius: 50 }),
+  benimellal: Object.freeze({ lat: 32.3394, lon: -6.3608, radius: 50 }),
+  nador: Object.freeze({ lat: 35.1688, lon: -2.9287, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
