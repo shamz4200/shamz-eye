@@ -109,6 +109,7 @@ async function callHandler(handler, opts) {
 
 test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', () => {
   assert.deepEqual(Object.keys(WINDY_REGIONS).sort(), [
+    'aarhus',
     'aberdeen',
     'abidjan',
     'abudhabi',
@@ -121,6 +122,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'alexandria',
     'algiers',
     'alicante',
+    'almaty',
     'amman',
     'amsterdam',
     'ankara',
@@ -144,6 +146,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'belgrade',
     'bergen',
     'berlin',
+    'bhopal',
     'bilbao',
     'birmingham',
     'blantyre',
@@ -180,6 +183,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'chongqing',
     'christchurch',
     'cincinnati',
+    'cleveland',
     'cologne',
     'colombo',
     'columbus',
@@ -187,6 +191,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'coventry',
     'curitiba',
     'dakar',
+    'dalian',
     'dallas',
     'danang',
     'daressalaam',
@@ -209,9 +214,11 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'edinburgh',
     'edmonton',
     'elpaso',
+    'essen',
     'exeter',
     'fez',
     'florence',
+    'fortaleza',
     'fresno',
     'fukuoka',
     'gaborone',
@@ -220,6 +227,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'glasgow',
     'goldcoast',
     'gothenburg',
+    'granada',
     'graz',
     'guadalajara',
     'guangzhou',
@@ -319,6 +327,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'nice',
     'norwich',
     'nottingham',
+    'nouakchott',
     'oklahomacity',
     'omaha',
     'oran',
@@ -331,6 +340,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'palermo',
     'panamacity',
     'paris',
+    'patna',
     'perth',
     'phoenix',
     'pittsburgh',
@@ -341,8 +351,10 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'prague',
     'pretoria',
     'pune',
+    'qingdao',
     'quito',
     'rabat',
+    'raleigh',
     'reading',
     'recife',
     'reykjavik',
@@ -353,6 +365,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'rome',
     'sacramento',
     'saltlakecity',
+    'salvador',
     'salzburg',
     'sandiego',
     'sanfrancisco',
@@ -384,6 +397,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'sydney',
     'taipei',
     'tashkent',
+    'tbilisi',
     'tehran',
     'telaviv',
     'thessaloniki',
@@ -392,6 +406,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'tokyo',
     'toronto',
     'toulouse',
+    'trieste',
     'tripoli',
     'tucson',
     'tulsa',
@@ -414,6 +429,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'xian',
     'yangon',
     'yaounde',
+    'yerevan',
     'yogyakarta',
     'york',
     'zagreb',
@@ -488,6 +504,9 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
   // Worldwide batch 18 2026-12-12: spot-pin two of the 16 new centres.
   assert.deepEqual(WINDY_REGIONS.malaga, { lat: 36.7213, lon: -4.4214, radius: 50 });
   assert.deepEqual(WINDY_REGIONS.niamey, { lat: 13.5126, lon: 2.1128, radius: 50 });
+  // Worldwide batch 19 2026-12-12: spot-pin two of the 16 new centres.
+  assert.deepEqual(WINDY_REGIONS.granada, { lat: 37.1773, lon: -3.5986, radius: 50 });
+  assert.deepEqual(WINDY_REGIONS.nouakchott, { lat: 18.0858, lon: -15.9785, radius: 50 });
   // Every region is a fixed 50 km circle with finite coordinates.
   for (const [key, region] of Object.entries(WINDY_REGIONS)) {
     assert.equal(Number.isFinite(region.lat), true, `${key} lat`);
@@ -781,6 +800,11 @@ test('every expansion region flows through the stubbed handler', async () => {
       'omaha', 'wichita', 'curitiba', 'recife',
       'chongqing', 'kunming', 'surat', 'indore',
       'tehran', 'baku', 'tashkent', 'niamey',
+      // Worldwide batch 19 2026-12-12 (push 97 candidate).
+      'granada', 'trieste', 'essen', 'aarhus',
+      'raleigh', 'cleveland', 'fortaleza', 'salvador',
+      'bhopal', 'patna', 'dalian', 'qingdao',
+      'almaty', 'tbilisi', 'yerevan', 'nouakchott',
     ]) {
       const res = await callHandler(handler, {
         url: `/windy?region=${key}`,
