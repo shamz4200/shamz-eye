@@ -760,6 +760,24 @@ export const WINDY_REGIONS = Object.freeze({
   laghouat: Object.freeze({ lat: 33.8, lon: 2.8833, radius: 50 }),
   biskra: Object.freeze({ lat: 34.85, lon: 5.7333, radius: 50 }),
   chlef: Object.freeze({ lat: 36.1667, lon: 1.3333, radius: 50 }),
+  // Worldwide batch 39 (2026-12-12, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  resita: Object.freeze({ lat: 45.3, lon: 21.8833, radius: 50 }),
+  tulcea: Object.freeze({ lat: 45.1833, lon: 28.8, radius: 50 }),
+  bistrita: Object.freeze({ lat: 47.1333, lon: 24.5, radius: 50 }),
+  calarasi: Object.freeze({ lat: 44.2, lon: 27.3333, radius: 50 }),
+  burbank: Object.freeze({ lat: 34.1808, lon: -118.309, radius: 50 }),
+  inglewood: Object.freeze({ lat: 33.9617, lon: -118.3531, radius: 50 }),
+  downey: Object.freeze({ lat: 33.94, lon: -118.1331, radius: 50 }),
+  norwalk: Object.freeze({ lat: 33.9022, lon: -118.0817, radius: 50 }),
+  amritsar: Object.freeze({ lat: 31.634, lon: 74.8723, radius: 50 }),
+  prayagraj: Object.freeze({ lat: 25.4358, lon: 81.8463, radius: 50 }),
+  srinagar: Object.freeze({ lat: 34.0837, lon: 74.7973, radius: 50 }),
+  jalandhar: Object.freeze({ lat: 31.326, lon: 75.5762, radius: 50 }),
+  tiaret: Object.freeze({ lat: 35.3711, lon: 1.3167, radius: 50 }),
+  bechar: Object.freeze({ lat: 31.6167, lon: -2.2167, radius: 50 }),
+  relizane: Object.freeze({ lat: 35.7333, lon: 0.55, radius: 50 }),
+  mascara: Object.freeze({ lat: 35.4, lon: 0.1333, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
