@@ -504,6 +504,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   benisuef: { lat: 29.0661, lon: 31.0994 },
   sohag: { lat: 26.557, lon: 31.6948 },
   qena: { lat: 26.1642, lon: 32.7267 },
+  zenica: { lat: 44.2034, lon: 17.9077 },
+  bihac: { lat: 44.8169, lon: 15.8708 },
+  trebinje: { lat: 42.7087, lon: 18.3436 },
+  jihlava: { lat: 49.3984, lon: 15.5912 },
+  jackson: { lat: 32.2988, lon: -90.1848 },
+  chattanooga: { lat: 35.0456, lon: -85.3097 },
+  augusta: { lat: 33.4735, lon: -81.9748 },
+  mobile: { lat: 30.6954, lon: -88.0399 },
+  thiruvananthapuram: { lat: 8.5241, lon: 76.9366 },
+  kozhikode: { lat: 11.2588, lon: 75.7804 },
+  warangal: { lat: 17.9689, lon: 79.5941 },
+  guntur: { lat: 16.3067, lon: 80.4365 },
+  agadir: { lat: 30.4278, lon: -9.5981 },
+  tangier: { lat: 35.7595, lon: -5.834 },
+  meknes: { lat: 33.8935, lon: -5.5473 },
+  oujda: { lat: 34.6814, lon: -1.9086 },
 });
 
 function cartographicOf(position) {
