@@ -744,6 +744,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   eloued: { lat: 33.3667, lon: 6.8667 },
   aintemouchent: { lat: 35.3, lon: -1.1333 },
   aindefla: { lat: 36.2667, lon: 1.9667 },
+  albaiulia: { lat: 46.0667, lon: 23.5667 },
+  targoviste: { lat: 44.9333, lon: 25.45 },
+  campina: { lat: 45.1333, lon: 25.7333 },
+  medgidia: { lat: 44.25, lon: 28.2667 },
+  paloalto: { lat: 37.4419, lon: -122.143 },
+  cupertino: { lat: 37.323, lon: -122.0322 },
+  losaltos: { lat: 37.3852, lon: -122.1141 },
+  menlopark: { lat: 37.4529, lon: -122.1817 },
+  parbhani: { lat: 19.26, lon: 76.77 },
+  jalna: { lat: 19.841, lon: 75.88 },
+  beed: { lat: 18.9891, lon: 75.7601 },
+  yavatmal: { lat: 20.3899, lon: 78.1307 },
+  bouira: { lat: 36.3667, lon: 3.9 },
+  bordjbouarreridj: { lat: 36.0667, lon: 4.7667 },
+  naama: { lat: 33.2667, lon: -0.3167 },
+  elbayadh: { lat: 33.6833, lon: 1.0167 },
 });
 
 function cartographicOf(position) {
