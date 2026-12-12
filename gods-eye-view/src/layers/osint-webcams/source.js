@@ -121,7 +121,11 @@ export function createOsintWebcamsSource({
      * presov, zvolen, trnava, karlovac, brownsville,
      * modesto, oxnard, fontana, aligarh, moradabad,
      * saharanpur, gorakhpur, laayoune, dakhla,
-     * settat, berrechid).
+     * settat, berrechid,
+     * nitra, martin, varazdin, sibiu, morenovalley,
+     * huntingtonbeach, glendale, aurora, bareilly,
+     * bhiwandi, amravati, jodhpur, taza, larache,
+     * ksarelkebir, guelmim).
      * Every call re-hits the Windy API server-side — free-tier image
      * URLs expire after 10 minutes, so nothing here is cached.
      * `offset` pages through the region 50 at a time (default 0);
