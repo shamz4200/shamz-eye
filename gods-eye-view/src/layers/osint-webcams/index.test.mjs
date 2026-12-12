@@ -600,6 +600,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ouarzazate: { lat: 30.9335, lon: -6.937 },
   ifrane: { lat: 33.5228, lon: -5.1106 },
   essaouira: { lat: 31.5085, lon: -9.7595 },
+  pitesti: { lat: 44.8565, lon: 24.8692 },
+  galati: { lat: 45.4353, lon: 28.008 },
+  ploiesti: { lat: 44.9367, lon: 26.0129 },
+  craiova: { lat: 44.3302, lon: 23.7949 },
+  visalia: { lat: 36.3302, lon: -119.2921 },
+  salinas: { lat: 36.6777, lon: -121.6555 },
+  hayward: { lat: 37.6688, lon: -122.0808 },
+  concord: { lat: 37.9779, lon: -122.0311 },
+  ranchi: { lat: 23.3441, lon: 85.3096 },
+  jamshedpur: { lat: 22.8046, lon: 86.2029 },
+  dhanbad: { lat: 23.7957, lon: 86.4304 },
+  siliguri: { lat: 26.7271, lon: 88.3953 },
+  blida: { lat: 36.4203, lon: 2.8297 },
+  batna: { lat: 35.5559, lon: 6.1741 },
+  setif: { lat: 36.1911, lon: 5.4137 },
+  annaba: { lat: 36.9, lon: 7.7667 },
 });
 
 function cartographicOf(position) {
