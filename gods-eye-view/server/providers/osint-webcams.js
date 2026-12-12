@@ -418,6 +418,24 @@ export const WINDY_REGIONS = Object.freeze({
   tbilisi: Object.freeze({ lat: 41.7151, lon: 44.8271, radius: 50 }),
   yerevan: Object.freeze({ lat: 40.1792, lon: 44.4991, radius: 50 }),
   nouakchott: Object.freeze({ lat: 18.0858, lon: -15.9785, radius: 50 }),
+  // Worldwide batch 20 (2026-12-12, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  strasbourg: Object.freeze({ lat: 48.5734, lon: 7.7521, radius: 50 }),
+  catania: Object.freeze({ lat: 37.5079, lon: 15.083, radius: 50 }),
+  murcia: Object.freeze({ lat: 37.9922, lon: -1.1307, radius: 50 }),
+  ostrava: Object.freeze({ lat: 49.8209, lon: 18.2625, radius: 50 }),
+  jacksonville: Object.freeze({ lat: 30.3322, lon: -81.6557, radius: 50 }),
+  sanantonio: Object.freeze({ lat: 29.4241, lon: -98.4936, radius: 50 }),
+  indianapolis: Object.freeze({ lat: 39.7684, lon: -86.1581, radius: 50 }),
+  belohorizonte: Object.freeze({ lat: -19.9167, lon: -43.9345, radius: 50 }),
+  kanpur: Object.freeze({ lat: 26.4499, lon: 80.3319, radius: 50 }),
+  shenyang: Object.freeze({ lat: 41.8057, lon: 123.4315, radius: 50 }),
+  harbin: Object.freeze({ lat: 45.8038, lon: 126.5349, radius: 50 }),
+  kaohsiung: Object.freeze({ lat: 22.6273, lon: 120.3014, radius: 50 }),
+  bishkek: Object.freeze({ lat: 42.8746, lon: 74.5698, radius: 50 }),
+  dushanbe: Object.freeze({ lat: 38.5598, lon: 68.787, radius: 50 }),
+  ashgabat: Object.freeze({ lat: 37.9601, lon: 58.3261, radius: 50 }),
+  conakry: Object.freeze({ lat: 9.6412, lon: -13.5784, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
