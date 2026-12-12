@@ -344,6 +344,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   tbilisi: { lat: 41.7151, lon: 44.8271 },
   yerevan: { lat: 40.1792, lon: 44.4991 },
   nouakchott: { lat: 18.0858, lon: -15.9785 },
+  strasbourg: { lat: 48.5734, lon: 7.7521 },
+  catania: { lat: 37.5079, lon: 15.083 },
+  murcia: { lat: 37.9922, lon: -1.1307 },
+  ostrava: { lat: 49.8209, lon: 18.2625 },
+  jacksonville: { lat: 30.3322, lon: -81.6557 },
+  sanantonio: { lat: 29.4241, lon: -98.4936 },
+  indianapolis: { lat: 39.7684, lon: -86.1581 },
+  belohorizonte: { lat: -19.9167, lon: -43.9345 },
+  kanpur: { lat: 26.4499, lon: 80.3319 },
+  shenyang: { lat: 41.8057, lon: 123.4315 },
+  harbin: { lat: 45.8038, lon: 126.5349 },
+  kaohsiung: { lat: 22.6273, lon: 120.3014 },
+  bishkek: { lat: 42.8746, lon: 74.5698 },
+  dushanbe: { lat: 38.5598, lon: 68.787 },
+  ashgabat: { lat: 37.9601, lon: 58.3261 },
+  conakry: { lat: 9.6412, lon: -13.5784 },
 });
 
 function cartographicOf(position) {
