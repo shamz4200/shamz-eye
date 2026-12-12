@@ -1000,6 +1000,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ksarkaddour: { lat: 27.9, lon: -0.2 },
   ouledsaid: { lat: 27.95, lon: -0.25 },
   tanezrouft: { lat: 25.5, lon: 0.5 },
+  pietrari: { lat: 45.13, lon: 24.12 },
+  barbatesti: { lat: 45.12, lon: 24.03 },
+  costesti: { lat: 45.18, lon: 24.03 },
+  olanu: { lat: 44.75, lon: 24.23 },
+  mosslanding: { lat: 36.8, lon: -121.79 },
+  castroville: { lat: 36.76, lon: -121.76 },
+  prunedale: { lat: 36.79, lon: -121.66 },
+  aromas: { lat: 36.89, lon: -121.63 },
+  nipani: { lat: 16.4, lon: 74.38 },
+  chikodi: { lat: 16.43, lon: 74.58 },
+  athani: { lat: 16.72, lon: 75.07 },
+  gokak: { lat: 16.17, lon: 74.83 },
+  kidal: { lat: 18.44, lon: 1.41 },
+  gao: { lat: 16.27, lon: -0.04 },
+  timbuktu: { lat: 16.77, lon: -3.01 },
+  menaka: { lat: 15.92, lon: 2.4 },
 });
 
 function cartographicOf(position) {
