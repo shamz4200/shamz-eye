@@ -936,6 +936,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   guerrara: { lat: 32.78, lon: 4.5 },
   zelfana: { lat: 32.42, lon: 4.23 },
   bounoura: { lat: 32.47, lon: 3.7 },
+  horezu: { lat: 45.15, lon: 23.98 },
+  govora: { lat: 45.08, lon: 24.18 },
+  ocnelemari: { lat: 45.08, lon: 24.3 },
+  berbesti: { lat: 44.98, lon: 23.87 },
+  felton: { lat: 37.05, lon: -122.07 },
+  benlomond: { lat: 37.09, lon: -122.09 },
+  bouldercreek: { lat: 37.13, lon: -122.12 },
+  brookdale: { lat: 37.11, lon: -122.11 },
+  kadegaon: { lat: 17.3, lon: 74.32 },
+  khanapur: { lat: 17.25, lon: 74.72 },
+  atpadi: { lat: 17.42, lon: 74.95 },
+  kupwad: { lat: 16.83, lon: 74.58 },
+  elatteuf: { lat: 32.48, lon: 3.65 },
+  dayabendahoua: { lat: 32.65, lon: 3.78 },
+  sebseb: { lat: 32.08, lon: 3.77 },
+  elmansoura: { lat: 32.62, lon: 3.68 },
 });
 
 function cartographicOf(position) {
