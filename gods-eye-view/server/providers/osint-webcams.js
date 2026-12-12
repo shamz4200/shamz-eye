@@ -922,6 +922,24 @@ export const WINDY_REGIONS = Object.freeze({
   insalah: Object.freeze({ lat: 27.1933, lon: 2.4833, radius: 50 }),
   timimoun: Object.freeze({ lat: 29.2639, lon: 0.2306, radius: 50 }),
   bordjbadjimokhtar: Object.freeze({ lat: 21.3289, lon: 0.9556, radius: 50 }),
+  // Worldwide batch 48 (2026-12-12, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  lupeni: Object.freeze({ lat: 45.3667, lon: 23.2167, radius: 50 }),
+  sighisoara: Object.freeze({ lat: 46.2167, lon: 24.8, radius: 50 }),
+  gheorgheni: Object.freeze({ lat: 46.7167, lon: 25.6, radius: 50 }),
+  toplita: Object.freeze({ lat: 46.9167, lon: 25.35, radius: 50 }),
+  halfmoonbay: Object.freeze({ lat: 37.4927, lon: -122.4693, radius: 50 }),
+  pacifica: Object.freeze({ lat: 37.6138, lon: -122.4869, radius: 50 }),
+  southsanfrancisco: Object.freeze({ lat: 37.6547, lon: -122.4077, radius: 50 }),
+  sanbruno: Object.freeze({ lat: 37.6305, lon: -122.4111, radius: 50 }),
+  satara: Object.freeze({ lat: 17.6805, lon: 74.0183, radius: 50 }),
+  ratnagiri: Object.freeze({ lat: 16.9944, lon: 73.3, radius: 50 }),
+  palghar: Object.freeze({ lat: 19.6967, lon: 72.7697, radius: 50 }),
+  bhusawal: Object.freeze({ lat: 21.04, lon: 75.78, radius: 50 }),
+  elmenia: Object.freeze({ lat: 30.5833, lon: 2.8833, radius: 50 }),
+  bordjomardriss: Object.freeze({ lat: 28.1667, lon: 6.8167, radius: 50 }),
+  inguezzam: Object.freeze({ lat: 19.5667, lon: 5.7667, radius: 50 }),
+  reggane: Object.freeze({ lat: 26.7167, lon: 0.1667, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
