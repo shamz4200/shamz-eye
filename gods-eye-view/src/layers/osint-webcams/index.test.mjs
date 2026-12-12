@@ -664,6 +664,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bechar: { lat: 31.6167, lon: -2.2167 },
   relizane: { lat: 35.7333, lon: 0.55 },
   mascara: { lat: 35.4, lon: 0.1333 },
+  giurgiu: { lat: 43.9, lon: 25.9667 },
+  slobozia: { lat: 44.5667, lon: 27.3667 },
+  zalau: { lat: 47.1833, lon: 23.05 },
+  drobeta: { lat: 44.6333, lon: 22.65 },
+  fullerton: { lat: 33.8704, lon: -117.9242 },
+  orange: { lat: 33.7879, lon: -117.8531 },
+  oceanside: { lat: 33.1959, lon: -117.3795 },
+  whittier: { lat: 33.9792, lon: -118.0328 },
+  kalyan: { lat: 19.2437, lon: 73.1355 },
+  dombivli: { lat: 19.2183, lon: 73.0867 },
+  vasai: { lat: 19.3919, lon: 72.8397 },
+  ulhasnagar: { lat: 19.2217, lon: 73.1645 },
+  skikda: { lat: 36.8667, lon: 6.9 },
+  jijel: { lat: 36.8167, lon: 5.7667 },
+  tebessa: { lat: 35.4, lon: 8.1167 },
+  medea: { lat: 36.2675, lon: 2.7539 },
 });
 
 function cartographicOf(position) {
