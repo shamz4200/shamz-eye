@@ -490,6 +490,24 @@ export const WINDY_REGIONS = Object.freeze({
   bangui: Object.freeze({ lat: 4.3947, lon: 18.5582, radius: 50 }),
   arusha: Object.freeze({ lat: -3.3869, lon: 36.683, radius: 50 }),
   dodoma: Object.freeze({ lat: -6.163, lon: 35.7516, radius: 50 }),
+  // Worldwide batch 24 (2026-12-12, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  clujnapoca: Object.freeze({ lat: 46.7712, lon: 23.6236, radius: 50 }),
+  split: Object.freeze({ lat: 43.5081, lon: 16.4402, radius: 50 }),
+  tampere: Object.freeze({ lat: 61.4978, lon: 23.761, radius: 50 }),
+  trondheim: Object.freeze({ lat: 63.4305, lon: 10.3951, radius: 50 }),
+  puebla: Object.freeze({ lat: 19.0414, lon: -98.2063, radius: 50 }),
+  tijuana: Object.freeze({ lat: 32.5149, lon: -117.0382, radius: 50 }),
+  kingston: Object.freeze({ lat: 17.9712, lon: -76.7936, radius: 50 }),
+  rosario: Object.freeze({ lat: -32.9442, lon: -60.6505, radius: 50 }),
+  medan: Object.freeze({ lat: 3.5952, lon: 98.6722, radius: 50 }),
+  denpasar: Object.freeze({ lat: -8.6705, lon: 115.2126, radius: 50 }),
+  phuket: Object.freeze({ lat: 7.8804, lon: 98.3923, radius: 50 }),
+  mandalay: Object.freeze({ lat: 21.9588, lon: 96.0891, radius: 50 }),
+  nakuru: Object.freeze({ lat: -0.3031, lon: 36.08, radius: 50 }),
+  eldoret: Object.freeze({ lat: 0.5143, lon: 35.2698, radius: 50 }),
+  beira: Object.freeze({ lat: -19.8436, lon: 34.8389, radius: 50 }),
+  toamasina: Object.freeze({ lat: -18.1492, lon: 49.4023, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
