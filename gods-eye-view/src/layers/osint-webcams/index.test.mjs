@@ -808,6 +808,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bordjomardriss: { lat: 28.1667, lon: 6.8167 },
   inguezzam: { lat: 19.5667, lon: 5.7667 },
   reggane: { lat: 26.7167, lon: 0.1667 },
+  ludus: { lat: 46.4833, lon: 24.1 },
+  tarnaveni: { lat: 46.3333, lon: 24.2833 },
+  blaj: { lat: 46.1667, lon: 23.9167 },
+  sebes: { lat: 45.95, lon: 23.5667 },
+  millbrae: { lat: 37.5985, lon: -122.3872 },
+  burlingame: { lat: 37.5841, lon: -122.3661 },
+  belmont: { lat: 37.5202, lon: -122.2758 },
+  sancarlos: { lat: 37.5072, lon: -122.2605 },
+  ichalkaranji: { lat: 16.6913, lon: 74.4603 },
+  miraj: { lat: 16.8304, lon: 74.6455 },
+  barshi: { lat: 18.2333, lon: 75.7 },
+  pandharpur: { lat: 17.6775, lon: 75.3274 },
+  aoulef: { lat: 26.9667, lon: 1.0833 },
+  timiaouine: { lat: 20.4333, lon: 1.85 },
+  tinzaouatine: { lat: 19.9333, lon: 2.9667 },
+  debdeb: { lat: 29.6667, lon: 9.3833 },
 });
 
 function cartographicOf(position) {
