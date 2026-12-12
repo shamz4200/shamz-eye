@@ -952,6 +952,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   dayabendahoua: { lat: 32.65, lon: 3.78 },
   sebseb: { lat: 32.08, lon: 3.77 },
   elmansoura: { lat: 32.62, lon: 3.68 },
+  balcesti: { lat: 44.62, lon: 24.05 },
+  francesti: { lat: 44.88, lon: 24.12 },
+  zatreni: { lat: 44.68, lon: 23.82 },
+  livezi: { lat: 45.08, lon: 23.82 },
+  lompico: { lat: 37.09, lon: -122.06 },
+  zayante: { lat: 37.06, lon: -122.03 },
+  mounthermon: { lat: 37.05, lon: -122.06 },
+  scottsvalley: { lat: 37.05, lon: -122.01 },
+  jath: { lat: 17.05, lon: 75.22 },
+  kavatheekand: { lat: 16.95, lon: 74.75 },
+  budhgaon: { lat: 16.83, lon: 74.55 },
+  nandre: { lat: 16.92, lon: 74.55 },
+  hassilefhal: { lat: 29.72, lon: 2.87 },
+  ouednechou: { lat: 32.58, lon: 3.78 },
+  beniisguen: { lat: 32.49, lon: 3.69 },
+  melika: { lat: 32.47, lon: 3.67 },
 });
 
 function cartographicOf(position) {
