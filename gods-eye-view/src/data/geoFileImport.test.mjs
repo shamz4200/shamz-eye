@@ -1202,10 +1202,14 @@ test('repeated incomplete KML roots finish within an isolated process deadline',
     catch (error) { if (error.name !== 'GeoImportError') throw error; }
     const wide = '<kml' + ${JSON.stringify(` xmlns:gx="a" note='xmlns:gx="b"'`)}.repeat(20000) + '/>';
     if (repairKmlRootNamespaces(wide).split('xmlns:gx="a"').length !== 2) process.exit(1);`;
+  // Deadline covers child-process startup and the full module import
+  // graph, not just the repair calls (measured ~0.15s alone); 5s timed
+  // out under full-suite load on throttled CI (suites 168/169), while a
+  // genuinely quadratic repair would still blow far past 20s.
   const child = spawnSync(
     process.execPath,
     ['--input-type=module', '-e', source],
-    { timeout: 5000, encoding: 'utf8' },
+    { timeout: 20000, encoding: 'utf8' },
   );
   assert.ifError(child.error);
   assert.equal(child.status, 0, child.stderr);
