@@ -508,6 +508,24 @@ export const WINDY_REGIONS = Object.freeze({
   eldoret: Object.freeze({ lat: 0.5143, lon: 35.2698, radius: 50 }),
   beira: Object.freeze({ lat: -19.8436, lon: 34.8389, radius: 50 }),
   toamasina: Object.freeze({ lat: -18.1492, lon: 49.4023, radius: 50 }),
+  // Worldwide batch 25 (2026-12-12, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  iasi: Object.freeze({ lat: 47.1585, lon: 27.6014, radius: 50 }),
+  constanta: Object.freeze({ lat: 44.1598, lon: 28.6348, radius: 50 }),
+  burgas: Object.freeze({ lat: 42.5048, lon: 27.4626, radius: 50 }),
+  maribor: Object.freeze({ lat: 46.5547, lon: 15.6459, radius: 50 }),
+  merida: Object.freeze({ lat: 20.9674, lon: -89.5926, radius: 50 }),
+  hermosillo: Object.freeze({ lat: 29.0729, lon: -110.9559, radius: 50 }),
+  cancun: Object.freeze({ lat: 21.1619, lon: -86.8515, radius: 50 }),
+  cusco: Object.freeze({ lat: -13.5319, lon: -71.9675, radius: 50 }),
+  kuching: Object.freeze({ lat: 1.5497, lon: 110.3593, radius: 50 }),
+  hue: Object.freeze({ lat: 16.4637, lon: 107.5909, radius: 50 }),
+  siemreap: Object.freeze({ lat: 13.3633, lon: 103.8564, radius: 50 }),
+  vientiane: Object.freeze({ lat: 17.9757, lon: 102.6331, radius: 50 }),
+  mutare: Object.freeze({ lat: -18.9707, lon: 32.6709, radius: 50 }),
+  victoriafalls: Object.freeze({ lat: -17.9243, lon: 25.8572, radius: 50 }),
+  bloemfontein: Object.freeze({ lat: -29.0852, lon: 26.1596, radius: 50 }),
+  kitwe: Object.freeze({ lat: -12.8024, lon: 28.2132, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
