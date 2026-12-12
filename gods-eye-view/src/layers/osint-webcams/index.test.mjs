@@ -1016,6 +1016,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   gao: { lat: 16.27, lon: -0.04 },
   timbuktu: { lat: 16.77, lon: -3.01 },
   menaka: { lat: 15.92, lon: 2.4 },
+  scornicesti: { lat: 44.58, lon: 24.55 },
+  caracal: { lat: 44.11, lon: 24.35 },
+  corabia: { lat: 43.77, lon: 24.5 },
+  bals: { lat: 44.35, lon: 24.1 },
+  seaside: { lat: 36.61, lon: -121.85 },
+  marina: { lat: 36.68, lon: -121.8 },
+  gonzales: { lat: 36.51, lon: -121.44 },
+  soledad: { lat: 36.42, lon: -121.33 },
+  dharwad: { lat: 15.46, lon: 75.01 },
+  gadag: { lat: 15.43, lon: 75.63 },
+  haveri: { lat: 14.8, lon: 75.4 },
+  ranebennuru: { lat: 14.62, lon: 75.62 },
+  segou: { lat: 13.43, lon: -6.27 },
+  sikasso: { lat: 11.32, lon: -5.67 },
+  kayes: { lat: 14.45, lon: -11.44 },
+  mopti: { lat: 14.49, lon: -4.2 },
 });
 
 function cartographicOf(position) {
