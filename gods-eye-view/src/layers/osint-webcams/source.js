@@ -93,7 +93,10 @@ export function createOsintWebcamsSource({
      * denpasar, phuket, mandalay, nakuru, eldoret, beira,
      * toamasina, iasi, constanta, burgas, maribor, merida,
      * hermosillo, cancun, cusco, kuching, hue, siemreap,
-     * vientiane, mutare, victoriafalls, bloemfontein, kitwe).
+     * vientiane, mutare, victoriafalls, bloemfontein, kitwe,
+     * tromso, stavanger, odense, uppsala, bakersfield,
+     * riverside, stockton, lexington, thane, visakhapatnam,
+     * ludhiana, agra, giza, portsaid, suez, luxor).
      * Every call re-hits the Windy API server-side — free-tier image
      * URLs expire after 10 minutes, so nothing here is cached.
      * `offset` pages through the region 50 at a time (default 0);
