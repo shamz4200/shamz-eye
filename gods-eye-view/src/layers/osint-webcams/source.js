@@ -99,7 +99,10 @@ export function createOsintWebcamsSource({
      * ludhiana, agra, giza, portsaid, suez, luxor,
      * rijeka, osijek, pristina, plzen, boise,
      * spokane, reno, buffalo, ghaziabad, meerut,
-     * rajkot, nashik, aswan, ismailia, faiyum, zagazig).
+     * rajkot, nashik, aswan, ismailia, faiyum, zagazig,
+     * zadar, olomouc, liberec, banjaluka, greensboro,
+     * plano, lincoln, anchorage, aurangabad, jabalpur,
+     * gwalior, vijayawada, tanta, mansoura, asyut, minya).
      * Every call re-hits the Windy API server-side — free-tier image
      * URLs expire after 10 minutes, so nothing here is cached.
      * `offset` pages through the region 50 at a time (default 0);
