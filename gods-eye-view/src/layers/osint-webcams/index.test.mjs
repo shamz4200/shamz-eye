@@ -792,6 +792,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   insalah: { lat: 27.1933, lon: 2.4833 },
   timimoun: { lat: 29.2639, lon: 0.2306 },
   bordjbadjimokhtar: { lat: 21.3289, lon: 0.9556 },
+  lupeni: { lat: 45.3667, lon: 23.2167 },
+  sighisoara: { lat: 46.2167, lon: 24.8 },
+  gheorgheni: { lat: 46.7167, lon: 25.6 },
+  toplita: { lat: 46.9167, lon: 25.35 },
+  halfmoonbay: { lat: 37.4927, lon: -122.4693 },
+  pacifica: { lat: 37.6138, lon: -122.4869 },
+  southsanfrancisco: { lat: 37.6547, lon: -122.4077 },
+  sanbruno: { lat: 37.6305, lon: -122.4111 },
+  satara: { lat: 17.6805, lon: 74.0183 },
+  ratnagiri: { lat: 16.9944, lon: 73.3 },
+  palghar: { lat: 19.6967, lon: 72.7697 },
+  bhusawal: { lat: 21.04, lon: 75.78 },
+  elmenia: { lat: 30.5833, lon: 2.8833 },
+  bordjomardriss: { lat: 28.1667, lon: 6.8167 },
+  inguezzam: { lat: 19.5667, lon: 5.7667 },
+  reggane: { lat: 26.7167, lon: 0.1667 },
 });
 
 function cartographicOf(position) {
