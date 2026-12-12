@@ -888,6 +888,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ainguezzam: { lat: 19.5667, lon: 5.7667 },
   inghar: { lat: 27.1167, lon: 4.1667 },
   tit: { lat: 23.0333, lon: 4.9167 },
+  brezoi: { lat: 45.35, lon: 24.2667 },
+  calimanesti: { lat: 45.2333, lon: 24.3333 },
+  baileolanesti: { lat: 45.2, lon: 24.2333 },
+  voineasa: { lat: 45.4167, lon: 23.95 },
+  emeraldhills: { lat: 37.466, lon: -122.261 },
+  ladera: { lat: 37.415, lon: -122.198 },
+  ranchocanada: { lat: 37.44, lon: -122.24 },
+  skyline: { lat: 37.386, lon: -122.28 },
+  gargoti: { lat: 16.3167, lon: 74.1333 },
+  gadhinglaj: { lat: 16.2333, lon: 74.35 },
+  ajra: { lat: 16.1167, lon: 74.2167 },
+  kagal: { lat: 16.5833, lon: 74.3167 },
+  talebbarakat: { lat: 21.5, lon: 1.5 },
+  inzegmir: { lat: 24.5, lon: 6.0 },
+  silet: { lat: 22.65, lon: 4.4167 },
+  amguid: { lat: 26.4167, lon: 5.35 },
 });
 
 function cartographicOf(position) {
