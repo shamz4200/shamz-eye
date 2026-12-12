@@ -616,6 +616,24 @@ export const WINDY_REGIONS = Object.freeze({
   tangier: Object.freeze({ lat: 35.7595, lon: -5.834, radius: 50 }),
   meknes: Object.freeze({ lat: 33.8935, lon: -5.5473, radius: 50 }),
   oujda: Object.freeze({ lat: 34.6814, lon: -1.9086, radius: 50 }),
+  // Worldwide batch 31 (2026-12-12, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  pula: Object.freeze({ lat: 44.8666, lon: 13.8496, radius: 50 }),
+  kotor: Object.freeze({ lat: 42.4247, lon: 18.7712, radius: 50 }),
+  ohrid: Object.freeze({ lat: 41.1231, lon: 20.8016, radius: 50 }),
+  banskabystrica: Object.freeze({ lat: 48.7395, lon: 19.1535, radius: 50 }),
+  huntsville: Object.freeze({ lat: 34.7304, lon: -86.5861, radius: 50 }),
+  montgomery: Object.freeze({ lat: 32.3792, lon: -86.3077, radius: 50 }),
+  shreveport: Object.freeze({ lat: 32.5252, lon: -93.7502, radius: 50 }),
+  corpuschristi: Object.freeze({ lat: 27.8006, lon: -97.3964, radius: 50 }),
+  tiruchirappalli: Object.freeze({ lat: 10.7905, lon: 78.7047, radius: 50 }),
+  tirunelveli: Object.freeze({ lat: 8.7139, lon: 77.7567, radius: 50 }),
+  kollam: Object.freeze({ lat: 8.8932, lon: 76.6141, radius: 50 }),
+  thrissur: Object.freeze({ lat: 10.5276, lon: 76.2144, radius: 50 }),
+  kenitra: Object.freeze({ lat: 34.261, lon: -6.5802, radius: 50 }),
+  tetouan: Object.freeze({ lat: 35.5785, lon: -5.3684, radius: 50 }),
+  safi: Object.freeze({ lat: 32.2994, lon: -9.2372, radius: 50 }),
+  eljadida: Object.freeze({ lat: 33.2316, lon: -8.5007, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
