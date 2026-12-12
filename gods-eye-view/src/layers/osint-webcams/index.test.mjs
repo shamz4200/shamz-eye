@@ -648,6 +648,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   laghouat: { lat: 33.8, lon: 2.8833 },
   biskra: { lat: 34.85, lon: 5.7333 },
   chlef: { lat: 36.1667, lon: 1.3333 },
+  resita: { lat: 45.3, lon: 21.8833 },
+  tulcea: { lat: 45.1833, lon: 28.8 },
+  bistrita: { lat: 47.1333, lon: 24.5 },
+  calarasi: { lat: 44.2, lon: 27.3333 },
+  burbank: { lat: 34.1808, lon: -118.309 },
+  inglewood: { lat: 33.9617, lon: -118.3531 },
+  downey: { lat: 33.94, lon: -118.1331 },
+  norwalk: { lat: 33.9022, lon: -118.0817 },
+  amritsar: { lat: 31.634, lon: 74.8723 },
+  prayagraj: { lat: 25.4358, lon: 81.8463 },
+  srinagar: { lat: 34.0837, lon: 74.7973 },
+  jalandhar: { lat: 31.326, lon: 75.5762 },
+  tiaret: { lat: 35.3711, lon: 1.3167 },
+  bechar: { lat: 31.6167, lon: -2.2167 },
+  relizane: { lat: 35.7333, lon: 0.55 },
+  mascara: { lat: 35.4, lon: 0.1333 },
 });
 
 function cartographicOf(position) {
