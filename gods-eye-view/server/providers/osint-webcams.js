@@ -1012,6 +1012,24 @@ export const WINDY_REGIONS = Object.freeze({
   tazrouk: Object.freeze({ lat: 23.4167, lon: 5.6167, radius: 50 }),
   arak: Object.freeze({ lat: 25.2833, lon: 3.75, radius: 50 }),
   inekker: Object.freeze({ lat: 24.1167, lon: 5.5833, radius: 50 }),
+  // Worldwide batch 53 (2026-12-12, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  vinerea: Object.freeze({ lat: 45.95, lon: 23.2667, radius: 50 }),
+  sarmizegetusa: Object.freeze({ lat: 45.5167, lon: 22.7833, radius: 50 }),
+  pui: Object.freeze({ lat: 45.5, lon: 23.0167, radius: 50 }),
+  baru: Object.freeze({ lat: 45.45, lon: 23.15, radius: 50 }),
+  unioncity: Object.freeze({ lat: 37.5934, lon: -122.0438, radius: 50 }),
+  hillsborough: Object.freeze({ lat: 37.5741, lon: -122.3792, radius: 50 }),
+  willowglen: Object.freeze({ lat: 37.307, lon: -121.899, radius: 50 }),
+  almaden: Object.freeze({ lat: 37.214, lon: -121.832, radius: 50 }),
+  jaysingpur: Object.freeze({ lat: 16.7833, lon: 74.5667, radius: 50 }),
+  kurundwad: Object.freeze({ lat: 16.6833, lon: 74.5833, radius: 50 }),
+  shirol: Object.freeze({ lat: 16.7333, lon: 74.6, radius: 50 }),
+  hatkanangle: Object.freeze({ lat: 16.75, lon: 74.4167, radius: 50 }),
+  inamenas: Object.freeze({ lat: 28.05, lon: 9.5667, radius: 50 }),
+  ainguezzam: Object.freeze({ lat: 19.5667, lon: 5.7667, radius: 50 }),
+  inghar: Object.freeze({ lat: 27.1167, lon: 4.1667, radius: 50 }),
+  tit: Object.freeze({ lat: 23.0333, lon: 4.9167, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
