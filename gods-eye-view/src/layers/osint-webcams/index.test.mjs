@@ -632,6 +632,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   tlemcen: { lat: 34.8828, lon: -1.3167 },
   mostaganem: { lat: 35.9333, lon: 0.0833 },
   ouargla: { lat: 31.95, lon: 5.3167 },
+  suceava: { lat: 47.6514, lon: 26.2556 },
+  vaslui: { lat: 46.6407, lon: 27.7276 },
+  deva: { lat: 45.8833, lon: 22.9167 },
+  hunedoara: { lat: 45.75, lon: 22.9 },
+  palmdale: { lat: 34.5794, lon: -118.1165 },
+  pomona: { lat: 34.0551, lon: -117.75 },
+  torrance: { lat: 33.8358, lon: -118.3406 },
+  pasadena: { lat: 34.1478, lon: -118.1445 },
+  ujjain: { lat: 23.1765, lon: 75.7885 },
+  solapur: { lat: 17.6599, lon: 75.9064 },
+  belagavi: { lat: 15.8497, lon: 74.4977 },
+  hubballi: { lat: 15.3647, lon: 75.124 },
+  ghardaia: { lat: 32.4833, lon: 3.6667 },
+  laghouat: { lat: 33.8, lon: 2.8833 },
+  biskra: { lat: 34.85, lon: 5.7333 },
+  chlef: { lat: 36.1667, lon: 1.3333 },
 });
 
 function cartographicOf(position) {
