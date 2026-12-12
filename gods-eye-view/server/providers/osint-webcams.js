@@ -706,6 +706,24 @@ export const WINDY_REGIONS = Object.freeze({
   ouarzazate: Object.freeze({ lat: 30.9335, lon: -6.937, radius: 50 }),
   ifrane: Object.freeze({ lat: 33.5228, lon: -5.1106, radius: 50 }),
   essaouira: Object.freeze({ lat: 31.5085, lon: -9.7595, radius: 50 }),
+  // Worldwide batch 36 (2026-12-12, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  pitesti: Object.freeze({ lat: 44.8565, lon: 24.8692, radius: 50 }),
+  galati: Object.freeze({ lat: 45.4353, lon: 28.008, radius: 50 }),
+  ploiesti: Object.freeze({ lat: 44.9367, lon: 26.0129, radius: 50 }),
+  craiova: Object.freeze({ lat: 44.3302, lon: 23.7949, radius: 50 }),
+  visalia: Object.freeze({ lat: 36.3302, lon: -119.2921, radius: 50 }),
+  salinas: Object.freeze({ lat: 36.6777, lon: -121.6555, radius: 50 }),
+  hayward: Object.freeze({ lat: 37.6688, lon: -122.0808, radius: 50 }),
+  concord: Object.freeze({ lat: 37.9779, lon: -122.0311, radius: 50 }),
+  ranchi: Object.freeze({ lat: 23.3441, lon: 85.3096, radius: 50 }),
+  jamshedpur: Object.freeze({ lat: 22.8046, lon: 86.2029, radius: 50 }),
+  dhanbad: Object.freeze({ lat: 23.7957, lon: 86.4304, radius: 50 }),
+  siliguri: Object.freeze({ lat: 26.7271, lon: 88.3953, radius: 50 }),
+  blida: Object.freeze({ lat: 36.4203, lon: 2.8297, radius: 50 }),
+  batna: Object.freeze({ lat: 35.5559, lon: 6.1741, radius: 50 }),
+  setif: Object.freeze({ lat: 36.1911, lon: 5.4137, radius: 50 }),
+  annaba: Object.freeze({ lat: 36.9, lon: 7.7667, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
