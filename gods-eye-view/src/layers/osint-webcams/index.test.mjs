@@ -520,6 +520,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   tangier: { lat: 35.7595, lon: -5.834 },
   meknes: { lat: 33.8935, lon: -5.5473 },
   oujda: { lat: 34.6814, lon: -1.9086 },
+  pula: { lat: 44.8666, lon: 13.8496 },
+  kotor: { lat: 42.4247, lon: 18.7712 },
+  ohrid: { lat: 41.1231, lon: 20.8016 },
+  banskabystrica: { lat: 48.7395, lon: 19.1535 },
+  huntsville: { lat: 34.7304, lon: -86.5861 },
+  montgomery: { lat: 32.3792, lon: -86.3077 },
+  shreveport: { lat: 32.5252, lon: -93.7502 },
+  corpuschristi: { lat: 27.8006, lon: -97.3964 },
+  tiruchirappalli: { lat: 10.7905, lon: 78.7047 },
+  tirunelveli: { lat: 8.7139, lon: 77.7567 },
+  kollam: { lat: 8.8932, lon: 76.6141 },
+  thrissur: { lat: 10.5276, lon: 76.2144 },
+  kenitra: { lat: 34.261, lon: -6.5802 },
+  tetouan: { lat: 35.5785, lon: -5.3684 },
+  safi: { lat: 32.2994, lon: -9.2372 },
+  eljadida: { lat: 33.2316, lon: -8.5007 },
 });
 
 function cartographicOf(position) {
