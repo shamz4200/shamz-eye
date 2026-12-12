@@ -680,6 +680,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   jijel: { lat: 36.8167, lon: 5.7667 },
   tebessa: { lat: 35.4, lon: 8.1167 },
   medea: { lat: 36.2675, lon: 2.7539 },
+  focsani: { lat: 45.6967, lon: 27.1833 },
+  piatra: { lat: 46.9333, lon: 26.3667 },
+  baia: { lat: 47.6667, lon: 23.5833 },
+  alba: { lat: 46.0667, lon: 23.5833 },
+  irvine: { lat: 33.6846, lon: -117.8265 },
+  fremont: { lat: 37.5485, lon: -121.9886 },
+  hialeah: { lat: 25.8576, lon: -80.2781 },
+  garland: { lat: 32.9126, lon: -96.6389 },
+  ambernath: { lat: 19.1756, lon: 73.1883 },
+  badlapur: { lat: 19.1667, lon: 73.2333 },
+  panvel: { lat: 18.9894, lon: 73.1175 },
+  jamnagar: { lat: 22.4707, lon: 70.0577 },
+  adrar: { lat: 27.8742, lon: -0.2939 },
+  tamanrasset: { lat: 22.785, lon: 5.5228 },
+  boumerdes: { lat: 36.7667, lon: 3.4667 },
+  tipaza: { lat: 36.5897, lon: 2.4472 },
 });
 
 function cartographicOf(position) {
