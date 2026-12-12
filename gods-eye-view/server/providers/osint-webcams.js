@@ -544,6 +544,24 @@ export const WINDY_REGIONS = Object.freeze({
   portsaid: Object.freeze({ lat: 31.2653, lon: 32.3019, radius: 50 }),
   suez: Object.freeze({ lat: 29.9668, lon: 32.5498, radius: 50 }),
   luxor: Object.freeze({ lat: 25.6872, lon: 32.6396, radius: 50 }),
+  // Worldwide batch 27 (2026-12-12, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  rijeka: Object.freeze({ lat: 45.3271, lon: 14.4422, radius: 50 }),
+  osijek: Object.freeze({ lat: 45.555, lon: 18.6955, radius: 50 }),
+  pristina: Object.freeze({ lat: 42.6629, lon: 21.1655, radius: 50 }),
+  plzen: Object.freeze({ lat: 49.7384, lon: 13.3736, radius: 50 }),
+  boise: Object.freeze({ lat: 43.615, lon: -116.2023, radius: 50 }),
+  spokane: Object.freeze({ lat: 47.6588, lon: -117.426, radius: 50 }),
+  reno: Object.freeze({ lat: 39.5296, lon: -119.8138, radius: 50 }),
+  buffalo: Object.freeze({ lat: 42.8864, lon: -78.8784, radius: 50 }),
+  ghaziabad: Object.freeze({ lat: 28.6692, lon: 77.4538, radius: 50 }),
+  meerut: Object.freeze({ lat: 28.9845, lon: 77.7064, radius: 50 }),
+  rajkot: Object.freeze({ lat: 22.3039, lon: 70.8022, radius: 50 }),
+  nashik: Object.freeze({ lat: 19.9975, lon: 73.7898, radius: 50 }),
+  aswan: Object.freeze({ lat: 24.0889, lon: 32.8998, radius: 50 }),
+  ismailia: Object.freeze({ lat: 30.5965, lon: 32.2715, radius: 50 }),
+  faiyum: Object.freeze({ lat: 29.3084, lon: 30.8428, radius: 50 }),
+  zagazig: Object.freeze({ lat: 30.5877, lon: 31.502, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
