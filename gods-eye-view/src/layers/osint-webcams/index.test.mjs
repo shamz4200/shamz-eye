@@ -488,6 +488,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mansoura: { lat: 31.0409, lon: 31.3785 },
   asyut: { lat: 27.1783, lon: 31.1859 },
   minya: { lat: 28.1099, lon: 30.7503 },
+  mostar: { lat: 43.3438, lon: 17.8078 },
+  tuzla: { lat: 44.5384, lon: 18.6671 },
+  hradeckralove: { lat: 50.2092, lon: 15.8328 },
+  pardubice: { lat: 50.0343, lon: 15.7812 },
+  batonrouge: { lat: 30.4515, lon: -91.1546 },
+  littlerock: { lat: 34.7465, lon: -92.2896 },
+  knoxville: { lat: 35.9606, lon: -83.9207 },
+  desmoines: { lat: 41.5868, lon: -93.625 },
+  varanasi: { lat: 25.3176, lon: 82.9739 },
+  madurai: { lat: 9.9252, lon: 78.1198 },
+  mysuru: { lat: 12.2958, lon: 76.6394 },
+  guwahati: { lat: 26.1445, lon: 91.7362 },
+  damietta: { lat: 31.4175, lon: 31.8144 },
+  benisuef: { lat: 29.0661, lon: 31.0994 },
+  sohag: { lat: 26.557, lon: 31.6948 },
+  qena: { lat: 26.1642, lon: 32.7267 },
 });
 
 function cartographicOf(position) {
