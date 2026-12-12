@@ -360,6 +360,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   dushanbe: { lat: 38.5598, lon: 68.787 },
   ashgabat: { lat: 37.9601, lon: 58.3261 },
   conakry: { lat: 9.6412, lon: -13.5784 },
+  brno: { lat: 49.1951, lon: 16.6068 },
+  padua: { lat: 45.4064, lon: 11.8768 },
+  bari: { lat: 41.1171, lon: 16.8719 },
+  vigo: { lat: 42.2406, lon: -8.7207 },
+  portoalegre: { lat: -30.0346, lon: -51.2177 },
+  manaus: { lat: -3.119, lon: -60.0217 },
+  mendoza: { lat: -32.8908, lon: -68.8272 },
+  cali: { lat: 3.4516, lon: -76.532 },
+  xiamen: { lat: 24.4798, lon: 118.0894 },
+  fuzhou: { lat: 26.0745, lon: 119.2965 },
+  kochi: { lat: 9.9312, lon: 76.2673 },
+  nanchang: { lat: 28.682, lon: 115.858 },
+  lome: { lat: 6.1375, lon: 1.2221 },
+  cotonou: { lat: 6.3703, lon: 2.3912 },
+  libreville: { lat: 0.4162, lon: 9.4673 },
+  brazzaville: { lat: -4.2634, lon: 15.2429 },
 });
 
 function cartographicOf(position) {
