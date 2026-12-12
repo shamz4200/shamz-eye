@@ -696,6 +696,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   tamanrasset: { lat: 22.785, lon: 5.5228 },
   boumerdes: { lat: 36.7667, lon: 3.4667 },
   tipaza: { lat: 36.5897, lon: 2.4472 },
+  turda: { lat: 46.5667, lon: 23.7833 },
+  lugoj: { lat: 45.6886, lon: 21.9031 },
+  medias: { lat: 46.1667, lon: 24.35 },
+  onesti: { lat: 46.25, lon: 26.7667 },
+  vallejo: { lat: 38.1041, lon: -122.2566 },
+  berkeley: { lat: 37.8715, lon: -122.273 },
+  fairfield: { lat: 38.2494, lon: -122.04 },
+  antioch: { lat: 38.0049, lon: -121.8058 },
+  bhavnagar: { lat: 21.7645, lon: 72.1519 },
+  durgapur: { lat: 23.5204, lon: 87.3119 },
+  asansol: { lat: 23.6739, lon: 86.9524 },
+  nanded: { lat: 19.1383, lon: 77.321 },
+  djelfa: { lat: 34.6667, lon: 3.25 },
+  msila: { lat: 35.7058, lon: 4.5419 },
+  saida: { lat: 34.83, lon: 0.15 },
+  guelma: { lat: 36.4622, lon: 7.4261 },
 });
 
 function cartographicOf(position) {
