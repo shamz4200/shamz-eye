@@ -984,6 +984,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bouhraoua: { lat: 32.52, lon: 3.7 },
   charouine: { lat: 29.05, lon: 0.28 },
   aougrout: { lat: 29.02, lon: 0.33 },
+  mihaesti: { lat: 44.98, lon: 24.25 },
+  danicei: { lat: 44.95, lon: 24.18 },
+  golesti: { lat: 44.95, lon: 24.45 },
+  bunesti: { lat: 44.85, lon: 24.32 },
+  watsonville: { lat: 36.91, lon: -121.76 },
+  corralitos: { lat: 37.0, lon: -121.8 },
+  laselvabeach: { lat: 36.93, lon: -121.85 },
+  riodelmar: { lat: 36.95, lon: -121.88 },
+  umadi: { lat: 16.95, lon: 74.85 },
+  dhalgaon: { lat: 16.88, lon: 74.9 },
+  nagaj: { lat: 16.98, lon: 74.8 },
+  sonyal: { lat: 16.85, lon: 74.75 },
+  tamentit: { lat: 27.82, lon: -0.28 },
+  ksarkaddour: { lat: 27.9, lon: -0.2 },
+  ouledsaid: { lat: 27.95, lon: -0.25 },
+  tanezrouft: { lat: 25.5, lon: 0.5 },
 });
 
 function cartographicOf(position) {
