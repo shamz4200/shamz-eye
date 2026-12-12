@@ -181,7 +181,11 @@ export function createOsintWebcamsSource({
      * sighisoara, gheorgheni, toplita, halfmoonbay,
      * pacifica, southsanfrancisco, sanbruno, satara,
      * ratnagiri, palghar, bhusawal, elmenia,
-     * bordjomardriss, inguezzam, reggane).
+     * bordjomardriss, inguezzam, reggane, ludus,
+     * tarnaveni, blaj, sebes, millbrae,
+     * burlingame, belmont, sancarlos, ichalkaranji,
+     * miraj, barshi, pandharpur, aoulef,
+     * timiaouine, tinzaouatine, debdeb).
      * Every call re-hits the Windy API server-side — free-tier image
      * URLs expire after 10 minutes, so nothing here is cached.
      * `offset` pages through the region 50 at a time (default 0);
