@@ -424,6 +424,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   eldoret: { lat: 0.5143, lon: 35.2698 },
   beira: { lat: -19.8436, lon: 34.8389 },
   toamasina: { lat: -18.1492, lon: 49.4023 },
+  iasi: { lat: 47.1585, lon: 27.6014 },
+  constanta: { lat: 44.1598, lon: 28.6348 },
+  burgas: { lat: 42.5048, lon: 27.4626 },
+  maribor: { lat: 46.5547, lon: 15.6459 },
+  merida: { lat: 20.9674, lon: -89.5926 },
+  hermosillo: { lat: 29.0729, lon: -110.9559 },
+  cancun: { lat: 21.1619, lon: -86.8515 },
+  cusco: { lat: -13.5319, lon: -71.9675 },
+  kuching: { lat: 1.5497, lon: 110.3593 },
+  hue: { lat: 16.4637, lon: 107.5909 },
+  siemreap: { lat: 13.3633, lon: 103.8564 },
+  vientiane: { lat: 17.9757, lon: 102.6331 },
+  mutare: { lat: -18.9707, lon: 32.6709 },
+  victoriafalls: { lat: -17.9243, lon: 25.8572 },
+  bloemfontein: { lat: -29.0852, lon: 26.1596 },
+  kitwe: { lat: -12.8024, lon: 28.2132 },
 });
 
 function cartographicOf(position) {
