@@ -112,6 +112,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'aberdeen',
     'abidjan',
     'abudhabi',
+    'abuja',
     'accra',
     'addisababa',
     'adelaide',
@@ -138,7 +139,9 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'beirut',
     'belfast',
     'belgrade',
+    'bergen',
     'berlin',
+    'bilbao',
     'birmingham',
     'blantyre',
     'bogota',
@@ -174,6 +177,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'cincinnati',
     'cologne',
     'colombo',
+    'columbus',
     'copenhagen',
     'coventry',
     'dakar',
@@ -190,6 +194,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'djibouti',
     'doha',
     'dortmund',
+    'dresden',
     'dubai',
     'dublin',
     'dundee',
@@ -212,6 +217,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'guangzhou',
     'guatemalacity',
     'hamburg',
+    'hangzhou',
     'hanoi',
     'harare',
     'havana',
@@ -229,6 +235,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'jeddah',
     'johannesburg',
     'kampala',
+    'kano',
     'kansascity',
     'karachi',
     'kathmandu',
@@ -239,6 +246,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'kolkata',
     'krakow',
     'kualalumpur',
+    'kumasi',
     'kuwaitcity',
     'kyoto',
     'lagos',
@@ -268,12 +276,15 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'marseille',
     'medellin',
     'melbourne',
+    'memphis',
     'mexicocity',
     'miami',
     'milan',
+    'milwaukee',
     'minneapolis',
     'mogadishu',
     'mombasa',
+    'monterrey',
     'montevideo',
     'montreal',
     'mumbai',
@@ -282,6 +293,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'nagoya',
     'nagpur',
     'nairobi',
+    'nanjing',
     'nantes',
     'naples',
     'nashville',
@@ -290,6 +302,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'nice',
     'norwich',
     'nottingham',
+    'oran',
     'orlando',
     'osaka',
     'oslo',
@@ -347,6 +360,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'taipei',
     'telaviv',
     'thessaloniki',
+    'tianjin',
     'tirana',
     'tokyo',
     'toronto',
@@ -367,10 +381,12 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'windhoek',
     'winnipeg',
     'wroclaw',
+    'wuhan',
     'yangon',
     'yogyakarta',
     'york',
     'zagreb',
+    'zaragoza',
     'zurich',
   ]);
   assert.deepEqual(WINDY_REGIONS.london, { lat: 51.5074, lon: -0.1278, radius: 50 });
@@ -431,6 +447,9 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
   // Worldwide batch 15 2026-12-12: spot-pin two of the 16 new centres.
   assert.deepEqual(WINDY_REGIONS.toulouse, { lat: 43.6047, lon: 1.4442, radius: 50 });
   assert.deepEqual(WINDY_REGIONS.djibouti, { lat: 11.5721, lon: 43.1456, radius: 50 });
+  // Worldwide batch 16 2026-12-12: spot-pin two of the 16 new centres.
+  assert.deepEqual(WINDY_REGIONS.bergen, { lat: 60.393, lon: 5.3232, radius: 50 });
+  assert.deepEqual(WINDY_REGIONS.kumasi, { lat: 6.6885, lon: -1.6244, radius: 50 });
   // Every region is a fixed 50 km circle with finite coordinates.
   for (const [key, region] of Object.entries(WINDY_REGIONS)) {
     assert.equal(Number.isFinite(region.lat), true, `${key} lat`);
@@ -709,6 +728,11 @@ test('every expansion region flows through the stubbed handler', async () => {
       'orlando', 'pittsburgh', 'cincinnati', 'fresno',
       'hobart', 'darwin', 'chengdu', 'nagpur',
       'bamako', 'ouagadougou', 'mogadishu', 'djibouti',
+      // Worldwide batch 16 2026-12-12 (push 94 candidate).
+      'bergen', 'dresden', 'zaragoza', 'bilbao',
+      'columbus', 'memphis', 'milwaukee', 'monterrey',
+      'wuhan', 'nanjing', 'tianjin', 'hangzhou',
+      'oran', 'abuja', 'kano', 'kumasi',
     ]) {
       const res = await callHandler(handler, {
         url: `/windy?region=${key}`,
