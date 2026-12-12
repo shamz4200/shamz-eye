@@ -688,6 +688,24 @@ export const WINDY_REGIONS = Object.freeze({
   larache: Object.freeze({ lat: 35.1932, lon: -6.1569, radius: 50 }),
   ksarelkebir: Object.freeze({ lat: 35.0012, lon: -5.9044, radius: 50 }),
   guelmim: Object.freeze({ lat: 28.9869, lon: -10.0574, radius: 50 }),
+  // Worldwide batch 35 (2026-12-12, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  targumures: Object.freeze({ lat: 46.5456, lon: 24.5615, radius: 50 }),
+  bacau: Object.freeze({ lat: 46.567, lon: 26.9146, radius: 50 }),
+  oradea: Object.freeze({ lat: 47.0465, lon: 21.9189, radius: 50 }),
+  arad: Object.freeze({ lat: 46.1866, lon: 21.3123, radius: 50 }),
+  grandprairie: Object.freeze({ lat: 32.7459, lon: -96.9978, radius: 50 }),
+  sunnyvale: Object.freeze({ lat: 37.3688, lon: -122.0363, radius: 50 }),
+  escondido: Object.freeze({ lat: 33.1192, lon: -117.0864, radius: 50 }),
+  santarosa: Object.freeze({ lat: 38.4405, lon: -122.7144, radius: 50 }),
+  raipur: Object.freeze({ lat: 21.2514, lon: 81.6296, radius: 50 }),
+  cuttack: Object.freeze({ lat: 20.4625, lon: 85.883, radius: 50 }),
+  bhubaneswar: Object.freeze({ lat: 20.2961, lon: 85.8245, radius: 50 }),
+  dehradun: Object.freeze({ lat: 30.3165, lon: 78.0322, radius: 50 }),
+  errachidia: Object.freeze({ lat: 31.9314, lon: -4.4244, radius: 50 }),
+  ouarzazate: Object.freeze({ lat: 30.9335, lon: -6.937, radius: 50 }),
+  ifrane: Object.freeze({ lat: 33.5228, lon: -5.1106, radius: 50 }),
+  essaouira: Object.freeze({ lat: 31.5085, lon: -9.7595, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
