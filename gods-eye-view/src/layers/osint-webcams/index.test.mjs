@@ -920,6 +920,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   tiguentourine: { lat: 28.1, lon: 9.6667 },
   hassimessaoud: { lat: 31.7, lon: 6.0667 },
   metlili: { lat: 32.2667, lon: 3.6333 },
+  turceni: { lat: 44.6833, lon: 23.4167 },
+  ticleni: { lat: 44.9167, lon: 23.4 },
+  dragasani: { lat: 44.6667, lon: 24.2667 },
+  babeni: { lat: 44.95, lon: 24.2333 },
+  lahonda: { lat: 37.32, lon: -122.28 },
+  lomamar: { lat: 37.27, lon: -122.31 },
+  davenport: { lat: 37.01, lon: -122.19 },
+  bonnydoon: { lat: 37.09, lon: -122.15 },
+  ashta: { lat: 16.94, lon: 74.41 },
+  palus: { lat: 17.08, lon: 74.46 },
+  kundal: { lat: 17.02, lon: 74.57 },
+  kavthemahankal: { lat: 17.03, lon: 74.87 },
+  berriane: { lat: 32.85, lon: 3.75 },
+  guerrara: { lat: 32.78, lon: 4.5 },
+  zelfana: { lat: 32.42, lon: 4.23 },
+  bounoura: { lat: 32.47, lon: 3.7 },
 });
 
 function cartographicOf(position) {
