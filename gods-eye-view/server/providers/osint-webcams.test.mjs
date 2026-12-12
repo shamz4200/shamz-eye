@@ -110,6 +110,7 @@ async function callHandler(handler, opts) {
 test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', () => {
   assert.deepEqual(Object.keys(WINDY_REGIONS).sort(), [
     'aarhus',
+    'abalessa',
     'aberdeen',
     'abidjan',
     'abudhabi',
@@ -232,8 +233,10 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'bordjomardriss',
     'boston',
     'botosani',
+    'bouda',
     'bouira',
     'boumerdes',
+    'brad',
     'braila',
     'brasilia',
     'bratislava',
@@ -257,10 +260,12 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'busan',
     'buzau',
     'cairo',
+    'calan',
     'calarasi',
     'calgary',
     'cali',
     'cambridge',
+    'campbell',
     'campina',
     'canberra',
     'cancun',
@@ -419,6 +424,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'hanover',
     'harare',
     'harbin',
+    'hateg',
     'havana',
     'hayward',
     'helsinki',
@@ -533,6 +539,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'london',
     'losaltos',
     'losangeles',
+    'losgatos',
     'louisville',
     'luanda',
     'lubumbashi',
@@ -546,6 +553,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'lyon',
     'madrid',
     'madurai',
+    'mahabaleshwar',
     'makassar',
     'malaga',
     'malmo',
@@ -669,6 +677,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'palmdale',
     'paloalto',
     'panamacity',
+    'panchgani',
     'pandharpur',
     'panvel',
     'parbhani',
@@ -680,6 +689,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'perth',
     'petaluma',
     'petrosani',
+    'phaltan',
     'phoenix',
     'phuket',
     'piatra',
@@ -696,6 +706,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'portland',
     'porto',
     'portoalegre',
+    'portolavalley',
     'portsaid',
     'poznan',
     'prague',
@@ -740,6 +751,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'saharanpur',
     'saida',
     'salem',
+    'sali',
     'salinas',
     'saltlakecity',
     'salvador',
@@ -869,6 +881,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'tromso',
     'trondheim',
     'trujillo',
+    'tsabit',
     'tucson',
     'tulcea',
     'tulsa',
@@ -900,6 +913,8 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'visakhapatnam',
     'visalia',
     'vita',
+    'vulcan',
+    'wai',
     'walnutcreek',
     'warangal',
     'wardha',
@@ -911,6 +926,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'wichita',
     'windhoek',
     'winnipeg',
+    'woodside',
     'wroclaw',
     'wuhan',
     'xiamen',
@@ -1096,6 +1112,9 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
   // Worldwide batch 50 2026-12-12: spot-pin two of the 16 new centres.
   assert.deepEqual(WINDY_REGIONS.aiud, { lat: 46.3167, lon: 23.7167, radius: 50 });
   assert.deepEqual(WINDY_REGIONS.akabli, { lat: 27.25, lon: 0.9167, radius: 50 });
+  // Worldwide batch 51 2026-12-12: spot-pin two of the 16 new centres.
+  assert.deepEqual(WINDY_REGIONS.brad, { lat: 46.1333, lon: 22.7833, radius: 50 });
+  assert.deepEqual(WINDY_REGIONS.abalessa, { lat: 23.1167, lon: 4.1667, radius: 50 });
   // Every region is a fixed 50 km circle with finite coordinates.
   for (const [key, region] of Object.entries(WINDY_REGIONS)) {
     assert.equal(Number.isFinite(region.lat), true, `${key} lat`);
@@ -1549,6 +1568,11 @@ test('every expansion region flows through the stubbed handler', async () => {
       'fostercity', 'colma', 'eastpaloalto', 'atherton',
       'karad', 'islampur', 'vita', 'tasgaon',
       'inamguel', 'fenoughil', 'zaouietkounta', 'akabli',
+      // Worldwide batch 51 2026-12-12 (push 129 candidate).
+      'brad', 'calan', 'hateg', 'vulcan',
+      'woodside', 'portolavalley', 'losgatos', 'campbell',
+      'wai', 'mahabaleshwar', 'panchgani', 'phaltan',
+      'bouda', 'tsabit', 'sali', 'abalessa',
     ]) {
       const res = await callHandler(handler, {
         url: `/windy?region=${key}`,
