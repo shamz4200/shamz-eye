@@ -526,6 +526,24 @@ export const WINDY_REGIONS = Object.freeze({
   victoriafalls: Object.freeze({ lat: -17.9243, lon: 25.8572, radius: 50 }),
   bloemfontein: Object.freeze({ lat: -29.0852, lon: 26.1596, radius: 50 }),
   kitwe: Object.freeze({ lat: -12.8024, lon: 28.2132, radius: 50 }),
+  // Worldwide batch 26 (2026-12-12, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  tromso: Object.freeze({ lat: 69.6492, lon: 18.9553, radius: 50 }),
+  stavanger: Object.freeze({ lat: 58.97, lon: 5.7331, radius: 50 }),
+  odense: Object.freeze({ lat: 55.4038, lon: 10.4024, radius: 50 }),
+  uppsala: Object.freeze({ lat: 59.8586, lon: 17.6389, radius: 50 }),
+  bakersfield: Object.freeze({ lat: 35.3733, lon: -119.0187, radius: 50 }),
+  riverside: Object.freeze({ lat: 33.9533, lon: -117.3962, radius: 50 }),
+  stockton: Object.freeze({ lat: 37.9577, lon: -121.2908, radius: 50 }),
+  lexington: Object.freeze({ lat: 38.0406, lon: -84.5037, radius: 50 }),
+  thane: Object.freeze({ lat: 19.2183, lon: 72.9781, radius: 50 }),
+  visakhapatnam: Object.freeze({ lat: 17.6868, lon: 83.2185, radius: 50 }),
+  ludhiana: Object.freeze({ lat: 30.901, lon: 75.8573, radius: 50 }),
+  agra: Object.freeze({ lat: 27.1767, lon: 78.0081, radius: 50 }),
+  giza: Object.freeze({ lat: 30.0131, lon: 31.2089, radius: 50 }),
+  portsaid: Object.freeze({ lat: 31.2653, lon: 32.3019, radius: 50 }),
+  suez: Object.freeze({ lat: 29.9668, lon: 32.5498, radius: 50 }),
+  luxor: Object.freeze({ lat: 25.6872, lon: 32.6396, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
