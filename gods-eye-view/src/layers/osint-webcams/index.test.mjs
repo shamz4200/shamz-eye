@@ -1064,6 +1064,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   diema: { lat: 14.53, lon: -9.2 },
   nioro: { lat: 15.23, lon: -9.59 },
   yelimane: { lat: 15.12, lon: -10.57 },
+  drobetaturnuseverin: { lat: 44.63, lon: 22.66 },
+  caransebes: { lat: 45.42, lon: 22.22 },
+  anina: { lat: 45.09, lon: 21.85 },
+  oravita: { lat: 45.03, lon: 21.69 },
+  sanluisobispo: { lat: 35.27, lon: -120.66 },
+  morrobay: { lat: 35.37, lon: -120.85 },
+  pismobeach: { lat: 35.14, lon: -120.64 },
+  arroyogrande: { lat: 35.12, lon: -120.59 },
+  davanagere: { lat: 14.46, lon: 75.92 },
+  shivamogga: { lat: 13.93, lon: 75.57 },
+  hassan: { lat: 13.01, lon: 76.1 },
+  tumakuru: { lat: 13.34, lon: 77.1 },
+  bandiagara: { lat: 14.35, lon: -3.61 },
+  djenne: { lat: 13.91, lon: -4.55 },
+  markala: { lat: 13.7, lon: -6.07 },
+  niono: { lat: 14.25, lon: -5.99 },
 });
 
 function cartographicOf(position) {
