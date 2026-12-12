@@ -440,6 +440,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   victoriafalls: { lat: -17.9243, lon: 25.8572 },
   bloemfontein: { lat: -29.0852, lon: 26.1596 },
   kitwe: { lat: -12.8024, lon: 28.2132 },
+  tromso: { lat: 69.6492, lon: 18.9553 },
+  stavanger: { lat: 58.97, lon: 5.7331 },
+  odense: { lat: 55.4038, lon: 10.4024 },
+  uppsala: { lat: 59.8586, lon: 17.6389 },
+  bakersfield: { lat: 35.3733, lon: -119.0187 },
+  riverside: { lat: 33.9533, lon: -117.3962 },
+  stockton: { lat: 37.9577, lon: -121.2908 },
+  lexington: { lat: 38.0406, lon: -84.5037 },
+  thane: { lat: 19.2183, lon: 72.9781 },
+  visakhapatnam: { lat: 17.6868, lon: 83.2185 },
+  ludhiana: { lat: 30.901, lon: 75.8573 },
+  agra: { lat: 27.1767, lon: 78.0081 },
+  giza: { lat: 30.0131, lon: 31.2089 },
+  portsaid: { lat: 31.2653, lon: 32.3019 },
+  suez: { lat: 29.9668, lon: 32.5498 },
+  luxor: { lat: 25.6872, lon: 32.6396 },
 });
 
 function cartographicOf(position) {
