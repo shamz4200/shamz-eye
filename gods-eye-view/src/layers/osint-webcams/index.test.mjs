@@ -232,6 +232,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   tripoli: { lat: 32.8966, lon: 13.1938 },
   abudhabi: { lat: 24.4539, lon: 54.3773 },
   antananarivo: { lat: -18.8792, lon: 47.5079 },
+  florence: { lat: 43.7696, lon: 11.2558 },
+  nice: { lat: 43.695, lon: 7.2712 },
+  stuttgart: { lat: 48.7758, lon: 9.1829 },
+  genoa: { lat: 44.4056, lon: 8.9463 },
+  sacramento: { lat: 38.5816, lon: -121.4944 },
+  guatemalacity: { lat: 14.6349, lon: -90.5069 },
+  sansalvador: { lat: 13.6929, lon: -89.2182 },
+  caracas: { lat: 10.4806, lon: -66.9036 },
+  hochiminhcity: { lat: 10.8231, lon: 106.6297 },
+  chiangmai: { lat: 18.7883, lon: 98.9853 },
+  jaipur: { lat: 26.9124, lon: 75.7873 },
+  goldcoast: { lat: -28.0167, lon: 153.4 },
+  gaborone: { lat: -24.6282, lon: 25.9231 },
+  lilongwe: { lat: -13.9626, lon: 33.7741 },
+  sharjah: { lat: 25.3463, lon: 55.4209 },
+  rabat: { lat: 34.0209, lon: -6.8416 },
 });
 
 function cartographicOf(position) {
