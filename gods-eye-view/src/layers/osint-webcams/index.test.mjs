@@ -840,6 +840,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   fenoughil: { lat: 27.0167, lon: -0.2833 },
   zaouietkounta: { lat: 27.2333, lon: -0.2 },
   akabli: { lat: 27.25, lon: 0.9167 },
+  brad: { lat: 46.1333, lon: 22.7833 },
+  calan: { lat: 45.75, lon: 23.0 },
+  hateg: { lat: 45.6, lon: 22.95 },
+  vulcan: { lat: 45.3833, lon: 23.2833 },
+  woodside: { lat: 37.4299, lon: -122.2539 },
+  portolavalley: { lat: 37.3849, lon: -122.2358 },
+  losgatos: { lat: 37.2358, lon: -121.9624 },
+  campbell: { lat: 37.2872, lon: -121.95 },
+  wai: { lat: 17.95, lon: 73.8833 },
+  mahabaleshwar: { lat: 17.9167, lon: 73.6667 },
+  panchgani: { lat: 17.925, lon: 73.8 },
+  phaltan: { lat: 17.9833, lon: 74.4333 },
+  bouda: { lat: 27.9833, lon: -0.0833 },
+  tsabit: { lat: 28.35, lon: 0.2167 },
+  sali: { lat: 27.1667, lon: 1.0333 },
+  abalessa: { lat: 23.1167, lon: 4.1667 },
 });
 
 function cartographicOf(position) {
