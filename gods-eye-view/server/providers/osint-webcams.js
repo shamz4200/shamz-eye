@@ -832,6 +832,24 @@ export const WINDY_REGIONS = Object.freeze({
   msila: Object.freeze({ lat: 35.7058, lon: 4.5419, radius: 50 }),
   saida: Object.freeze({ lat: 34.83, lon: 0.15, radius: 50 }),
   guelma: Object.freeze({ lat: 36.4622, lon: 7.4261, radius: 50 }),
+  // Worldwide batch 43 (2026-12-12, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  roman: Object.freeze({ lat: 46.9167, lon: 26.9167, radius: 50 }),
+  mangalia: Object.freeze({ lat: 43.8167, lon: 28.5833, radius: 50 }),
+  petrosani: Object.freeze({ lat: 45.4167, lon: 23.3667, radius: 50 }),
+  slatina: Object.freeze({ lat: 44.4333, lon: 24.3667, radius: 50 }),
+  milpitas: Object.freeze({ lat: 37.4323, lon: -121.8996, radius: 50 }),
+  alameda: Object.freeze({ lat: 37.7652, lon: -122.2416, radius: 50 }),
+  sanmateo: Object.freeze({ lat: 37.563, lon: -122.3255, radius: 50 }),
+  dalycity: Object.freeze({ lat: 37.6879, lon: -122.4702, radius: 50 }),
+  kolhapur: Object.freeze({ lat: 16.705, lon: 74.2433, radius: 50 }),
+  sangli: Object.freeze({ lat: 16.8524, lon: 74.5815, radius: 50 }),
+  akola: Object.freeze({ lat: 20.7002, lon: 77.0082, radius: 50 }),
+  jalgaon: Object.freeze({ lat: 21.0077, lon: 75.5626, radius: 50 }),
+  mila: Object.freeze({ lat: 36.45, lon: 6.2667, radius: 50 }),
+  khenchela: Object.freeze({ lat: 35.4333, lon: 7.1333, radius: 50 }),
+  tindouf: Object.freeze({ lat: 27.6742, lon: -8.1478, radius: 50 }),
+  illizi: Object.freeze({ lat: 26.5, lon: 8.4667, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
