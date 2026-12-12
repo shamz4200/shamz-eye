@@ -536,6 +536,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   tetouan: { lat: 35.5785, lon: -5.3684 },
   safi: { lat: 32.2994, lon: -9.2372 },
   eljadida: { lat: 33.2316, lon: -8.5007 },
+  sibenik: { lat: 43.735, lon: 15.8952 },
+  budva: { lat: 42.2864, lon: 18.84 },
+  bitola: { lat: 41.0314, lon: 21.3347 },
+  zilina: { lat: 49.2194, lon: 18.7408 },
+  lafayette: { lat: 30.2241, lon: -92.0198 },
+  fortwayne: { lat: 41.0793, lon: -85.1394 },
+  greenbay: { lat: 44.5133, lon: -88.0133 },
+  amarillo: { lat: 35.222, lon: -101.8313 },
+  salem: { lat: 11.6643, lon: 78.146 },
+  nellore: { lat: 14.4426, lon: 79.9865 },
+  kakinada: { lat: 16.9891, lon: 82.2475 },
+  palakkad: { lat: 10.7867, lon: 76.6548 },
+  mohammedia: { lat: 33.6861, lon: -7.3829 },
+  khouribga: { lat: 32.8811, lon: -6.9063 },
+  benimellal: { lat: 32.3394, lon: -6.3608 },
+  nador: { lat: 35.1688, lon: -2.9287 },
 });
 
 function cartographicOf(position) {
