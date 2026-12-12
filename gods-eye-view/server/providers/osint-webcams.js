@@ -1120,6 +1120,24 @@ export const WINDY_REGIONS = Object.freeze({
   ouednechou: Object.freeze({ lat: 32.58, lon: 3.78, radius: 50 }),
   beniisguen: Object.freeze({ lat: 32.49, lon: 3.69, radius: 50 }),
   melika: Object.freeze({ lat: 32.47, lon: 3.67, radius: 50 }),
+  // Worldwide batch 59 (2026-12-12, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  pausesti: Object.freeze({ lat: 45.08, lon: 24.32, radius: 50 }),
+  vaideeni: Object.freeze({ lat: 45.08, lon: 23.98, radius: 50 }),
+  slatioara: Object.freeze({ lat: 45.02, lon: 23.9, radius: 50 }),
+  alunu: Object.freeze({ lat: 44.92, lon: 23.78, radius: 50 }),
+  soquel: Object.freeze({ lat: 36.99, lon: -121.95, radius: 50 }),
+  aptos: Object.freeze({ lat: 36.98, lon: -121.9, radius: 50 }),
+  capitola: Object.freeze({ lat: 36.97, lon: -121.95, radius: 50 }),
+  freedom: Object.freeze({ lat: 36.93, lon: -121.77, radius: 50 }),
+  arag: Object.freeze({ lat: 16.92, lon: 74.7, radius: 50 }),
+  haripur: Object.freeze({ lat: 17.02, lon: 74.55, radius: 50 }),
+  samdoli: Object.freeze({ lat: 16.9, lon: 74.58, radius: 50 }),
+  ankalkhop: Object.freeze({ lat: 16.95, lon: 74.68, radius: 50 }),
+  noumerate: Object.freeze({ lat: 32.47, lon: 3.85, radius: 50 }),
+  bouhraoua: Object.freeze({ lat: 32.52, lon: 3.7, radius: 50 }),
+  charouine: Object.freeze({ lat: 29.05, lon: 0.28, radius: 50 }),
+  aougrout: Object.freeze({ lat: 29.02, lon: 0.33, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
