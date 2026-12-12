@@ -248,6 +248,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   lilongwe: { lat: -13.9626, lon: 33.7741 },
   sharjah: { lat: 25.3463, lon: 55.4209 },
   rabat: { lat: 34.0209, lon: -6.8416 },
+  bordeaux: { lat: 44.8378, lon: -0.5792 },
+  dortmund: { lat: 51.5136, lon: 7.4653 },
+  leipzig: { lat: 51.3397, lon: 12.3731 },
+  nantes: { lat: 47.2184, lon: -1.5536 },
+  elpaso: { lat: 31.7619, lon: -106.485 },
+  tucson: { lat: 32.2217, lon: -110.9265 },
+  albuquerque: { lat: 35.0844, lon: -106.6504 },
+  tulsa: { lat: 36.154, lon: -95.9928 },
+  danang: { lat: 16.0544, lon: 108.2022 },
+  yogyakarta: { lat: -7.7956, lon: 110.3695 },
+  lucknow: { lat: 26.8467, lon: 80.9462 },
+  davao: { lat: 7.1907, lon: 125.4553 },
+  fez: { lat: 34.0181, lon: -5.0078 },
+  blantyre: { lat: -15.7861, lon: 35.0058 },
+  bulawayo: { lat: -20.1325, lon: 28.6265 },
+  kisumu: { lat: -0.0917, lon: 34.768 },
 });
 
 function cartographicOf(position) {
