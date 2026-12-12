@@ -824,6 +824,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   timiaouine: { lat: 20.4333, lon: 1.85 },
   tinzaouatine: { lat: 19.9333, lon: 2.9667 },
   debdeb: { lat: 29.6667, lon: 9.3833 },
+  aiud: { lat: 46.3167, lon: 23.7167 },
+  cugir: { lat: 45.8333, lon: 23.3667 },
+  orastie: { lat: 45.8333, lon: 23.2 },
+  simeria: { lat: 45.85, lon: 23.0167 },
+  fostercity: { lat: 37.5585, lon: -122.2711 },
+  colma: { lat: 37.676, lon: -122.4508 },
+  eastpaloalto: { lat: 37.4688, lon: -122.1411 },
+  atherton: { lat: 37.4613, lon: -122.1977 },
+  karad: { lat: 17.2867, lon: 74.1833 },
+  islampur: { lat: 17.05, lon: 74.2667 },
+  vita: { lat: 17.2667, lon: 74.5333 },
+  tasgaon: { lat: 17.0333, lon: 74.6 },
+  inamguel: { lat: 23.6833, lon: 5.1167 },
+  fenoughil: { lat: 27.0167, lon: -0.2833 },
+  zaouietkounta: { lat: 27.2333, lon: -0.2 },
+  akabli: { lat: 27.25, lon: 0.9167 },
 });
 
 function cartographicOf(position) {
