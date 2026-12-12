@@ -562,6 +562,24 @@ export const WINDY_REGIONS = Object.freeze({
   ismailia: Object.freeze({ lat: 30.5965, lon: 32.2715, radius: 50 }),
   faiyum: Object.freeze({ lat: 29.3084, lon: 30.8428, radius: 50 }),
   zagazig: Object.freeze({ lat: 30.5877, lon: 31.502, radius: 50 }),
+  // Worldwide batch 28 (2026-12-12, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  zadar: Object.freeze({ lat: 44.1194, lon: 15.2314, radius: 50 }),
+  olomouc: Object.freeze({ lat: 49.5938, lon: 17.2509, radius: 50 }),
+  liberec: Object.freeze({ lat: 50.7671, lon: 15.0562, radius: 50 }),
+  banjaluka: Object.freeze({ lat: 44.7722, lon: 17.191, radius: 50 }),
+  greensboro: Object.freeze({ lat: 36.0726, lon: -79.792, radius: 50 }),
+  plano: Object.freeze({ lat: 33.0198, lon: -96.6989, radius: 50 }),
+  lincoln: Object.freeze({ lat: 40.8136, lon: -96.7026, radius: 50 }),
+  anchorage: Object.freeze({ lat: 61.2181, lon: -149.9003, radius: 50 }),
+  aurangabad: Object.freeze({ lat: 19.8762, lon: 75.3433, radius: 50 }),
+  jabalpur: Object.freeze({ lat: 23.1815, lon: 79.9864, radius: 50 }),
+  gwalior: Object.freeze({ lat: 26.2183, lon: 78.1828, radius: 50 }),
+  vijayawada: Object.freeze({ lat: 16.5062, lon: 80.648, radius: 50 }),
+  tanta: Object.freeze({ lat: 30.7865, lon: 31.0004, radius: 50 }),
+  mansoura: Object.freeze({ lat: 31.0409, lon: 31.3785, radius: 50 }),
+  asyut: Object.freeze({ lat: 27.1783, lon: 31.1859, radius: 50 }),
+  minya: Object.freeze({ lat: 28.1099, lon: 30.7503, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
