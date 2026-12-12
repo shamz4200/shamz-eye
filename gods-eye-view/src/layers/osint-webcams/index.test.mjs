@@ -376,6 +376,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   cotonou: { lat: 6.3703, lon: 2.3912 },
   libreville: { lat: 0.4162, lon: 9.4673 },
   brazzaville: { lat: -4.2634, lon: 15.2429 },
+  poznan: { lat: 52.4064, lon: 16.9252 },
+  timisoara: { lat: 45.7489, lon: 21.2087 },
+  debrecen: { lat: 47.5316, lon: 21.6273 },
+  plovdiv: { lat: 42.1354, lon: 24.7453 },
+  cordoba: { lat: -31.4201, lon: -64.1888 },
+  guayaquil: { lat: -2.1962, lon: -79.8862 },
+  barranquilla: { lat: 10.9639, lon: -74.7964 },
+  brasilia: { lat: -15.7939, lon: -47.8828 },
+  coimbatore: { lat: 11.0168, lon: 76.9558 },
+  vadodara: { lat: 22.3072, lon: 73.1812 },
+  shijiazhuang: { lat: 38.0428, lon: 114.5149 },
+  taiyuan: { lat: 37.8706, lon: 112.5489 },
+  lubumbashi: { lat: -11.6647, lon: 27.4794 },
+  ndola: { lat: -12.9587, lon: 28.6366 },
+  mwanza: { lat: -2.5164, lon: 32.9175 },
+  portharcourt: { lat: 5.0159, lon: 6.9728 },
 });
 
 function cartographicOf(position) {
