@@ -760,6 +760,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bordjbouarreridj: { lat: 36.0667, lon: 4.7667 },
   naama: { lat: 33.2667, lon: -0.3167 },
   elbayadh: { lat: 33.6833, lon: 1.0167 },
+  pascani: { lat: 47.25, lon: 26.7167 },
+  reghin: { lat: 46.7833, lon: 24.7 },
+  sfantugheorghe: { lat: 45.8667, lon: 25.7833 },
+  miercureaciuc: { lat: 46.35, lon: 25.8 },
+  sanrafael: { lat: 37.9735, lon: -122.5311 },
+  walnutcreek: { lat: 37.9101, lon: -122.0652 },
+  novato: { lat: 38.1074, lon: -122.5697 },
+  petaluma: { lat: 38.2324, lon: -122.6367 },
+  wardha: { lat: 20.7453, lon: 78.6022 },
+  gondia: { lat: 21.4624, lon: 80.221 },
+  bhandara: { lat: 21.1667, lon: 79.65 },
+  hingoli: { lat: 19.7167, lon: 77.15 },
+  soukahras: { lat: 36.2864, lon: 7.9511 },
+  eltarf: { lat: 36.7667, lon: 8.3167 },
+  tissemsilt: { lat: 35.6, lon: 1.8167 },
+  touggourt: { lat: 33.1, lon: 6.0667 },
 });
 
 function cartographicOf(position) {
