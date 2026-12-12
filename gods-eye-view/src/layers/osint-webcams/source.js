@@ -129,7 +129,11 @@ export function createOsintWebcamsSource({
      * targumures, bacau, oradea, arad, grandprairie,
      * sunnyvale, escondido, santarosa, raipur,
      * cuttack, bhubaneswar, dehradun, errachidia,
-     * ouarzazate, ifrane, essaouira).
+     * ouarzazate, ifrane, essaouira,
+     * pitesti, galati, ploiesti, craiova, visalia,
+     * salinas, hayward, concord, ranchi,
+     * jamshedpur, dhanbad, siliguri, blida,
+     * batna, setif, annaba).
      * Every call re-hits the Windy API server-side — free-tier image
      * URLs expire after 10 minutes, so nothing here is cached.
      * `offset` pages through the region 50 at a time (default 0);
