@@ -616,6 +616,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   batna: { lat: 35.5559, lon: 6.1741 },
   setif: { lat: 36.1911, lon: 5.4137 },
   annaba: { lat: 36.9, lon: 7.7667 },
+  braila: { lat: 45.2692, lon: 27.9575 },
+  buzau: { lat: 45.15, lon: 26.8167 },
+  botosani: { lat: 47.75, lon: 26.6667 },
+  satumare: { lat: 47.7929, lon: 22.8857 },
+  roseville: { lat: 38.7521, lon: -121.288 },
+  elkgrove: { lat: 38.4088, lon: -121.3716 },
+  corona: { lat: 33.8753, lon: -117.5664 },
+  lancaster: { lat: 34.6868, lon: -118.1542 },
+  gaya: { lat: 24.7914, lon: 85.0002 },
+  bhagalpur: { lat: 25.2425, lon: 86.9842 },
+  muzaffarpur: { lat: 26.1209, lon: 85.3647 },
+  bikaner: { lat: 28.0229, lon: 73.3119 },
+  bejaia: { lat: 36.75, lon: 5.0833 },
+  tlemcen: { lat: 34.8828, lon: -1.3167 },
+  mostaganem: { lat: 35.9333, lon: 0.0833 },
+  ouargla: { lat: 31.95, lon: 5.3167 },
 });
 
 function cartographicOf(position) {
