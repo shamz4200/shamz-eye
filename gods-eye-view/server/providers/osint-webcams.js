@@ -472,6 +472,24 @@ export const WINDY_REGIONS = Object.freeze({
   ndola: Object.freeze({ lat: -12.9587, lon: 28.6366, radius: 50 }),
   mwanza: Object.freeze({ lat: -2.5164, lon: 32.9175, radius: 50 }),
   portharcourt: Object.freeze({ lat: 5.0159, lon: 6.9728, radius: 50 }),
+  // Worldwide batch 23 (2026-12-12, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  varna: Object.freeze({ lat: 43.2141, lon: 27.9147, radius: 50 }),
+  kosice: Object.freeze({ lat: 48.7164, lon: 21.2611, radius: 50 }),
+  szeged: Object.freeze({ lat: 46.253, lon: 20.1414, radius: 50 }),
+  oulu: Object.freeze({ lat: 65.0121, lon: 25.4651, radius: 50 }),
+  santacruz: Object.freeze({ lat: -17.7833, lon: -63.1821, radius: 50 }),
+  arequipa: Object.freeze({ lat: -16.409, lon: -71.5375, radius: 50 }),
+  trujillo: Object.freeze({ lat: -8.1091, lon: -79.0215, radius: 50 }),
+  cartagena: Object.freeze({ lat: 10.391, lon: -75.4794, radius: 50 }),
+  makassar: Object.freeze({ lat: -5.1477, lon: 119.4327, radius: 50 }),
+  palembang: Object.freeze({ lat: -2.9909, lon: 104.7566, radius: 50 }),
+  semarang: Object.freeze({ lat: -6.9667, lon: 110.4167, radius: 50 }),
+  sendai: Object.freeze({ lat: 38.2682, lon: 140.8694, radius: 50 }),
+  juba: Object.freeze({ lat: 4.8594, lon: 31.5713, radius: 50 }),
+  bangui: Object.freeze({ lat: 4.3947, lon: 18.5582, radius: 50 }),
+  arusha: Object.freeze({ lat: -3.3869, lon: 36.683, radius: 50 }),
+  dodoma: Object.freeze({ lat: -6.163, lon: 35.7516, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
