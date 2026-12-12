@@ -904,6 +904,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   inzegmir: { lat: 24.5, lon: 6.0 },
   silet: { lat: 22.65, lon: 4.4167 },
   amguid: { lat: 26.4167, lon: 5.35 },
+  motru: { lat: 44.8, lon: 23.0167 },
+  rovinari: { lat: 44.9167, lon: 23.1667 },
+  bumbestijiu: { lat: 45.15, lon: 23.3833 },
+  novaci: { lat: 45.1833, lon: 23.6667 },
+  elgranada: { lat: 37.51, lon: -122.47 },
+  montara: { lat: 37.543, lon: -122.515 },
+  mossbeach: { lat: 37.528, lon: -122.517 },
+  pescadero: { lat: 37.255, lon: -122.383 },
+  panhala: { lat: 16.8167, lon: 74.1167 },
+  malkapur: { lat: 16.9, lon: 73.9833 },
+  shirala: { lat: 17.0333, lon: 73.9 },
+  walwa: { lat: 17.0833, lon: 74.3333 },
+  ohanet: { lat: 28.4167, lon: 8.5 },
+  tiguentourine: { lat: 28.1, lon: 9.6667 },
+  hassimessaoud: { lat: 31.7, lon: 6.0667 },
+  metlili: { lat: 32.2667, lon: 3.6333 },
 });
 
 function cartographicOf(position) {
