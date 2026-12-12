@@ -165,7 +165,11 @@ export function createOsintWebcamsSource({
      * tecuci, sighet, fagaras, santaclara,
      * sanleandro, redwoodcity, mountainview, latur,
      * dhule, ahmednagar, chandrapur, tiziouzou,
-     * eloued, aintemouchent, aindefla).
+     * eloued, aintemouchent, aindefla, albaiulia,
+     * targoviste, campina, medgidia, paloalto,
+     * cupertino, losaltos, menlopark, parbhani,
+     * jalna, beed, yavatmal, bouira,
+     * bordjbouarreridj, naama, elbayadh).
      * Every call re-hits the Windy API server-side — free-tier image
      * URLs expire after 10 minutes, so nothing here is cached.
      * `offset` pages through the region 50 at a time (default 0);
