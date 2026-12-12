@@ -237,7 +237,11 @@ export function createOsintWebcamsSource({
      * caracal, corabia, bals, seaside,
      * marina, gonzales, soledad, dharwad,
      * gadag, haveri, ranebennuru, segou,
-     * sikasso, kayes, mopti).
+     * sikasso, kayes, mopti, filiasi,
+     * bailesti, calafat, segarcea, kingcity,
+     * greenfield, sanardo, bradley, bagalkot,
+     * vijayapura, bidar, kalaburagi, koutiala,
+     * bougouni, kita, fana).
      * Every call re-hits the Windy API server-side — free-tier image
      * URLs expire after 10 minutes, so nothing here is cached.
      * `offset` pages through the region 50 at a time (default 0);
