@@ -408,6 +408,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bangui: { lat: 4.3947, lon: 18.5582 },
   arusha: { lat: -3.3869, lon: 36.683 },
   dodoma: { lat: -6.163, lon: 35.7516 },
+  clujnapoca: { lat: 46.7712, lon: 23.6236 },
+  split: { lat: 43.5081, lon: 16.4402 },
+  tampere: { lat: 61.4978, lon: 23.761 },
+  trondheim: { lat: 63.4305, lon: 10.3951 },
+  puebla: { lat: 19.0414, lon: -98.2063 },
+  tijuana: { lat: 32.5149, lon: -117.0382 },
+  kingston: { lat: 17.9712, lon: -76.7936 },
+  rosario: { lat: -32.9442, lon: -60.6505 },
+  medan: { lat: 3.5952, lon: 98.6722 },
+  denpasar: { lat: -8.6705, lon: 115.2126 },
+  phuket: { lat: 7.8804, lon: 98.3923 },
+  mandalay: { lat: 21.9588, lon: 96.0891 },
+  nakuru: { lat: -0.3031, lon: 36.08 },
+  eldoret: { lat: 0.5143, lon: 35.2698 },
+  beira: { lat: -19.8436, lon: 34.8389 },
+  toamasina: { lat: -18.1492, lon: 49.4023 },
 });
 
 function cartographicOf(position) {
