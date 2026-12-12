@@ -22,10 +22,10 @@ const REGION_GROUPS = [
     group: 'UK',
     regions: ['london', 'reading', 'birmingham', 'manchester', 'leeds', 'liverpool', 'sheffield', 'newcastle', 'nottingham', 'leicester', 'bristol', 'cardiff', 'edinburgh', 'glasgow', 'aberdeen', 'belfast', 'southampton', 'brighton', 'oxford', 'cambridge', 'york', 'exeter', 'plymouth', 'swansea', 'norwich', 'coventry', 'inverness', 'dundee', 'derry'],
   },
-  { group: 'Europe', regions: ['paris', 'berlin', 'amsterdam', 'madrid', 'rome', 'dublin', 'vienna', 'prague', 'warsaw', 'lisbon', 'stockholm', 'copenhagen', 'athens', 'brussels', 'zurich', 'oslo', 'helsinki', 'barcelona', 'munich', 'milan', 'hamburg', 'budapest', 'bucharest', 'sofia', 'reykjavik', 'zagreb', 'belgrade', 'bratislava', 'riga', 'vilnius', 'ljubljana', 'naples', 'porto', 'sarajevo', 'skopje', 'tirana', 'valletta', 'podgorica', 'chisinau', 'krakow', 'valencia', 'seville', 'lyon', 'turin', 'gdansk', 'bologna', 'marseille', 'cologne', 'wroclaw', 'florence', 'nice', 'stuttgart', 'genoa', 'bordeaux', 'dortmund', 'leipzig', 'nantes', 'toulouse', 'thessaloniki', 'gothenburg', 'palermo', 'bergen', 'dresden', 'zaragoza', 'bilbao', 'salzburg', 'innsbruck', 'graz', 'alicante', 'malaga', 'verona', 'hanover', 'malmo', 'granada', 'trieste', 'essen', 'aarhus', 'strasbourg', 'catania', 'murcia', 'ostrava', 'brno', 'padua', 'bari', 'vigo', 'poznan', 'timisoara', 'debrecen', 'plovdiv', 'varna', 'kosice', 'szeged', 'oulu', 'clujnapoca', 'split', 'tampere', 'trondheim'] },
-  { group: 'Americas', regions: ['newyork', 'losangeles', 'toronto', 'chicago', 'miami', 'mexicocity', 'saopaulo', 'sanfrancisco', 'vancouver', 'buenosaires', 'lima', 'montreal', 'bogota', 'santiago', 'atlanta', 'houston', 'seattle', 'boston', 'denver', 'dallas', 'phoenix', 'lasvegas', 'riodejaneiro', 'washington', 'sandiego', 'calgary', 'panamacity', 'ottawa', 'nashville', 'guadalajara', 'montevideo', 'portland', 'edmonton', 'havana', 'quito', 'minneapolis', 'detroit', 'winnipeg', 'medellin', 'charlotte', 'kansascity', 'sanjose', 'asuncion', 'baltimore', 'stlouis', 'santodomingo', 'lapaz', 'sacramento', 'guatemalacity', 'sansalvador', 'caracas', 'elpaso', 'tucson', 'albuquerque', 'tulsa', 'orlando', 'pittsburgh', 'cincinnati', 'fresno', 'columbus', 'memphis', 'milwaukee', 'monterrey', 'louisville', 'richmond', 'oklahomacity', 'saltlakecity', 'omaha', 'wichita', 'curitiba', 'recife', 'raleigh', 'cleveland', 'fortaleza', 'salvador', 'jacksonville', 'sanantonio', 'indianapolis', 'belohorizonte', 'portoalegre', 'manaus', 'mendoza', 'cali', 'cordoba', 'guayaquil', 'barranquilla', 'brasilia', 'santacruz', 'arequipa', 'trujillo', 'cartagena', 'puebla', 'tijuana', 'kingston', 'rosario'] },
-  { group: 'Asia-Pacific', regions: ['tokyo', 'sydney', 'singapore', 'seoul', 'hongkong', 'bangkok', 'melbourne', 'osaka', 'mumbai', 'delhi', 'auckland', 'perth', 'brisbane', 'kualalumpur', 'jakarta', 'adelaide', 'hanoi', 'manila', 'taipei', 'beijing', 'shanghai', 'bangalore', 'karachi', 'chennai', 'hyderabad', 'guangzhou', 'christchurch', 'shenzhen', 'kolkata', 'nagoya', 'wellington', 'ahmedabad', 'pune', 'canberra', 'kathmandu', 'colombo', 'dhaka', 'kyoto', 'busan', 'fukuoka', 'surabaya', 'yangon', 'lahore', 'sapporo', 'bandung', 'cebu', 'islamabad', 'hochiminhcity', 'chiangmai', 'jaipur', 'goldcoast', 'danang', 'yogyakarta', 'lucknow', 'davao', 'hobart', 'darwin', 'chengdu', 'nagpur', 'wuhan', 'nanjing', 'tianjin', 'hangzhou', 'xian', 'suzhou', 'changsha', 'zhengzhou', 'chongqing', 'kunming', 'surat', 'indore', 'bhopal', 'patna', 'dalian', 'qingdao', 'kanpur', 'shenyang', 'harbin', 'kaohsiung', 'xiamen', 'fuzhou', 'kochi', 'nanchang', 'coimbatore', 'vadodara', 'shijiazhuang', 'taiyuan', 'makassar', 'palembang', 'semarang', 'sendai', 'medan', 'denpasar', 'phuket', 'mandalay'] },
-  { group: 'Middle East & Africa', regions: ['dubai', 'cairo', 'capetown', 'istanbul', 'johannesburg', 'nairobi', 'riyadh', 'doha', 'kuwaitcity', 'accra', 'casablanca', 'algiers', 'tunis', 'dakar', 'luanda', 'lagos', 'addisababa', 'muscat', 'beirut', 'amman', 'ankara', 'daressalaam', 'maputo', 'jeddah', 'kampala', 'lusaka', 'harare', 'manama', 'abidjan', 'kigali', 'windhoek', 'marrakech', 'alexandria', 'kinshasa', 'telaviv', 'durban', 'mombasa', 'khartoum', 'basra', 'pretoria', 'tripoli', 'abudhabi', 'antananarivo', 'gaborone', 'lilongwe', 'sharjah', 'rabat', 'fez', 'blantyre', 'bulawayo', 'kisumu', 'bamako', 'ouagadougou', 'mogadishu', 'djibouti', 'oran', 'abuja', 'kano', 'kumasi', 'douala', 'yaounde', 'baghdad', 'kabul', 'tehran', 'baku', 'tashkent', 'niamey', 'almaty', 'tbilisi', 'yerevan', 'nouakchott', 'bishkek', 'dushanbe', 'ashgabat', 'conakry', 'lome', 'cotonou', 'libreville', 'brazzaville', 'lubumbashi', 'ndola', 'mwanza', 'portharcourt', 'juba', 'bangui', 'arusha', 'dodoma', 'nakuru', 'eldoret', 'beira', 'toamasina'] },
+  { group: 'Europe', regions: ['paris', 'berlin', 'amsterdam', 'madrid', 'rome', 'dublin', 'vienna', 'prague', 'warsaw', 'lisbon', 'stockholm', 'copenhagen', 'athens', 'brussels', 'zurich', 'oslo', 'helsinki', 'barcelona', 'munich', 'milan', 'hamburg', 'budapest', 'bucharest', 'sofia', 'reykjavik', 'zagreb', 'belgrade', 'bratislava', 'riga', 'vilnius', 'ljubljana', 'naples', 'porto', 'sarajevo', 'skopje', 'tirana', 'valletta', 'podgorica', 'chisinau', 'krakow', 'valencia', 'seville', 'lyon', 'turin', 'gdansk', 'bologna', 'marseille', 'cologne', 'wroclaw', 'florence', 'nice', 'stuttgart', 'genoa', 'bordeaux', 'dortmund', 'leipzig', 'nantes', 'toulouse', 'thessaloniki', 'gothenburg', 'palermo', 'bergen', 'dresden', 'zaragoza', 'bilbao', 'salzburg', 'innsbruck', 'graz', 'alicante', 'malaga', 'verona', 'hanover', 'malmo', 'granada', 'trieste', 'essen', 'aarhus', 'strasbourg', 'catania', 'murcia', 'ostrava', 'brno', 'padua', 'bari', 'vigo', 'poznan', 'timisoara', 'debrecen', 'plovdiv', 'varna', 'kosice', 'szeged', 'oulu', 'clujnapoca', 'split', 'tampere', 'trondheim', 'iasi', 'constanta', 'burgas', 'maribor'] },
+  { group: 'Americas', regions: ['newyork', 'losangeles', 'toronto', 'chicago', 'miami', 'mexicocity', 'saopaulo', 'sanfrancisco', 'vancouver', 'buenosaires', 'lima', 'montreal', 'bogota', 'santiago', 'atlanta', 'houston', 'seattle', 'boston', 'denver', 'dallas', 'phoenix', 'lasvegas', 'riodejaneiro', 'washington', 'sandiego', 'calgary', 'panamacity', 'ottawa', 'nashville', 'guadalajara', 'montevideo', 'portland', 'edmonton', 'havana', 'quito', 'minneapolis', 'detroit', 'winnipeg', 'medellin', 'charlotte', 'kansascity', 'sanjose', 'asuncion', 'baltimore', 'stlouis', 'santodomingo', 'lapaz', 'sacramento', 'guatemalacity', 'sansalvador', 'caracas', 'elpaso', 'tucson', 'albuquerque', 'tulsa', 'orlando', 'pittsburgh', 'cincinnati', 'fresno', 'columbus', 'memphis', 'milwaukee', 'monterrey', 'louisville', 'richmond', 'oklahomacity', 'saltlakecity', 'omaha', 'wichita', 'curitiba', 'recife', 'raleigh', 'cleveland', 'fortaleza', 'salvador', 'jacksonville', 'sanantonio', 'indianapolis', 'belohorizonte', 'portoalegre', 'manaus', 'mendoza', 'cali', 'cordoba', 'guayaquil', 'barranquilla', 'brasilia', 'santacruz', 'arequipa', 'trujillo', 'cartagena', 'puebla', 'tijuana', 'kingston', 'rosario', 'merida', 'hermosillo', 'cancun', 'cusco'] },
+  { group: 'Asia-Pacific', regions: ['tokyo', 'sydney', 'singapore', 'seoul', 'hongkong', 'bangkok', 'melbourne', 'osaka', 'mumbai', 'delhi', 'auckland', 'perth', 'brisbane', 'kualalumpur', 'jakarta', 'adelaide', 'hanoi', 'manila', 'taipei', 'beijing', 'shanghai', 'bangalore', 'karachi', 'chennai', 'hyderabad', 'guangzhou', 'christchurch', 'shenzhen', 'kolkata', 'nagoya', 'wellington', 'ahmedabad', 'pune', 'canberra', 'kathmandu', 'colombo', 'dhaka', 'kyoto', 'busan', 'fukuoka', 'surabaya', 'yangon', 'lahore', 'sapporo', 'bandung', 'cebu', 'islamabad', 'hochiminhcity', 'chiangmai', 'jaipur', 'goldcoast', 'danang', 'yogyakarta', 'lucknow', 'davao', 'hobart', 'darwin', 'chengdu', 'nagpur', 'wuhan', 'nanjing', 'tianjin', 'hangzhou', 'xian', 'suzhou', 'changsha', 'zhengzhou', 'chongqing', 'kunming', 'surat', 'indore', 'bhopal', 'patna', 'dalian', 'qingdao', 'kanpur', 'shenyang', 'harbin', 'kaohsiung', 'xiamen', 'fuzhou', 'kochi', 'nanchang', 'coimbatore', 'vadodara', 'shijiazhuang', 'taiyuan', 'makassar', 'palembang', 'semarang', 'sendai', 'medan', 'denpasar', 'phuket', 'mandalay', 'kuching', 'hue', 'siemreap', 'vientiane'] },
+  { group: 'Middle East & Africa', regions: ['dubai', 'cairo', 'capetown', 'istanbul', 'johannesburg', 'nairobi', 'riyadh', 'doha', 'kuwaitcity', 'accra', 'casablanca', 'algiers', 'tunis', 'dakar', 'luanda', 'lagos', 'addisababa', 'muscat', 'beirut', 'amman', 'ankara', 'daressalaam', 'maputo', 'jeddah', 'kampala', 'lusaka', 'harare', 'manama', 'abidjan', 'kigali', 'windhoek', 'marrakech', 'alexandria', 'kinshasa', 'telaviv', 'durban', 'mombasa', 'khartoum', 'basra', 'pretoria', 'tripoli', 'abudhabi', 'antananarivo', 'gaborone', 'lilongwe', 'sharjah', 'rabat', 'fez', 'blantyre', 'bulawayo', 'kisumu', 'bamako', 'ouagadougou', 'mogadishu', 'djibouti', 'oran', 'abuja', 'kano', 'kumasi', 'douala', 'yaounde', 'baghdad', 'kabul', 'tehran', 'baku', 'tashkent', 'niamey', 'almaty', 'tbilisi', 'yerevan', 'nouakchott', 'bishkek', 'dushanbe', 'ashgabat', 'conakry', 'lome', 'cotonou', 'libreville', 'brazzaville', 'lubumbashi', 'ndola', 'mwanza', 'portharcourt', 'juba', 'bangui', 'arusha', 'dodoma', 'nakuru', 'eldoret', 'beira', 'toamasina', 'mutare', 'victoriafalls', 'bloemfontein', 'kitwe'] },
 ];
 const REGIONS = REGION_GROUPS.flatMap(({ regions }) => regions);
 
@@ -443,6 +443,22 @@ export const REGION_COORDS = Object.freeze({
   eldoret: Object.freeze({ lat: 0.5143, lon: 35.2698 }),
   beira: Object.freeze({ lat: -19.8436, lon: 34.8389 }),
   toamasina: Object.freeze({ lat: -18.1492, lon: 49.4023 }),
+  iasi: Object.freeze({ lat: 47.1585, lon: 27.6014 }),
+  constanta: Object.freeze({ lat: 44.1598, lon: 28.6348 }),
+  burgas: Object.freeze({ lat: 42.5048, lon: 27.4626 }),
+  maribor: Object.freeze({ lat: 46.5547, lon: 15.6459 }),
+  merida: Object.freeze({ lat: 20.9674, lon: -89.5926 }),
+  hermosillo: Object.freeze({ lat: 29.0729, lon: -110.9559 }),
+  cancun: Object.freeze({ lat: 21.1619, lon: -86.8515 }),
+  cusco: Object.freeze({ lat: -13.5319, lon: -71.9675 }),
+  kuching: Object.freeze({ lat: 1.5497, lon: 110.3593 }),
+  hue: Object.freeze({ lat: 16.4637, lon: 107.5909 }),
+  siemreap: Object.freeze({ lat: 13.3633, lon: 103.8564 }),
+  vientiane: Object.freeze({ lat: 17.9757, lon: 102.6331 }),
+  mutare: Object.freeze({ lat: -18.9707, lon: 32.6709 }),
+  victoriafalls: Object.freeze({ lat: -17.9243, lon: 25.8572 }),
+  bloemfontein: Object.freeze({ lat: -29.0852, lon: 26.1596 }),
+  kitwe: Object.freeze({ lat: -12.8024, lon: 28.2132 }),
 });
 
 /**
@@ -889,6 +905,22 @@ function regionLabel(region) {
     eldoret: t('Eldoret'),
     beira: t('Beira'),
     toamasina: t('Toamasina'),
+    iasi: t('Iasi'),
+    constanta: t('Constanta'),
+    burgas: t('Burgas'),
+    maribor: t('Maribor'),
+    merida: t('Merida'),
+    hermosillo: t('Hermosillo'),
+    cancun: t('Cancun'),
+    cusco: t('Cusco'),
+    kuching: t('Kuching'),
+    hue: t('Hue'),
+    siemreap: t('Siem Reap'),
+    vientiane: t('Vientiane'),
+    mutare: t('Mutare'),
+    victoriafalls: t('Victoria Falls'),
+    bloemfontein: t('Bloemfontein'),
+    kitwe: t('Kitwe'),
   };
   return labels[region] ?? region;
 }
