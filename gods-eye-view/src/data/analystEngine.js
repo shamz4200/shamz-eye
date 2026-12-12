@@ -454,8 +454,13 @@ function layerStatus(snapshot, rowCount, warming) {
 /** A layer in one of these states can answer, including with a real zero. */
 const ANSWERABLE = new Set(['ok', 'empty']);
 
-/** Rows per scan slice before yielding to the page. */
-const SCAN_CHUNK = 20_000;
+/**
+ * Rows per scan slice before yielding to the page. 50k rows scan in a few
+ * milliseconds, so slices stay well inside a frame budget while a 250k-row
+ * ranking pays five timer yields instead of twelve; under load each yield
+ * can wait far longer than the slice it follows.
+ */
+const SCAN_CHUNK = 50_000;
 const yieldToPage = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 /**
@@ -519,13 +524,24 @@ function rankOrder(a, b, dir) {
   return order * dir || String(a.row.id).localeCompare(String(b.row.id));
 }
 
+/** rankOrder for a not-yet-allocated candidate (hot scan path). */
+function rankOrderValue(v, row, b, dir) {
+  if (v === null || b.v === null) return (v === null) - (b.v === null);
+  const order = typeof v === 'string' ? v.localeCompare(b.v) : v - b.v;
+  return order * dir || String(row.id).localeCompare(String(b.row.id));
+}
+
 /**
  * Keep the best `limit` candidates without sorting the whole set.
+ * Rejected candidates never allocate: on a 250k-row scan almost every row
+ * is rejected against the current worst, so allocating a candidate object
+ * per row was pure GC pressure inside the ranking budget.
  * @param {Array} top Current best, ranked; mutated.
  */
-function offerTop(top, candidate, limit, dir) {
-  if (top.length === limit && rankOrder(candidate, top[limit - 1], dir) >= 0)
+function offerTop(top, key, row, v, limit, dir) {
+  if (top.length === limit && rankOrderValue(v, row, top[limit - 1], dir) >= 0)
     return;
+  const candidate = { key, row, v };
   let lo = 0;
   let hi = top.length;
   while (lo < hi) {
@@ -591,31 +607,53 @@ export async function selectAnalystRows(
   const dir =
     (sortDir || (sortBy === 'distance' ? 'asc' : 'desc')) === 'asc' ? 1 : -1;
   const cap = Math.max(1, Math.min(50, Number(limit) || 10));
+  const hasFilters = filters.length > 0;
+  // Plain sort fields read straight off the row; only the derived age and
+  // distance fields need the read() dispatch.
+  const plainSortField =
+    sortField && sortField !== AGE_FIELD && sortField !== 'distanceKm'
+      ? sortField
+      : null;
   const matched = [];
   const top = [];
   let count = 0;
   let min = Infinity;
   let max = -Infinity;
-  let seen = 0;
+  let chunkLeft = SCAN_CHUNK;
   for (const { key, rows } of groups) {
     const kept = [];
     for (const row of rows) {
-      if (++seen % SCAN_CHUNK === 0) {
+      if (--chunkLeft === 0) {
+        chunkLeft = SCAN_CHUNK;
         await yieldToPage();
         if (!isCurrent()) return null;
       }
       if (inScope && !inScope(row)) continue;
-      if (!passes(key, row)) continue;
+      if (hasFilters && !passes(key, row)) continue;
       kept.push(row);
       count++;
       if (sortField) {
-        const raw = read(key, row, sortField);
-        const v = sortKey(sortType, raw);
+        const raw = plainSortField ? row[plainSortField] : read(key, row, sortField);
+        const v =
+          sortType === 'number' && typeof raw === 'number'
+            ? Number.isFinite(raw)
+              ? raw
+              : null
+            : sortKey(sortType, raw);
         if (sortBy !== 'distance' && typeof v === 'number') {
           if (v < min) min = v;
           if (v > max) max = v;
         }
-        offerTop(top, { key, row, v }, cap, dir);
+        // Numeric fast reject inline: once the top set is full, almost
+        // every row ranks behind its worst member and never needs the
+        // offerTop call. Ties, nulls and text fall through to offerTop,
+        // which owns the exact ordering.
+        const worst = top.length === cap ? top[cap - 1].v : undefined;
+        const dominated =
+          typeof v === 'number' &&
+          typeof worst === 'number' &&
+          (v - worst) * dir > 0;
+        if (!dominated) offerTop(top, key, row, v, cap, dir);
       } else if (top.length < cap) top.push({ key, row });
     }
     matched.push({ key, rows: kept });
