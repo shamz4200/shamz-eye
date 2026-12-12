@@ -456,6 +456,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   portsaid: { lat: 31.2653, lon: 32.3019 },
   suez: { lat: 29.9668, lon: 32.5498 },
   luxor: { lat: 25.6872, lon: 32.6396 },
+  rijeka: { lat: 45.3271, lon: 14.4422 },
+  osijek: { lat: 45.555, lon: 18.6955 },
+  pristina: { lat: 42.6629, lon: 21.1655 },
+  plzen: { lat: 49.7384, lon: 13.3736 },
+  boise: { lat: 43.615, lon: -116.2023 },
+  spokane: { lat: 47.6588, lon: -117.426 },
+  reno: { lat: 39.5296, lon: -119.8138 },
+  buffalo: { lat: 42.8864, lon: -78.8784 },
+  ghaziabad: { lat: 28.6692, lon: 77.4538 },
+  meerut: { lat: 28.9845, lon: 77.7064 },
+  rajkot: { lat: 22.3039, lon: 70.8022 },
+  nashik: { lat: 19.9975, lon: 73.7898 },
+  aswan: { lat: 24.0889, lon: 32.8998 },
+  ismailia: { lat: 30.5965, lon: 32.2715 },
+  faiyum: { lat: 29.3084, lon: 30.8428 },
+  zagazig: { lat: 30.5877, lon: 31.502 },
 });
 
 function cartographicOf(position) {
