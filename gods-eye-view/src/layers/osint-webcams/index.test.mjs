@@ -568,6 +568,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   dakhla: { lat: 23.6848, lon: -15.957 },
   settat: { lat: 33.001, lon: 7.6166 },
   berrechid: { lat: 33.2656, lon: -7.5874 },
+  nitra: { lat: 48.3069, lon: 18.0764 },
+  martin: { lat: 49.0665, lon: 18.9214 },
+  varazdin: { lat: 46.3044, lon: 16.3378 },
+  sibiu: { lat: 45.7983, lon: 24.1256 },
+  morenovalley: { lat: 33.9425, lon: -117.2297 },
+  huntingtonbeach: { lat: 33.6595, lon: -117.9988 },
+  glendale: { lat: 33.5387, lon: -112.186 },
+  aurora: { lat: 39.7294, lon: -104.8319 },
+  bareilly: { lat: 28.367, lon: 79.4304 },
+  bhiwandi: { lat: 19.2813, lon: 73.0636 },
+  amravati: { lat: 20.932, lon: 77.7523 },
+  jodhpur: { lat: 26.2389, lon: 73.0243 },
+  taza: { lat: 34.2133, lon: -4.01 },
+  larache: { lat: 35.1932, lon: -6.1569 },
+  ksarelkebir: { lat: 35.0012, lon: -5.9044 },
+  guelmim: { lat: 28.9869, lon: -10.0574 },
 });
 
 function cartographicOf(position) {
