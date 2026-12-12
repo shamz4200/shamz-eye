@@ -742,6 +742,24 @@ export const WINDY_REGIONS = Object.freeze({
   tlemcen: Object.freeze({ lat: 34.8828, lon: -1.3167, radius: 50 }),
   mostaganem: Object.freeze({ lat: 35.9333, lon: 0.0833, radius: 50 }),
   ouargla: Object.freeze({ lat: 31.95, lon: 5.3167, radius: 50 }),
+  // Worldwide batch 38 (2026-12-12, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  suceava: Object.freeze({ lat: 47.6514, lon: 26.2556, radius: 50 }),
+  vaslui: Object.freeze({ lat: 46.6407, lon: 27.7276, radius: 50 }),
+  deva: Object.freeze({ lat: 45.8833, lon: 22.9167, radius: 50 }),
+  hunedoara: Object.freeze({ lat: 45.75, lon: 22.9, radius: 50 }),
+  palmdale: Object.freeze({ lat: 34.5794, lon: -118.1165, radius: 50 }),
+  pomona: Object.freeze({ lat: 34.0551, lon: -117.75, radius: 50 }),
+  torrance: Object.freeze({ lat: 33.8358, lon: -118.3406, radius: 50 }),
+  pasadena: Object.freeze({ lat: 34.1478, lon: -118.1445, radius: 50 }),
+  ujjain: Object.freeze({ lat: 23.1765, lon: 75.7885, radius: 50 }),
+  solapur: Object.freeze({ lat: 17.6599, lon: 75.9064, radius: 50 }),
+  belagavi: Object.freeze({ lat: 15.8497, lon: 74.4977, radius: 50 }),
+  hubballi: Object.freeze({ lat: 15.3647, lon: 75.124, radius: 50 }),
+  ghardaia: Object.freeze({ lat: 32.4833, lon: 3.6667, radius: 50 }),
+  laghouat: Object.freeze({ lat: 33.8, lon: 2.8833, radius: 50 }),
+  biskra: Object.freeze({ lat: 34.85, lon: 5.7333, radius: 50 }),
+  chlef: Object.freeze({ lat: 36.1667, lon: 1.3333, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
