@@ -584,6 +584,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   larache: { lat: 35.1932, lon: -6.1569 },
   ksarelkebir: { lat: 35.0012, lon: -5.9044 },
   guelmim: { lat: 28.9869, lon: -10.0574 },
+  targumures: { lat: 46.5456, lon: 24.5615 },
+  bacau: { lat: 46.567, lon: 26.9146 },
+  oradea: { lat: 47.0465, lon: 21.9189 },
+  arad: { lat: 46.1866, lon: 21.3123 },
+  grandprairie: { lat: 32.7459, lon: -96.9978 },
+  sunnyvale: { lat: 37.3688, lon: -122.0363 },
+  escondido: { lat: 33.1192, lon: -117.0864 },
+  santarosa: { lat: 38.4405, lon: -122.7144 },
+  raipur: { lat: 21.2514, lon: 81.6296 },
+  cuttack: { lat: 20.4625, lon: 85.883 },
+  bhubaneswar: { lat: 20.2961, lon: 85.8245 },
+  dehradun: { lat: 30.3165, lon: 78.0322 },
+  errachidia: { lat: 31.9314, lon: -4.4244 },
+  ouarzazate: { lat: 30.9335, lon: -6.937 },
+  ifrane: { lat: 33.5228, lon: -5.1106 },
+  essaouira: { lat: 31.5085, lon: -9.7595 },
 });
 
 function cartographicOf(position) {
