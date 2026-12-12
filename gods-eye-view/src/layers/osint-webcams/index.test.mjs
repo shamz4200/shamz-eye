@@ -1032,6 +1032,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   sikasso: { lat: 11.32, lon: -5.67 },
   kayes: { lat: 14.45, lon: -11.44 },
   mopti: { lat: 14.49, lon: -4.2 },
+  filiasi: { lat: 44.55, lon: 23.52 },
+  bailesti: { lat: 44.03, lon: 23.35 },
+  calafat: { lat: 43.99, lon: 22.94 },
+  segarcea: { lat: 44.09, lon: 23.75 },
+  kingcity: { lat: 36.21, lon: -121.13 },
+  greenfield: { lat: 36.32, lon: -121.24 },
+  sanardo: { lat: 36.02, lon: -120.91 },
+  bradley: { lat: 35.86, lon: -120.83 },
+  bagalkot: { lat: 16.18, lon: 75.7 },
+  vijayapura: { lat: 16.83, lon: 75.71 },
+  bidar: { lat: 17.91, lon: 77.52 },
+  kalaburagi: { lat: 17.33, lon: 76.83 },
+  koutiala: { lat: 12.39, lon: -5.47 },
+  bougouni: { lat: 11.42, lon: -7.49 },
+  kita: { lat: 13.04, lon: -9.49 },
+  fana: { lat: 12.79, lon: -7.41 },
 });
 
 function cartographicOf(position) {
