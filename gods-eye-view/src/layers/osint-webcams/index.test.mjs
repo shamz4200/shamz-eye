@@ -728,6 +728,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   khenchela: { lat: 35.4333, lon: 7.1333 },
   tindouf: { lat: 27.6742, lon: -8.1478 },
   illizi: { lat: 26.5, lon: 8.4667 },
+  barlad: { lat: 46.2333, lon: 27.6667 },
+  tecuci: { lat: 45.85, lon: 27.4333 },
+  sighet: { lat: 47.9333, lon: 23.8833 },
+  fagaras: { lat: 45.85, lon: 24.9667 },
+  santaclara: { lat: 37.3541, lon: -121.9552 },
+  sanleandro: { lat: 37.7249, lon: -122.1561 },
+  redwoodcity: { lat: 37.4852, lon: -122.2364 },
+  mountainview: { lat: 37.3861, lon: -122.0839 },
+  latur: { lat: 18.4088, lon: 76.5604 },
+  dhule: { lat: 20.9042, lon: 74.7749 },
+  ahmednagar: { lat: 19.0948, lon: 74.748 },
+  chandrapur: { lat: 19.9615, lon: 79.2961 },
+  tiziouzou: { lat: 36.7167, lon: 4.05 },
+  eloued: { lat: 33.3667, lon: 6.8667 },
+  aintemouchent: { lat: 35.3, lon: -1.1333 },
+  aindefla: { lat: 36.2667, lon: 1.9667 },
 });
 
 function cartographicOf(position) {
