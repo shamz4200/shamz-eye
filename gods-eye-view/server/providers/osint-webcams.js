@@ -868,6 +868,24 @@ export const WINDY_REGIONS = Object.freeze({
   eloued: Object.freeze({ lat: 33.3667, lon: 6.8667, radius: 50 }),
   aintemouchent: Object.freeze({ lat: 35.3, lon: -1.1333, radius: 50 }),
   aindefla: Object.freeze({ lat: 36.2667, lon: 1.9667, radius: 50 }),
+  // Worldwide batch 45 (2026-12-12, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  albaiulia: Object.freeze({ lat: 46.0667, lon: 23.5667, radius: 50 }),
+  targoviste: Object.freeze({ lat: 44.9333, lon: 25.45, radius: 50 }),
+  campina: Object.freeze({ lat: 45.1333, lon: 25.7333, radius: 50 }),
+  medgidia: Object.freeze({ lat: 44.25, lon: 28.2667, radius: 50 }),
+  paloalto: Object.freeze({ lat: 37.4419, lon: -122.143, radius: 50 }),
+  cupertino: Object.freeze({ lat: 37.323, lon: -122.0322, radius: 50 }),
+  losaltos: Object.freeze({ lat: 37.3852, lon: -122.1141, radius: 50 }),
+  menlopark: Object.freeze({ lat: 37.4529, lon: -122.1817, radius: 50 }),
+  parbhani: Object.freeze({ lat: 19.26, lon: 76.77, radius: 50 }),
+  jalna: Object.freeze({ lat: 19.841, lon: 75.88, radius: 50 }),
+  beed: Object.freeze({ lat: 18.9891, lon: 75.7601, radius: 50 }),
+  yavatmal: Object.freeze({ lat: 20.3899, lon: 78.1307, radius: 50 }),
+  bouira: Object.freeze({ lat: 36.3667, lon: 3.9, radius: 50 }),
+  bordjbouarreridj: Object.freeze({ lat: 36.0667, lon: 4.7667, radius: 50 }),
+  naama: Object.freeze({ lat: 33.2667, lon: -0.3167, radius: 50 }),
+  elbayadh: Object.freeze({ lat: 33.6833, lon: 1.0167, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
