@@ -1096,6 +1096,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   macina: { lat: 13.97, lon: -5.35 },
   koro: { lat: 14.07, lon: -3.07 },
   bankass: { lat: 14.08, lon: -3.52 },
+  subotica: { lat: 46.1, lon: 19.66 },
+  novisad: { lat: 45.27, lon: 19.83 },
+  sombor: { lat: 45.77, lon: 19.11 },
+  leskovac: { lat: 42.99, lon: 21.95 },
+  solvang: { lat: 34.6, lon: -120.14 },
+  lompoc: { lat: 34.64, lon: -120.46 },
+  groverbeach: { lat: 35.12, lon: -120.62 },
+  santaynez: { lat: 34.61, lon: -120.08 },
+  mangaluru: { lat: 12.91, lon: 74.86 },
+  udupi: { lat: 13.34, lon: 74.74 },
+  chikkamagaluru: { lat: 13.32, lon: 75.77 },
+  sakleshpur: { lat: 12.94, lon: 75.79 },
+  maradi: { lat: 13.49, lon: 7.1 },
+  zinder: { lat: 13.8, lon: 8.99 },
+  agadez: { lat: 16.97, lon: 7.99 },
+  tahoua: { lat: 14.89, lon: 5.27 },
 });
 
 function cartographicOf(position) {
