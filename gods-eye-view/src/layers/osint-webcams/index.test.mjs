@@ -1128,6 +1128,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   koudougou: { lat: 12.25, lon: -2.36 },
   banfora: { lat: 10.63, lon: -4.75 },
   ouahigouya: { lat: 13.58, lon: -2.42 },
+  smederevo: { lat: 44.66, lon: 20.93 },
+  valjevo: { lat: 44.27, lon: 19.88 },
+  sabac: { lat: 44.75, lon: 19.69 },
+  uzice: { lat: 43.86, lon: 19.84 },
+  camarillo: { lat: 34.22, lon: -119.04 },
+  thousandoaks: { lat: 34.17, lon: -118.84 },
+  simivalley: { lat: 34.27, lon: -118.78 },
+  moorpark: { lat: 34.29, lon: -118.88 },
+  malappuram: { lat: 11.05, lon: 76.07 },
+  manjeri: { lat: 11.12, lon: 76.12 },
+  perinthalmanna: { lat: 10.98, lon: 76.23 },
+  tirur: { lat: 10.91, lon: 75.92 },
+  kaya: { lat: 13.09, lon: -1.08 },
+  tenkodogo: { lat: 11.78, lon: -0.37 },
+  dedougou: { lat: 12.46, lon: -3.46 },
+  gaoua: { lat: 10.33, lon: -3.18 },
 });
 
 function cartographicOf(position) {
