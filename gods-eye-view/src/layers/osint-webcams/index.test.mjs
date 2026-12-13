@@ -1896,6 +1896,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   koinadugu: { lat: 9.58, lon: -11.98 },
   gbinti: { lat: 8.85, lon: -12.95 },
   mambolo: { lat: 8.83, lon: -13.05 },
+  piqeras: { lat: 40.02, lon: 19.88 },
+  spille: { lat: 41.2, lon: 19.48 },
+  karavasta: { lat: 40.93, lon: 19.48 },
+  zvernec: { lat: 40.52, lon: 19.4 },
+  caineville: { lat: 38.34, lon: -111.02 },
+  notom: { lat: 38.05, lon: -111.12 },
+  bullfrog: { lat: 37.52, lon: -110.74 },
+  ticaboo: { lat: 37.64, lon: -110.7 },
+  sembatti: { lat: 10.13, lon: 77.72 },
+  ayyalur: { lat: 10.47, lon: 77.88 },
+  sithayankottai: { lat: 10.28, lon: 77.99 },
+  silvarpatti: { lat: 10.35, lon: 77.85 },
+  yonibana: { lat: 8.43, lon: -12.17 },
+  songo: { lat: 8.17, lon: -12.78 },
+  newton: { lat: 8.33, lon: -13.04 },
+  bumpe: { lat: 8.02, lon: -12.13 },
 });
 
 function cartographicOf(position) {
