@@ -1400,6 +1400,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   serekunda: { lat: 13.44, lon: -16.68 },
   farafenni: { lat: 13.57, lon: -15.6 },
   basse: { lat: 13.31, lon: -14.22 },
+  caska: { lat: 41.67, lon: 21.67 },
+  dolneni: { lat: 41.53, lon: 21.42 },
+  debarca: { lat: 41.27, lon: 20.85 },
+  plasnica: { lat: 41.47, lon: 21.2 },
+  tonopah: { lat: 38.07, lon: -117.23 },
+  beatty: { lat: 36.91, lon: -116.76 },
+  goldfield: { lat: 37.71, lon: -117.23 },
+  hawthorne: { lat: 38.53, lon: -118.62 },
+  theni: { lat: 10.01, lon: 77.48 },
+  bodinayakanur: { lat: 10.01, lon: 77.35 },
+  cumbum: { lat: 9.74, lon: 77.29 },
+  uthamapalayam: { lat: 9.81, lon: 77.33 },
+  bissau: { lat: 11.86, lon: -15.6 },
+  gabu: { lat: 12.28, lon: -14.22 },
+  bafata: { lat: 12.17, lon: -14.66 },
+  cacheu: { lat: 12.27, lon: -16.17 },
 });
 
 function cartographicOf(position) {
