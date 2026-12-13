@@ -1144,6 +1144,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   tenkodogo: { lat: 11.78, lon: -0.37 },
   dedougou: { lat: 12.46, lon: -3.46 },
   gaoua: { lat: 10.33, lon: -3.18 },
+  pirot: { lat: 43.15, lon: 22.59 },
+  zajecar: { lat: 43.9, lon: 22.26 },
+  vranje: { lat: 42.55, lon: 21.9 },
+  novipazar: { lat: 43.14, lon: 20.51 },
+  porthueneme: { lat: 34.15, lon: -119.2 },
+  santapaula: { lat: 34.35, lon: -119.06 },
+  fillmore: { lat: 34.4, lon: -118.92 },
+  ojai: { lat: 34.45, lon: -119.24 },
+  pathanamthitta: { lat: 9.26, lon: 76.79 },
+  thodupuzha: { lat: 9.9, lon: 76.72 },
+  aluva: { lat: 10.11, lon: 76.36 },
+  chalakudy: { lat: 10.31, lon: 76.33 },
+  koupela: { lat: 12.18, lon: -0.36 },
+  fadangourma: { lat: 12.06, lon: 0.36 },
+  po: { lat: 11.17, lon: -1.15 },
+  diapaga: { lat: 12.07, lon: 1.79 },
 });
 
 function cartographicOf(position) {
