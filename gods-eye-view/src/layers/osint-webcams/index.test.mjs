@@ -1304,6 +1304,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   niorodurip: { lat: 13.75, lon: -15.8 },
   gossas: { lat: 14.49, lon: -16.07 },
   foundiougne: { lat: 14.13, lon: -16.47 },
+  probistip: { lat: 42.0, lon: 22.18 },
+  kratovo: { lat: 42.08, lon: 22.18 },
+  valandovo: { lat: 41.32, lon: 22.56 },
+  bogdanci: { lat: 41.2, lon: 22.57 },
+  taft: { lat: 35.14, lon: -119.46 },
+  maricopa: { lat: 35.06, lon: -119.4 },
+  mckittrick: { lat: 35.29, lon: -119.62 },
+  losthills: { lat: 35.62, lon: -119.69 },
+  pampady: { lat: 9.57, lon: 76.66 },
+  manarcad: { lat: 9.56, lon: 76.51 },
+  ayarkunnam: { lat: 9.63, lon: 76.57 },
+  kidangoor: { lat: 9.69, lon: 76.6 },
+  ourossogui: { lat: 15.6, lon: -13.32 },
+  kanel: { lat: 15.49, lon: -13.18 },
+  ranerou: { lat: 15.3, lon: -13.96 },
+  ndioum: { lat: 16.51, lon: -14.64 },
 });
 
 function cartographicOf(position) {
