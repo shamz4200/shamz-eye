@@ -1512,6 +1512,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   empada: { lat: 11.55, lon: -15.4 },
   tite: { lat: 11.78, lon: -15.3 },
   fulacunda: { lat: 11.47, lon: -15.19 },
+  gazibaba: { lat: 42.0, lon: 21.47 },
+  gjorcepetrov: { lat: 42.01, lon: 21.36 },
+  kiselavoda: { lat: 41.99, lon: 21.44 },
+  sutoorizari: { lat: 42.03, lon: 21.42 },
+  eureka: { lat: 39.51, lon: -115.96 },
+  denio: { lat: 41.98, lon: -118.64 },
+  gerlach: { lat: 40.65, lon: -119.35 },
+  gabbs: { lat: 38.86, lon: -117.93 },
+  tenkasi: { lat: 8.96, lon: 77.31 },
+  thoothukudi: { lat: 8.76, lon: 78.13 },
+  nagercoil: { lat: 8.18, lon: 77.43 },
+  kanyakumari: { lat: 8.09, lon: 77.55 },
+  bula: { lat: 12.1, lon: -15.72 },
+  mansaba: { lat: 12.27, lon: -15.72 },
+  pitche: { lat: 12.33, lon: -13.96 },
+  varela: { lat: 12.32, lon: -16.55 },
 });
 
 function cartographicOf(position) {
