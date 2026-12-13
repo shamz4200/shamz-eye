@@ -1208,6 +1208,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kolda: { lat: 12.89, lon: -14.94 },
   matam: { lat: 15.65, lon: -13.26 },
   louga: { lat: 15.62, lon: -16.22 },
+  niksic: { lat: 42.77, lon: 18.94 },
+  hercegnovi: { lat: 42.45, lon: 18.53 },
+  tetovo: { lat: 42.01, lon: 20.97 },
+  kumanovo: { lat: 42.13, lon: 21.71 },
+  tulare: { lat: 36.21, lon: -119.35 },
+  hanford: { lat: 36.33, lon: -119.65 },
+  lemoore: { lat: 36.3, lon: -119.78 },
+  corcoran: { lat: 36.1, lon: -119.56 },
+  adoor: { lat: 9.16, lon: 76.73 },
+  karunagappally: { lat: 9.05, lon: 76.54 },
+  haripad: { lat: 9.28, lon: 76.46 },
+  ambalappuzha: { lat: 9.38, lon: 76.37 },
+  fatick: { lat: 14.34, lon: -16.41 },
+  kaffrine: { lat: 14.11, lon: -15.55 },
+  kedougou: { lat: 12.56, lon: -12.17 },
+  sedhiou: { lat: 12.71, lon: -15.56 },
 });
 
 function cartographicOf(position) {
