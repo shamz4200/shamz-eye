@@ -1848,6 +1848,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   panguma: { lat: 8.57, lon: -11.03 },
   koindu: { lat: 8.45, lon: -10.73 },
   buedu: { lat: 8.65, lon: -10.65 },
+  uravajgurore: { lat: 40.77, lon: 19.87 },
+  memaliaj: { lat: 40.35, lon: 19.97 },
+  lazarat: { lat: 40.03, lon: 20.14 },
+  jorgucat: { lat: 39.93, lon: 20.25 },
+  kanab: { lat: 37.05, lon: -112.53 },
+  panguitch: { lat: 37.82, lon: -112.44 },
+  beaver: { lat: 38.27, lon: -112.64 },
+  escalante: { lat: 37.77, lon: -111.6 },
+  dindigul: { lat: 10.37, lon: 77.98 },
+  natham: { lat: 10.23, lon: 78.23 },
+  chinnalapatti: { lat: 10.29, lon: 77.93 },
+  athoor: { lat: 10.29, lon: 77.86 },
+  mattrujong: { lat: 7.6, lon: -12.18 },
+  taiama: { lat: 7.87, lon: -12.06 },
+  njala: { lat: 8.1, lon: -12.07 },
+  zimmi: { lat: 7.16, lon: -11.58 },
 });
 
 function cartographicOf(position) {
