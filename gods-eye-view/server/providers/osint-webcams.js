@@ -1822,6 +1822,24 @@ export const WINDY_REGIONS = Object.freeze({
   dabola: Object.freeze({ lat: 10.75, lon: -11.12, radius: 50 }),
   dinguiraye: Object.freeze({ lat: 11.3, lon: -10.72, radius: 50 }),
   siguiri: Object.freeze({ lat: 11.42, lon: -9.17, radius: 50 }),
+  // Worldwide batch 98 (2026-12-13, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  gjirokaster: Object.freeze({ lat: 40.08, lon: 20.14, radius: 50 }),
+  sarande: Object.freeze({ lat: 39.88, lon: 20.01, radius: 50 }),
+  kavaje: Object.freeze({ lat: 41.19, lon: 19.56, radius: 50 }),
+  lezhe: Object.freeze({ lat: 41.78, lon: 19.64, radius: 50 }),
+  goldpoint: Object.freeze({ lat: 37.35, lon: -117.36, radius: 50 }),
+  silverpeak: Object.freeze({ lat: 37.75, lon: -117.63, radius: 50 }),
+  dyer: Object.freeze({ lat: 37.66, lon: -118.01, radius: 50 }),
+  crescentvalley: Object.freeze({ lat: 40.43, lon: -116.6, radius: 50 }),
+  ambasamudram: Object.freeze({ lat: 8.71, lon: 77.45, radius: 50 }),
+  cheranmahadevi: Object.freeze({ lat: 8.68, lon: 77.56, radius: 50 }),
+  kalakkad: Object.freeze({ lat: 8.52, lon: 77.55, radius: 50 }),
+  valliyur: Object.freeze({ lat: 8.37, lon: 77.61, radius: 50 }),
+  kouroussa: Object.freeze({ lat: 10.65, lon: -9.88, radius: 50 }),
+  kerouane: Object.freeze({ lat: 9.27, lon: -9.02, radius: 50 }),
+  beyla: Object.freeze({ lat: 8.69, lon: -8.64, radius: 50 }),
+  lola: Object.freeze({ lat: 7.8, lon: -8.52, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
