@@ -1696,6 +1696,24 @@ export const WINDY_REGIONS = Object.freeze({
   xitole: Object.freeze({ lat: 12.08, lon: -14.62, radius: 50 }),
   contuboel: Object.freeze({ lat: 12.37, lon: -14.57, radius: 50 }),
   sonaco: Object.freeze({ lat: 12.28, lon: -14.35, radius: 50 }),
+  // Worldwide batch 91 (2026-12-13, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  staronagoricane: Object.freeze({ lat: 42.19, lon: 21.83, radius: 50 }),
+  centarzupa: Object.freeze({ lat: 41.47, lon: 20.74, radius: 50 }),
+  chuchersandevo: Object.freeze({ lat: 42.11, lon: 21.36, radius: 50 }),
+  cesinovooblesevo: Object.freeze({ lat: 41.87, lon: 22.36, radius: 50 }),
+  bouldercity: Object.freeze({ lat: 35.98, lon: -114.83, radius: 50 }),
+  laughlin: Object.freeze({ lat: 35.17, lon: -114.57, radius: 50 }),
+  westwendover: Object.freeze({ lat: 40.74, lon: -114.07, radius: 50 }),
+  carlin: Object.freeze({ lat: 40.71, lon: -116.11, radius: 50 }),
+  ramanathapuram: Object.freeze({ lat: 9.36, lon: 78.83, radius: 50 }),
+  rameswaram: Object.freeze({ lat: 9.29, lon: 79.31, radius: 50 }),
+  aruppukkottai: Object.freeze({ lat: 9.51, lon: 78.1, radius: 50 }),
+  virudhunagar: Object.freeze({ lat: 9.59, lon: 77.96, radius: 50 }),
+  bigene: Object.freeze({ lat: 12.45, lon: -15.53, radius: 50 }),
+  ingore: Object.freeze({ lat: 12.32, lon: -15.75, radius: 50 }),
+  quebo: Object.freeze({ lat: 11.4, lon: -14.33, radius: 50 }),
+  cacine: Object.freeze({ lat: 11.09, lon: -15.09, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
