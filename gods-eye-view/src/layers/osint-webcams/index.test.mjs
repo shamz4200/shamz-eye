@@ -1960,6 +1960,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   nimikoro: { lat: 8.6, lon: -10.9 },
   tankoro: { lat: 8.65, lon: -10.95 },
   gbense: { lat: 8.58, lon: -11.0 },
+  shiroke: { lat: 42.06, lon: 19.36 },
+  zogaj: { lat: 42.02, lon: 19.34 },
+  tropoje: { lat: 42.4, lon: 20.17 },
+  kashar: { lat: 41.33, lon: 19.72 },
+  hatch: { lat: 37.65, lon: -112.44 },
+  mountcarmel: { lat: 37.25, lon: -112.66 },
+  springdale: { lat: 37.19, lon: -112.99 },
+  laverkin: { lat: 37.21, lon: -113.27 },
+  sirumalai: { lat: 10.21, lon: 78.02 },
+  perumalmalai: { lat: 10.26, lon: 77.58 },
+  gundupatti: { lat: 10.29, lon: 77.55 },
+  poolathur: { lat: 10.32, lon: 77.52 },
+  sandor: { lat: 8.85, lon: -10.75 },
+  kamara: { lat: 8.55, lon: -10.85 },
+  mafindor: { lat: 8.95, lon: -10.95 },
+  gbane: { lat: 8.75, lon: -10.65 },
 });
 
 function cartographicOf(position) {
