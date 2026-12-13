@@ -1592,6 +1592,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   dabola: { lat: 10.75, lon: -11.12 },
   dinguiraye: { lat: 11.3, lon: -10.72 },
   siguiri: { lat: 11.42, lon: -9.17 },
+  gjirokaster: { lat: 40.08, lon: 20.14 },
+  sarande: { lat: 39.88, lon: 20.01 },
+  kavaje: { lat: 41.19, lon: 19.56 },
+  lezhe: { lat: 41.78, lon: 19.64 },
+  goldpoint: { lat: 37.35, lon: -117.36 },
+  silverpeak: { lat: 37.75, lon: -117.63 },
+  dyer: { lat: 37.66, lon: -118.01 },
+  crescentvalley: { lat: 40.43, lon: -116.6 },
+  ambasamudram: { lat: 8.71, lon: 77.45 },
+  cheranmahadevi: { lat: 8.68, lon: 77.56 },
+  kalakkad: { lat: 8.52, lon: 77.55 },
+  valliyur: { lat: 8.37, lon: 77.61 },
+  kouroussa: { lat: 10.65, lon: -9.88 },
+  kerouane: { lat: 9.27, lon: -9.02 },
+  beyla: { lat: 8.69, lon: -8.64 },
+  lola: { lat: 7.8, lon: -8.52 },
 });
 
 function cartographicOf(position) {
