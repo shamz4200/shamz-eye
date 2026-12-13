@@ -337,7 +337,11 @@ export function createOsintWebcamsSource({
      * brvenica, ilinden, ely, pioche,
      * caliente, winnemucca, periyakulam, chinnamanur,
      * andipatti, palani, buba, catio,
-     * bolama, farim).
+     * bolama, farim, lipkovo, rankovce,
+     * jegunovce, zelino, elko, battlemountain,
+     * lovelock, fallon, kodaikanal, oddanchatram,
+     * vedasandur, nilakottai, mansoa, bissora,
+     * canchungo, saodomingos).
      * Every call re-hits the Windy API server-side — free-tier image
      * URLs expire after 10 minutes, so nothing here is cached.
      * `offset` pages through the region 50 at a time (default 0);
