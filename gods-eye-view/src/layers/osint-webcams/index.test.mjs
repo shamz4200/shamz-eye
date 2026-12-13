@@ -1880,6 +1880,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mobai: { lat: 8.05, lon: -11.42 },
   hastings: { lat: 8.2, lon: -13.12 },
   goderich: { lat: 8.42, lon: -13.28 },
+  palase: { lat: 40.16, lon: 19.59 },
+  vermosh: { lat: 42.59, lon: 19.71 },
+  tamare: { lat: 42.47, lon: 19.58 },
+  vuno: { lat: 40.13, lon: 19.7 },
+  bicknell: { lat: 38.34, lon: -111.55 },
+  lyman: { lat: 38.36, lon: -111.59 },
+  teasdale: { lat: 38.28, lon: -111.46 },
+  hanksville: { lat: 38.37, lon: -110.71 },
+  thoppampatti: { lat: 10.59, lon: 77.79 },
+  eriodu: { lat: 10.45, lon: 78.0 },
+  thadicombu: { lat: 10.42, lon: 77.95 },
+  keeranur: { lat: 10.65, lon: 77.78 },
+  falaba: { lat: 9.83, lon: -11.32 },
+  koinadugu: { lat: 9.58, lon: -11.98 },
+  gbinti: { lat: 8.85, lon: -12.95 },
+  mambolo: { lat: 8.83, lon: -13.05 },
 });
 
 function cartographicOf(position) {
