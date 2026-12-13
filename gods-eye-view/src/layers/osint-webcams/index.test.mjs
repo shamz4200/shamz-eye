@@ -1704,6 +1704,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   sinko: { lat: 8.87, lon: -8.81 },
   kolaboui: { lat: 10.75, lon: -14.18 },
   benty: { lat: 9.17, lon: -13.26 },
+  patos: { lat: 40.73, lon: 19.62 },
+  ballsh: { lat: 40.61, lon: 19.74 },
+  selenice: { lat: 40.53, lon: 19.63 },
+  orikum: { lat: 40.33, lon: 19.47 },
+  warmsprings: { lat: 38.19, lon: -116.38 },
+  luning: { lat: 38.51, lon: -118.18 },
+  ashsprings: { lat: 37.46, lon: -115.19 },
+  coaldale: { lat: 38.17, lon: -117.87 },
+  palayamkottai: { lat: 8.71, lon: 77.74 },
+  vikramasingapuram: { lat: 8.71, lon: 77.38 },
+  kallidaikurichi: { lat: 8.68, lon: 77.46 },
+  courtallam: { lat: 8.93, lon: 77.27 },
+  poredaka: { lat: 10.73, lon: -12.08 },
+  timbimadina: { lat: 11.08, lon: -12.47 },
+  kintinian: { lat: 11.32, lon: -9.24 },
+  seredou: { lat: 8.38, lon: -9.3 },
 });
 
 function cartographicOf(position) {
