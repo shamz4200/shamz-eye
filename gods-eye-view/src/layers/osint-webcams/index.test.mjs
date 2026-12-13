@@ -1768,6 +1768,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   magburaka: { lat: 8.72, lon: -11.95 },
   portloko: { lat: 8.77, lon: -12.79 },
   moyamba: { lat: 8.16, lon: -12.43 },
+  kamze: { lat: 41.38, lon: 19.76 },
+  koplik: { lat: 42.21, lon: 19.44 },
+  krume: { lat: 42.19, lon: 20.42 },
+  fushearrez: { lat: 42.06, lon: 20.09 },
+  mountcharleston: { lat: 36.26, lon: -115.64 },
+  coldcreek: { lat: 36.42, lon: -115.69 },
+  nelson: { lat: 35.7, lon: -114.79 },
+  calnevari: { lat: 35.31, lon: -114.88 },
+  thirumangalam: { lat: 9.82, lon: 77.99 },
+  vadipatti: { lat: 10.1, lon: 77.96 },
+  alanganallur: { lat: 10.07, lon: 77.89 },
+  sholavandan: { lat: 10.03, lon: 77.92 },
+  kailahun: { lat: 8.28, lon: -10.57 },
+  pujehun: { lat: 7.35, lon: -11.72 },
+  bonthe: { lat: 7.53, lon: -12.5 },
+  waterloo: { lat: 8.34, lon: -13.07 },
 });
 
 function cartographicOf(position) {
