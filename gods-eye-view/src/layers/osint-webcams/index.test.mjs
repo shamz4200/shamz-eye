@@ -1288,6 +1288,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bakel: { lat: 14.9, lon: -12.45 },
   kidira: { lat: 14.46, lon: -12.22 },
   bignona: { lat: 12.81, lon: -16.23 },
+  kavadarci: { lat: 41.43, lon: 22.01 },
+  gevgelija: { lat: 41.14, lon: 22.5 },
+  negotino: { lat: 41.48, lon: 22.09 },
+  radovis: { lat: 41.64, lon: 22.46 },
+  mcfarland: { lat: 35.68, lon: -119.23 },
+  arvin: { lat: 35.21, lon: -118.83 },
+  lamont: { lat: 35.26, lon: -118.91 },
+  buttonwillow: { lat: 35.4, lon: -119.47 },
+  ranni: { lat: 9.39, lon: 76.78 },
+  konni: { lat: 9.23, lon: 76.85 },
+  kozhencherry: { lat: 9.33, lon: 76.71 },
+  mallappally: { lat: 9.47, lon: 76.66 },
+  koungheul: { lat: 13.99, lon: -14.8 },
+  niorodurip: { lat: 13.75, lon: -15.8 },
+  gossas: { lat: 14.49, lon: -16.07 },
+  foundiougne: { lat: 14.13, lon: -16.47 },
 });
 
 function cartographicOf(position) {
