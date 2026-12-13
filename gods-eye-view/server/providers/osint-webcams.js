@@ -2002,6 +2002,24 @@ export const WINDY_REGIONS = Object.freeze({
   makeni: Object.freeze({ lat: 8.89, lon: -12.04, radius: 50 }),
   koidu: Object.freeze({ lat: 8.64, lon: -10.97, radius: 50 }),
   kambia: Object.freeze({ lat: 9.12, lon: -12.92, radius: 50 }),
+  // Worldwide batch 108 (2026-12-13, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  peqin: Object.freeze({ lat: 41.05, lon: 19.75, radius: 50 }),
+  rrogozhine: Object.freeze({ lat: 41.08, lon: 19.67, radius: 50 }),
+  shijak: Object.freeze({ lat: 41.35, lon: 19.57, radius: 50 }),
+  vore: Object.freeze({ lat: 41.4, lon: 19.65, radius: 50 }),
+  stateline: Object.freeze({ lat: 38.96, lon: -119.94, radius: 50 }),
+  crystalbay: Object.freeze({ lat: 39.23, lon: -120.0, radius: 50 }),
+  topazlake: Object.freeze({ lat: 38.68, lon: -119.53, radius: 50 }),
+  bunkerville: Object.freeze({ lat: 36.77, lon: -114.12, radius: 50 }),
+  sivakasi: Object.freeze({ lat: 9.45, lon: 77.8, radius: 50 }),
+  vembakottai: Object.freeze({ lat: 9.33, lon: 77.77, radius: 50 }),
+  narikudi: Object.freeze({ lat: 9.58, lon: 78.13, radius: 50 }),
+  mallankinaru: Object.freeze({ lat: 9.54, lon: 77.87, radius: 50 }),
+  kabala: Object.freeze({ lat: 9.58, lon: -11.55, radius: 50 }),
+  magburaka: Object.freeze({ lat: 8.72, lon: -11.95, radius: 50 }),
+  portloko: Object.freeze({ lat: 8.77, lon: -12.79, radius: 50 }),
+  moyamba: Object.freeze({ lat: 8.16, lon: -12.43, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
