@@ -1240,6 +1240,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   linguere: { lat: 15.39, lon: -15.12 },
   podor: { lat: 16.65, lon: -14.96 },
   richardtoll: { lat: 16.46, lon: -15.69 },
+  prilep: { lat: 41.35, lon: 21.55 },
+  strumica: { lat: 41.44, lon: 22.64 },
+  veles: { lat: 41.72, lon: 21.78 },
+  stip: { lat: 41.75, lon: 22.19 },
+  selma: { lat: 36.57, lon: -119.61 },
+  kingsburg: { lat: 36.51, lon: -119.55 },
+  parlier: { lat: 36.61, lon: -119.54 },
+  orangecove: { lat: 36.62, lon: -119.31 },
+  ochira: { lat: 9.14, lon: 76.52 },
+  sasthamcotta: { lat: 9.04, lon: 76.63 },
+  kundara: { lat: 8.96, lon: 76.67 },
+  chavara: { lat: 8.99, lon: 76.53 },
+  diourbel: { lat: 14.65, lon: -16.23 },
+  bambey: { lat: 14.7, lon: -16.45 },
+  mbacke: { lat: 14.8, lon: -15.91 },
+  dahra: { lat: 15.35, lon: -15.48 },
 });
 
 function cartographicOf(position) {
