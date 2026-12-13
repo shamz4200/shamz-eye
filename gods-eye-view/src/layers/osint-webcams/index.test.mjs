@@ -1816,6 +1816,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   daru: { lat: 7.99, lon: -10.85 },
   pendembu: { lat: 8.11, lon: -10.7 },
   blama: { lat: 7.87, lon: -11.33 },
+  theth: { lat: 42.4, lon: 19.77 },
+  valbone: { lat: 42.45, lon: 19.89 },
+  koman: { lat: 42.1, lon: 19.82 },
+  milot: { lat: 41.68, lon: 19.72 },
+  halleck: { lat: 40.93, lon: -115.45 },
+  jiggs: { lat: 40.45, lon: -115.57 },
+  midas: { lat: 41.24, lon: -116.78 },
+  ryepatch: { lat: 40.47, lon: -118.3 },
+  samayanallur: { lat: 9.97, lon: 78.05 },
+  paravai: { lat: 9.99, lon: 78.03 },
+  vilangudi: { lat: 9.95, lon: 78.08 },
+  anaiyur: { lat: 9.95, lon: 78.09 },
+  masiaka: { lat: 8.72, lon: -12.41 },
+  rokupr: { lat: 9.1, lon: -12.75 },
+  bumbuna: { lat: 9.05, lon: -11.73 },
+  bendugu: { lat: 9.28, lon: -11.75 },
 });
 
 function cartographicOf(position) {
