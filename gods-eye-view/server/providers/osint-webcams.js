@@ -1912,6 +1912,24 @@ export const WINDY_REGIONS = Object.freeze({
   koundara: Object.freeze({ lat: 12.48, lon: -13.3, radius: 50 }),
   sangaredi: Object.freeze({ lat: 11.08, lon: -13.77, radius: 50 }),
   kamsar: Object.freeze({ lat: 10.65, lon: -14.62, radius: 50 }),
+  // Worldwide batch 103 (2026-12-13, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  bajramcurri: Object.freeze({ lat: 42.36, lon: 20.08, radius: 50 }),
+  kelcyre: Object.freeze({ lat: 40.31, lon: 20.18, radius: 50 }),
+  tepelene: Object.freeze({ lat: 40.3, lon: 20.02, radius: 50 }),
+  himara: Object.freeze({ lat: 40.1, lon: 19.74, radius: 50 }),
+  paradisevalley: Object.freeze({ lat: 41.49, lon: -117.53, radius: 50 }),
+  orovada: Object.freeze({ lat: 41.57, lon: -117.79, radius: 50 }),
+  montello: Object.freeze({ lat: 41.26, lon: -114.2, radius: 50 }),
+  tuscarora: Object.freeze({ lat: 41.31, lon: -116.22, radius: 50 }),
+  kayathar: Object.freeze({ lat: 8.95, lon: 77.79, radius: 50 }),
+  ottapidaram: Object.freeze({ lat: 8.92, lon: 78.03, radius: 50 }),
+  vilathikulam: Object.freeze({ lat: 9.15, lon: 78.15, radius: 50 }),
+  ettayapuram: Object.freeze({ lat: 9.15, lon: 77.99, radius: 50 }),
+  yomou: Object.freeze({ lat: 7.57, lon: -9.26, radius: 50 }),
+  mandiana: Object.freeze({ lat: 10.63, lon: -8.68, radius: 50 }),
+  bissikrima: Object.freeze({ lat: 10.85, lon: -11.12, radius: 50 }),
+  timbo: Object.freeze({ lat: 10.62, lon: -11.83, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
