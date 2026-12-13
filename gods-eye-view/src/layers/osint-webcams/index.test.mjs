@@ -1688,6 +1688,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mandiana: { lat: 10.63, lon: -8.68 },
   bissikrima: { lat: 10.85, lon: -11.12 },
   timbo: { lat: 10.62, lon: -11.83 },
+  delvine: { lat: 39.93, lon: 20.1 },
+  konispol: { lat: 39.66, lon: 20.18 },
+  erseke: { lat: 40.33, lon: 20.68 },
+  bilisht: { lat: 40.63, lon: 20.99 },
+  manhattan: { lat: 38.54, lon: -117.07 },
+  ione: { lat: 38.69, lon: -117.73 },
+  currant: { lat: 38.74, lon: -115.47 },
+  hiko: { lat: 37.61, lon: -115.23 },
+  tiruchendur: { lat: 8.49, lon: 78.12 },
+  kayalpattinam: { lat: 8.57, lon: 78.12 },
+  manur: { lat: 8.77, lon: 77.65 },
+  melapalayam: { lat: 8.7, lon: 77.7 },
+  mali: { lat: 12.09, lon: -12.3 },
+  sinko: { lat: 8.87, lon: -8.81 },
+  kolaboui: { lat: 10.75, lon: -14.18 },
+  benty: { lat: 9.17, lon: -13.26 },
 });
 
 function cartographicOf(position) {
