@@ -1560,6 +1560,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   labe: { lat: 11.32, lon: -12.28 },
   mamou: { lat: 10.38, lon: -12.09 },
   kankan: { lat: 10.38, lon: -9.3 },
+  shkoder: { lat: 42.07, lon: 19.51 },
+  vlore: { lat: 40.47, lon: 19.49 },
+  elbasan: { lat: 41.11, lon: 20.08 },
+  korce: { lat: 40.62, lon: 20.78 },
+  logandale: { lat: 36.61, lon: -114.48 },
+  moapa: { lat: 36.68, lon: -114.62 },
+  panaca: { lat: 37.79, lon: -114.39 },
+  rachel: { lat: 37.65, lon: -115.75 },
+  thiruvattar: { lat: 8.33, lon: 77.28 },
+  palliyadi: { lat: 8.24, lon: 77.21 },
+  eraniel: { lat: 8.2, lon: 77.31 },
+  kottaram: { lat: 8.13, lon: 77.51 },
+  nzerekore: { lat: 7.76, lon: -8.82 },
+  gueckedou: { lat: 8.57, lon: -10.13 },
+  macenta: { lat: 8.54, lon: -9.47 },
+  kissidougou: { lat: 9.18, lon: -10.11 },
 });
 
 function cartographicOf(position) {
