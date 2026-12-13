@@ -1672,6 +1672,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   koundara: { lat: 12.48, lon: -13.3 },
   sangaredi: { lat: 11.08, lon: -13.77 },
   kamsar: { lat: 10.65, lon: -14.62 },
+  bajramcurri: { lat: 42.36, lon: 20.08 },
+  kelcyre: { lat: 40.31, lon: 20.18 },
+  tepelene: { lat: 40.3, lon: 20.02 },
+  himara: { lat: 40.1, lon: 19.74 },
+  paradisevalley: { lat: 41.49, lon: -117.53 },
+  orovada: { lat: 41.57, lon: -117.79 },
+  montello: { lat: 41.26, lon: -114.2 },
+  tuscarora: { lat: 41.31, lon: -116.22 },
+  kayathar: { lat: 8.95, lon: 77.79 },
+  ottapidaram: { lat: 8.92, lon: 78.03 },
+  vilathikulam: { lat: 9.15, lon: 78.15 },
+  ettayapuram: { lat: 9.15, lon: 77.99 },
+  yomou: { lat: 7.57, lon: -9.26 },
+  mandiana: { lat: 10.63, lon: -8.68 },
+  bissikrima: { lat: 10.85, lon: -11.12 },
+  timbo: { lat: 10.62, lon: -11.83 },
 });
 
 function cartographicOf(position) {
