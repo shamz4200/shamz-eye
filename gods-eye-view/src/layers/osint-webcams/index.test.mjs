@@ -1864,6 +1864,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   taiama: { lat: 7.87, lon: -12.06 },
   njala: { lat: 8.1, lon: -12.07 },
   zimmi: { lat: 7.16, lon: -11.58 },
+  leskovik: { lat: 40.15, lon: 20.6 },
+  kurbnesh: { lat: 41.78, lon: 20.08 },
+  ulez: { lat: 41.68, lon: 19.89 },
+  fierze: { lat: 42.26, lon: 20.02 },
+  tropic: { lat: 37.62, lon: -112.08 },
+  henrieville: { lat: 37.56, lon: -111.99 },
+  cannonville: { lat: 37.57, lon: -112.06 },
+  torrey: { lat: 38.3, lon: -111.42 },
+  gujiliamparai: { lat: 10.78, lon: 78.05 },
+  vadamadurai: { lat: 10.45, lon: 78.12 },
+  reddiarchatram: { lat: 10.42, lon: 77.85 },
+  sanarpatty: { lat: 10.32, lon: 78.15 },
+  joru: { lat: 7.85, lon: -11.42 },
+  mobai: { lat: 8.05, lon: -11.42 },
+  hastings: { lat: 8.2, lon: -13.12 },
+  goderich: { lat: 8.42, lon: -13.28 },
 });
 
 function cartographicOf(position) {
