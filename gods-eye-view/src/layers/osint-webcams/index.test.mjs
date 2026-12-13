@@ -1624,6 +1624,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   fria: { lat: 10.37, lon: -13.54 },
   pita: { lat: 11.06, lon: -12.4 },
   dalaba: { lat: 10.7, lon: -12.25 },
+  gramsh: { lat: 40.87, lon: 20.18 },
+  librazhd: { lat: 41.18, lon: 20.31 },
+  bulqize: { lat: 41.49, lon: 20.22 },
+  burrel: { lat: 41.61, lon: 20.01 },
+  nixon: { lat: 39.84, lon: -119.37 },
+  wadsworth: { lat: 39.63, lon: -119.29 },
+  stagecoach: { lat: 39.38, lon: -119.37 },
+  virginiacity: { lat: 39.31, lon: -119.65 },
+  alangulam: { lat: 8.87, lon: 77.51 },
+  pavoorchatram: { lat: 8.99, lon: 77.38 },
+  surandai: { lat: 8.97, lon: 77.42 },
+  kadayam: { lat: 8.83, lon: 77.35 },
+  koubia: { lat: 11.58, lon: -11.93 },
+  lelouma: { lat: 11.43, lon: -12.82 },
+  tougue: { lat: 11.44, lon: -11.67 },
+  gaoual: { lat: 11.75, lon: -13.2 },
 });
 
 function cartographicOf(position) {
