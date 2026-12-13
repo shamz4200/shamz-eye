@@ -1192,6 +1192,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kaolack: { lat: 14.17, lon: -16.07 },
   saintlouis: { lat: 16.02, lon: -16.49 },
   ziguinchor: { lat: 12.57, lon: -16.27 },
+  bijeljina: { lat: 44.76, lon: 19.22 },
+  doboj: { lat: 44.73, lon: 18.09 },
+  prijedor: { lat: 44.98, lon: 16.71 },
+  gradiska: { lat: 45.14, lon: 17.25 },
+  delano: { lat: 35.77, lon: -119.25 },
+  wasco: { lat: 35.59, lon: -119.34 },
+  shafter: { lat: 35.5, lon: -119.27 },
+  porterville: { lat: 36.07, lon: -119.02 },
+  kottarakkara: { lat: 9.0, lon: 76.77 },
+  punalur: { lat: 9.01, lon: 77.09 },
+  chengannur: { lat: 9.32, lon: 76.61 },
+  mavelikkara: { lat: 9.25, lon: 76.54 },
+  tambacounda: { lat: 13.77, lon: -13.67 },
+  kolda: { lat: 12.89, lon: -14.94 },
+  matam: { lat: 15.65, lon: -13.26 },
+  louga: { lat: 15.62, lon: -16.22 },
 });
 
 function cartographicOf(position) {
