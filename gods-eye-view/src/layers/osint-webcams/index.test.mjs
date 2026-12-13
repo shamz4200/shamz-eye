@@ -1368,6 +1368,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   passy: { lat: 13.85, lon: -16.28 },
   malemhodar: { lat: 13.98, lon: -15.75 },
   birkelane: { lat: 14.12, lon: -15.75 },
+  rosoman: { lat: 41.55, lon: 22.23 },
+  gradsko: { lat: 41.57, lon: 21.86 },
+  karbinci: { lat: 41.85, lon: 22.22 },
+  lozovo: { lat: 41.76, lon: 21.91 },
+  leevining: { lat: 37.96, lon: -119.12 },
+  mammothlakes: { lat: 37.65, lon: -118.97 },
+  bridgeport: { lat: 38.26, lon: -119.23 },
+  junelake: { lat: 37.78, lon: -119.08 },
+  peerumade: { lat: 9.57, lon: 77.03 },
+  rajakkad: { lat: 9.95, lon: 77.1 },
+  santhanpara: { lat: 9.98, lon: 77.2 },
+  udumbanchola: { lat: 9.85, lon: 77.18 },
+  goudiry: { lat: 14.18, lon: -12.72 },
+  koumpentoum: { lat: 13.98, lon: -14.55 },
+  medinayorofoulah: { lat: 12.83, lon: -14.72 },
+  thilogne: { lat: 15.97, lon: -13.58 },
 });
 
 function cartographicOf(position) {
