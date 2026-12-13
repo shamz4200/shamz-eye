@@ -1832,6 +1832,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   rokupr: { lat: 9.1, lon: -12.75 },
   bumbuna: { lat: 9.05, lon: -11.73 },
   bendugu: { lat: 9.28, lon: -11.75 },
+  golem: { lat: 41.24, lon: 19.52 },
+  borsh: { lat: 40.05, lon: 19.85 },
+  qeparo: { lat: 40.06, lon: 19.83 },
+  lukove: { lat: 39.98, lon: 19.92 },
+  rubyvalley: { lat: 40.35, lon: -115.45 },
+  currie: { lat: 40.27, lon: -114.78 },
+  oasis: { lat: 41.15, lon: -114.47 },
+  lucin: { lat: 41.35, lon: -113.9 },
+  karungalakudi: { lat: 10.05, lon: 78.33 },
+  avaniyapuram: { lat: 9.89, lon: 78.11 },
+  uthangudi: { lat: 9.94, lon: 78.17 },
+  vandiyur: { lat: 9.91, lon: 78.15 },
+  yengema: { lat: 8.88, lon: -10.95 },
+  panguma: { lat: 8.57, lon: -11.03 },
+  koindu: { lat: 8.45, lon: -10.73 },
+  buedu: { lat: 8.65, lon: -10.65 },
 });
 
 function cartographicOf(position) {
