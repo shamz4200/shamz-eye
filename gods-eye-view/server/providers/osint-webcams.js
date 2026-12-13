@@ -1282,6 +1282,24 @@ export const WINDY_REGIONS = Object.freeze({
   zinder: Object.freeze({ lat: 13.8, lon: 8.99, radius: 50 }),
   agadez: Object.freeze({ lat: 16.97, lon: 7.99, radius: 50 }),
   tahoua: Object.freeze({ lat: 14.89, lon: 5.27, radius: 50 }),
+  // Worldwide batch 68 (2026-12-13, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  nis: Object.freeze({ lat: 43.32, lon: 21.9, radius: 50 }),
+  kragujevac: Object.freeze({ lat: 44.01, lon: 20.92, radius: 50 }),
+  cacak: Object.freeze({ lat: 43.89, lon: 20.35, radius: 50 }),
+  kraljevo: Object.freeze({ lat: 43.72, lon: 20.69, radius: 50 }),
+  santabarbara: Object.freeze({ lat: 34.42, lon: -119.7, radius: 50 }),
+  goleta: Object.freeze({ lat: 34.44, lon: -119.83, radius: 50 }),
+  carpinteria: Object.freeze({ lat: 34.4, lon: -119.52, radius: 50 }),
+  ventura: Object.freeze({ lat: 34.27, lon: -119.29, radius: 50 }),
+  kannur: Object.freeze({ lat: 11.87, lon: 75.37, radius: 50 }),
+  kasaragod: Object.freeze({ lat: 12.5, lon: 74.99, radius: 50 }),
+  alappuzha: Object.freeze({ lat: 9.5, lon: 76.34, radius: 50 }),
+  kottayam: Object.freeze({ lat: 9.59, lon: 76.52, radius: 50 }),
+  bobodioulasso: Object.freeze({ lat: 11.18, lon: -4.3, radius: 50 }),
+  koudougou: Object.freeze({ lat: 12.25, lon: -2.36, radius: 50 }),
+  banfora: Object.freeze({ lat: 10.63, lon: -4.75, radius: 50 }),
+  ouahigouya: Object.freeze({ lat: 13.58, lon: -2.42, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
