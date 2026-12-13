@@ -1320,6 +1320,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kanel: { lat: 15.49, lon: -13.18 },
   ranerou: { lat: 15.3, lon: -13.96 },
   ndioum: { lat: 16.51, lon: -14.64 },
+  krivapalanka: { lat: 42.2, lon: 22.33 },
+  svetnikole: { lat: 41.87, lon: 21.94 },
+  makedonskibrod: { lat: 41.51, lon: 21.22 },
+  krusevo: { lat: 41.37, lon: 21.25 },
+  oildale: { lat: 35.41, lon: -119.02 },
+  weedpatch: { lat: 35.25, lon: -118.92 },
+  mojave: { lat: 35.05, lon: -118.18 },
+  californiacity: { lat: 35.13, lon: -117.99 },
+  kaduthuruthy: { lat: 9.75, lon: 76.54 },
+  kuravilangad: { lat: 9.72, lon: 76.57 },
+  ramapuram: { lat: 9.72, lon: 76.68 },
+  thalayolaparambu: { lat: 9.83, lon: 76.47 },
+  saraya: { lat: 12.83, lon: -11.75 },
+  goudomp: { lat: 12.53, lon: -15.72 },
+  bounkiling: { lat: 12.99, lon: -15.87 },
+  koussanar: { lat: 13.88, lon: -14.42 },
 });
 
 function cartographicOf(position) {
