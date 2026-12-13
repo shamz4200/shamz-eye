@@ -1576,6 +1576,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   gueckedou: { lat: 8.57, lon: -10.13 },
   macenta: { lat: 8.54, lon: -9.47 },
   kissidougou: { lat: 9.18, lon: -10.11 },
+  fier: { lat: 40.72, lon: 19.56 },
+  berat: { lat: 40.71, lon: 19.95 },
+  lushnje: { lat: 40.94, lon: 19.7 },
+  pogradec: { lat: 40.9, lon: 20.65 },
+  mina: { lat: 38.39, lon: -118.11 },
+  schurz: { lat: 38.95, lon: -118.82 },
+  primm: { lat: 35.61, lon: -115.39 },
+  sandyvalley: { lat: 35.79, lon: -115.61 },
+  boothapandi: { lat: 8.31, lon: 77.45 },
+  thovalai: { lat: 8.23, lon: 77.5 },
+  agastheeswaram: { lat: 8.1, lon: 77.52 },
+  rajakkamangalam: { lat: 8.12, lon: 77.36 },
+  faranah: { lat: 10.04, lon: -10.74 },
+  dabola: { lat: 10.75, lon: -11.12 },
+  dinguiraye: { lat: 11.3, lon: -10.72 },
+  siguiri: { lat: 11.42, lon: -9.17 },
 });
 
 function cartographicOf(position) {
