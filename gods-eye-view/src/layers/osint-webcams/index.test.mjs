@@ -1080,6 +1080,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   djenne: { lat: 13.91, lon: -4.55 },
   markala: { lat: 13.7, lon: -6.07 },
   niono: { lat: 14.25, lon: -5.99 },
+  vrsac: { lat: 45.12, lon: 21.3 },
+  pancevo: { lat: 44.87, lon: 20.64 },
+  zrenjanin: { lat: 45.38, lon: 20.39 },
+  kikinda: { lat: 45.83, lon: 20.46 },
+  santamaria: { lat: 34.95, lon: -120.44 },
+  nipomo: { lat: 35.04, lon: -120.47 },
+  guadalupe: { lat: 34.97, lon: -120.57 },
+  buellton: { lat: 34.61, lon: -120.19 },
+  mandya: { lat: 12.52, lon: 76.9 },
+  ramanagara: { lat: 12.72, lon: 77.28 },
+  chamarajanagar: { lat: 11.92, lon: 76.94 },
+  madikeri: { lat: 12.42, lon: 75.74 },
+  bla: { lat: 12.94, lon: -5.75 },
+  macina: { lat: 13.97, lon: -5.35 },
+  koro: { lat: 14.07, lon: -3.07 },
+  bankass: { lat: 14.08, lon: -3.52 },
 });
 
 function cartographicOf(position) {
