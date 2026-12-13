@@ -416,7 +416,12 @@ export function createOsintWebcamsSource({
      * manhattan, ione, currant, hiko,
      * tiruchendur, kayalpattinam, manur,
      * melapalayam, mali, sinko, kolaboui,
-     * benty).
+     * benty,
+     * patos, ballsh, selenice, orikum,
+     * warmsprings, luning, ashsprings, coaldale,
+     * palayamkottai, vikramasingapuram,
+     * kallidaikurichi, courtallam, poredaka,
+     * timbimadina, kintinian, seredou).
      * Every call re-hits the Windy API server-side — free-tier image
      * URLs expire after 10 minutes, so nothing here is cached.
      * `offset` pages through the region 50 at a time (default 0);
