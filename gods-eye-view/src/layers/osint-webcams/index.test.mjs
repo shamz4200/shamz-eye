@@ -1736,6 +1736,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   norassoba: { lat: 10.72, lon: -9.85 },
   doko: { lat: 10.67, lon: -9.6 },
   tanene: { lat: 10.05, lon: -13.85 },
+  dropull: { lat: 39.85, lon: 20.42 },
+  finiq: { lat: 39.9, lon: 20.07 },
+  klos: { lat: 41.6, lon: 20.08 },
+  libohove: { lat: 40.03, lon: 20.27 },
+  silvercity: { lat: 39.26, lon: -119.65 },
+  zephyrcove: { lat: 39.0, lon: -119.94 },
+  glenbrook: { lat: 39.09, lon: -119.94 },
+  inclinevillage: { lat: 39.25, lon: -119.95 },
+  srivilliputhur: { lat: 9.51, lon: 77.63 },
+  watrap: { lat: 9.65, lon: 77.77 },
+  kariapatti: { lat: 9.62, lon: 78.1 },
+  tiruchuli: { lat: 9.53, lon: 78.21 },
+  kenema: { lat: 7.88, lon: -11.19 },
+  makeni: { lat: 8.89, lon: -12.04 },
+  koidu: { lat: 8.64, lon: -10.97 },
+  kambia: { lat: 9.12, lon: -12.92 },
 });
 
 function cartographicOf(position) {
