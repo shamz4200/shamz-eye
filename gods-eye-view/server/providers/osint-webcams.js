@@ -1678,6 +1678,24 @@ export const WINDY_REGIONS = Object.freeze({
   quinhamel: Object.freeze({ lat: 11.86, lon: -15.83, radius: 50 }),
   nhacra: Object.freeze({ lat: 12.02, lon: -15.71, radius: 50 }),
   pirada: Object.freeze({ lat: 12.38, lon: -14.15, radius: 50 }),
+  // Worldwide batch 90 (2026-12-13, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  sopiste: Object.freeze({ lat: 41.93, lon: 21.37, radius: 50 }),
+  studenicani: Object.freeze({ lat: 41.92, lon: 21.52, radius: 50 }),
+  saraj: Object.freeze({ lat: 42.01, lon: 21.32, radius: 50 }),
+  krivogastani: Object.freeze({ lat: 41.3, lon: 21.33, radius: 50 }),
+  gardnerville: Object.freeze({ lat: 38.94, lon: -119.74, radius: 50 }),
+  silversprings: Object.freeze({ lat: 39.42, lon: -119.22, radius: 50 }),
+  pahrump: Object.freeze({ lat: 36.21, lon: -115.98, radius: 50 }),
+  mesquite: Object.freeze({ lat: 36.81, lon: -114.07, radius: 50 }),
+  devakottai: Object.freeze({ lat: 9.95, lon: 78.82, radius: 50 }),
+  sivaganga: Object.freeze({ lat: 9.84, lon: 78.48, radius: 50 }),
+  manamadurai: Object.freeze({ lat: 9.68, lon: 78.45, radius: 50 }),
+  paramakudi: Object.freeze({ lat: 9.54, lon: 78.59, radius: 50 }),
+  bambadinca: Object.freeze({ lat: 12.02, lon: -14.87, radius: 50 }),
+  xitole: Object.freeze({ lat: 12.08, lon: -14.62, radius: 50 }),
+  contuboel: Object.freeze({ lat: 12.37, lon: -14.57, radius: 50 }),
+  sonaco: Object.freeze({ lat: 12.28, lon: -14.35, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
