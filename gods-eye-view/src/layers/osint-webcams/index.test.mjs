@@ -1384,6 +1384,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   koumpentoum: { lat: 13.98, lon: -14.55 },
   medinayorofoulah: { lat: 12.83, lon: -14.72 },
   thilogne: { lat: 15.97, lon: -13.58 },
+  bosilovo: { lat: 41.48, lon: 22.79 },
+  konce: { lat: 41.51, lon: 22.41 },
+  zrnovci: { lat: 41.85, lon: 22.44 },
+  vevcani: { lat: 41.24, lon: 20.59 },
+  crowleylake: { lat: 37.57, lon: -118.74 },
+  benton: { lat: 37.82, lon: -118.48 },
+  keeler: { lat: 36.49, lon: -117.88 },
+  olancha: { lat: 36.29, lon: -118.01 },
+  marayoor: { lat: 10.28, lon: 77.15 },
+  kanthalloor: { lat: 10.21, lon: 77.19 },
+  chinnakanal: { lat: 10.04, lon: 77.19 },
+  painavu: { lat: 9.85, lon: 76.95 },
+  brikama: { lat: 13.27, lon: -16.65 },
+  serekunda: { lat: 13.44, lon: -16.68 },
+  farafenni: { lat: 13.57, lon: -15.6 },
+  basse: { lat: 13.31, lon: -14.22 },
 });
 
 function cartographicOf(position) {
