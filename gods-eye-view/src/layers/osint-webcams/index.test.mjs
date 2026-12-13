@@ -1528,6 +1528,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mansaba: { lat: 12.27, lon: -15.72 },
   pitche: { lat: 12.33, lon: -13.96 },
   varela: { lat: 12.32, lon: -16.55 },
+  centar: { lat: 41.99, lon: 21.43 },
+  chair: { lat: 42.01, lon: 21.44 },
+  radovish: { lat: 41.64, lon: 22.46 },
+  kochani: { lat: 41.92, lon: 22.41 },
+  searchlight: { lat: 35.47, lon: -114.92 },
+  goodsprings: { lat: 35.83, lon: -115.43 },
+  indiansprings: { lat: 36.57, lon: -115.67 },
+  amargosavalley: { lat: 36.65, lon: -116.4 },
+  marthandam: { lat: 8.3, lon: 77.22 },
+  kulasekharam: { lat: 8.36, lon: 77.29 },
+  kuzhithurai: { lat: 8.32, lon: 77.19 },
+  colachel: { lat: 8.17, lon: 77.26 },
+  safim: { lat: 11.92, lon: -15.65 },
+  prabis: { lat: 11.86, lon: -15.8 },
+  cosse: { lat: 12.28, lon: -15.87 },
+  encheia: { lat: 12.42, lon: -15.83 },
 });
 
 function cartographicOf(position) {
