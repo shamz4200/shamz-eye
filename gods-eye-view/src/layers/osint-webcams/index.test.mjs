@@ -1720,6 +1720,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   timbimadina: { lat: 11.08, lon: -12.47 },
   kintinian: { lat: 11.32, lon: -9.24 },
   seredou: { lat: 8.38, lon: -9.3 },
+  roskovec: { lat: 40.74, lon: 19.7 },
+  kucove: { lat: 40.8, lon: 19.92 },
+  polican: { lat: 40.61, lon: 20.1 },
+  maliq: { lat: 40.71, lon: 20.7 },
+  moundhouse: { lat: 39.22, lon: -119.67 },
+  verdi: { lat: 39.52, lon: -120.0 },
+  dunphy: { lat: 40.77, lon: -116.25 },
+  valmy: { lat: 40.82, lon: -117.15 },
+  eral: { lat: 8.67, lon: 78.02 },
+  arumuganeri: { lat: 8.6, lon: 78.1 },
+  nazareth: { lat: 8.56, lon: 77.97 },
+  kulasekarapattinam: { lat: 8.4, lon: 78.06 },
+  diecke: { lat: 7.55, lon: -8.92 },
+  norassoba: { lat: 10.72, lon: -9.85 },
+  doko: { lat: 10.67, lon: -9.6 },
+  tanene: { lat: 10.05, lon: -13.85 },
 });
 
 function cartographicOf(position) {
