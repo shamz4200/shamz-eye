@@ -1752,6 +1752,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   makeni: { lat: 8.89, lon: -12.04 },
   koidu: { lat: 8.64, lon: -10.97 },
   kambia: { lat: 9.12, lon: -12.92 },
+  peqin: { lat: 41.05, lon: 19.75 },
+  rrogozhine: { lat: 41.08, lon: 19.67 },
+  shijak: { lat: 41.35, lon: 19.57 },
+  vore: { lat: 41.4, lon: 19.65 },
+  stateline: { lat: 38.96, lon: -119.94 },
+  crystalbay: { lat: 39.23, lon: -120.0 },
+  topazlake: { lat: 38.68, lon: -119.53 },
+  bunkerville: { lat: 36.77, lon: -114.12 },
+  sivakasi: { lat: 9.45, lon: 77.8 },
+  vembakottai: { lat: 9.33, lon: 77.77 },
+  narikudi: { lat: 9.58, lon: 78.13 },
+  mallankinaru: { lat: 9.54, lon: 77.87 },
+  kabala: { lat: 9.58, lon: -11.55 },
+  magburaka: { lat: 8.72, lon: -11.95 },
+  portloko: { lat: 8.77, lon: -12.79 },
+  moyamba: { lat: 8.16, lon: -12.43 },
 });
 
 function cartographicOf(position) {
