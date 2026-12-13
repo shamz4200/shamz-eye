@@ -1608,6 +1608,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kerouane: { lat: 9.27, lon: -9.02 },
   beyla: { lat: 8.69, lon: -8.64 },
   lola: { lat: 7.8, lon: -8.52 },
+  kukes: { lat: 42.08, lon: 20.42 },
+  peshkopi: { lat: 41.69, lon: 20.43 },
+  kruje: { lat: 41.51, lon: 19.79 },
+  permet: { lat: 40.23, lon: 20.35 },
+  duckwater: { lat: 38.93, lon: -115.71 },
+  roundmountain: { lat: 38.71, lon: -117.07 },
+  baker: { lat: 39.01, lon: -114.13 },
+  lund: { lat: 38.86, lon: -115.0 },
+  nanguneri: { lat: 8.49, lon: 77.66 },
+  radhapuram: { lat: 8.27, lon: 77.68 },
+  thisayanvilai: { lat: 8.33, lon: 77.87 },
+  panagudi: { lat: 8.32, lon: 77.58 },
+  boke: { lat: 10.93, lon: -14.29 },
+  fria: { lat: 10.37, lon: -13.54 },
+  pita: { lat: 11.06, lon: -12.4 },
+  dalaba: { lat: 10.7, lon: -12.25 },
 });
 
 function cartographicOf(position) {
