@@ -1432,6 +1432,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   catio: { lat: 11.28, lon: -15.25 },
   bolama: { lat: 11.58, lon: -15.48 },
   farim: { lat: 12.48, lon: -15.22 },
+  lipkovo: { lat: 42.2, lon: 21.57 },
+  rankovce: { lat: 42.17, lon: 22.1 },
+  jegunovce: { lat: 42.05, lon: 21.08 },
+  zelino: { lat: 41.95, lon: 21.05 },
+  elko: { lat: 40.83, lon: -115.76 },
+  battlemountain: { lat: 40.64, lon: -116.93 },
+  lovelock: { lat: 40.18, lon: -118.47 },
+  fallon: { lat: 39.47, lon: -118.78 },
+  kodaikanal: { lat: 10.24, lon: 77.49 },
+  oddanchatram: { lat: 10.49, lon: 77.75 },
+  vedasandur: { lat: 10.53, lon: 77.95 },
+  nilakottai: { lat: 10.17, lon: 77.83 },
+  mansoa: { lat: 12.07, lon: -15.32 },
+  bissora: { lat: 12.23, lon: -15.43 },
+  canchungo: { lat: 12.08, lon: -16.03 },
+  saodomingos: { lat: 12.4, lon: -16.2 },
 });
 
 function cartographicOf(position) {
