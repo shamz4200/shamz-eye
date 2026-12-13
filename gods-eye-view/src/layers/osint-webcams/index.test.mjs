@@ -1928,6 +1928,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   shenge: { lat: 7.93, lon: -12.72 },
   sumbuya: { lat: 7.87, lon: -11.93 },
   tihun: { lat: 7.92, lon: -11.91 },
+  himare: { lat: 40.1, lon: 19.74 },
+  pilur: { lat: 40.12, lon: 19.73 },
+  vranisht: { lat: 40.23, lon: 19.68 },
+  kudhes: { lat: 40.15, lon: 19.75 },
+  loa: { lat: 38.4, lon: -111.64 },
+  junction: { lat: 38.24, lon: -112.22 },
+  grover: { lat: 38.22, lon: -111.35 },
+  boulder: { lat: 37.91, lon: -111.42 },
+  sempatti: { lat: 10.2, lon: 77.82 },
+  ayakudi: { lat: 10.43, lon: 77.56 },
+  thandikudi: { lat: 10.3, lon: 77.64 },
+  pannaikadu: { lat: 10.29, lon: 77.6 },
+  gbangbatok: { lat: 7.91, lon: -12.25 },
+  koribondo: { lat: 7.72, lon: -12.22 },
+  potoru: { lat: 7.42, lon: -11.72 },
+  sulima: { lat: 7.05, lon: -11.58 },
 });
 
 function cartographicOf(position) {
