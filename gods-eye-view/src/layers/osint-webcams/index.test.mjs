@@ -1912,6 +1912,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   songo: { lat: 8.17, lon: -12.78 },
   newton: { lat: 8.33, lon: -13.04 },
   bumpe: { lat: 8.02, lon: -12.13 },
+  portopalermo: { lat: 39.87, lon: 19.79 },
+  drymades: { lat: 40.15, lon: 19.64 },
+  jale: { lat: 40.16, lon: 19.7 },
+  livadh: { lat: 40.13, lon: 19.65 },
+  antimony: { lat: 38.17, lon: -111.99 },
+  koosharem: { lat: 38.51, lon: -111.88 },
+  circleville: { lat: 38.17, lon: -112.27 },
+  marysvale: { lat: 38.45, lon: -112.23 },
+  begampur: { lat: 10.34, lon: 77.99 },
+  chettinaickenpatti: { lat: 10.42, lon: 77.98 },
+  kallimandayam: { lat: 10.52, lon: 77.62 },
+  panjampatti: { lat: 10.28, lon: 77.91 },
+  rotifunk: { lat: 8.17, lon: -12.68 },
+  shenge: { lat: 7.93, lon: -12.72 },
+  sumbuya: { lat: 7.87, lon: -11.93 },
+  tihun: { lat: 7.92, lon: -11.91 },
 });
 
 function cartographicOf(position) {
