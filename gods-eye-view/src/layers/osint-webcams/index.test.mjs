@@ -1448,6 +1448,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bissora: { lat: 12.23, lon: -15.43 },
   canchungo: { lat: 12.08, lon: -16.03 },
   saodomingos: { lat: 12.4, lon: -16.2 },
+  tearce: { lat: 42.12, lon: 21.08 },
+  vrapciste: { lat: 41.85, lon: 20.89 },
+  zelenikovo: { lat: 41.87, lon: 21.6 },
+  petrovec: { lat: 41.93, lon: 21.65 },
+  fernley: { lat: 39.61, lon: -119.25 },
+  yerington: { lat: 38.99, lon: -119.16 },
+  dayton: { lat: 39.24, lon: -119.59 },
+  minden: { lat: 38.95, lon: -119.76 },
+  batlagundu: { lat: 10.17, lon: 77.77 },
+  usilampatti: { lat: 9.97, lon: 77.8 },
+  melur: { lat: 10.03, lon: 78.34 },
+  karaikudi: { lat: 10.07, lon: 78.78 },
+  bubaque: { lat: 11.28, lon: -15.83 },
+  quinhamel: { lat: 11.86, lon: -15.83 },
+  nhacra: { lat: 12.02, lon: -15.71 },
+  pirada: { lat: 12.38, lon: -14.15 },
 });
 
 function cartographicOf(position) {
