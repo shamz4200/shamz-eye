@@ -1336,6 +1336,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   goudomp: { lat: 12.53, lon: -15.72 },
   bounkiling: { lat: 12.99, lon: -15.87 },
   koussanar: { lat: 13.88, lon: -14.42 },
+  kocani: { lat: 41.92, lon: 22.41 },
+  pehcevo: { lat: 41.76, lon: 22.88 },
+  demirhisar: { lat: 41.22, lon: 21.2 },
+  dojran: { lat: 41.18, lon: 22.72 },
+  rosamond: { lat: 34.86, lon: -118.16 },
+  boron: { lat: 35.0, lon: -117.65 },
+  lakeisabella: { lat: 35.62, lon: -118.47 },
+  kernville: { lat: 35.75, lon: -118.42 },
+  uzhavoor: { lat: 9.83, lon: 76.65 },
+  erumely: { lat: 9.5, lon: 76.84 },
+  kattappana: { lat: 9.75, lon: 77.12 },
+  adimali: { lat: 10.01, lon: 76.95 },
+  rufisque: { lat: 14.72, lon: -17.27 },
+  bargny: { lat: 14.69, lon: -17.23 },
+  joalfadiouth: { lat: 14.16, lon: -16.83 },
+  kebemer: { lat: 15.37, lon: -16.45 },
 });
 
 function cartographicOf(position) {
