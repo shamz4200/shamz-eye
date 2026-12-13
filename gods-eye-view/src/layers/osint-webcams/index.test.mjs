@@ -1416,6 +1416,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   gabu: { lat: 12.28, lon: -14.22 },
   bafata: { lat: 12.17, lon: -14.66 },
   cacheu: { lat: 12.27, lon: -16.17 },
+  aracinovo: { lat: 42.02, lon: 21.57 },
+  bogovinje: { lat: 41.92, lon: 20.91 },
+  brvenica: { lat: 41.96, lon: 21.07 },
+  ilinden: { lat: 41.98, lon: 21.55 },
+  ely: { lat: 39.25, lon: -114.89 },
+  pioche: { lat: 37.93, lon: -114.45 },
+  caliente: { lat: 37.61, lon: -114.51 },
+  winnemucca: { lat: 40.97, lon: -117.74 },
+  periyakulam: { lat: 10.12, lon: 77.55 },
+  chinnamanur: { lat: 9.85, lon: 77.38 },
+  andipatti: { lat: 9.99, lon: 77.63 },
+  palani: { lat: 10.45, lon: 77.52 },
+  buba: { lat: 11.59, lon: -15.0 },
+  catio: { lat: 11.28, lon: -15.25 },
+  bolama: { lat: 11.58, lon: -15.48 },
+  farim: { lat: 12.48, lon: -15.22 },
 });
 
 function cartographicOf(position) {
