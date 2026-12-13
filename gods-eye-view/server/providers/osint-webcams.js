@@ -1930,6 +1930,24 @@ export const WINDY_REGIONS = Object.freeze({
   mandiana: Object.freeze({ lat: 10.63, lon: -8.68, radius: 50 }),
   bissikrima: Object.freeze({ lat: 10.85, lon: -11.12, radius: 50 }),
   timbo: Object.freeze({ lat: 10.62, lon: -11.83, radius: 50 }),
+  // Worldwide batch 104 (2026-12-13, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  delvine: Object.freeze({ lat: 39.93, lon: 20.1, radius: 50 }),
+  konispol: Object.freeze({ lat: 39.66, lon: 20.18, radius: 50 }),
+  erseke: Object.freeze({ lat: 40.33, lon: 20.68, radius: 50 }),
+  bilisht: Object.freeze({ lat: 40.63, lon: 20.99, radius: 50 }),
+  manhattan: Object.freeze({ lat: 38.54, lon: -117.07, radius: 50 }),
+  ione: Object.freeze({ lat: 38.69, lon: -117.73, radius: 50 }),
+  currant: Object.freeze({ lat: 38.74, lon: -115.47, radius: 50 }),
+  hiko: Object.freeze({ lat: 37.61, lon: -115.23, radius: 50 }),
+  tiruchendur: Object.freeze({ lat: 8.49, lon: 78.12, radius: 50 }),
+  kayalpattinam: Object.freeze({ lat: 8.57, lon: 78.12, radius: 50 }),
+  manur: Object.freeze({ lat: 8.77, lon: 77.65, radius: 50 }),
+  melapalayam: Object.freeze({ lat: 8.7, lon: 77.7, radius: 50 }),
+  mali: Object.freeze({ lat: 12.09, lon: -12.3, radius: 50 }),
+  sinko: Object.freeze({ lat: 8.87, lon: -8.81, radius: 50 }),
+  kolaboui: Object.freeze({ lat: 10.75, lon: -14.18, radius: 50 }),
+  benty: Object.freeze({ lat: 9.17, lon: -13.26, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
