@@ -1176,6 +1176,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   djibo: { lat: 14.1, lon: -1.63 },
   kongoussi: { lat: 13.33, lon: -1.53 },
   ziniare: { lat: 12.58, lon: -1.3 },
+  loznica: { lat: 44.53, lon: 19.22 },
+  bor: { lat: 44.07, lon: 22.1 },
+  negotin: { lat: 44.23, lon: 22.53 },
+  arandjelovac: { lat: 44.31, lon: 20.56 },
+  hesperia: { lat: 34.43, lon: -117.3 },
+  adelanto: { lat: 34.58, lon: -117.43 },
+  applevalley: { lat: 34.5, lon: -117.19 },
+  tehachapi: { lat: 35.13, lon: -118.45 },
+  attingal: { lat: 8.69, lon: 76.82 },
+  nedumangad: { lat: 8.61, lon: 77.0 },
+  varkala: { lat: 8.74, lon: 76.72 },
+  kayamkulam: { lat: 9.18, lon: 76.5 },
+  thies: { lat: 14.79, lon: -16.93 },
+  kaolack: { lat: 14.17, lon: -16.07 },
+  saintlouis: { lat: 16.02, lon: -16.49 },
+  ziguinchor: { lat: 12.57, lon: -16.27 },
 });
 
 function cartographicOf(position) {
