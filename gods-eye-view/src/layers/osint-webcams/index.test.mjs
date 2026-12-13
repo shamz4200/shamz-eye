@@ -1992,6 +1992,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   fadugu: { lat: 9.3, lon: -11.75 },
   alikalia: { lat: 9.25, lon: -11.65 },
   kamalo: { lat: 9.05, lon: -12.35 },
+  sukth: { lat: 41.42, lon: 19.52 },
+  maminas: { lat: 41.38, lon: 19.55 },
+  rrashbull: { lat: 41.3, lon: 19.5 },
+  xhafzotaj: { lat: 41.28, lon: 19.57 },
+  ivins: { lat: 37.17, lon: -113.68 },
+  gunlock: { lat: 37.28, lon: -113.78 },
+  veyo: { lat: 37.34, lon: -113.7 },
+  newharmony: { lat: 37.48, lon: -113.31 },
+  neikarapatti: { lat: 10.45, lon: 77.55 },
+  balasamudram: { lat: 10.43, lon: 77.58 },
+  kanakkanpatti: { lat: 10.47, lon: 77.52 },
+  chatrapatti: { lat: 10.55, lon: 77.78 },
+  yifin: { lat: 9.38, lon: -11.57 },
+  musaia: { lat: 9.75, lon: -11.57 },
+  krubola: { lat: 9.6, lon: -11.3 },
+  gbendembu: { lat: 9.15, lon: -12.05 },
 });
 
 function cartographicOf(position) {
