@@ -1224,6 +1224,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kaffrine: { lat: 14.11, lon: -15.55 },
   kedougou: { lat: 12.56, lon: -12.17 },
   sedhiou: { lat: 12.71, lon: -15.56 },
+  pljevlja: { lat: 43.36, lon: 19.36 },
+  bijelopolje: { lat: 43.04, lon: 19.74 },
+  berane: { lat: 42.84, lon: 19.87 },
+  rozaje: { lat: 42.84, lon: 20.17 },
+  farmersville: { lat: 36.3, lon: -119.21 },
+  lindsay: { lat: 36.2, lon: -119.09 },
+  dinuba: { lat: 36.54, lon: -119.39 },
+  reedley: { lat: 36.6, lon: -119.45 },
+  mavelikara: { lat: 9.25, lon: 76.54 },
+  thiruvalla: { lat: 9.38, lon: 76.57 },
+  changanassery: { lat: 9.45, lon: 76.54 },
+  pandalam: { lat: 9.23, lon: 76.68 },
+  velingara: { lat: 13.15, lon: -14.11 },
+  linguere: { lat: 15.39, lon: -15.12 },
+  podor: { lat: 16.65, lon: -14.96 },
+  richardtoll: { lat: 16.46, lon: -15.69 },
 });
 
 function cartographicOf(position) {
