@@ -1256,6 +1256,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bambey: { lat: 14.7, lon: -16.45 },
   mbacke: { lat: 14.8, lon: -15.91 },
   dahra: { lat: 15.35, lon: -15.48 },
+  gostivar: { lat: 41.8, lon: 20.91 },
+  kicevo: { lat: 41.51, lon: 20.96 },
+  debar: { lat: 41.52, lon: 20.53 },
+  struga: { lat: 41.18, lon: 20.68 },
+  sanger: { lat: 36.71, lon: -119.56 },
+  fowler: { lat: 36.63, lon: -119.68 },
+  woodlake: { lat: 36.41, lon: -119.1 },
+  cutler: { lat: 36.52, lon: -119.28 },
+  kanjirappally: { lat: 9.55, lon: 76.79 },
+  pala: { lat: 9.71, lon: 76.68 },
+  vaikom: { lat: 9.75, lon: 76.39 },
+  ettumanoor: { lat: 9.67, lon: 76.56 },
+  touba: { lat: 14.85, lon: -15.88 },
+  mbour: { lat: 14.42, lon: -16.96 },
+  tivaouane: { lat: 14.95, lon: -16.82 },
+  khombole: { lat: 14.77, lon: -16.69 },
 });
 
 function cartographicOf(position) {
