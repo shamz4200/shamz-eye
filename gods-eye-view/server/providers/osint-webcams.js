@@ -1372,6 +1372,24 @@ export const WINDY_REGIONS = Object.freeze({
   kaolack: Object.freeze({ lat: 14.17, lon: -16.07, radius: 50 }),
   saintlouis: Object.freeze({ lat: 16.02, lon: -16.49, radius: 50 }),
   ziguinchor: Object.freeze({ lat: 12.57, lon: -16.27, radius: 50 }),
+  // Worldwide batch 73 (2026-12-13, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  bijeljina: Object.freeze({ lat: 44.76, lon: 19.22, radius: 50 }),
+  doboj: Object.freeze({ lat: 44.73, lon: 18.09, radius: 50 }),
+  prijedor: Object.freeze({ lat: 44.98, lon: 16.71, radius: 50 }),
+  gradiska: Object.freeze({ lat: 45.14, lon: 17.25, radius: 50 }),
+  delano: Object.freeze({ lat: 35.77, lon: -119.25, radius: 50 }),
+  wasco: Object.freeze({ lat: 35.59, lon: -119.34, radius: 50 }),
+  shafter: Object.freeze({ lat: 35.5, lon: -119.27, radius: 50 }),
+  porterville: Object.freeze({ lat: 36.07, lon: -119.02, radius: 50 }),
+  kottarakkara: Object.freeze({ lat: 9.0, lon: 76.77, radius: 50 }),
+  punalur: Object.freeze({ lat: 9.01, lon: 77.09, radius: 50 }),
+  chengannur: Object.freeze({ lat: 9.32, lon: 76.61, radius: 50 }),
+  mavelikkara: Object.freeze({ lat: 9.25, lon: 76.54, radius: 50 }),
+  tambacounda: Object.freeze({ lat: 13.77, lon: -13.67, radius: 50 }),
+  kolda: Object.freeze({ lat: 12.89, lon: -14.94, radius: 50 }),
+  matam: Object.freeze({ lat: 15.65, lon: -13.26, radius: 50 }),
+  louga: Object.freeze({ lat: 15.62, lon: -16.22, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
