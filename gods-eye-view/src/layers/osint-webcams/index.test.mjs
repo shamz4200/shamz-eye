@@ -1160,6 +1160,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   fadangourma: { lat: 12.06, lon: 0.36 },
   po: { lat: 11.17, lon: -1.15 },
   diapaga: { lat: 12.07, lon: 1.79 },
+  jagodina: { lat: 43.98, lon: 21.26 },
+  paracin: { lat: 43.86, lon: 21.4 },
+  cuprija: { lat: 43.93, lon: 21.37 },
+  pozarevac: { lat: 44.62, lon: 21.19 },
+  santaclarita: { lat: 34.44, lon: -118.61 },
+  victorville: { lat: 34.54, lon: -117.29 },
+  barstow: { lat: 34.9, lon: -117.02 },
+  ridgecrest: { lat: 35.62, lon: -117.67 },
+  kalpetta: { lat: 11.61, lon: 76.08 },
+  mananthavady: { lat: 11.8, lon: 76.0 },
+  sultanbathery: { lat: 11.67, lon: 76.27 },
+  nilambur: { lat: 11.28, lon: 76.23 },
+  dori: { lat: 14.03, lon: -0.03 },
+  djibo: { lat: 14.1, lon: -1.63 },
+  kongoussi: { lat: 13.33, lon: -1.53 },
+  ziniare: { lat: 12.58, lon: -1.3 },
 });
 
 function cartographicOf(position) {
