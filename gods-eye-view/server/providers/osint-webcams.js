@@ -2200,6 +2200,24 @@ export const WINDY_REGIONS = Object.freeze({
   shenge: Object.freeze({ lat: 7.93, lon: -12.72, radius: 50 }),
   sumbuya: Object.freeze({ lat: 7.87, lon: -11.93, radius: 50 }),
   tihun: Object.freeze({ lat: 7.92, lon: -11.91, radius: 50 }),
+  // Worldwide batch 119 (2026-12-13, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  himare: Object.freeze({ lat: 40.1, lon: 19.74, radius: 50 }),
+  pilur: Object.freeze({ lat: 40.12, lon: 19.73, radius: 50 }),
+  vranisht: Object.freeze({ lat: 40.23, lon: 19.68, radius: 50 }),
+  kudhes: Object.freeze({ lat: 40.15, lon: 19.75, radius: 50 }),
+  loa: Object.freeze({ lat: 38.4, lon: -111.64, radius: 50 }),
+  junction: Object.freeze({ lat: 38.24, lon: -112.22, radius: 50 }),
+  grover: Object.freeze({ lat: 38.22, lon: -111.35, radius: 50 }),
+  boulder: Object.freeze({ lat: 37.91, lon: -111.42, radius: 50 }),
+  sempatti: Object.freeze({ lat: 10.2, lon: 77.82, radius: 50 }),
+  ayakudi: Object.freeze({ lat: 10.43, lon: 77.56, radius: 50 }),
+  thandikudi: Object.freeze({ lat: 10.3, lon: 77.64, radius: 50 }),
+  pannaikadu: Object.freeze({ lat: 10.29, lon: 77.6, radius: 50 }),
+  gbangbatok: Object.freeze({ lat: 7.91, lon: -12.25, radius: 50 }),
+  koribondo: Object.freeze({ lat: 7.72, lon: -12.22, radius: 50 }),
+  potoru: Object.freeze({ lat: 7.42, lon: -11.72, radius: 50 }),
+  sulima: Object.freeze({ lat: 7.05, lon: -11.58, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
