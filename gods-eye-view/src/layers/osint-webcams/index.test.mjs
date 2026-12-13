@@ -1480,6 +1480,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   xitole: { lat: 12.08, lon: -14.62 },
   contuboel: { lat: 12.37, lon: -14.57 },
   sonaco: { lat: 12.28, lon: -14.35 },
+  staronagoricane: { lat: 42.19, lon: 21.83 },
+  centarzupa: { lat: 41.47, lon: 20.74 },
+  chuchersandevo: { lat: 42.11, lon: 21.36 },
+  cesinovooblesevo: { lat: 41.87, lon: 22.36 },
+  bouldercity: { lat: 35.98, lon: -114.83 },
+  laughlin: { lat: 35.17, lon: -114.57 },
+  westwendover: { lat: 40.74, lon: -114.07 },
+  carlin: { lat: 40.71, lon: -116.11 },
+  ramanathapuram: { lat: 9.36, lon: 78.83 },
+  rameswaram: { lat: 9.29, lon: 79.31 },
+  aruppukkottai: { lat: 9.51, lon: 78.1 },
+  virudhunagar: { lat: 9.59, lon: 77.96 },
+  bigene: { lat: 12.45, lon: -15.53 },
+  ingore: { lat: 12.32, lon: -15.75 },
+  quebo: { lat: 11.4, lon: -14.33 },
+  cacine: { lat: 11.09, lon: -15.09 },
 });
 
 function cartographicOf(position) {
