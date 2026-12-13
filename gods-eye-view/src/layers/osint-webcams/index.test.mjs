@@ -1800,6 +1800,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   lunsar: { lat: 8.68, lon: -12.47 },
   segbwema: { lat: 8.08, lon: -10.95 },
   kamakwie: { lat: 9.48, lon: -12.23 },
+  shengjin: { lat: 41.81, lon: 19.59 },
+  velipoje: { lat: 41.86, lon: 19.44 },
+  ksamil: { lat: 39.77, lon: 20.0 },
+  dhermi: { lat: 40.15, lon: 19.64 },
+  sutcliffe: { lat: 39.95, lon: -119.6 },
+  hazen: { lat: 39.57, lon: -119.05 },
+  osino: { lat: 40.99, lon: -115.68 },
+  deeth: { lat: 41.06, lon: -115.27 },
+  sedapatti: { lat: 9.82, lon: 77.8 },
+  chekkanurani: { lat: 9.83, lon: 77.95 },
+  othakadai: { lat: 9.94, lon: 78.18 },
+  thiruparankundram: { lat: 9.88, lon: 78.07 },
+  tongo: { lat: 8.18, lon: -10.92 },
+  daru: { lat: 7.99, lon: -10.85 },
+  pendembu: { lat: 8.11, lon: -10.7 },
+  blama: { lat: 7.87, lon: -11.33 },
 });
 
 function cartographicOf(position) {
