@@ -1640,6 +1640,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   lelouma: { lat: 11.43, lon: -12.82 },
   tougue: { lat: 11.44, lon: -11.67 },
   gaoual: { lat: 11.75, lon: -13.2 },
+  rreshen: { lat: 41.77, lon: 19.87 },
+  lac: { lat: 41.64, lon: 19.71 },
+  cerrik: { lat: 41.03, lon: 19.98 },
+  divjake: { lat: 40.99, lon: 19.53 },
+  empire: { lat: 40.58, lon: -119.35 },
+  imlay: { lat: 40.66, lon: -118.16 },
+  golconda: { lat: 40.95, lon: -117.49 },
+  beowawe: { lat: 40.59, lon: -116.47 },
+  shenkottai: { lat: 8.98, lon: 77.25 },
+  kadayanallur: { lat: 9.08, lon: 77.35 },
+  puliyangudi: { lat: 9.17, lon: 77.4 },
+  vasudevanallur: { lat: 9.23, lon: 77.42 },
+  forecariah: { lat: 9.43, lon: -13.09 },
+  coyah: { lat: 9.71, lon: -13.39 },
+  dubreka: { lat: 9.79, lon: -13.49 },
+  boffa: { lat: 10.17, lon: -14.03 },
 });
 
 function cartographicOf(position) {
