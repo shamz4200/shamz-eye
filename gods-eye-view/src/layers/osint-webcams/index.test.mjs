@@ -1944,6 +1944,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   koribondo: { lat: 7.72, lon: -12.22 },
   potoru: { lat: 7.42, lon: -11.72 },
   sulima: { lat: 7.05, lon: -11.58 },
+  butrint: { lat: 39.75, lon: 20.02 },
+  seman: { lat: 40.82, lon: 19.38 },
+  apollonia: { lat: 40.72, lon: 19.47 },
+  dimal: { lat: 40.78, lon: 19.95 },
+  orderville: { lat: 37.27, lon: -112.64 },
+  alton: { lat: 37.44, lon: -112.48 },
+  brycecanyon: { lat: 37.63, lon: -112.17 },
+  parowan: { lat: 37.84, lon: -112.83 },
+  pachalur: { lat: 10.42, lon: 77.62 },
+  mannavanur: { lat: 10.2, lon: 77.35 },
+  poombarai: { lat: 10.28, lon: 77.42 },
+  vilpatti: { lat: 10.25, lon: 77.5 },
+  sefadu: { lat: 8.64, lon: -10.97 },
+  nimikoro: { lat: 8.6, lon: -10.9 },
+  tankoro: { lat: 8.65, lon: -10.95 },
+  gbense: { lat: 8.58, lon: -11.0 },
 });
 
 function cartographicOf(position) {
