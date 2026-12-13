@@ -1976,6 +1976,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kamara: { lat: 8.55, lon: -10.85 },
   mafindor: { lat: 8.95, lon: -10.95 },
   gbane: { lat: 8.75, lon: -10.65 },
+  bushat: { lat: 41.93, lon: 19.52 },
+  dajc: { lat: 42.02, lon: 19.42 },
+  kallmet: { lat: 41.85, lon: 19.62 },
+  thumane: { lat: 41.56, lon: 19.68 },
+  enterprise: { lat: 37.57, lon: -113.71 },
+  toquerville: { lat: 37.25, lon: -113.28 },
+  virgin: { lat: 37.2, lon: -113.19 },
+  rockville: { lat: 37.16, lon: -113.04 },
+  shanarpatti: { lat: 10.32, lon: 78.0 },
+  ammayanaickanur: { lat: 10.28, lon: 77.85 },
+  vathalagundu: { lat: 10.15, lon: 77.75 },
+  pattiveeranpatti: { lat: 10.2, lon: 77.68 },
+  binkolo: { lat: 8.93, lon: -11.85 },
+  fadugu: { lat: 9.3, lon: -11.75 },
+  alikalia: { lat: 9.25, lon: -11.65 },
+  kamalo: { lat: 9.05, lon: -12.35 },
 });
 
 function cartographicOf(position) {
