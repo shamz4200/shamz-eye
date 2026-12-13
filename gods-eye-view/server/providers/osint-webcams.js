@@ -1858,6 +1858,24 @@ export const WINDY_REGIONS = Object.freeze({
   fria: Object.freeze({ lat: 10.37, lon: -13.54, radius: 50 }),
   pita: Object.freeze({ lat: 11.06, lon: -12.4, radius: 50 }),
   dalaba: Object.freeze({ lat: 10.7, lon: -12.25, radius: 50 }),
+  // Worldwide batch 100 (2026-12-13, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  gramsh: Object.freeze({ lat: 40.87, lon: 20.18, radius: 50 }),
+  librazhd: Object.freeze({ lat: 41.18, lon: 20.31, radius: 50 }),
+  bulqize: Object.freeze({ lat: 41.49, lon: 20.22, radius: 50 }),
+  burrel: Object.freeze({ lat: 41.61, lon: 20.01, radius: 50 }),
+  nixon: Object.freeze({ lat: 39.84, lon: -119.37, radius: 50 }),
+  wadsworth: Object.freeze({ lat: 39.63, lon: -119.29, radius: 50 }),
+  stagecoach: Object.freeze({ lat: 39.38, lon: -119.37, radius: 50 }),
+  virginiacity: Object.freeze({ lat: 39.31, lon: -119.65, radius: 50 }),
+  alangulam: Object.freeze({ lat: 8.87, lon: 77.51, radius: 50 }),
+  pavoorchatram: Object.freeze({ lat: 8.99, lon: 77.38, radius: 50 }),
+  surandai: Object.freeze({ lat: 8.97, lon: 77.42, radius: 50 }),
+  kadayam: Object.freeze({ lat: 8.83, lon: 77.35, radius: 50 }),
+  koubia: Object.freeze({ lat: 11.58, lon: -11.93, radius: 50 }),
+  lelouma: Object.freeze({ lat: 11.43, lon: -12.82, radius: 50 }),
+  tougue: Object.freeze({ lat: 11.44, lon: -11.67, radius: 50 }),
+  gaoual: Object.freeze({ lat: 11.75, lon: -13.2, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
