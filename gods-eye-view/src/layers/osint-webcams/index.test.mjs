@@ -1496,6 +1496,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ingore: { lat: 12.32, lon: -15.75 },
   quebo: { lat: 11.4, lon: -14.33 },
   cacine: { lat: 11.09, lon: -15.09 },
+  makedonskakamenica: { lat: 42.01, lon: 22.59 },
+  karpos: { lat: 42.01, lon: 21.4 },
+  aerodrom: { lat: 41.98, lon: 21.46 },
+  butel: { lat: 42.05, lon: 21.42 },
+  wells: { lat: 41.11, lon: -114.97 },
+  jackpot: { lat: 41.99, lon: -114.67 },
+  owyhee: { lat: 41.94, lon: -116.18 },
+  mcdermitt: { lat: 41.99, lon: -117.72 },
+  sattur: { lat: 9.35, lon: 77.92 },
+  kovilpatti: { lat: 9.17, lon: 77.87 },
+  rajapalayam: { lat: 9.45, lon: 77.55 },
+  sankarankovil: { lat: 9.17, lon: 77.54 },
+  bedanda: { lat: 11.23, lon: -15.18 },
+  empada: { lat: 11.55, lon: -15.4 },
+  tite: { lat: 11.78, lon: -15.3 },
+  fulacunda: { lat: 11.47, lon: -15.19 },
 });
 
 function cartographicOf(position) {
