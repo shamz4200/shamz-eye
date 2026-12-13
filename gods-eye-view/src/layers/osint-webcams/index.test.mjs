@@ -1464,6 +1464,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   quinhamel: { lat: 11.86, lon: -15.83 },
   nhacra: { lat: 12.02, lon: -15.71 },
   pirada: { lat: 12.38, lon: -14.15 },
+  sopiste: { lat: 41.93, lon: 21.37 },
+  studenicani: { lat: 41.92, lon: 21.52 },
+  saraj: { lat: 42.01, lon: 21.32 },
+  krivogastani: { lat: 41.3, lon: 21.33 },
+  gardnerville: { lat: 38.94, lon: -119.74 },
+  silversprings: { lat: 39.42, lon: -119.22 },
+  pahrump: { lat: 36.21, lon: -115.98 },
+  mesquite: { lat: 36.81, lon: -114.07 },
+  devakottai: { lat: 9.95, lon: 78.82 },
+  sivaganga: { lat: 9.84, lon: 78.48 },
+  manamadurai: { lat: 9.68, lon: 78.45 },
+  paramakudi: { lat: 9.54, lon: 78.59 },
+  bambadinca: { lat: 12.02, lon: -14.87 },
+  xitole: { lat: 12.08, lon: -14.62 },
+  contuboel: { lat: 12.37, lon: -14.57 },
+  sonaco: { lat: 12.28, lon: -14.35 },
 });
 
 function cartographicOf(position) {
