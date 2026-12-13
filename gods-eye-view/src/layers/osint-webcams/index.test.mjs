@@ -1656,6 +1656,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   coyah: { lat: 9.71, lon: -13.39 },
   dubreka: { lat: 9.79, lon: -13.49 },
   boffa: { lat: 10.17, lon: -14.03 },
+  fushekruje: { lat: 41.47, lon: 19.72 },
+  mamurras: { lat: 41.63, lon: 19.7 },
+  rubik: { lat: 41.77, lon: 19.79 },
+  puke: { lat: 42.04, lon: 19.9 },
+  mcgill: { lat: 39.4, lon: -114.78 },
+  ruth: { lat: 39.28, lon: -114.99 },
+  cherrycreek: { lat: 39.91, lon: -114.99 },
+  jarbidge: { lat: 41.87, lon: -115.43 },
+  alwarthirunagari: { lat: 8.62, lon: 77.91 },
+  srivaikuntam: { lat: 8.63, lon: 77.93 },
+  sathankulam: { lat: 8.44, lon: 77.92 },
+  udangudi: { lat: 8.43, lon: 78.02 },
+  telimele: { lat: 10.9, lon: -13.03 },
+  koundara: { lat: 12.48, lon: -13.3 },
+  sangaredi: { lat: 11.08, lon: -13.77 },
+  kamsar: { lat: 10.65, lon: -14.62 },
 });
 
 function cartographicOf(position) {
