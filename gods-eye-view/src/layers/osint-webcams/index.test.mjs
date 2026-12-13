@@ -1352,6 +1352,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bargny: { lat: 14.69, lon: -17.23 },
   joalfadiouth: { lat: 14.16, lon: -16.83 },
   kebemer: { lat: 15.37, lon: -16.45 },
+  demirkapija: { lat: 41.41, lon: 22.24 },
+  vasilevo: { lat: 41.51, lon: 22.63 },
+  novoselo: { lat: 41.42, lon: 22.88 },
+  mogila: { lat: 41.11, lon: 21.42 },
+  bishop: { lat: 37.36, lon: -118.4 },
+  bigpine: { lat: 37.16, lon: -118.29 },
+  independence: { lat: 36.8, lon: -118.2 },
+  lonepine: { lat: 36.61, lon: -118.06 },
+  munnar: { lat: 10.09, lon: 77.06 },
+  devikulam: { lat: 10.06, lon: 77.11 },
+  nedumkandam: { lat: 9.84, lon: 77.15 },
+  vandiperiyar: { lat: 9.57, lon: 77.09 },
+  sokone: { lat: 13.88, lon: -16.37 },
+  passy: { lat: 13.85, lon: -16.28 },
+  malemhodar: { lat: 13.98, lon: -15.75 },
+  birkelane: { lat: 14.12, lon: -15.75 },
 });
 
 function cartographicOf(position) {
