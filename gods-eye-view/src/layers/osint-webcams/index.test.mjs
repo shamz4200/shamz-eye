@@ -2936,6 +2936,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   wonde: { lat: 8.3, lon: -11.62 },
   valunia: { lat: 8.02, lon: -11.72 },
   banta: { lat: 7.85, lon: -12.05 },
+  petran: { lat: 40.24, lon: 20.35 },
+  dishnice: { lat: 40.66, lon: 20.74 },
+  libonik: { lat: 40.73, lon: 20.69 },
+  vreshtas: { lat: 40.7, lon: 20.67 },
+  ferron: { lat: 39.09, lon: -111.13 },
+  orangeville: { lat: 39.22, lon: -111.05 },
+  emery: { lat: 38.92, lon: -111.25 },
+  clawson: { lat: 39.36, lon: -111.1 },
+  maravanmadam: { lat: 8.78, lon: 78.07 },
+  korampallam: { lat: 8.83, lon: 78.12 },
+  mappilaiurani: { lat: 8.72, lon: 78.16 },
+  mullakadu: { lat: 8.75, lon: 78.13 },
+  mosenesie: { lat: 7.55, lon: -12.3 },
+  saahun: { lat: 7.28, lon: -11.8 },
+  jendema: { lat: 7.13, lon: -11.68 },
+  gbonjema: { lat: 8.1, lon: -12.32 },
 });
 
 function cartographicOf(position) {
