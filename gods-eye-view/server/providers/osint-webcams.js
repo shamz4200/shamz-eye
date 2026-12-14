@@ -2506,6 +2506,24 @@ export const WINDY_REGIONS = Object.freeze({
   tokeh: Object.freeze({ lat: 8.33, lon: -13.17, radius: 50 }),
   lakka: Object.freeze({ lat: 8.37, lon: -13.27, radius: 50 }),
   sussex: Object.freeze({ lat: 8.21, lon: -13.19, radius: 50 }),
+  // Worldwide batch 136 (2026-12-14, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  broje: Object.freeze({ lat: 42.48, lon: 19.62, radius: 50 }),
+  rrapshe: Object.freeze({ lat: 42.53, lon: 19.55, radius: 50 }),
+  hoti: Object.freeze({ lat: 42.36, lon: 19.44, radius: 50 }),
+  ducaj: Object.freeze({ lat: 42.43, lon: 19.68, radius: 50 }),
+  mapleton: Object.freeze({ lat: 40.13, lon: -111.58, radius: 50 }),
+  springville: Object.freeze({ lat: 40.17, lon: -111.61, radius: 50 }),
+  palmyra: Object.freeze({ lat: 40.15, lon: -111.71, radius: 50 }),
+  springlake: Object.freeze({ lat: 40.06, lon: -111.72, radius: 50 }),
+  kottur: Object.freeze({ lat: 9.98, lon: 77.35, radius: 50 }),
+  sankarapuram: Object.freeze({ lat: 9.9, lon: 77.31, radius: 50 }),
+  pottipuram: Object.freeze({ lat: 9.96, lon: 77.3, radius: 50 }),
+  seepalakottai: Object.freeze({ lat: 9.95, lon: 77.28, radius: 50 }),
+  hamilton: Object.freeze({ lat: 8.28, lon: -13.17, radius: 50 }),
+  regent: Object.freeze({ lat: 8.42, lon: -13.25, radius: 50 }),
+  gloucester: Object.freeze({ lat: 8.44, lon: -13.24, radius: 50 }),
+  wilberforce: Object.freeze({ lat: 8.47, lon: -13.28, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
