@@ -2408,6 +2408,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   pepel: { lat: 8.57, lon: -13.08 },
   maforki: { lat: 8.75, lon: -12.78 },
   kaffubullom: { lat: 8.65, lon: -13.15 },
+  malzi: { lat: 42.03, lon: 20.43 },
+  grykecaje: { lat: 42.07, lon: 20.36 },
+  shkinak: { lat: 42.11, lon: 20.39 },
+  turaj: { lat: 42.05, lon: 20.48 },
+  westpoint: { lat: 41.13, lon: -112.1 },
+  marriottslaterville: { lat: 41.25, lon: -112.08 },
+  washingtonterrace: { lat: 41.19, lon: -111.99 },
+  uintah: { lat: 41.14, lon: -111.92 },
+  kamarajapuram: { lat: 9.9, lon: 77.48 },
+  samathuvapuram: { lat: 9.87, lon: 77.52 },
+  velayuthapuram: { lat: 9.84, lon: 77.45 },
+  thirumalapuram: { lat: 9.8, lon: 77.5 },
+  lokomasama: { lat: 8.82, lon: -13.18 },
+  marampa: { lat: 8.72, lon: -12.87 },
+  masimera: { lat: 8.68, lon: -12.72 },
+  tinkatupa: { lat: 8.9, lon: -12.95 },
 });
 
 function cartographicOf(position) {
