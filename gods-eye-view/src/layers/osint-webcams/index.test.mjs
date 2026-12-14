@@ -2648,6 +2648,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   giehun: { lat: 8.25, lon: -10.45 },
   kpetema: { lat: 8.12, lon: -10.62 },
   dia: { lat: 8.02, lon: -10.78 },
+  skenderbegas: { lat: 40.83, lon: 20.28 },
+  tervol: { lat: 40.9, lon: 20.22 },
+  kukur: { lat: 40.75, lon: 20.35 },
+  porocan: { lat: 40.82, lon: 20.15 },
+  portage: { lat: 41.97, lon: -112.05 },
+  howell: { lat: 41.8, lon: -112.44 },
+  snowville: { lat: 41.96, lon: -112.72 },
+  parkvalley: { lat: 41.82, lon: -113.32 },
+  madagupatti: { lat: 10.05, lon: 78.55 },
+  vayalogam: { lat: 10.12, lon: 78.65 },
+  keelapoongudi: { lat: 10.02, lon: 78.72 },
+  panangudi: { lat: 9.98, lon: 78.8 },
+  malema: { lat: 8.15, lon: -10.85 },
+  kpeje: { lat: 8.05, lon: -10.95 },
+  kissitongi: { lat: 8.55, lon: -10.35 },
+  upperbambara: { lat: 8.2, lon: -10.55 },
 });
 
 function cartographicOf(position) {
