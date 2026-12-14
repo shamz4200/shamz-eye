@@ -2504,6 +2504,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kanduleppiama: { lat: 8.02, lon: -11.08 },
   njaluahun: { lat: 7.97, lon: -11.42 },
   smallbo: { lat: 7.95, lon: -11.55 },
+  gjorice: { lat: 41.52, lon: 20.32 },
+  homesh: { lat: 41.49, lon: 20.38 },
+  fushebulqize: { lat: 41.5, lon: 20.22 },
+  sllatine: { lat: 41.44, lon: 20.42 },
+  wallsburg: { lat: 40.38, lon: -111.42 },
+  daniel: { lat: 40.29, lon: -111.37 },
+  interlaken: { lat: 40.55, lon: -111.52 },
+  hideout: { lat: 40.63, lon: -111.47 },
+  sankaranpatti: { lat: 9.85, lon: 77.35 },
+  kallapuram: { lat: 9.9, lon: 77.28 },
+  muthulingapuram: { lat: 9.8, lon: 77.4 },
+  kondamanaickenpatti: { lat: 9.75, lon: 77.33 },
+  tunkia: { lat: 8.1, lon: -11.25 },
+  lowerbambara: { lat: 8.05, lon: -11.05 },
+  goramamende: { lat: 8.2, lon: -11.3 },
+  malegohun: { lat: 7.9, lon: -11.6 },
 });
 
 function cartographicOf(position) {
