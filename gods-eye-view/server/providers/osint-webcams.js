@@ -3226,6 +3226,24 @@ export const WINDY_REGIONS = Object.freeze({
   sogbini: Object.freeze({ lat: 7.95, lon: -12.35, radius: 50 }),
   kpandakemoh: Object.freeze({ lat: 8.05, lon: -12.15, radius: 50 }),
   nongobabullom: Object.freeze({ lat: 7.75, lon: -12.55, radius: 50 }),
+  // Worldwide batch 176 (2026-12-14, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  radhime: Object.freeze({ lat: 40.34, lon: 19.45, radius: 50 }),
+  tragjas: Object.freeze({ lat: 40.32, lon: 19.48, radius: 50 }),
+  dukat: Object.freeze({ lat: 40.25, lon: 19.57, radius: 50 }),
+  llogara: Object.freeze({ lat: 40.2, lon: 19.59, radius: 50 }),
+  tooele: Object.freeze({ lat: 40.53, lon: -112.3, radius: 50 }),
+  grantsville: Object.freeze({ lat: 40.6, lon: -112.47, radius: 50 }),
+  rushvalley: Object.freeze({ lat: 40.32, lon: -112.45, radius: 50 }),
+  vernon: Object.freeze({ lat: 40.1, lon: -112.43, radius: 50 }),
+  uthirakosamangai: Object.freeze({ lat: 9.32, lon: 78.7, radius: 50 }),
+  peruvayal: Object.freeze({ lat: 9.35, lon: 78.72, radius: 50 }),
+  pottagavayal: Object.freeze({ lat: 9.42, lon: 78.75, radius: 50 }),
+  nambuthalai: Object.freeze({ lat: 9.72, lon: 79.08, radius: 50 }),
+  tormabum: Object.freeze({ lat: 7.53, lon: -12.35, radius: 50 }),
+  gbonge: Object.freeze({ lat: 7.65, lon: -12.25, radius: 50 }),
+  jong: Object.freeze({ lat: 7.58, lon: -12.2, radius: 50 }),
+  bum: Object.freeze({ lat: 7.5, lon: -12.42, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
