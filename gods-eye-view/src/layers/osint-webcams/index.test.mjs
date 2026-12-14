@@ -2488,6 +2488,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kunike: { lat: 8.9, lon: -11.8 },
   sambaia: { lat: 8.75, lon: -11.9 },
   tane: { lat: 8.65, lon: -12.0 },
+  shupenze: { lat: 41.53, lon: 20.25 },
+  zerqan: { lat: 41.57, lon: 20.42 },
+  martanesh: { lat: 41.35, lon: 20.2 },
+  ostren: { lat: 41.42, lon: 20.47 },
+  kamas: { lat: 40.64, lon: -111.28 },
+  oakley: { lat: 40.71, lon: -111.3 },
+  francis: { lat: 40.62, lon: -111.27 },
+  woodland: { lat: 40.55, lon: -111.17 },
+  megamalai: { lat: 9.69, lon: 77.39 },
+  vallalnathi: { lat: 10.04, lon: 77.46 },
+  periyapatti: { lat: 9.78, lon: 77.32 },
+  koodalur: { lat: 9.72, lon: 77.31 },
+  dodo: { lat: 7.87, lon: -11.23 },
+  kanduleppiama: { lat: 8.02, lon: -11.08 },
+  njaluahun: { lat: 7.97, lon: -11.42 },
+  smallbo: { lat: 7.95, lon: -11.55 },
 });
 
 function cartographicOf(position) {
