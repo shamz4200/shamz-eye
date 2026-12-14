@@ -2712,6 +2712,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   massam: { lat: 7.15, lon: -11.65 },
   barri: { lat: 7.1, lon: -11.55 },
   makpele: { lat: 7.05, lon: -11.75 },
+  sult: { lat: 40.83, lon: 20.32 },
+  gjergjan: { lat: 41.08, lon: 20.12 },
+  paper: { lat: 41.15, lon: 20.15 },
+  tregan: { lat: 41.02, lon: 20.15 },
+  penrose: { lat: 41.71, lon: -112.25 },
+  beaverdam: { lat: 41.82, lon: -112.07 },
+  washakie: { lat: 41.93, lon: -112.2 },
+  randolph: { lat: 41.67, lon: -111.19 },
+  kadaladi: { lat: 9.22, lon: 78.4 },
+  bogalur: { lat: 9.35, lon: 78.68 },
+  nainarkoil: { lat: 9.52, lon: 78.65 },
+  rajasingamangalam: { lat: 9.65, lon: 78.9 },
+  gallinesperi: { lat: 7.25, lon: -11.65 },
+  kpaka: { lat: 7.32, lon: -11.83 },
+  manosakrim: { lat: 7.18, lon: -11.9 },
+  pangakrim: { lat: 7.08, lon: -11.95 },
 });
 
 function cartographicOf(position) {
