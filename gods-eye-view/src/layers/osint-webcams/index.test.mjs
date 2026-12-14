@@ -2952,6 +2952,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   saahun: { lat: 7.28, lon: -11.8 },
   jendema: { lat: 7.13, lon: -11.68 },
   gbonjema: { lat: 8.1, lon: -12.32 },
+  zemblak: { lat: 40.68, lon: 20.85 },
+  mborje: { lat: 40.63, lon: 20.79 },
+  leuse: { lat: 40.22, lon: 20.33 },
+  ogdunan: { lat: 40.3, lon: 20.28 },
+  castledale: { lat: 39.21, lon: -111.02 },
+  huntington: { lat: 39.33, lon: -110.96 },
+  elmo: { lat: 39.39, lon: -110.85 },
+  moore: { lat: 38.94, lon: -111.2 },
+  meelavittan: { lat: 8.82, lon: 78.1 },
+  ayyanadaippu: { lat: 8.85, lon: 78.08 },
+  vellapatti: { lat: 8.9, lon: 78.18 },
+  threspuram: { lat: 8.83, lon: 78.17 },
+  gbanahun: { lat: 7.35, lon: -11.72 },
+  faala: { lat: 7.2, lon: -11.6 },
+  perri: { lat: 7.08, lon: -11.55 },
+  sowa: { lat: 7.42, lon: -11.85 },
 });
 
 function cartographicOf(position) {
