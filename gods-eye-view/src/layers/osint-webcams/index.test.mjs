@@ -2232,6 +2232,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   congotown: { lat: 8.45, lon: -13.25 },
   murraytown: { lat: 8.46, lon: -13.26 },
   adonkia: { lat: 8.38, lon: -13.2 },
+  fishta: { lat: 41.88, lon: 19.68 },
+  hajmel: { lat: 41.99, lon: 19.55 },
+  nenshat: { lat: 41.95, lon: 19.57 },
+  pistull: { lat: 41.93, lon: 19.53 },
+  americanfork: { lat: 40.38, lon: -111.79 },
+  lehi: { lat: 40.39, lon: -111.85 },
+  saratogasprings: { lat: 40.35, lon: -111.9 },
+  eaglemountain: { lat: 40.31, lon: -112.01 },
+  poomalaikundu: { lat: 10.02, lon: 77.55 },
+  seelayampatti: { lat: 9.98, lon: 77.52 },
+  thappukundu: { lat: 9.95, lon: 77.5 },
+  venkatachalapuram: { lat: 9.9, lon: 77.48 },
+  hillstation: { lat: 8.46, lon: -13.26 },
+  tengbehtown: { lat: 8.47, lon: -13.27 },
+  kingtom: { lat: 8.49, lon: -13.24 },
+  brookfields: { lat: 8.48, lon: -13.25 },
 });
 
 function cartographicOf(position) {
