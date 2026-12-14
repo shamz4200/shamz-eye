@@ -2024,6 +2024,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mabonto: { lat: 8.85, lon: -12.05 },
   makali: { lat: 8.78, lon: -11.95 },
   yele: { lat: 8.62, lon: -12.08 },
+  berzhite: { lat: 41.25, lon: 19.87 },
+  baldushk: { lat: 41.18, lon: 19.75 },
+  farke: { lat: 41.31, lon: 19.89 },
+  shengjergj: { lat: 41.35, lon: 20.1 },
+  brookside: { lat: 37.45, lon: -113.62 },
+  shivwits: { lat: 37.18, lon: -113.78 },
+  pintura: { lat: 37.32, lon: -113.45 },
+  andersonjunction: { lat: 37.38, lon: -113.28 },
+  pethuparai: { lat: 10.28, lon: 77.42 },
+  perumparai: { lat: 10.3, lon: 77.4 },
+  attuvampatti: { lat: 10.25, lon: 77.47 },
+  vellagavi: { lat: 10.2, lon: 77.4 },
+  matotoka: { lat: 8.7, lon: -12.0 },
+  rokonta: { lat: 8.9, lon: -12.2 },
+  mongo: { lat: 9.23, lon: -11.85 },
+  masingbi: { lat: 8.75, lon: -11.85 },
 });
 
 function cartographicOf(position) {
