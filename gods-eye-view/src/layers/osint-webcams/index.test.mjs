@@ -2520,6 +2520,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   lowerbambara: { lat: 8.05, lon: -11.05 },
   goramamende: { lat: 8.2, lon: -11.3 },
   malegohun: { lat: 7.9, lon: -11.6 },
+  xiber: { lat: 41.65, lon: 20.12 },
+  suc: { lat: 41.58, lon: 20.1 },
+  gurre: { lat: 41.55, lon: 20.02 },
+  baz: { lat: 41.68, lon: 20.05 },
+  logan: { lat: 41.74, lon: -111.83 },
+  smithfield: { lat: 41.84, lon: -111.83 },
+  hyrum: { lat: 41.63, lon: -111.85 },
+  providence: { lat: 41.71, lon: -111.82 },
+  kalaiyarkoil: { lat: 9.85, lon: 78.63 },
+  ilayangudi: { lat: 9.63, lon: 78.63 },
+  singampunari: { lat: 10.18, lon: 78.42 },
+  thiruppuvanam: { lat: 9.83, lon: 78.38 },
+  gaura: { lat: 7.85, lon: -11.05 },
+  langrama: { lat: 8.0, lon: -11.15 },
+  niawa: { lat: 7.95, lon: -11.35 },
+  nomo: { lat: 8.05, lon: -11.0 },
 });
 
 function cartographicOf(position) {
