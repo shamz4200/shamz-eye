@@ -2056,6 +2056,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   foredugu: { lat: 8.97, lon: -12.3 },
   gbalamuya: { lat: 9.05, lon: -12.93 },
   kagbere: { lat: 8.95, lon: -11.9 },
+  marikaj: { lat: 41.42, lon: 19.69 },
+  rinas: { lat: 41.41, lon: 19.72 },
+  patok: { lat: 41.62, lon: 19.59 },
+  fushekuqe: { lat: 41.56, lon: 19.6 },
+  cedarcity: { lat: 37.68, lon: -113.06 },
+  enoch: { lat: 37.77, lon: -113.03 },
+  brianhead: { lat: 37.7, lon: -112.85 },
+  duckcreekvillage: { lat: 37.52, lon: -112.68 },
+  berijam: { lat: 10.19, lon: 77.4 },
+  pallangi: { lat: 10.2, lon: 77.51 },
+  kukkal: { lat: 10.33, lon: 77.36 },
+  vaigaidam: { lat: 10.05, lon: 77.59 },
+  kukuna: { lat: 9.08, lon: -12.92 },
+  kassirie: { lat: 9.13, lon: -12.83 },
+  barmoi: { lat: 9.03, lon: -12.77 },
+  rogbere: { lat: 8.88, lon: -12.78 },
 });
 
 function cartographicOf(position) {
