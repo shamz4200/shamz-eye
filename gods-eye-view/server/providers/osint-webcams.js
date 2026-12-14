@@ -2434,6 +2434,24 @@ export const WINDY_REGIONS = Object.freeze({
   largo: Object.freeze({ lat: 8.02, lon: -11.35, radius: 50 }),
   sembehun: Object.freeze({ lat: 7.95, lon: -11.55, radius: 50 }),
   nongowa: Object.freeze({ lat: 7.88, lon: -11.19, radius: 50 }),
+  // Worldwide batch 132 (2026-12-14, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  drenove: Object.freeze({ lat: 40.6, lon: 20.8, radius: 50 }),
+  vithkuq: Object.freeze({ lat: 40.52, lon: 20.59, radius: 50 }),
+  mollas: Object.freeze({ lat: 40.42, lon: 20.72, radius: 50 }),
+  qatrom: Object.freeze({ lat: 40.65, lon: 20.72, radius: 50 }),
+  scipio: Object.freeze({ lat: 39.25, lon: -112.11, radius: 50 }),
+  deseret: Object.freeze({ lat: 39.29, lon: -112.65, radius: 50 }),
+  kanosh: Object.freeze({ lat: 38.79, lon: -112.44, radius: 50 }),
+  meadow: Object.freeze({ lat: 38.87, lon: -112.41, radius: 50 }),
+  thevaram: Object.freeze({ lat: 9.9, lon: 77.23, radius: 50 }),
+  kuchanur: Object.freeze({ lat: 9.8, lon: 77.25, radius: 50 }),
+  rayappanpatti: Object.freeze({ lat: 9.78, lon: 77.35, radius: 50 }),
+  hanumanthanpatti: Object.freeze({ lat: 9.83, lon: 77.4, radius: 50 }),
+  sewafe: Object.freeze({ lat: 8.72, lon: -11.03, radius: 50 }),
+  tombo: Object.freeze({ lat: 8.21, lon: -13.11, radius: 50 }),
+  sinkunia: Object.freeze({ lat: 9.62, lon: -11.87, radius: 50 }),
+  bafodia: Object.freeze({ lat: 9.55, lon: -11.93, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
