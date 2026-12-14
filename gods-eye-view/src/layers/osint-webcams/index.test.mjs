@@ -2312,6 +2312,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kurru: { lat: 9.55, lon: -11.45 },
   kondembaia: { lat: 9.45, lon: -11.0 },
   yogomaia: { lat: 9.58, lon: -11.62 },
+  fajze: { lat: 42.22, lon: 20.4 },
+  golaj: { lat: 42.18, lon: 20.48 },
+  helshan: { lat: 42.13, lon: 20.44 },
+  vlahna: { lat: 42.2, lon: 20.31 },
+  magna: { lat: 40.71, lon: -112.1 },
+  westvalleycity: { lat: 40.69, lon: -111.94 },
+  murray: { lat: 40.67, lon: -111.89 },
+  sandy: { lat: 40.59, lon: -111.86 },
+  kodangipatti: { lat: 9.92, lon: 77.44 },
+  bommayagoundanpatti: { lat: 9.96, lon: 77.39 },
+  erumalainaickenpatti: { lat: 9.98, lon: 77.43 },
+  kullappagoundanpatti: { lat: 10.03, lon: 77.36 },
+  kurubonla: { lat: 9.68, lon: -11.2 },
+  serekolia: { lat: 9.55, lon: -11.28 },
+  kambaia: { lat: 9.72, lon: -11.08 },
+  dunkan: { lat: 9.46, lon: -11.35 },
 });
 
 function cartographicOf(position) {
