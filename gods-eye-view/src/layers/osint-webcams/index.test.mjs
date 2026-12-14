@@ -2552,6 +2552,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mandu: { lat: 8.0, lon: -10.65 },
   pejewest: { lat: 8.05, lon: -10.72 },
   yawei: { lat: 8.2, lon: -10.65 },
+  zallrec: { lat: 41.68, lon: 20.34 },
+  gjuras: { lat: 41.7, lon: 20.3 },
+  radomire: { lat: 41.78, lon: 20.45 },
+  kovashice: { lat: 41.72, lon: 20.4 },
+  clarkston: { lat: 41.92, lon: -112.05 },
+  trenton: { lat: 41.91, lon: -111.92 },
+  amalga: { lat: 41.88, lon: -111.91 },
+  hydepark: { lat: 41.8, lon: -111.82 },
+  sakkottai: { lat: 10.05, lon: 78.82 },
+  kandanur: { lat: 10.1, lon: 78.78 },
+  puduvayal: { lat: 10.08, lon: 78.83 },
+  okkur: { lat: 9.92, lon: 78.67 },
+  kangama: { lat: 8.05, lon: -10.35 },
+  jawie: { lat: 8.25, lon: -10.55 },
+  kissiteng: { lat: 8.55, lon: -10.25 },
+  kissikama: { lat: 8.42, lon: -10.3 },
 });
 
 function cartographicOf(position) {
