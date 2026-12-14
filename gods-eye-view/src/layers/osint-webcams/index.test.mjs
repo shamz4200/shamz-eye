@@ -2008,6 +2008,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   musaia: { lat: 9.75, lon: -11.57 },
   krubola: { lat: 9.6, lon: -11.3 },
   gbendembu: { lat: 9.15, lon: -12.05 },
+  manze: { lat: 41.48, lon: 19.58 },
+  ndroq: { lat: 41.28, lon: 19.62 },
+  peze: { lat: 41.25, lon: 19.7 },
+  petrele: { lat: 41.26, lon: 19.85 },
+  central: { lat: 37.42, lon: -113.65 },
+  pinevalley: { lat: 37.38, lon: -113.48 },
+  dammeronvalley: { lat: 37.3, lon: -113.62 },
+  harrisburg: { lat: 37.2, lon: -113.38 },
+  kookal: { lat: 10.3, lon: 77.35 },
+  kavunji: { lat: 10.28, lon: 77.38 },
+  kilavarai: { lat: 10.2, lon: 77.32 },
+  poondi: { lat: 10.22, lon: 77.42 },
+  batkanu: { lat: 9.05, lon: -12.3 },
+  mabonto: { lat: 8.85, lon: -12.05 },
+  makali: { lat: 8.78, lon: -11.95 },
+  yele: { lat: 8.62, lon: -12.08 },
 });
 
 function cartographicOf(position) {
