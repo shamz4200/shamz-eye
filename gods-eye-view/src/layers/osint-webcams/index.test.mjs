@@ -2184,6 +2184,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kossoh: { lat: 8.33, lon: -13.08 },
   kissy: { lat: 8.47, lon: -13.19 },
   calaba: { lat: 8.38, lon: -13.15 },
+  boga: { lat: 42.4, lon: 19.63 },
+  razem: { lat: 42.37, lon: 19.64 },
+  vukel: { lat: 42.48, lon: 19.65 },
+  nikc: { lat: 42.45, lon: 19.72 },
+  genola: { lat: 39.95, lon: -111.85 },
+  elberta: { lat: 39.94, lon: -111.97 },
+  benjamin: { lat: 40.12, lon: -111.72 },
+  lakeshore: { lat: 40.1, lon: -111.74 },
+  lakshmipuram: { lat: 9.93, lon: 77.33 },
+  silamalai: { lat: 9.88, lon: 77.4 },
+  rajadhani: { lat: 9.92, lon: 77.3 },
+  endapuli: { lat: 10.02, lon: 77.42 },
+  kent: { lat: 8.17, lon: -13.17 },
+  tokeh: { lat: 8.33, lon: -13.17 },
+  lakka: { lat: 8.37, lon: -13.27 },
+  sussex: { lat: 8.21, lon: -13.19 },
 });
 
 function cartographicOf(position) {
