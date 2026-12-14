@@ -2120,6 +2120,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bunumbu: { lat: 8.05, lon: -10.85 },
   gorahun: { lat: 8.28, lon: -10.83 },
   jojoima: { lat: 8.13, lon: -10.75 },
+  dardhe: { lat: 40.52, lon: 20.83 },
+  voskopoje: { lat: 40.63, lon: 20.59 },
+  boboshtice: { lat: 40.63, lon: 20.87 },
+  bulgarec: { lat: 40.59, lon: 20.73 },
+  oakcity: { lat: 39.38, lon: -112.35 },
+  leamington: { lat: 39.56, lon: -112.28 },
+  lynndyl: { lat: 39.52, lon: -112.36 },
+  holden: { lat: 39.1, lon: -112.27 },
+  markayankottai: { lat: 9.92, lon: 77.25 },
+  kadamalaikundu: { lat: 9.84, lon: 77.42 },
+  mayiladumparai: { lat: 9.85, lon: 77.48 },
+  varusanadu: { lat: 9.78, lon: 77.42 },
+  hangha: { lat: 7.93, lon: -11.42 },
+  largo: { lat: 8.02, lon: -11.35 },
+  sembehun: { lat: 7.95, lon: -11.55 },
+  nongowa: { lat: 7.88, lon: -11.19 },
 });
 
 function cartographicOf(position) {
