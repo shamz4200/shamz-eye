@@ -2542,6 +2542,24 @@ export const WINDY_REGIONS = Object.freeze({
   congotown: Object.freeze({ lat: 8.45, lon: -13.25, radius: 50 }),
   murraytown: Object.freeze({ lat: 8.46, lon: -13.26, radius: 50 }),
   adonkia: Object.freeze({ lat: 8.38, lon: -13.2, radius: 50 }),
+  // Worldwide batch 138 (2026-12-14, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  fishta: Object.freeze({ lat: 41.88, lon: 19.68, radius: 50 }),
+  hajmel: Object.freeze({ lat: 41.99, lon: 19.55, radius: 50 }),
+  nenshat: Object.freeze({ lat: 41.95, lon: 19.57, radius: 50 }),
+  pistull: Object.freeze({ lat: 41.93, lon: 19.53, radius: 50 }),
+  americanfork: Object.freeze({ lat: 40.38, lon: -111.79, radius: 50 }),
+  lehi: Object.freeze({ lat: 40.39, lon: -111.85, radius: 50 }),
+  saratogasprings: Object.freeze({ lat: 40.35, lon: -111.9, radius: 50 }),
+  eaglemountain: Object.freeze({ lat: 40.31, lon: -112.01, radius: 50 }),
+  poomalaikundu: Object.freeze({ lat: 10.02, lon: 77.55, radius: 50 }),
+  seelayampatti: Object.freeze({ lat: 9.98, lon: 77.52, radius: 50 }),
+  thappukundu: Object.freeze({ lat: 9.95, lon: 77.5, radius: 50 }),
+  venkatachalapuram: Object.freeze({ lat: 9.9, lon: 77.48, radius: 50 }),
+  hillstation: Object.freeze({ lat: 8.46, lon: -13.26, radius: 50 }),
+  tengbehtown: Object.freeze({ lat: 8.47, lon: -13.27, radius: 50 }),
+  kingtom: Object.freeze({ lat: 8.49, lon: -13.24, radius: 50 }),
+  brookfields: Object.freeze({ lat: 8.48, lon: -13.25, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
