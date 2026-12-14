@@ -2776,6 +2776,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   cha: { lat: 7.45, lon: -12.45 },
   dema: { lat: 7.65, lon: -12.25 },
   ngelehun: { lat: 7.72, lon: -12.18 },
+  hekal: { lat: 40.62, lon: 19.72 },
+  aranitas: { lat: 40.72, lon: 19.68 },
+  fratar: { lat: 40.55, lon: 19.85 },
+  dukas: { lat: 40.68, lon: 19.55 },
+  roy: { lat: 41.16, lon: -112.03 },
+  taylor: { lat: 41.19, lon: -112.06 },
+  marriott: { lat: 41.21, lon: -112.04 },
+  warren: { lat: 41.25, lon: -112.1 },
+  regunathapuram: { lat: 9.42, lon: 78.85 },
+  kalimankundu: { lat: 9.3, lon: 78.95 },
+  ariyankundu: { lat: 9.28, lon: 79.05 },
+  puthumadam: { lat: 9.32, lon: 78.8 },
+  gbap: { lat: 7.55, lon: -12.55 },
+  mabang: { lat: 8.05, lon: -12.25 },
+  bauya: { lat: 8.15, lon: -12.35 },
+  gbangbatoke: { lat: 7.95, lon: -12.45 },
 });
 
 function cartographicOf(position) {
