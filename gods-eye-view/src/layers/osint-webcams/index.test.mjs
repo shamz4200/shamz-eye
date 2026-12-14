@@ -2104,6 +2104,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   baoma: { lat: 7.87, lon: -11.83 },
   gerihun: { lat: 7.89, lon: -11.72 },
   bandajuma: { lat: 7.63, lon: -11.58 },
+  barbullush: { lat: 42.03, lon: 19.52 },
+  balldren: { lat: 41.8, lon: 19.65 },
+  kolsh: { lat: 41.78, lon: 19.7 },
+  tresh: { lat: 41.73, lon: 19.68 },
+  milford: { lat: 38.39, lon: -113.01 },
+  greenville: { lat: 38.17, lon: -112.72 },
+  delta: { lat: 39.35, lon: -112.57 },
+  hinckley: { lat: 39.32, lon: -112.67 },
+  gudalur: { lat: 9.71, lon: 77.33 },
+  devadanapatti: { lat: 10.13, lon: 77.72 },
+  veerapandi: { lat: 9.92, lon: 77.43 },
+  allinagaram: { lat: 10.01, lon: 77.48 },
+  boajibu: { lat: 8.15, lon: -10.95 },
+  bunumbu: { lat: 8.05, lon: -10.85 },
+  gorahun: { lat: 8.28, lon: -10.83 },
+  jojoima: { lat: 8.13, lon: -10.75 },
 });
 
 function cartographicOf(position) {
