@@ -2216,6 +2216,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   regent: { lat: 8.42, lon: -13.25 },
   gloucester: { lat: 8.44, lon: -13.24 },
   wilberforce: { lat: 8.47, lon: -13.28 },
+  shkrel: { lat: 42.27, lon: 19.46 },
+  kastrat: { lat: 42.18, lon: 19.48 },
+  bushkash: { lat: 41.92, lon: 19.72 },
+  qerret: { lat: 41.63, lon: 19.75 },
+  provo: { lat: 40.23, lon: -111.66 },
+  orem: { lat: 40.3, lon: -111.69 },
+  lindon: { lat: 40.34, lon: -111.72 },
+  pleasantgrove: { lat: 40.36, lon: -111.74 },
+  ammapatti: { lat: 9.92, lon: 77.47 },
+  azhagapuri: { lat: 10.02, lon: 77.48 },
+  bomminaickanpatti: { lat: 10.08, lon: 77.42 },
+  dombuchery: { lat: 9.78, lon: 77.35 },
+  lumley: { lat: 8.45, lon: -13.27 },
+  congotown: { lat: 8.45, lon: -13.25 },
+  murraytown: { lat: 8.46, lon: -13.26 },
+  adonkia: { lat: 8.38, lon: -13.2 },
 });
 
 function cartographicOf(position) {
