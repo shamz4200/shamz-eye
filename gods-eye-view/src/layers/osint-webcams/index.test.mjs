@@ -2248,6 +2248,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   tengbehtown: { lat: 8.47, lon: -13.27 },
   kingtom: { lat: 8.49, lon: -13.24 },
   brookfields: { lat: 8.48, lon: -13.25 },
+  trush: { lat: 41.98, lon: 19.52 },
+  balldre: { lat: 41.82, lon: 19.62 },
+  krajn: { lat: 41.85, lon: 19.6 },
+  manati: { lat: 41.84, lon: 19.66 },
+  highland: { lat: 40.42, lon: -111.8 },
+  alpine: { lat: 40.45, lon: -111.78 },
+  cedarhills: { lat: 40.41, lon: -111.75 },
+  bluffdale: { lat: 40.49, lon: -111.94 },
+  koduvilarpatti: { lat: 9.99, lon: 77.42 },
+  kailasapatti: { lat: 10.05, lon: 77.45 },
+  govindanagaram: { lat: 9.96, lon: 77.4 },
+  unjampatti: { lat: 10.08, lon: 77.48 },
+  bathurst: { lat: 8.4, lon: -13.18 },
+  clinetown: { lat: 8.49, lon: -13.22 },
+  ferryjunction: { lat: 8.47, lon: -13.19 },
+  portee: { lat: 8.48, lon: -13.21 },
 });
 
 function cartographicOf(position) {
