@@ -2344,6 +2344,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   nieni: { lat: 9.73, lon: -11.42 },
   kasunko: { lat: 9.83, lon: -11.85 },
   sengbe: { lat: 9.62, lon: -11.92 },
+  bicaj: { lat: 42.03, lon: 20.44 },
+  shishtavec: { lat: 41.98, lon: 20.57 },
+  topojan: { lat: 41.93, lon: 20.6 },
+  zapod: { lat: 41.92, lon: 20.57 },
+  syracuse: { lat: 41.09, lon: -112.06 },
+  layton: { lat: 41.06, lon: -111.97 },
+  clearfield: { lat: 41.11, lon: -112.02 },
+  clinton: { lat: 41.14, lon: -112.05 },
+  mottanuthu: { lat: 9.92, lon: 77.62 },
+  theppampatti: { lat: 9.9, lon: 77.55 },
+  kunnur: { lat: 9.98, lon: 77.68 },
+  uppukottai: { lat: 10.05, lon: 77.52 },
+  magbema: { lat: 8.65, lon: -12.85 },
+  masungbala: { lat: 8.85, lon: -12.95 },
+  samu: { lat: 9.02, lon: -13.05 },
+  dixon: { lat: 8.75, lon: -13.15 },
 });
 
 function cartographicOf(position) {
