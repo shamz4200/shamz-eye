@@ -2968,6 +2968,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   faala: { lat: 7.2, lon: -11.6 },
   perri: { lat: 7.08, lon: -11.55 },
   sowa: { lat: 7.42, lon: -11.85 },
+  pojan: { lat: 40.7, lon: 20.93 },
+  vishocice: { lat: 40.67, lon: 20.92 },
+  trestenik: { lat: 40.64, lon: 20.99 },
+  proger: { lat: 40.69, lon: 21.0 },
+  lawrence: { lat: 39.3, lon: -110.93 },
+  price: { lat: 39.6, lon: -110.81 },
+  helper: { lat: 39.68, lon: -110.86 },
+  eastcarbon: { lat: 39.54, lon: -110.42 },
+  pudukottai: { lat: 8.83, lon: 78.07 },
+  siluvaipatti: { lat: 8.87, lon: 78.05 },
+  mudivaithanendal: { lat: 8.79, lon: 78.02 },
+  kurukkusalai: { lat: 8.75, lon: 77.98 },
+  kpanga: { lat: 7.35, lon: -11.85 },
+  kabonde: { lat: 7.28, lon: -11.75 },
+  peje: { lat: 7.92, lon: -10.83 },
+  ngolahun: { lat: 7.55, lon: -11.3 },
 });
 
 function cartographicOf(position) {
