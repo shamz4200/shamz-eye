@@ -2596,6 +2596,24 @@ export const WINDY_REGIONS = Object.freeze({
   rokupa: Object.freeze({ lat: 8.46, lon: -13.18, radius: 50 }),
   jui: Object.freeze({ lat: 8.39, lon: -13.16, radius: 50 }),
   allentown: Object.freeze({ lat: 8.45, lon: -13.19, radius: 50 }),
+  // Worldwide batch 141 (2026-12-14, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  stajke: Object.freeze({ lat: 42.03, lon: 19.5, radius: 50 }),
+  melgushe: Object.freeze({ lat: 42.0, lon: 19.55, radius: 50 }),
+  juban: Object.freeze({ lat: 42.05, lon: 19.53, radius: 50 }),
+  kthelle: Object.freeze({ lat: 41.85, lon: 19.95, radius: 50 }),
+  westjordan: Object.freeze({ lat: 40.61, lon: -111.94, radius: 50 }),
+  cottonwoodheights: Object.freeze({ lat: 40.62, lon: -111.81, radius: 50 }),
+  taylorsville: Object.freeze({ lat: 40.67, lon: -111.94, radius: 50 }),
+  midvale: Object.freeze({ lat: 40.61, lon: -111.9, radius: 50 }),
+  vadapudupatti: Object.freeze({ lat: 9.9, lon: 77.4, radius: 50 }),
+  muthuthevanpatti: Object.freeze({ lat: 9.84, lon: 77.45, radius: 50 }),
+  jangalpatti: Object.freeze({ lat: 9.78, lon: 77.38, radius: 50 }),
+  thangammalpuram: Object.freeze({ lat: 9.86, lon: 77.52, radius: 50 }),
+  yiffin: Object.freeze({ lat: 9.3, lon: -11.32, radius: 50 }),
+  rokel: Object.freeze({ lat: 8.55, lon: -13.05, radius: 50 }),
+  heremakono: Object.freeze({ lat: 9.85, lon: -11.55, radius: 50 }),
+  fintonia: Object.freeze({ lat: 9.75, lon: -12.35, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
