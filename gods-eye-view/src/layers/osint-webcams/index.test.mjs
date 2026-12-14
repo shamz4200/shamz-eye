@@ -2168,6 +2168,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   panlap: { lat: 9.02, lon: -12.05 },
   makump: { lat: 8.9, lon: -12.15 },
   royanka: { lat: 8.95, lon: -12.05 },
+  lepushe: { lat: 42.53, lon: 19.68 },
+  selce: { lat: 42.47, lon: 19.63 },
+  grabom: { lat: 42.53, lon: 19.6 },
+  dedaj: { lat: 42.42, lon: 19.52 },
+  payson: { lat: 40.04, lon: -111.73 },
+  spanishfork: { lat: 40.11, lon: -111.65 },
+  woodlandhills: { lat: 40.02, lon: -111.66 },
+  elkridge: { lat: 40.01, lon: -111.68 },
+  surulipatti: { lat: 9.73, lon: 77.28 },
+  odaipatti: { lat: 9.85, lon: 77.32 },
+  kandamanur: { lat: 9.87, lon: 77.3 },
+  melachokkanathapuram: { lat: 9.9, lon: 77.28 },
+  grafton: { lat: 8.42, lon: -13.1 },
+  kossoh: { lat: 8.33, lon: -13.08 },
+  kissy: { lat: 8.47, lon: -13.19 },
+  calaba: { lat: 8.38, lon: -13.15 },
 });
 
 function cartographicOf(position) {
