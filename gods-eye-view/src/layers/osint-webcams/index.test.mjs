@@ -2920,6 +2920,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   badjia: { lat: 7.86, lon: -11.86 },
   bagbwe: { lat: 8.04, lon: -11.66 },
   gbo: { lat: 7.76, lon: -11.94 },
+  picar: { lat: 40.08, lon: 19.98 },
+  kardhiq: { lat: 40.12, lon: 20.01 },
+  skrapar: { lat: 40.52, lon: 20.22 },
+  frasher: { lat: 40.36, lon: 20.42 },
+  sutherland: { lat: 39.28, lon: -112.55 },
+  sugarville: { lat: 39.26, lon: -112.65 },
+  abraham: { lat: 39.32, lon: -112.53 },
+  flowell: { lat: 38.85, lon: -112.42 },
+  karungulam: { lat: 8.65, lon: 77.92 },
+  mukkani: { lat: 8.73, lon: 78.06 },
+  athur: { lat: 8.62, lon: 77.97 },
+  kurumbur: { lat: 8.56, lon: 77.91 },
+  selenga: { lat: 8.17, lon: -11.87 },
+  wonde: { lat: 8.3, lon: -11.62 },
+  valunia: { lat: 8.02, lon: -11.72 },
+  banta: { lat: 7.85, lon: -12.05 },
 });
 
 function cartographicOf(position) {
