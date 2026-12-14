@@ -2584,6 +2584,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   tombodu: { lat: 8.95, lon: -10.55 },
   jaiama: { lat: 8.62, lon: -10.72 },
   kayima: { lat: 9.08, lon: -10.92 },
+  gracen: { lat: 41.15, lon: 20.28 },
+  shirgjan: { lat: 41.05, lon: 20.02 },
+  bradashesh: { lat: 41.1, lon: 20.02 },
+  vidhas: { lat: 41.03, lon: 20.05 },
+  benson: { lat: 41.8, lon: -111.92 },
+  cove: { lat: 41.85, lon: -111.8 },
+  lewiston: { lat: 41.96, lon: -111.87 },
+  cornish: { lat: 41.97, lon: -111.93 },
+  nattarasankottai: { lat: 9.85, lon: 78.65 },
+  ariyakudi: { lat: 10.08, lon: 78.79 },
+  nerkuppai: { lat: 10.17, lon: 78.55 },
+  poolankurichi: { lat: 10.08, lon: 78.63 },
+  fiama: { lat: 8.72, lon: -10.75 },
+  goramakono: { lat: 8.85, lon: -10.95 },
+  soa: { lat: 8.68, lon: -10.98 },
+  nimiyama: { lat: 8.78, lon: -11.05 },
 });
 
 function cartographicOf(position) {
