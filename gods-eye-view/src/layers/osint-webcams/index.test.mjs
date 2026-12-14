@@ -2696,6 +2696,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mokonde: { lat: 8.15, lon: -12.35 },
   sahn: { lat: 7.35, lon: -11.85 },
   malen: { lat: 7.42, lon: -11.92 },
+  bersnik: { lat: 40.88, lon: 20.12 },
+  holtas: { lat: 40.92, lon: 20.28 },
+  kabash: { lat: 40.8, lon: 20.25 },
+  mashan: { lat: 40.75, lon: 20.3 },
+  petersboro: { lat: 41.66, lon: -111.98 },
+  youngward: { lat: 41.71, lon: -111.86 },
+  bluecreek: { lat: 41.85, lon: -112.45 },
+  collinston: { lat: 41.78, lon: -112.1 },
+  mandapam: { lat: 9.28, lon: 79.12 },
+  kilakarai: { lat: 9.23, lon: 78.78 },
+  erwadi: { lat: 9.24, lon: 78.71 },
+  sayalkudi: { lat: 9.15, lon: 78.42 },
+  gendema: { lat: 7.02, lon: -11.37 },
+  massam: { lat: 7.15, lon: -11.65 },
+  barri: { lat: 7.1, lon: -11.55 },
+  makpele: { lat: 7.05, lon: -11.75 },
 });
 
 function cartographicOf(position) {
