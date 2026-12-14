@@ -2360,6 +2360,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   masungbala: { lat: 8.85, lon: -12.95 },
   samu: { lat: 9.02, lon: -13.05 },
   dixon: { lat: 8.75, lon: -13.15 },
+  gjegjan: { lat: 42.02, lon: 20.37 },
+  shtiqen: { lat: 42.06, lon: 20.45 },
+  mamez: { lat: 42.1, lon: 20.4 },
+  surroj: { lat: 42.13, lon: 20.43 },
+  sunset: { lat: 41.13, lon: -112.03 },
+  riverdale: { lat: 41.18, lon: -112.0 },
+  southogden: { lat: 41.19, lon: -111.97 },
+  ogden: { lat: 41.22, lon: -111.97 },
+  myladumparai: { lat: 9.85, lon: 77.75 },
+  tsubbulapuram: { lat: 9.95, lon: 77.55 },
+  veppampatti: { lat: 9.92, lon: 77.6 },
+  aundipatti: { lat: 10.02, lon: 77.58 },
+  kychom: { lat: 9.02, lon: -13.1 },
+  kasiri: { lat: 8.98, lon: -12.98 },
+  tawuya: { lat: 8.92, lon: -12.9 },
+  bamoi: { lat: 9.05, lon: -12.82 },
 });
 
 function cartographicOf(position) {
