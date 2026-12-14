@@ -716,7 +716,20 @@ export function createOsintWebcamsSource({
      * chinnaovulapuram,
      * melapatti, kumbakarai,
      * vaigai, dibia, koya,
-     * sellalimba, biriwa).
+     * sellalimba, biriwa,
+     * fushecidhen,
+     * kalaedodes, kastriot,
+     * lure, croydon,
+     * peterson, richville,
+     * stoddard,
+     * anaikaraipatti,
+     * athangaraipatti,
+     * ayyampatti,
+     * gopalapuram,
+     * bombalishebora,
+     * gbantikamaranka,
+     * gbendembungowahun,
+     * libeisaygahun).
      * Every call re-hits the Windy API server-side — free-tier image
      * URLs expire after 10 minutes, so nothing here is cached.
      * `offset` pages through the region 50 at a time (default 0);
