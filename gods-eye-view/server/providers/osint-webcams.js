@@ -2578,6 +2578,24 @@ export const WINDY_REGIONS = Object.freeze({
   clinetown: Object.freeze({ lat: 8.49, lon: -13.22, radius: 50 }),
   ferryjunction: Object.freeze({ lat: 8.47, lon: -13.19, radius: 50 }),
   portee: Object.freeze({ lat: 8.48, lon: -13.21, radius: 50 }),
+  // Worldwide batch 140 (2026-12-14, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  berdice: Object.freeze({ lat: 42.03, lon: 19.52, radius: 50 }),
+  oblika: Object.freeze({ lat: 42.02, lon: 19.48, radius: 50 }),
+  anaemalit: Object.freeze({ lat: 42.07, lon: 19.4, radius: 50 }),
+  skuraj: Object.freeze({ lat: 41.68, lon: 19.72, radius: 50 }),
+  draper: Object.freeze({ lat: 40.52, lon: -111.86, radius: 50 }),
+  riverton: Object.freeze({ lat: 40.52, lon: -111.94, radius: 50 }),
+  herriman: Object.freeze({ lat: 40.51, lon: -112.03, radius: 50 }),
+  southjordan: Object.freeze({ lat: 40.56, lon: -111.94, radius: 50 }),
+  erasakkanaickanur: Object.freeze({ lat: 9.83, lon: 77.42, radius: 50 }),
+  appipatti: Object.freeze({ lat: 9.92, lon: 77.55, radius: 50 }),
+  alagapuri: Object.freeze({ lat: 10.02, lon: 77.62, radius: 50 }),
+  vellaimalaipatti: Object.freeze({ lat: 9.88, lon: 77.68, radius: 50 }),
+  fourahbay: Object.freeze({ lat: 8.49, lon: -13.22, radius: 50 }),
+  rokupa: Object.freeze({ lat: 8.46, lon: -13.18, radius: 50 }),
+  jui: Object.freeze({ lat: 8.39, lon: -13.16, radius: 50 }),
+  allentown: Object.freeze({ lat: 8.45, lon: -13.19, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
