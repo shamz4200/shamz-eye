@@ -2600,6 +2600,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   goramakono: { lat: 8.85, lon: -10.95 },
   soa: { lat: 8.68, lon: -10.98 },
   nimiyama: { lat: 8.78, lon: -11.05 },
+  hotolisht: { lat: 41.18, lon: 20.3 },
+  qukes: { lat: 41.15, lon: 20.37 },
+  stravaj: { lat: 41.12, lon: 20.42 },
+  polis: { lat: 41.1, lon: 20.35 },
+  tremonton: { lat: 41.71, lon: -112.17 },
+  bearrivercity: { lat: 41.6, lon: -112.13 },
+  corinne: { lat: 41.55, lon: -112.11 },
+  brighamcity: { lat: 41.51, lon: -112.02 },
+  kallal: { lat: 9.93, lon: 78.62 },
+  spudur: { lat: 9.92, lon: 78.55 },
+  kundrakudi: { lat: 10.13, lon: 78.68 },
+  pillayarpatti: { lat: 10.12, lon: 78.67 },
+  lei: { lat: 8.55, lon: -10.85 },
+  toli: { lat: 8.45, lon: -10.95 },
+  dea: { lat: 8.25, lon: -10.75 },
+  jahn: { lat: 8.2, lon: -10.65 },
 });
 
 function cartographicOf(position) {
