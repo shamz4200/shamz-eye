@@ -2456,6 +2456,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   gbantikamaranka: { lat: 8.75, lon: -12.0 },
   gbendembungowahun: { lat: 9.1, lon: -12.1 },
   libeisaygahun: { lat: 8.85, lon: -12.2 },
+  muhurr: { lat: 41.63, lon: 20.43 },
+  sllove: { lat: 41.7, lon: 20.32 },
+  luzni: { lat: 41.72, lon: 20.37 },
+  melan: { lat: 41.66, lon: 20.39 },
+  henefer: { lat: 41.03, lon: -111.5 },
+  echo: { lat: 40.98, lon: -111.44 },
+  coalville: { lat: 40.92, lon: -111.4 },
+  wanship: { lat: 40.78, lon: -111.41 },
+  thanneerpandal: { lat: 9.92, lon: 77.48 },
+  ayyanarkulam: { lat: 9.88, lon: 77.52 },
+  kariyampatti: { lat: 9.84, lon: 77.58 },
+  kuppampatti: { lat: 9.96, lon: 77.55 },
+  kholifa: { lat: 8.72, lon: -12.02 },
+  rowalla: { lat: 8.68, lon: -12.08 },
+  gbokobana: { lat: 8.8, lon: -12.15 },
+  mabole: { lat: 8.62, lon: -12.1 },
 });
 
 function cartographicOf(position) {
