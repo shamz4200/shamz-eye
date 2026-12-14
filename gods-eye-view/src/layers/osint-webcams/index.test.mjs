@@ -2424,6 +2424,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   marampa: { lat: 8.72, lon: -12.87 },
   masimera: { lat: 8.68, lon: -12.72 },
   tinkatupa: { lat: 8.9, lon: -12.95 },
+  arren: { lat: 41.9, lon: 20.2 },
+  terthore: { lat: 42.05, lon: 20.45 },
+  gjinaj: { lat: 42.25, lon: 20.35 },
+  maqellare: { lat: 41.58, lon: 20.52 },
+  eden: { lat: 41.39, lon: -111.83 },
+  liberty: { lat: 41.33, lon: -111.86 },
+  morgan: { lat: 41.03, lon: -111.68 },
+  mountaingreen: { lat: 41.14, lon: -111.78 },
+  chinnaovulapuram: { lat: 9.92, lon: 77.55 },
+  melapatti: { lat: 9.85, lon: 77.38 },
+  kumbakarai: { lat: 10.18, lon: 77.53 },
+  vaigai: { lat: 9.95, lon: 77.65 },
+  dibia: { lat: 8.55, lon: -13.05 },
+  koya: { lat: 8.45, lon: -12.95 },
+  sellalimba: { lat: 9.05, lon: -12.45 },
+  biriwa: { lat: 9.25, lon: -12.15 },
 });
 
 function cartographicOf(position) {
