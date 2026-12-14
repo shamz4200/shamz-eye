@@ -2040,6 +2040,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   rokonta: { lat: 8.9, lon: -12.2 },
   mongo: { lat: 9.23, lon: -11.85 },
   masingbi: { lat: 8.75, lon: -11.85 },
+  krrabe: { lat: 41.22, lon: 19.99 },
+  mullet: { lat: 41.29, lon: 19.93 },
+  linze: { lat: 41.37, lon: 19.85 },
+  preze: { lat: 41.43, lon: 19.67 },
+  motoqua: { lat: 37.28, lon: -113.97 },
+  diamondvalley: { lat: 37.49, lon: -113.63 },
+  winchesterhills: { lat: 37.3, lon: -113.55 },
+  snowcanyon: { lat: 37.22, lon: -113.64 },
+  adalur: { lat: 10.37, lon: 77.58 },
+  pandrimalai: { lat: 10.38, lon: 77.63 },
+  adukkam: { lat: 10.32, lon: 77.53 },
+  kanalkadu: { lat: 10.28, lon: 77.55 },
+  mapaki: { lat: 8.83, lon: -12.35 },
+  foredugu: { lat: 8.97, lon: -12.3 },
+  gbalamuya: { lat: 9.05, lon: -12.93 },
+  kagbere: { lat: 8.95, lon: -11.9 },
 });
 
 function cartographicOf(position) {
