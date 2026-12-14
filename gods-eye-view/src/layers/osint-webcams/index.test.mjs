@@ -2744,6 +2744,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   gobaru: { lat: 7.1, lon: -11.68 },
   saama: { lat: 7.12, lon: -11.58 },
   kpangakabonde: { lat: 7.28, lon: -11.52 },
+  bubullime: { lat: 40.95, lon: 19.58 },
+  remas: { lat: 40.91, lon: 19.56 },
+  grabian: { lat: 40.92, lon: 19.66 },
+  mbrostar: { lat: 40.74, lon: 19.58 },
+  peoa: { lat: 40.72, lon: -111.36 },
+  rockport: { lat: 40.77, lon: -111.39 },
+  taggart: { lat: 41.05, lon: -111.51 },
+  devilsslide: { lat: 41.06, lon: -111.55 },
+  perungulam: { lat: 9.36, lon: 78.83 },
+  pamban: { lat: 9.28, lon: 79.21 },
+  dhanushkodi: { lat: 9.18, lon: 79.42 },
+  ariyaman: { lat: 9.31, lon: 78.91 },
+  imperi: { lat: 7.6, lon: -12.22 },
+  moribatown: { lat: 7.77, lon: -12.08 },
+  gbamgbama: { lat: 7.62, lon: -12.05 },
+  gondama: { lat: 7.88, lon: -11.78 },
 });
 
 function cartographicOf(position) {
