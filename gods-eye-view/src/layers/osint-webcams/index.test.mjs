@@ -2632,6 +2632,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   gbalahun: { lat: 8.15, lon: -10.55 },
   jorhun: { lat: 8.05, lon: -10.7 },
   nyandehun: { lat: 7.95, lon: -10.85 },
+  kodovjat: { lat: 40.87, lon: 20.18 },
+  tunje: { lat: 40.83, lon: 20.25 },
+  pishaj: { lat: 40.78, lon: 20.22 },
+  velcan: { lat: 40.85, lon: 20.32 },
+  deweyville: { lat: 41.73, lon: -112.08 },
+  bothwell: { lat: 41.72, lon: -112.25 },
+  elwood: { lat: 41.71, lon: -112.17 },
+  thatcher: { lat: 41.68, lon: -112.15 },
+  nachandupatti: { lat: 10.08, lon: 78.78 },
+  thiruvegampathu: { lat: 9.92, lon: 78.75 },
+  kalanivasal: { lat: 9.95, lon: 78.82 },
+  sakkudi: { lat: 9.82, lon: 78.62 },
+  penguia: { lat: 8.35, lon: -10.75 },
+  giehun: { lat: 8.25, lon: -10.45 },
+  kpetema: { lat: 8.12, lon: -10.62 },
+  dia: { lat: 8.02, lon: -10.78 },
 });
 
 function cartographicOf(position) {
