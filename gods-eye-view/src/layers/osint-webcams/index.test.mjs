@@ -2616,6 +2616,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   toli: { lat: 8.45, lon: -10.95 },
   dea: { lat: 8.25, lon: -10.75 },
   jahn: { lat: 8.2, lon: -10.65 },
+  rrapun: { lat: 41.22, lon: 20.28 },
+  spathar: { lat: 41.2, lon: 20.33 },
+  zdrajsh: { lat: 41.16, lon: 20.25 },
+  dorez: { lat: 41.13, lon: 20.28 },
+  perry: { lat: 41.45, lon: -112.03 },
+  willard: { lat: 41.42, lon: -112.04 },
+  honeyville: { lat: 41.65, lon: -112.08 },
+  fielding: { lat: 41.82, lon: -112.12 },
+  vairavanpatti: { lat: 10.15, lon: 78.63 },
+  kandaramanickam: { lat: 10.07, lon: 78.72 },
+  arasanoor: { lat: 9.85, lon: 78.65 },
+  satharasankottai: { lat: 10.05, lon: 78.75 },
+  baima: { lat: 8.3, lon: -10.6 },
+  gbalahun: { lat: 8.15, lon: -10.55 },
+  jorhun: { lat: 8.05, lon: -10.7 },
+  nyandehun: { lat: 7.95, lon: -10.85 },
 });
 
 function cartographicOf(position) {
