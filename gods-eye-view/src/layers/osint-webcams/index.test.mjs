@@ -2328,6 +2328,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   serekolia: { lat: 9.55, lon: -11.28 },
   kambaia: { lat: 9.72, lon: -11.08 },
   dunkan: { lat: 9.46, lon: -11.35 },
+  lekbibaj: { lat: 42.32, lon: 19.98 },
+  margegaj: { lat: 42.4, lon: 19.9 },
+  bujan: { lat: 42.33, lon: 20.07 },
+  bytyc: { lat: 42.28, lon: 20.05 },
+  bountiful: { lat: 40.89, lon: -111.88 },
+  centerville: { lat: 40.92, lon: -111.88 },
+  farmington: { lat: 40.98, lon: -111.89 },
+  kaysville: { lat: 41.04, lon: -111.94 },
+  gullapuram: { lat: 9.93, lon: 77.35 },
+  melmangalam: { lat: 10.08, lon: 77.43 },
+  kanniservaipatti: { lat: 9.87, lon: 77.31 },
+  vadugapatti: { lat: 10.13, lon: 77.52 },
+  diang: { lat: 9.55, lon: -11.65 },
+  nieni: { lat: 9.73, lon: -11.42 },
+  kasunko: { lat: 9.83, lon: -11.85 },
+  sengbe: { lat: 9.62, lon: -11.92 },
 });
 
 function cartographicOf(position) {
