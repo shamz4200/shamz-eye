@@ -2792,6 +2792,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mabang: { lat: 8.05, lon: -12.25 },
   bauya: { lat: 8.15, lon: -12.35 },
   gbangbatoke: { lat: 7.95, lon: -12.45 },
+  ballaban: { lat: 40.42, lon: 20.08 },
+  krahes: { lat: 40.33, lon: 20.02 },
+  sevaster: { lat: 40.38, lon: 19.65 },
+  vllahine: { lat: 40.45, lon: 19.72 },
+  woodscross: { lat: 40.88, lon: -111.88 },
+  northsaltlake: { lat: 40.85, lon: -111.92 },
+  fruitheights: { lat: 41.03, lon: -111.9 },
+  westbountiful: { lat: 40.89, lon: -111.91 },
+  narippaiyur: { lat: 9.35, lon: 78.62 },
+  valinokkam: { lat: 9.15, lon: 78.65 },
+  sikkal: { lat: 9.32, lon: 78.78 },
+  melakidaram: { lat: 9.28, lon: 78.72 },
+  kagboro: { lat: 7.95, lon: -12.65 },
+  fakunya: { lat: 7.85, lon: -12.35 },
+  kori: { lat: 8.05, lon: -12.45 },
+  kamajei: { lat: 8.15, lon: -12.25 },
 });
 
 function cartographicOf(position) {
