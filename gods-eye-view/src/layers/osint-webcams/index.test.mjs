@@ -2440,6 +2440,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   koya: { lat: 8.45, lon: -12.95 },
   sellalimba: { lat: 9.05, lon: -12.45 },
   biriwa: { lat: 9.25, lon: -12.15 },
+  fushecidhen: { lat: 41.72, lon: 20.42 },
+  kalaedodes: { lat: 41.85, lon: 20.35 },
+  kastriot: { lat: 41.75, lon: 20.43 },
+  lure: { lat: 41.83, lon: 20.2 },
+  croydon: { lat: 41.07, lon: -111.48 },
+  peterson: { lat: 41.12, lon: -111.68 },
+  richville: { lat: 41.15, lon: -111.73 },
+  stoddard: { lat: 41.13, lon: -111.72 },
+  anaikaraipatti: { lat: 9.98, lon: 77.45 },
+  athangaraipatti: { lat: 9.85, lon: 77.55 },
+  ayyampatti: { lat: 9.9, lon: 77.6 },
+  gopalapuram: { lat: 9.95, lon: 77.5 },
+  bombalishebora: { lat: 8.95, lon: -12.05 },
+  gbantikamaranka: { lat: 8.75, lon: -12.0 },
+  gbendembungowahun: { lat: 9.1, lon: -12.1 },
+  libeisaygahun: { lat: 8.85, lon: -12.2 },
 });
 
 function cartographicOf(position) {
