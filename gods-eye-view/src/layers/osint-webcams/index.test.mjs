@@ -2296,6 +2296,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   rokel: { lat: 8.55, lon: -13.05 },
   heremakono: { lat: 9.85, lon: -11.55 },
   fintonia: { lat: 9.75, lon: -12.35 },
+  kamza: { lat: 41.38, lon: 19.76 },
+  bathore: { lat: 41.39, lon: 19.77 },
+  paskuqan: { lat: 41.37, lon: 19.78 },
+  kruma: { lat: 42.19, lon: 20.42 },
+  holladay: { lat: 40.67, lon: -111.82 },
+  southsaltlake: { lat: 40.71, lon: -111.89 },
+  millcreek: { lat: 40.69, lon: -111.82 },
+  kearns: { lat: 40.65, lon: -111.95 },
+  palanichettipatti: { lat: 10.0, lon: 77.48 },
+  ganguvarpatti: { lat: 10.12, lon: 77.58 },
+  jeyamangalam: { lat: 10.08, lon: 77.45 },
+  kallipatti: { lat: 9.85, lon: 77.35 },
+  mongobendugu: { lat: 9.62, lon: -11.52 },
+  kurru: { lat: 9.55, lon: -11.45 },
+  kondembaia: { lat: 9.45, lon: -11.0 },
+  yogomaia: { lat: 9.58, lon: -11.62 },
 });
 
 function cartographicOf(position) {
