@@ -2392,6 +2392,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kamasondo: { lat: 8.95, lon: -12.85 },
   sanda: { lat: 9.2, lon: -12.7 },
   tonkolimba: { lat: 9.05, lon: -12.9 },
+  orgjost: { lat: 42.14, lon: 20.55 },
+  borje: { lat: 42.16, lon: 20.43 },
+  novosej: { lat: 42.1, lon: 20.58 },
+  pakisht: { lat: 42.13, lon: 20.51 },
+  westhaven: { lat: 41.19, lon: -112.08 },
+  hooper: { lat: 41.16, lon: -112.15 },
+  plaincity: { lat: 41.3, lon: -112.09 },
+  southweber: { lat: 41.13, lon: -111.95 },
+  palakombai: { lat: 9.78, lon: 77.42 },
+  kottagudi: { lat: 9.82, lon: 77.38 },
+  maniakaranpatti: { lat: 9.95, lon: 77.55 },
+  anumanthanpatti: { lat: 9.83, lon: 77.56 },
+  lungi: { lat: 8.62, lon: -13.2 },
+  pepel: { lat: 8.57, lon: -13.08 },
+  maforki: { lat: 8.75, lon: -12.78 },
+  kaffubullom: { lat: 8.65, lon: -13.15 },
 });
 
 function cartographicOf(position) {
