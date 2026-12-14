@@ -2524,6 +2524,24 @@ export const WINDY_REGIONS = Object.freeze({
   regent: Object.freeze({ lat: 8.42, lon: -13.25, radius: 50 }),
   gloucester: Object.freeze({ lat: 8.44, lon: -13.24, radius: 50 }),
   wilberforce: Object.freeze({ lat: 8.47, lon: -13.28, radius: 50 }),
+  // Worldwide batch 137 (2026-12-14, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  shkrel: Object.freeze({ lat: 42.27, lon: 19.46, radius: 50 }),
+  kastrat: Object.freeze({ lat: 42.18, lon: 19.48, radius: 50 }),
+  bushkash: Object.freeze({ lat: 41.92, lon: 19.72, radius: 50 }),
+  qerret: Object.freeze({ lat: 41.63, lon: 19.75, radius: 50 }),
+  provo: Object.freeze({ lat: 40.23, lon: -111.66, radius: 50 }),
+  orem: Object.freeze({ lat: 40.3, lon: -111.69, radius: 50 }),
+  lindon: Object.freeze({ lat: 40.34, lon: -111.72, radius: 50 }),
+  pleasantgrove: Object.freeze({ lat: 40.36, lon: -111.74, radius: 50 }),
+  ammapatti: Object.freeze({ lat: 9.92, lon: 77.47, radius: 50 }),
+  azhagapuri: Object.freeze({ lat: 10.02, lon: 77.48, radius: 50 }),
+  bomminaickanpatti: Object.freeze({ lat: 10.08, lon: 77.42, radius: 50 }),
+  dombuchery: Object.freeze({ lat: 9.78, lon: 77.35, radius: 50 }),
+  lumley: Object.freeze({ lat: 8.45, lon: -13.27, radius: 50 }),
+  congotown: Object.freeze({ lat: 8.45, lon: -13.25, radius: 50 }),
+  murraytown: Object.freeze({ lat: 8.46, lon: -13.26, radius: 50 }),
+  adonkia: Object.freeze({ lat: 8.38, lon: -13.2, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
