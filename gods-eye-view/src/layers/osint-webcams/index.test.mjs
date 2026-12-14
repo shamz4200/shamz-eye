@@ -2808,6 +2808,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   fakunya: { lat: 7.85, lon: -12.35 },
   kori: { lat: 8.05, lon: -12.45 },
   kamajei: { lat: 8.15, lon: -12.25 },
+  armen: { lat: 40.52, lon: 19.63 },
+  panaja: { lat: 40.55, lon: 19.45 },
+  dushkarak: { lat: 40.51, lon: 19.58 },
+  bestrove: { lat: 40.47, lon: 19.55 },
+  solitude: { lat: 40.62, lon: -111.59 },
+  snowbird: { lat: 40.58, lon: -111.65 },
+  emigrationcanyon: { lat: 40.75, lon: -111.8 },
+  parleyscanyon: { lat: 40.72, lon: -111.75 },
+  periyapattinam: { lat: 9.25, lon: 78.85 },
+  alagankulam: { lat: 9.3, lon: 78.85 },
+  emaneswaram: { lat: 9.3, lon: 78.75 },
+  rsmangalam: { lat: 9.63, lon: 79.02 },
+  dasse: { lat: 8.0, lon: -12.2 },
+  bagruwa: { lat: 8.1, lon: -12.4 },
+  kaiyamba: { lat: 8.15, lon: -12.45 },
+  kowa: { lat: 8.0, lon: -12.35 },
 });
 
 function cartographicOf(position) {
