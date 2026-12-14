@@ -2376,6 +2376,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kasiri: { lat: 8.98, lon: -12.98 },
   tawuya: { lat: 8.92, lon: -12.9 },
   bamoi: { lat: 9.05, lon: -12.82 },
+  bushtrice: { lat: 42.03, lon: 20.55 },
+  ujmisht: { lat: 42.08, lon: 20.48 },
+  kalis: { lat: 41.98, lon: 20.42 },
+  bardhoc: { lat: 42.11, lon: 20.38 },
+  northogden: { lat: 41.31, lon: -111.97 },
+  pleasantview: { lat: 41.32, lon: -112.01 },
+  harrisville: { lat: 41.28, lon: -112.02 },
+  farrwest: { lat: 41.26, lon: -112.08 },
+  ammachiyapuram: { lat: 9.83, lon: 77.63 },
+  ethakovil: { lat: 9.8, lon: 77.6 },
+  sillamarathupatti: { lat: 9.88, lon: 77.7 },
+  duraisamypuram: { lat: 9.9, lon: 77.65 },
+  kumala: { lat: 9.55, lon: -11.65 },
+  kamasondo: { lat: 8.95, lon: -12.85 },
+  sanda: { lat: 9.2, lon: -12.7 },
+  tonkolimba: { lat: 9.05, lon: -12.9 },
 });
 
 function cartographicOf(position) {
