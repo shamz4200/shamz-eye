@@ -2680,6 +2680,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   wandor: { lat: 7.95, lon: -11.05 },
   pejebongre: { lat: 8.05, lon: -10.7 },
   kissibendu: { lat: 8.45, lon: -10.45 },
+  kushove: { lat: 40.78, lon: 20.18 },
+  lenie: { lat: 40.65, lon: 20.28 },
+  sojnik: { lat: 40.75, lon: 20.22 },
+  grabove: { lat: 40.85, lon: 20.2 },
+  kelton: { lat: 41.73, lon: -113.02 },
+  hanselvalley: { lat: 41.85, lon: -112.85 },
+  curlew: { lat: 42.05, lon: -113.05 },
+  raftriver: { lat: 42.15, lon: -113.35 },
+  thiruvadanai: { lat: 9.78, lon: 78.92 },
+  kamuthi: { lat: 9.4, lon: 78.37 },
+  mudukulathur: { lat: 9.33, lon: 78.52 },
+  abiramam: { lat: 9.45, lon: 78.45 },
+  levuma: { lat: 7.95, lon: -11.55 },
+  mokonde: { lat: 8.15, lon: -12.35 },
+  sahn: { lat: 7.35, lon: -11.85 },
+  malen: { lat: 7.42, lon: -11.92 },
 });
 
 function cartographicOf(position) {
