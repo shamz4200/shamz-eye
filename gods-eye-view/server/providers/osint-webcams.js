@@ -2560,6 +2560,24 @@ export const WINDY_REGIONS = Object.freeze({
   tengbehtown: Object.freeze({ lat: 8.47, lon: -13.27, radius: 50 }),
   kingtom: Object.freeze({ lat: 8.49, lon: -13.24, radius: 50 }),
   brookfields: Object.freeze({ lat: 8.48, lon: -13.25, radius: 50 }),
+  // Worldwide batch 139 (2026-12-14, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  trush: Object.freeze({ lat: 41.98, lon: 19.52, radius: 50 }),
+  balldre: Object.freeze({ lat: 41.82, lon: 19.62, radius: 50 }),
+  krajn: Object.freeze({ lat: 41.85, lon: 19.6, radius: 50 }),
+  manati: Object.freeze({ lat: 41.84, lon: 19.66, radius: 50 }),
+  highland: Object.freeze({ lat: 40.42, lon: -111.8, radius: 50 }),
+  alpine: Object.freeze({ lat: 40.45, lon: -111.78, radius: 50 }),
+  cedarhills: Object.freeze({ lat: 40.41, lon: -111.75, radius: 50 }),
+  bluffdale: Object.freeze({ lat: 40.49, lon: -111.94, radius: 50 }),
+  koduvilarpatti: Object.freeze({ lat: 9.99, lon: 77.42, radius: 50 }),
+  kailasapatti: Object.freeze({ lat: 10.05, lon: 77.45, radius: 50 }),
+  govindanagaram: Object.freeze({ lat: 9.96, lon: 77.4, radius: 50 }),
+  unjampatti: Object.freeze({ lat: 10.08, lon: 77.48, radius: 50 }),
+  bathurst: Object.freeze({ lat: 8.4, lon: -13.18, radius: 50 }),
+  clinetown: Object.freeze({ lat: 8.49, lon: -13.22, radius: 50 }),
+  ferryjunction: Object.freeze({ lat: 8.47, lon: -13.19, radius: 50 }),
+  portee: Object.freeze({ lat: 8.48, lon: -13.21, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
