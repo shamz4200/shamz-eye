@@ -303,6 +303,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'beniisguen',
     'benimellal',
     'benisuef',
+    'benjamin',
     'benlomond',
     'benton',
     'benty',
@@ -364,6 +365,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'boboshtice',
     'bodinayakanur',
     'boffa',
+    'boga',
     'bogdanci',
     'bogota',
     'bogovinje',
@@ -677,6 +679,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'elatteuf',
     'elbasan',
     'elbayadh',
+    'elberta',
     'eldoret',
     'elgranada',
     'eljadida',
@@ -694,6 +697,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'empada',
     'empire',
     'encheia',
+    'endapuli',
     'enoch',
     'enterprise',
     'eral',
@@ -781,6 +785,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'gbondapi',
     'gdansk',
     'genoa',
+    'genola',
     'geoagiu',
     'gerihun',
     'gerlach',
@@ -1044,6 +1049,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'kelcyre',
     'kenema',
     'kenitra',
+    'kent',
     'kernville',
     'kerouane',
     'khanapur',
@@ -1165,6 +1171,9 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'lahonda',
     'lahore',
     'lakeisabella',
+    'lakeshore',
+    'lakka',
+    'lakshmipuram',
     'lamoille',
     'lamont',
     'lancaster',
@@ -1458,6 +1467,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'nhacra',
     'niamey',
     'nice',
+    'nikc',
     'niksic',
     'nilakottai',
     'nilambur',
@@ -1698,6 +1708,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'radovish',
     'raichur',
     'raipur',
+    'rajadhani',
     'rajakkad',
     'rajakkamangalam',
     'rajapalayam',
@@ -1716,6 +1727,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'ranni',
     'ratnagiri',
     'rayappanpatti',
+    'razem',
     'reading',
     'recife',
     'reddiarchatram',
@@ -1890,6 +1902,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'sighisoara',
     'siguiri',
     'sikasso',
+    'silamalai',
     'silet',
     'siliguri',
     'silvarpatti',
@@ -1966,6 +1979,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'surandai',
     'surat',
     'surulipatti',
+    'sussex',
     'sutcliffe',
     'sutoorizari',
     'suzhou',
@@ -2068,6 +2082,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'tiziouzou',
     'tlemcen',
     'toamasina',
+    'tokeh',
     'tokyo',
     'tombo',
     'tongo',
@@ -2198,6 +2213,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'vranje',
     'vrapciste',
     'vrsac',
+    'vukel',
     'vulcan',
     'vuno',
     'wadsworth',
@@ -2692,6 +2708,9 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
   // Worldwide batch 134 2026-12-14: spot-pin two of the 16 new centres.
   assert.deepEqual(WINDY_REGIONS.lepushe, { lat: 42.53, lon: 19.68, radius: 50 });
   assert.deepEqual(WINDY_REGIONS.calaba, { lat: 8.38, lon: -13.15, radius: 50 });
+  // Worldwide batch 135 2026-12-14: spot-pin two of the 16 new centres.
+  assert.deepEqual(WINDY_REGIONS.boga, { lat: 42.4, lon: 19.63, radius: 50 });
+  assert.deepEqual(WINDY_REGIONS.sussex, { lat: 8.21, lon: -13.19, radius: 50 });
   // Every region is a fixed 50 km circle with finite coordinates.
   for (const [key, region] of Object.entries(WINDY_REGIONS)) {
     assert.equal(Number.isFinite(region.lat), true, `${key} lat`);
@@ -3573,6 +3592,13 @@ test('every expansion region flows through the stubbed handler', async () => {
       'surulipatti', 'odaipatti',
       'kandamanur', 'melachokkanathapuram',
       'grafton', 'kossoh', 'kissy', 'calaba',
+      // Worldwide batch 135 2026-12-14 (push 213 candidate).
+      'boga', 'razem', 'vukel', 'nikc',
+      'genola', 'elberta',
+      'benjamin', 'lakeshore',
+      'lakshmipuram', 'silamalai',
+      'rajadhani', 'endapuli',
+      'kent', 'tokeh', 'lakka', 'sussex',
     ]) {
       const res = await callHandler(handler, {
         url: `/windy?region=${key}`,
