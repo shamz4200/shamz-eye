@@ -2856,6 +2856,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   gbonge: { lat: 7.65, lon: -12.25 },
   jong: { lat: 7.58, lon: -12.2 },
   bum: { lat: 7.5, lon: -12.42 },
+  xarre: { lat: 39.78, lon: 20.05 },
+  nivice: { lat: 40.04, lon: 19.95 },
+  aliko: { lat: 39.92, lon: 20.08 },
+  livadhja: { lat: 39.83, lon: 20.14 },
+  ophir: { lat: 40.37, lon: -112.25 },
+  dugway: { lat: 40.23, lon: -112.78 },
+  faust: { lat: 40.18, lon: -112.39 },
+  lofgreen: { lat: 40.09, lon: -112.38 },
+  kulasekharapatnam: { lat: 8.58, lon: 78.05 },
+  pragasapuram: { lat: 8.63, lon: 78.08 },
+  authoor: { lat: 8.63, lon: 77.99 },
+  seydunganallur: { lat: 8.72, lon: 77.97 },
+  serabu: { lat: 7.85, lon: -12.08 },
+  mattru: { lat: 7.6, lon: -12.18 },
+  gbangbaia: { lat: 7.72, lon: -12.18 },
+  tikonko: { lat: 7.83, lon: -11.92 },
 });
 
 function cartographicOf(position) {
