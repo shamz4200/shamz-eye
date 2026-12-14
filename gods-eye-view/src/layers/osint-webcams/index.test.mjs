@@ -2264,6 +2264,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   clinetown: { lat: 8.49, lon: -13.22 },
   ferryjunction: { lat: 8.47, lon: -13.19 },
   portee: { lat: 8.48, lon: -13.21 },
+  berdice: { lat: 42.03, lon: 19.52 },
+  oblika: { lat: 42.02, lon: 19.48 },
+  anaemalit: { lat: 42.07, lon: 19.4 },
+  skuraj: { lat: 41.68, lon: 19.72 },
+  draper: { lat: 40.52, lon: -111.86 },
+  riverton: { lat: 40.52, lon: -111.94 },
+  herriman: { lat: 40.51, lon: -112.03 },
+  southjordan: { lat: 40.56, lon: -111.94 },
+  erasakkanaickanur: { lat: 9.83, lon: 77.42 },
+  appipatti: { lat: 9.92, lon: 77.55 },
+  alagapuri: { lat: 10.02, lon: 77.62 },
+  vellaimalaipatti: { lat: 9.88, lon: 77.68 },
+  fourahbay: { lat: 8.49, lon: -13.22 },
+  rokupa: { lat: 8.46, lon: -13.18 },
+  jui: { lat: 8.39, lon: -13.16 },
+  allentown: { lat: 8.45, lon: -13.19 },
 });
 
 function cartographicOf(position) {
