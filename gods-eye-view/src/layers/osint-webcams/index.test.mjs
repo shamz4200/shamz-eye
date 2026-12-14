@@ -2072,6 +2072,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kassirie: { lat: 9.13, lon: -12.83 },
   barmoi: { lat: 9.03, lon: -12.77 },
   rogbere: { lat: 8.88, lon: -12.78 },
+  tale: { lat: 41.73, lon: 19.59 },
+  shenkoll: { lat: 41.72, lon: 19.65 },
+  gjader: { lat: 41.87, lon: 19.58 },
+  torovice: { lat: 41.83, lon: 19.59 },
+  summit: { lat: 37.81, lon: -112.85 },
+  paragonah: { lat: 37.88, lon: -112.78 },
+  kanarraville: { lat: 37.54, lon: -113.18 },
+  modena: { lat: 37.8, lon: -113.93 },
+  thadiyankudisai: { lat: 10.29, lon: 77.71 },
+  narikkalpatti: { lat: 10.53, lon: 77.95 },
+  sevugampatti: { lat: 10.12, lon: 77.83 },
+  kamatchipuram: { lat: 10.02, lon: 77.55 },
+  mano: { lat: 7.97, lon: -11.71 },
+  gbondapi: { lat: 7.55, lon: -11.85 },
+  bradford: { lat: 8.17, lon: -12.91 },
+  ribbi: { lat: 8.13, lon: -12.65 },
 });
 
 function cartographicOf(position) {
