@@ -2200,6 +2200,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   tokeh: { lat: 8.33, lon: -13.17 },
   lakka: { lat: 8.37, lon: -13.27 },
   sussex: { lat: 8.21, lon: -13.19 },
+  broje: { lat: 42.48, lon: 19.62 },
+  rrapshe: { lat: 42.53, lon: 19.55 },
+  hoti: { lat: 42.36, lon: 19.44 },
+  ducaj: { lat: 42.43, lon: 19.68 },
+  mapleton: { lat: 40.13, lon: -111.58 },
+  springville: { lat: 40.17, lon: -111.61 },
+  palmyra: { lat: 40.15, lon: -111.71 },
+  springlake: { lat: 40.06, lon: -111.72 },
+  kottur: { lat: 9.98, lon: 77.35 },
+  sankarapuram: { lat: 9.9, lon: 77.31 },
+  pottipuram: { lat: 9.96, lon: 77.3 },
+  seepalakottai: { lat: 9.95, lon: 77.28 },
+  hamilton: { lat: 8.28, lon: -13.17 },
+  regent: { lat: 8.42, lon: -13.25 },
+  gloucester: { lat: 8.44, lon: -13.24 },
+  wilberforce: { lat: 8.47, lon: -13.28 },
 });
 
 function cartographicOf(position) {
