@@ -2760,6 +2760,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   moribatown: { lat: 7.77, lon: -12.08 },
   gbamgbama: { lat: 7.62, lon: -12.05 },
   gondama: { lat: 7.88, lon: -11.78 },
+  levan: { lat: 40.64, lon: 19.42 },
+  cakran: { lat: 40.62, lon: 19.5 },
+  frakull: { lat: 40.78, lon: 19.47 },
+  zhupan: { lat: 40.8, lon: 19.57 },
+  milton: { lat: 41.08, lon: -111.45 },
+  eastcanyon: { lat: 40.91, lon: -111.59 },
+  lostcreek: { lat: 41.2, lon: -111.45 },
+  causey: { lat: 41.29, lon: -111.58 },
+  thangachimadam: { lat: 9.29, lon: 79.2 },
+  panaikulam: { lat: 9.39, lon: 78.9 },
+  vedalai: { lat: 9.27, lon: 79.12 },
+  chittarkottai: { lat: 9.33, lon: 78.9 },
+  bendu: { lat: 7.55, lon: -12.35 },
+  cha: { lat: 7.45, lon: -12.45 },
+  dema: { lat: 7.65, lon: -12.25 },
+  ngelehun: { lat: 7.72, lon: -12.18 },
 });
 
 function cartographicOf(position) {
