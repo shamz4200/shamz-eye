@@ -2280,6 +2280,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   rokupa: { lat: 8.46, lon: -13.18 },
   jui: { lat: 8.39, lon: -13.16 },
   allentown: { lat: 8.45, lon: -13.19 },
+  stajke: { lat: 42.03, lon: 19.5 },
+  melgushe: { lat: 42.0, lon: 19.55 },
+  juban: { lat: 42.05, lon: 19.53 },
+  kthelle: { lat: 41.85, lon: 19.95 },
+  westjordan: { lat: 40.61, lon: -111.94 },
+  cottonwoodheights: { lat: 40.62, lon: -111.81 },
+  taylorsville: { lat: 40.67, lon: -111.94 },
+  midvale: { lat: 40.61, lon: -111.9 },
+  vadapudupatti: { lat: 9.9, lon: 77.4 },
+  muthuthevanpatti: { lat: 9.84, lon: 77.45 },
+  jangalpatti: { lat: 9.78, lon: 77.38 },
+  thangammalpuram: { lat: 9.86, lon: 77.52 },
+  yiffin: { lat: 9.3, lon: -11.32 },
+  rokel: { lat: 8.55, lon: -13.05 },
+  heremakono: { lat: 9.85, lon: -11.55 },
+  fintonia: { lat: 9.75, lon: -12.35 },
 });
 
 function cartographicOf(position) {
