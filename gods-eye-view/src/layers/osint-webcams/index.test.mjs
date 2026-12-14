@@ -2088,6 +2088,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   gbondapi: { lat: 7.55, lon: -11.85 },
   bradford: { lat: 8.17, lon: -12.91 },
   ribbi: { lat: 8.13, lon: -12.65 },
+  zejmen: { lat: 41.84, lon: 19.63 },
+  blinisht: { lat: 41.88, lon: 19.7 },
+  rrile: { lat: 41.76, lon: 19.68 },
+  ungrej: { lat: 41.92, lon: 19.85 },
+  beryl: { lat: 37.89, lon: -113.65 },
+  minersville: { lat: 38.22, lon: -112.92 },
+  hamblin: { lat: 38.55, lon: -114.07 },
+  bloomington: { lat: 37.06, lon: -113.58 },
+  agaram: { lat: 10.35, lon: 78.02 },
+  ayyampalayam: { lat: 10.43, lon: 77.72 },
+  boothipuram: { lat: 10.08, lon: 77.62 },
+  kambam: { lat: 9.74, lon: 77.28 },
+  senehun: { lat: 7.72, lon: -12.35 },
+  baoma: { lat: 7.87, lon: -11.83 },
+  gerihun: { lat: 7.89, lon: -11.72 },
+  bandajuma: { lat: 7.63, lon: -11.58 },
 });
 
 function cartographicOf(position) {
