@@ -2728,6 +2728,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kpaka: { lat: 7.32, lon: -11.83 },
   manosakrim: { lat: 7.18, lon: -11.9 },
   pangakrim: { lat: 7.08, lon: -11.95 },
+  karine: { lat: 41.02, lon: 19.73 },
+  perparim: { lat: 41.08, lon: 19.78 },
+  pajove: { lat: 41.1, lon: 19.82 },
+  sheze: { lat: 41.0, lon: 19.8 },
+  laketown: { lat: 41.82, lon: -111.32 },
+  gardencity: { lat: 41.95, lon: -111.4 },
+  woodruff: { lat: 41.52, lon: -111.16 },
+  hoytsville: { lat: 40.88, lon: -111.43 },
+  thiruppullani: { lat: 9.27, lon: 78.78 },
+  uchippuli: { lat: 9.28, lon: 79.02 },
+  devipattinam: { lat: 9.48, lon: 78.9 },
+  thondi: { lat: 9.74, lon: 79.02 },
+  fairo: { lat: 6.98, lon: -11.85 },
+  gobaru: { lat: 7.1, lon: -11.68 },
+  saama: { lat: 7.12, lon: -11.58 },
+  kpangakabonde: { lat: 7.28, lon: -11.52 },
 });
 
 function cartographicOf(position) {
