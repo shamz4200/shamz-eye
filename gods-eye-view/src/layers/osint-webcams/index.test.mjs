@@ -2568,6 +2568,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   jawie: { lat: 8.25, lon: -10.55 },
   kissiteng: { lat: 8.55, lon: -10.25 },
   kissikama: { lat: 8.42, lon: -10.3 },
+  shushice: { lat: 41.08, lon: 20.02 },
+  gjinar: { lat: 41.07, lon: 20.2 },
+  labinot: { lat: 41.1, lon: 20.22 },
+  funar: { lat: 41.12, lon: 20.07 },
+  avon: { lat: 41.54, lon: -111.83 },
+  nibley: { lat: 41.65, lon: -111.83 },
+  millville: { lat: 41.67, lon: -111.81 },
+  mantua: { lat: 41.5, lon: -111.94 },
+  thirupathur: { lat: 10.11, lon: 78.6 },
+  kannangudi: { lat: 9.87, lon: 78.86 },
+  keelasevalpatti: { lat: 10.05, lon: 78.72 },
+  salaigramam: { lat: 9.98, lon: 78.78 },
+  motema: { lat: 8.78, lon: -10.72 },
+  tombodu: { lat: 8.95, lon: -10.55 },
+  jaiama: { lat: 8.62, lon: -10.72 },
+  kayima: { lat: 9.08, lon: -10.92 },
 });
 
 function cartographicOf(position) {
