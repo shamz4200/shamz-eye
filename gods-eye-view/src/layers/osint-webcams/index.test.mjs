@@ -2824,6 +2824,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bagruwa: { lat: 8.1, lon: -12.4 },
   kaiyamba: { lat: 8.15, lon: -12.45 },
   kowa: { lat: 8.0, lon: -12.35 },
+  novosele: { lat: 40.72, lon: 19.45 },
+  toshkez: { lat: 40.68, lon: 19.48 },
+  ferras: { lat: 40.65, lon: 19.39 },
+  vajze: { lat: 40.42, lon: 19.63 },
+  alta: { lat: 40.59, lon: -111.64 },
+  bigcottonwood: { lat: 40.62, lon: -111.8 },
+  littlecottonwood: { lat: 40.57, lon: -111.78 },
+  silverfork: { lat: 40.61, lon: -111.59 },
+  keelakarai: { lat: 9.23, lon: 78.78 },
+  solandur: { lat: 9.36, lon: 78.83 },
+  thinaikulam: { lat: 9.52, lon: 78.92 },
+  kanjirankudi: { lat: 9.58, lon: 78.83 },
+  yargoi: { lat: 7.85, lon: -12.45 },
+  sogbini: { lat: 7.95, lon: -12.35 },
+  kpandakemoh: { lat: 8.05, lon: -12.15 },
+  nongobabullom: { lat: 7.75, lon: -12.55 },
 });
 
 function cartographicOf(position) {
