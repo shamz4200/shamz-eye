@@ -3370,6 +3370,24 @@ export const WINDY_REGIONS = Object.freeze({
   faala: Object.freeze({ lat: 7.2, lon: -11.6, radius: 50 }),
   perri: Object.freeze({ lat: 7.08, lon: -11.55, radius: 50 }),
   sowa: Object.freeze({ lat: 7.42, lon: -11.85, radius: 50 }),
+  // Worldwide batch 184 (2026-12-14, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  pojan: Object.freeze({ lat: 40.7, lon: 20.93, radius: 50 }),
+  vishocice: Object.freeze({ lat: 40.67, lon: 20.92, radius: 50 }),
+  trestenik: Object.freeze({ lat: 40.64, lon: 20.99, radius: 50 }),
+  proger: Object.freeze({ lat: 40.69, lon: 21.0, radius: 50 }),
+  lawrence: Object.freeze({ lat: 39.3, lon: -110.93, radius: 50 }),
+  price: Object.freeze({ lat: 39.6, lon: -110.81, radius: 50 }),
+  helper: Object.freeze({ lat: 39.68, lon: -110.86, radius: 50 }),
+  eastcarbon: Object.freeze({ lat: 39.54, lon: -110.42, radius: 50 }),
+  pudukottai: Object.freeze({ lat: 8.83, lon: 78.07, radius: 50 }),
+  siluvaipatti: Object.freeze({ lat: 8.87, lon: 78.05, radius: 50 }),
+  mudivaithanendal: Object.freeze({ lat: 8.79, lon: 78.02, radius: 50 }),
+  kurukkusalai: Object.freeze({ lat: 8.75, lon: 77.98, radius: 50 }),
+  kpanga: Object.freeze({ lat: 7.35, lon: -11.85, radius: 50 }),
+  kabonde: Object.freeze({ lat: 7.28, lon: -11.75, radius: 50 }),
+  peje: Object.freeze({ lat: 7.92, lon: -10.83, radius: 50 }),
+  ngolahun: Object.freeze({ lat: 7.55, lon: -11.3, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
