@@ -2362,6 +2362,24 @@ export const WINDY_REGIONS = Object.freeze({
   kassirie: Object.freeze({ lat: 9.13, lon: -12.83, radius: 50 }),
   barmoi: Object.freeze({ lat: 9.03, lon: -12.77, radius: 50 }),
   rogbere: Object.freeze({ lat: 8.88, lon: -12.78, radius: 50 }),
+  // Worldwide batch 128 (2026-12-14, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  tale: Object.freeze({ lat: 41.73, lon: 19.59, radius: 50 }),
+  shenkoll: Object.freeze({ lat: 41.72, lon: 19.65, radius: 50 }),
+  gjader: Object.freeze({ lat: 41.87, lon: 19.58, radius: 50 }),
+  torovice: Object.freeze({ lat: 41.83, lon: 19.59, radius: 50 }),
+  summit: Object.freeze({ lat: 37.81, lon: -112.85, radius: 50 }),
+  paragonah: Object.freeze({ lat: 37.88, lon: -112.78, radius: 50 }),
+  kanarraville: Object.freeze({ lat: 37.54, lon: -113.18, radius: 50 }),
+  modena: Object.freeze({ lat: 37.8, lon: -113.93, radius: 50 }),
+  thadiyankudisai: Object.freeze({ lat: 10.29, lon: 77.71, radius: 50 }),
+  narikkalpatti: Object.freeze({ lat: 10.53, lon: 77.95, radius: 50 }),
+  sevugampatti: Object.freeze({ lat: 10.12, lon: 77.83, radius: 50 }),
+  kamatchipuram: Object.freeze({ lat: 10.02, lon: 77.55, radius: 50 }),
+  mano: Object.freeze({ lat: 7.97, lon: -11.71, radius: 50 }),
+  gbondapi: Object.freeze({ lat: 7.55, lon: -11.85, radius: 50 }),
+  bradford: Object.freeze({ lat: 8.17, lon: -12.91, radius: 50 }),
+  ribbi: Object.freeze({ lat: 8.13, lon: -12.65, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
