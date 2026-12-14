@@ -2472,6 +2472,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   rowalla: { lat: 8.68, lon: -12.08 },
   gbokobana: { lat: 8.8, lon: -12.15 },
   mabole: { lat: 8.62, lon: -12.1 },
+  tomin: { lat: 41.62, lon: 20.43 },
+  arras: { lat: 41.75, lon: 20.3 },
+  selishte: { lat: 41.74, lon: 20.37 },
+  zalldardhe: { lat: 41.72, lon: 20.25 },
+  parkcity: { lat: 40.65, lon: -111.5 },
+  hebercity: { lat: 40.51, lon: -111.41 },
+  midway: { lat: 40.51, lon: -111.47 },
+  charleston: { lat: 40.47, lon: -111.48 },
+  balakombai: { lat: 9.85, lon: 77.28 },
+  royappanpatti: { lat: 9.72, lon: 77.35 },
+  kurangani: { lat: 10.07, lon: 77.28 },
+  sivalingapuram: { lat: 9.9, lon: 77.3 },
+  kafesimiria: { lat: 8.85, lon: -12.05 },
+  kunike: { lat: 8.9, lon: -11.8 },
+  sambaia: { lat: 8.75, lon: -11.9 },
+  tane: { lat: 8.65, lon: -12.0 },
 });
 
 function cartographicOf(position) {
