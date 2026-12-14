@@ -2136,6 +2136,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   largo: { lat: 8.02, lon: -11.35 },
   sembehun: { lat: 7.95, lon: -11.55 },
   nongowa: { lat: 7.88, lon: -11.19 },
+  drenove: { lat: 40.6, lon: 20.8 },
+  vithkuq: { lat: 40.52, lon: 20.59 },
+  mollas: { lat: 40.42, lon: 20.72 },
+  qatrom: { lat: 40.65, lon: 20.72 },
+  scipio: { lat: 39.25, lon: -112.11 },
+  deseret: { lat: 39.29, lon: -112.65 },
+  kanosh: { lat: 38.79, lon: -112.44 },
+  meadow: { lat: 38.87, lon: -112.41 },
+  thevaram: { lat: 9.9, lon: 77.23 },
+  kuchanur: { lat: 9.8, lon: 77.25 },
+  rayappanpatti: { lat: 9.78, lon: 77.35 },
+  hanumanthanpatti: { lat: 9.83, lon: 77.4 },
+  sewafe: { lat: 8.72, lon: -11.03 },
+  tombo: { lat: 8.21, lon: -13.11 },
+  sinkunia: { lat: 9.62, lon: -11.87 },
+  bafodia: { lat: 9.55, lon: -11.93 },
 });
 
 function cartographicOf(position) {
