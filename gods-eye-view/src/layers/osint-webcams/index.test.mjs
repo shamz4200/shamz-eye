@@ -2888,6 +2888,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mongere: { lat: 7.88, lon: -12.22 },
   mokelle: { lat: 7.75, lon: -12.35 },
   kpetewoma: { lat: 7.92, lon: -11.95 },
+  krane: { lat: 39.84, lon: 20.14 },
+  dermish: { lat: 39.87, lon: 20.1 },
+  pandalejmon: { lat: 39.82, lon: 20.18 },
+  metoq: { lat: 39.8, lon: 20.05 },
+  goldhill: { lat: 40.15, lon: -113.83 },
+  partoun: { lat: 39.65, lon: -113.78 },
+  delle: { lat: 40.78, lon: -112.77 },
+  knolls: { lat: 40.72, lon: -113.28 },
+  vembar: { lat: 9.14, lon: 78.26 },
+  vaippar: { lat: 9.08, lon: 78.18 },
+  tharuvaikulam: { lat: 8.9, lon: 78.16 },
+  pattinamarudur: { lat: 8.86, lon: 78.13 },
+  jimmi: { lat: 7.9, lon: -12.07 },
+  lugbu: { lat: 7.78, lon: -12.05 },
+  solima: { lat: 8.05, lon: -12.15 },
+  yonni: { lat: 7.98, lon: -12.25 },
 });
 
 function cartographicOf(position) {
