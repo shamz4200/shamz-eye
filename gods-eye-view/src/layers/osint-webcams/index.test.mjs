@@ -2536,6 +2536,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   langrama: { lat: 8.0, lon: -11.15 },
   niawa: { lat: 7.95, lon: -11.35 },
   nomo: { lat: 8.05, lon: -11.0 },
+  derjan: { lat: 41.63, lon: 20.05 },
+  macukull: { lat: 41.65, lon: 20.08 },
+  lis: { lat: 41.67, lon: 20.03 },
+  shoshaj: { lat: 41.61, lon: 20.02 },
+  northlogan: { lat: 41.77, lon: -111.8 },
+  riverheights: { lat: 41.72, lon: -111.81 },
+  wellsville: { lat: 41.64, lon: -111.93 },
+  mendon: { lat: 41.71, lon: -111.98 },
+  thirukoshtiyur: { lat: 10.12, lon: 78.71 },
+  kanadukathan: { lat: 10.17, lon: 78.79 },
+  pallathur: { lat: 10.16, lon: 78.84 },
+  kottaiyur: { lat: 10.14, lon: 78.79 },
+  luawa: { lat: 8.28, lon: -10.57 },
+  mandu: { lat: 8.0, lon: -10.65 },
+  pejewest: { lat: 8.05, lon: -10.72 },
+  yawei: { lat: 8.2, lon: -10.65 },
 });
 
 function cartographicOf(position) {
