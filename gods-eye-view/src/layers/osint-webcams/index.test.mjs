@@ -2904,6 +2904,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   lugbu: { lat: 7.78, lon: -12.05 },
   solima: { lat: 8.05, lon: -12.15 },
   yonni: { lat: 7.98, lon: -12.25 },
+  dhoksat: { lat: 40.13, lon: 20.06 },
+  erind: { lat: 40.19, lon: 20.03 },
+  antigonea: { lat: 40.08, lon: 20.23 },
+  labove: { lat: 40.05, lon: 20.29 },
+  wendover: { lat: 40.74, lon: -114.04 },
+  eskdale: { lat: 39.11, lon: -113.95 },
+  garrison: { lat: 38.87, lon: -114.05 },
+  terra: { lat: 38.67, lon: -113.55 },
+  periyathalai: { lat: 9.1, lon: 78.13 },
+  keelavaippar: { lat: 9.04, lon: 78.09 },
+  melavaippar: { lat: 9.06, lon: 78.05 },
+  kulathur: { lat: 8.92, lon: 78.04 },
+  kakua: { lat: 7.96, lon: -11.74 },
+  badjia: { lat: 7.86, lon: -11.86 },
+  bagbwe: { lat: 8.04, lon: -11.66 },
+  gbo: { lat: 7.76, lon: -11.94 },
 });
 
 function cartographicOf(position) {
