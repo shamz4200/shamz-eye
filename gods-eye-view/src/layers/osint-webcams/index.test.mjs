@@ -2664,6 +2664,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kpeje: { lat: 8.05, lon: -10.95 },
   kissitongi: { lat: 8.55, lon: -10.35 },
   upperbambara: { lat: 8.2, lon: -10.55 },
+  holte: { lat: 40.72, lon: 20.35 },
+  gribe: { lat: 40.78, lon: 20.42 },
+  kalaje: { lat: 40.68, lon: 20.3 },
+  snosem: { lat: 40.85, lon: 20.38 },
+  rosette: { lat: 41.68, lon: -113.45 },
+  yost: { lat: 41.96, lon: -113.55 },
+  grousecreek: { lat: 41.7, lon: -113.88 },
+  promontory: { lat: 41.62, lon: -112.55 },
+  athangudi: { lat: 10.15, lon: 78.78 },
+  sembanoor: { lat: 9.95, lon: 78.65 },
+  karisalkulam: { lat: 10.08, lon: 78.6 },
+  paganeri: { lat: 10.25, lon: 78.55 },
+  simbaru: { lat: 7.85, lon: -11.25 },
+  wandor: { lat: 7.95, lon: -11.05 },
+  pejebongre: { lat: 8.05, lon: -10.7 },
+  kissibendu: { lat: 8.45, lon: -10.45 },
 });
 
 function cartographicOf(position) {
