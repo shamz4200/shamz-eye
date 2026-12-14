@@ -2840,6 +2840,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   sogbini: { lat: 7.95, lon: -12.35 },
   kpandakemoh: { lat: 8.05, lon: -12.15 },
   nongobabullom: { lat: 7.75, lon: -12.55 },
+  radhime: { lat: 40.34, lon: 19.45 },
+  tragjas: { lat: 40.32, lon: 19.48 },
+  dukat: { lat: 40.25, lon: 19.57 },
+  llogara: { lat: 40.2, lon: 19.59 },
+  tooele: { lat: 40.53, lon: -112.3 },
+  grantsville: { lat: 40.6, lon: -112.47 },
+  rushvalley: { lat: 40.32, lon: -112.45 },
+  vernon: { lat: 40.1, lon: -112.43 },
+  uthirakosamangai: { lat: 9.32, lon: 78.7 },
+  peruvayal: { lat: 9.35, lon: 78.72 },
+  pottagavayal: { lat: 9.42, lon: 78.75 },
+  nambuthalai: { lat: 9.72, lon: 79.08 },
+  tormabum: { lat: 7.53, lon: -12.35 },
+  gbonge: { lat: 7.65, lon: -12.25 },
+  jong: { lat: 7.58, lon: -12.2 },
+  bum: { lat: 7.5, lon: -12.42 },
 });
 
 function cartographicOf(position) {
