@@ -2152,6 +2152,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   tombo: { lat: 8.21, lon: -13.11 },
   sinkunia: { lat: 9.62, lon: -11.87 },
   bafodia: { lat: 9.55, lon: -11.93 },
+  ulze: { lat: 41.68, lon: 20.13 },
+  shkopet: { lat: 41.68, lon: 19.83 },
+  kacinar: { lat: 41.77, lon: 20.08 },
+  orosh: { lat: 41.85, lon: 20.05 },
+  nephi: { lat: 39.71, lon: -111.83 },
+  mona: { lat: 39.82, lon: -111.86 },
+  goshen: { lat: 39.95, lon: -111.9 },
+  santaquin: { lat: 39.98, lon: -111.76 },
+  kombai: { lat: 9.85, lon: 77.32 },
+  pannaipuram: { lat: 9.92, lon: 77.27 },
+  uthamapuram: { lat: 9.82, lon: 77.28 },
+  kamayagoundanpatti: { lat: 9.88, lon: 77.28 },
+  kamabai: { lat: 9.08, lon: -11.92 },
+  panlap: { lat: 9.02, lon: -12.05 },
+  makump: { lat: 8.9, lon: -12.15 },
+  royanka: { lat: 8.95, lon: -12.05 },
 });
 
 function cartographicOf(position) {
