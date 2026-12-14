@@ -2872,6 +2872,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mattru: { lat: 7.6, lon: -12.18 },
   gbangbaia: { lat: 7.72, lon: -12.18 },
   tikonko: { lat: 7.83, lon: -11.92 },
+  mesopotam: { lat: 39.92, lon: 20.09 },
+  vrine: { lat: 39.71, lon: 20.06 },
+  mursi: { lat: 39.76, lon: 20.07 },
+  bistrice: { lat: 39.87, lon: 20.03 },
+  callao: { lat: 39.99, lon: -113.71 },
+  troutcreek: { lat: 39.85, lon: -113.82 },
+  gandy: { lat: 39.45, lon: -113.98 },
+  ibapah: { lat: 40.05, lon: -114.03 },
+  sawyerpuram: { lat: 8.82, lon: 78.07 },
+  maniyachi: { lat: 9.01, lon: 77.86 },
+  kadambur: { lat: 9.22, lon: 77.92 },
+  pudur: { lat: 9.28, lon: 78.05 },
+  baomahun: { lat: 7.98, lon: -12.02 },
+  mongere: { lat: 7.88, lon: -12.22 },
+  mokelle: { lat: 7.75, lon: -12.35 },
+  kpetewoma: { lat: 7.92, lon: -11.95 },
 });
 
 function cartographicOf(position) {
