@@ -3176,6 +3176,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   salayea: { lat: 7.53, lon: -9.52 },
   barkedu: { lat: 8.05, lon: -10.22 },
   massabolahun: { lat: 8.07, lon: -10.25 },
+  rrajce: { lat: 41.15, lon: 20.42 },
+  shipcke: { lat: 40.85, lon: 20.75 },
+  skroske: { lat: 41.12, lon: 20.48 },
+  babje: { lat: 41.2, lon: 20.33 },
+  elsinore: { lat: 38.68, lon: -112.15 },
+  annabella: { lat: 38.71, lon: -112.06 },
+  joseph: { lat: 38.62, lon: -112.22 },
+  monroe: { lat: 38.63, lon: -112.12 },
+  thiruvallam: { lat: 8.43, lon: 76.97 },
+  kazhakkoottam: { lat: 8.57, lon: 76.87 },
+  kadinamkulam: { lat: 8.63, lon: 76.8 },
+  anchuthengu: { lat: 8.67, lon: 76.77 },
+  totota: { lat: 6.82, lon: -9.92 },
+  salala: { lat: 6.72, lon: -9.87 },
+  bahn: { lat: 6.83, lon: -8.75 },
+  ganglota: { lat: 8.17, lon: -10.35 },
 });
 
 function cartographicOf(position) {
