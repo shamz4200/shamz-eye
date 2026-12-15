@@ -3838,6 +3838,24 @@ export const WINDY_REGIONS = Object.freeze({
   newkrutown: Object.freeze({ lat: 6.35, lon: -10.82, radius: 50 }),
   lakpazee: Object.freeze({ lat: 6.29, lon: -10.77, radius: 50 }),
   matadi: Object.freeze({ lat: 6.28, lon: -10.75, radius: 50 }),
+  // Worldwide batch 210 (2026-12-15, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  portez: Object.freeze({ lat: 40.73, lon: 19.48, radius: 50 }),
+  kreshpan: Object.freeze({ lat: 40.77, lon: 19.6, radius: 50 }),
+  strum: Object.freeze({ lat: 40.66, lon: 19.53, radius: 50 }),
+  peshtan: Object.freeze({ lat: 40.83, lon: 19.58, radius: 50 }),
+  coloradocity: Object.freeze({ lat: 36.99, lon: -112.98, radius: 50 }),
+  littlefield: Object.freeze({ lat: 36.89, lon: -113.93, radius: 50 }),
+  scenic: Object.freeze({ lat: 36.8, lon: -113.99, radius: 50 }),
+  centennialpark: Object.freeze({ lat: 36.96, lon: -112.99, radius: 50 }),
+  chadayamangalam: Object.freeze({ lat: 8.91, lon: 76.87, radius: 50 }),
+  ittiva: Object.freeze({ lat: 8.88, lon: 76.83, radius: 50 }),
+  velinalloor: Object.freeze({ lat: 8.92, lon: 76.79, radius: 50 }),
+  kulathupuzha: Object.freeze({ lat: 8.91, lon: 77.06, radius: 50 }),
+  fiamah: Object.freeze({ lat: 6.29, lon: -10.79, radius: 50 }),
+  sophie: Object.freeze({ lat: 6.3, lon: -10.74, radius: 50 }),
+  redlight: Object.freeze({ lat: 6.28, lon: -10.68, radius: 50 }),
+  oldroad: Object.freeze({ lat: 6.28, lon: -10.76, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
