@@ -3048,6 +3048,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   gbarnga: { lat: 7.0, lon: -9.47 },
   kakata: { lat: 6.53, lon: -10.35 },
   buchanan: { lat: 5.88, lon: -10.05 },
+  kamenice: { lat: 40.61, lon: 20.79 },
+  lozhan: { lat: 40.59, lon: 20.73 },
+  plase: { lat: 40.66, lon: 20.71 },
+  gorice: { lat: 40.64, lon: 20.81 },
+  altamont: { lat: 40.36, lon: -110.29 },
+  tabiona: { lat: 40.35, lon: -110.72 },
+  fruitland: { lat: 40.22, lon: -110.84 },
+  neola: { lat: 40.42, lon: -110.05 },
+  uvari: { lat: 8.28, lon: 77.88 },
+  koodankulam: { lat: 8.17, lon: 77.71 },
+  ervadi: { lat: 8.52, lon: 77.55 },
+  papanasam: { lat: 8.71, lon: 77.37 },
+  ganta: { lat: 7.23, lon: -8.98 },
+  sanniquellie: { lat: 7.36, lon: -8.7 },
+  voinjama: { lat: 8.42, lon: -9.75 },
+  zwedru: { lat: 6.07, lon: -8.13 },
 });
 
 function cartographicOf(position) {
