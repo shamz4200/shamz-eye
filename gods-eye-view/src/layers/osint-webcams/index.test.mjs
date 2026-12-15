@@ -3272,6 +3272,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   trenbo: { lat: 4.75, lon: -8.15 },
   nifu: { lat: 4.62, lon: -8.35 },
   tuobo: { lat: 5.05, lon: -7.75 },
+  vaqarr: { lat: 41.33, lon: 19.72 },
+  lunder: { lat: 41.39, lon: 19.88 },
+  dajt: { lat: 41.37, lon: 19.93 },
+  surrel: { lat: 41.35, lon: 19.9 },
+  dennehotso: { lat: 36.84, lon: -109.85 },
+  mexicanwater: { lat: 37.06, lon: -109.68 },
+  sweetwater: { lat: 36.85, lon: -109.5 },
+  redvalley: { lat: 36.55, lon: -109.04 },
+  chathannoor: { lat: 8.86, lon: 76.72 },
+  kottiyam: { lat: 8.85, lon: 76.66 },
+  mayyanad: { lat: 8.82, lon: 76.64 },
+  eravipuram: { lat: 8.87, lon: 76.6 },
+  marshall: { lat: 6.13, lon: -10.36 },
+  paynesville: { lat: 6.28, lon: -10.72 },
+  caldwell: { lat: 6.42, lon: -10.82 },
+  brewerville: { lat: 6.45, lon: -10.85 },
 });
 
 function cartographicOf(position) {
