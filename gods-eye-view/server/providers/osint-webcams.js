@@ -3460,6 +3460,24 @@ export const WINDY_REGIONS = Object.freeze({
   gbarnga: Object.freeze({ lat: 7.0, lon: -9.47, radius: 50 }),
   kakata: Object.freeze({ lat: 6.53, lon: -10.35, radius: 50 }),
   buchanan: Object.freeze({ lat: 5.88, lon: -10.05, radius: 50 }),
+  // Worldwide batch 189 (2026-12-15, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  kamenice: Object.freeze({ lat: 40.61, lon: 20.79, radius: 50 }),
+  lozhan: Object.freeze({ lat: 40.59, lon: 20.73, radius: 50 }),
+  plase: Object.freeze({ lat: 40.66, lon: 20.71, radius: 50 }),
+  gorice: Object.freeze({ lat: 40.64, lon: 20.81, radius: 50 }),
+  altamont: Object.freeze({ lat: 40.36, lon: -110.29, radius: 50 }),
+  tabiona: Object.freeze({ lat: 40.35, lon: -110.72, radius: 50 }),
+  fruitland: Object.freeze({ lat: 40.22, lon: -110.84, radius: 50 }),
+  neola: Object.freeze({ lat: 40.42, lon: -110.05, radius: 50 }),
+  uvari: Object.freeze({ lat: 8.28, lon: 77.88, radius: 50 }),
+  koodankulam: Object.freeze({ lat: 8.17, lon: 77.71, radius: 50 }),
+  ervadi: Object.freeze({ lat: 8.52, lon: 77.55, radius: 50 }),
+  papanasam: Object.freeze({ lat: 8.71, lon: 77.37, radius: 50 }),
+  ganta: Object.freeze({ lat: 7.23, lon: -8.98, radius: 50 }),
+  sanniquellie: Object.freeze({ lat: 7.36, lon: -8.7, radius: 50 }),
+  voinjama: Object.freeze({ lat: 8.42, lon: -9.75, radius: 50 }),
+  zwedru: Object.freeze({ lat: 6.07, lon: -8.13, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
