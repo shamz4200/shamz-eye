@@ -3512,6 +3512,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   yandohun: { lat: 8.05, lon: -10.05 },
   pasolahun: { lat: 7.95, lon: -9.95 },
   fissibu: { lat: 8.3, lon: -9.85 },
+  cepan: { lat: 40.52, lon: 20.28 },
+  gostomick: { lat: 40.47, lon: 20.27 },
+  staravecke: { lat: 40.43, lon: 20.18 },
+  potom: { lat: 40.48, lon: 20.34 },
+  chinovalley: { lat: 34.76, lon: -112.45 },
+  paulden: { lat: 34.88, lon: -112.48 },
+  cordeslakes: { lat: 34.32, lon: -112.12 },
+  campverde: { lat: 34.56, lon: -111.85 },
+  alamcode: { lat: 8.72, lon: 76.78 },
+  karavaram: { lat: 8.75, lon: 76.82 },
+  pallickal: { lat: 8.78, lon: 76.85 },
+  navaikulam: { lat: 8.77, lon: 76.77 },
+  borkeza: { lat: 7.95, lon: -9.75 },
+  gorlu: { lat: 8.0, lon: -9.9 },
+  kpademai: { lat: 7.9, lon: -10.0 },
+  konia: { lat: 7.85, lon: -9.75 },
 });
 
 function cartographicOf(position) {
