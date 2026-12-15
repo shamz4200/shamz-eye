@@ -3256,6 +3256,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   wedabo: { lat: 4.48, lon: -7.95 },
   garraway: { lat: 4.45, lon: -7.92 },
   cavalla: { lat: 4.42, lon: -7.62 },
+  orenje: { lat: 41.17, lon: 20.31 },
+  gurakuq: { lat: 41.15, lon: 20.35 },
+  ballgjin: { lat: 41.12, lon: 20.33 },
+  neshtan: { lat: 41.05, lon: 20.05 },
+  roundrock: { lat: 36.51, lon: -109.47 },
+  rockpoint: { lat: 36.72, lon: -109.63 },
+  roughrock: { lat: 36.42, lon: -109.86 },
+  redmesa: { lat: 36.98, lon: -109.08 },
+  pothencode: { lat: 8.6, lon: 76.88 },
+  vakkom: { lat: 8.68, lon: 76.78 },
+  kadakkavoor: { lat: 8.68, lon: 76.75 },
+  andoorkonam: { lat: 8.62, lon: 76.86 },
+  karluway: { lat: 4.58, lon: -7.55 },
+  trenbo: { lat: 4.75, lon: -8.15 },
+  nifu: { lat: 4.62, lon: -8.35 },
+  tuobo: { lat: 5.05, lon: -7.75 },
 });
 
 function cartographicOf(position) {
