@@ -3832,6 +3832,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   gborplay: { lat: 7.28, lon: -8.62 },
   bolobo: { lat: 4.9, lon: -8.45 },
   wlowien: { lat: 4.95, lon: -8.55 },
+  sofratike: { lat: 39.85, lon: 20.22 },
+  zhulat: { lat: 40.15, lon: 20.02 },
+  mezgoran: { lat: 40.35, lon: 20.3 },
+  kashisht: { lat: 40.45, lon: 20.35 },
+  ajo: { lat: 32.37, lon: -112.86 },
+  why: { lat: 32.27, lon: -112.72 },
+  lukeville: { lat: 31.88, lon: -112.82 },
+  gilabend: { lat: 32.95, lon: -112.72 },
+  feroke: { lat: 11.18, lon: 75.83 },
+  ramanattukara: { lat: 11.18, lon: 75.87 },
+  kadalundi: { lat: 11.13, lon: 75.83 },
+  kunnamangalam: { lat: 11.3, lon: 75.87 },
+  zolowo: { lat: 7.85, lon: -9.85 },
+  bellegala: { lat: 7.55, lon: -10.28 },
+  kpayekoi: { lat: 7.15, lon: -10.15 },
+  zoweinta: { lat: 7.02, lon: -9.35 },
 });
 
 function cartographicOf(position) {
