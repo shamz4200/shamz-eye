@@ -3368,6 +3368,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mambapoint: { lat: 6.32, lon: -10.81 },
   claratown: { lat: 6.34, lon: -10.8 },
   logantown: { lat: 6.35, lon: -10.79 },
+  libofshe: { lat: 40.87, lon: 19.55 },
+  topoje: { lat: 40.88, lon: 19.48 },
+  dermenas: { lat: 40.73, lon: 19.63 },
+  darzeze: { lat: 40.72, lon: 19.38 },
+  shonto: { lat: 36.6, lon: -110.67 },
+  marblecanyon: { lat: 36.81, lon: -111.64 },
+  jacoblake: { lat: 36.71, lon: -112.22 },
+  fredonia: { lat: 36.95, lon: -112.52 },
+  parippally: { lat: 8.81, lon: 76.76 },
+  kadakkal: { lat: 8.82, lon: 76.91 },
+  nilamel: { lat: 8.8, lon: 76.95 },
+  madathara: { lat: 8.85, lon: 77.02 },
+  duala: { lat: 6.36, lon: -10.8 },
+  newkrutown: { lat: 6.35, lon: -10.82 },
+  lakpazee: { lat: 6.29, lon: -10.77 },
+  matadi: { lat: 6.28, lon: -10.75 },
 });
 
 function cartographicOf(position) {
