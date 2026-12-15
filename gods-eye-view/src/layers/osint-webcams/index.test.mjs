@@ -3432,6 +3432,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   schieffelin: { lat: 6.35, lon: -10.65 },
   owensgrove: { lat: 5.95, lon: -10.05 },
   gorblee: { lat: 5.88, lon: -10.12 },
+  grekan: { lat: 40.93, lon: 19.87 },
+  shtermen: { lat: 40.92, lon: 19.74 },
+  allkaj: { lat: 40.64, lon: 19.64 },
+  kallm: { lat: 40.71, lon: 19.52 },
+  hackberry: { lat: 35.38, lon: -113.72 },
+  truxton: { lat: 35.49, lon: -113.57 },
+  valentine: { lat: 35.38, lon: -113.66 },
+  kingman: { lat: 35.19, lon: -114.05 },
+  chithara: { lat: 8.79, lon: 76.98 },
+  vayala: { lat: 8.82, lon: 77.02 },
+  kummil: { lat: 8.84, lon: 76.93 },
+  vamanapuram: { lat: 8.7, lon: 76.95 },
+  bowaterside: { lat: 6.75, lon: -11.36 },
+  damballa: { lat: 6.92, lon: -11.05 },
+  medina: { lat: 6.87, lon: -11.25 },
+  sawmill: { lat: 6.98, lon: -10.83 },
 });
 
 function cartographicOf(position) {
