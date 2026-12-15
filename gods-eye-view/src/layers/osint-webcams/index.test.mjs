@@ -3144,6 +3144,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kanweaken: { lat: 5.13, lon: -7.72 },
   webbo: { lat: 5.05, lon: -7.65 },
   putu: { lat: 5.65, lon: -8.2 },
+  gjonomadh: { lat: 40.85, lon: 20.62 },
+  gollomboc: { lat: 40.93, lon: 20.66 },
+  peshkepi: { lat: 40.87, lon: 20.68 },
+  nikolice: { lat: 40.66, lon: 20.85 },
+  lakeside: { lat: 41.22, lon: -112.88 },
+  promontorypoint: { lat: 41.22, lon: -112.42 },
+  saline: { lat: 41.16, lon: -112.86 },
+  southwillard: { lat: 41.4, lon: -112.05 },
+  vallavilai: { lat: 8.24, lon: 77.12 },
+  neerody: { lat: 8.23, lon: 77.11 },
+  marthandamthurai: { lat: 8.22, lon: 77.1 },
+  poovar: { lat: 8.32, lon: 77.07 },
+  kolahun: { lat: 8.28, lon: -10.05 },
+  foya: { lat: 8.42, lon: -10.28 },
+  vahun: { lat: 8.53, lon: -10.45 },
+  bolahun: { lat: 8.35, lon: -10.2 },
 });
 
 function cartographicOf(position) {
