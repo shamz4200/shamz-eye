@@ -3694,6 +3694,24 @@ export const WINDY_REGIONS = Object.freeze({
   wedabo: Object.freeze({ lat: 4.48, lon: -7.95, radius: 50 }),
   garraway: Object.freeze({ lat: 4.45, lon: -7.92, radius: 50 }),
   cavalla: Object.freeze({ lat: 4.42, lon: -7.62, radius: 50 }),
+  // Worldwide batch 202 (2026-12-15, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  orenje: Object.freeze({ lat: 41.17, lon: 20.31, radius: 50 }),
+  gurakuq: Object.freeze({ lat: 41.15, lon: 20.35, radius: 50 }),
+  ballgjin: Object.freeze({ lat: 41.12, lon: 20.33, radius: 50 }),
+  neshtan: Object.freeze({ lat: 41.05, lon: 20.05, radius: 50 }),
+  roundrock: Object.freeze({ lat: 36.51, lon: -109.47, radius: 50 }),
+  rockpoint: Object.freeze({ lat: 36.72, lon: -109.63, radius: 50 }),
+  roughrock: Object.freeze({ lat: 36.42, lon: -109.86, radius: 50 }),
+  redmesa: Object.freeze({ lat: 36.98, lon: -109.08, radius: 50 }),
+  pothencode: Object.freeze({ lat: 8.6, lon: 76.88, radius: 50 }),
+  vakkom: Object.freeze({ lat: 8.68, lon: 76.78, radius: 50 }),
+  kadakkavoor: Object.freeze({ lat: 8.68, lon: 76.75, radius: 50 }),
+  andoorkonam: Object.freeze({ lat: 8.62, lon: 76.86, radius: 50 }),
+  karluway: Object.freeze({ lat: 4.58, lon: -7.55, radius: 50 }),
+  trenbo: Object.freeze({ lat: 4.75, lon: -8.15, radius: 50 }),
+  nifu: Object.freeze({ lat: 4.62, lon: -8.35, radius: 50 }),
+  tuobo: Object.freeze({ lat: 5.05, lon: -7.75, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
