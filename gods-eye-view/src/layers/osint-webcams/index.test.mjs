@@ -3224,6 +3224,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   belleyellow: { lat: 7.55, lon: -10.35 },
   gbarpolu: { lat: 7.0, lon: -10.3 },
   lofa: { lat: 7.9, lon: -9.9 },
+  xibrake: { lat: 41.15, lon: 20.05 },
+  spathare: { lat: 41.18, lon: 20.31 },
+  mengel: { lat: 41.07, lon: 20.18 },
+  dragostunje: { lat: 41.12, lon: 20.22 },
+  ganado: { lat: 35.71, lon: -109.55 },
+  manyfarms: { lat: 36.36, lon: -109.62 },
+  nazlini: { lat: 35.89, lon: -109.45 },
+  sanders: { lat: 35.21, lon: -109.33 },
+  kattakada: { lat: 8.51, lon: 77.18 },
+  vembayam: { lat: 8.65, lon: 76.95 },
+  kallara: { lat: 8.77, lon: 76.97 },
+  palode: { lat: 8.72, lon: 77.02 },
+  bensonville: { lat: 6.45, lon: -10.62 },
+  tapeta: { lat: 6.48, lon: -8.92 },
+  tchien: { lat: 6.07, lon: -8.14 },
+  picnicess: { lat: 4.68, lon: -8.55 },
 });
 
 function cartographicOf(position) {
