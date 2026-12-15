@@ -3416,6 +3416,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   firestone: { lat: 6.3, lon: -10.33 },
   cottontree: { lat: 6.35, lon: -10.55 },
   dolotown: { lat: 6.48, lon: -10.53 },
+  gorizan: { lat: 40.94, lon: 19.66 },
+  kuman: { lat: 40.83, lon: 19.53 },
+  mifol: { lat: 40.72, lon: 19.58 },
+  povelce: { lat: 40.66, lon: 19.46 },
+  supai: { lat: 36.16, lon: -112.69 },
+  peachsprings: { lat: 35.53, lon: -113.42 },
+  seligman: { lat: 35.33, lon: -112.87 },
+  ashfork: { lat: 35.22, lon: -112.49 },
+  yeroor: { lat: 8.87, lon: 77.02 },
+  agasthyacode: { lat: 8.85, lon: 77.08 },
+  ayoor: { lat: 8.85, lon: 76.87 },
+  elamad: { lat: 8.9, lon: 76.9 },
+  weala: { lat: 6.63, lon: -10.31 },
+  schieffelin: { lat: 6.35, lon: -10.65 },
+  owensgrove: { lat: 5.95, lon: -10.05 },
+  gorblee: { lat: 5.88, lon: -10.12 },
 });
 
 function cartographicOf(position) {
