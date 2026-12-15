@@ -3480,6 +3480,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   jenneh: { lat: 7.1, lon: -11.25 },
   gbah: { lat: 6.95, lon: -11.45 },
   bomihills: { lat: 6.85, lon: -10.85 },
+  belishove: { lat: 40.6, lon: 19.8 },
+  drenie: { lat: 40.58, lon: 19.86 },
+  kapaj: { lat: 40.63, lon: 19.83 },
+  lofkend: { lat: 40.57, lon: 19.78 },
+  congress: { lat: 34.16, lon: -112.85 },
+  peeplesvalley: { lat: 34.27, lon: -112.72 },
+  wilhoit: { lat: 34.42, lon: -112.6 },
+  skullvalley: { lat: 34.5, lon: -112.68 },
+  vattappara: { lat: 8.65, lon: 76.93 },
+  pullampara: { lat: 8.72, lon: 76.95 },
+  vellanad: { lat: 8.62, lon: 77.08 },
+  kuttichal: { lat: 8.55, lon: 77.13 },
+  tienii: { lat: 6.72, lon: -11.05 },
+  lofabridge: { lat: 6.85, lon: -11.2 },
+  zodua: { lat: 6.9, lon: -11.3 },
+  beafinie: { lat: 6.75, lon: -10.95 },
 });
 
 function cartographicOf(position) {
