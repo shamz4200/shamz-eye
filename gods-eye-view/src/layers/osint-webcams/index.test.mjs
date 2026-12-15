@@ -3064,6 +3064,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   sanniquellie: { lat: 7.36, lon: -8.7 },
   voinjama: { lat: 8.42, lon: -9.75 },
   zwedru: { lat: 6.07, lon: -8.13 },
+  polene: { lat: 40.66, lon: 20.8 },
+  ravonik: { lat: 40.58, lon: 20.76 },
+  lumalas: { lat: 40.61, lon: 20.72 },
+  vlocisht: { lat: 40.68, lon: 20.83 },
+  hanna: { lat: 40.4, lon: -110.7 },
+  bonanza: { lat: 40.01, lon: -109.15 },
+  jensen: { lat: 40.37, lon: -109.35 },
+  lapoint: { lat: 40.41, lon: -109.79 },
+  idinthakarai: { lat: 8.17, lon: 77.74 },
+  kuthenkuly: { lat: 8.25, lon: 77.8 },
+  chettikulam: { lat: 8.2, lon: 77.68 },
+  perumanal: { lat: 8.31, lon: 77.83 },
+  harper: { lat: 4.38, lon: -7.72 },
+  robertsport: { lat: 6.75, lon: -11.37 },
+  tubmanburg: { lat: 6.87, lon: -10.82 },
+  bopolu: { lat: 7.07, lon: -10.49 },
 });
 
 function cartographicOf(position) {
