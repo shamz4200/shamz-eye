@@ -3640,6 +3640,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   duo: { lat: 6.55, lon: -8.45 },
   gblor: { lat: 6.85, lon: -8.95 },
   unificationtown: { lat: 6.17, lon: -10.42 },
+  janjar: { lat: 39.83, lon: 20.1 },
+  markat: { lat: 39.8, lon: 20.14 },
+  dishat: { lat: 39.78, lon: 20.18 },
+  vernik: { lat: 39.76, lon: 20.22 },
+  lupton: { lat: 35.36, lon: -109.05 },
+  chambers: { lat: 35.19, lon: -109.43 },
+  indianwells: { lat: 35.4, lon: -110.08 },
+  greasewood: { lat: 35.52, lon: -109.86 },
+  veliyanad: { lat: 9.47, lon: 76.45 },
+  thalavady: { lat: 9.36, lon: 76.49 },
+  veeyapuram: { lat: 9.32, lon: 76.46 },
+  pallipad: { lat: 9.26, lon: 76.43 },
+  lloydsville: { lat: 5.95, lon: -10.02 },
+  henrytown: { lat: 7.13, lon: -10.45 },
+  weasua: { lat: 7.42, lon: -10.48 },
+  popalahun: { lat: 8.12, lon: -10.18 },
 });
 
 function cartographicOf(position) {
