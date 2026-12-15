@@ -3704,6 +3704,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   jorquelleh: { lat: 7.1, lon: -9.4 },
   dewoin: { lat: 6.6, lon: -10.95 },
   hembe: { lat: 8.35, lon: -9.9 },
+  sheper: { lat: 40.17, lon: 20.3 },
+  nderan: { lat: 40.13, lon: 20.28 },
+  hoshteve: { lat: 40.15, lon: 20.33 },
+  lliar: { lat: 40.23, lon: 20.29 },
+  snowflake: { lat: 34.51, lon: -110.08 },
+  showlow: { lat: 34.25, lon: -110.03 },
+  pinetoplakeside: { lat: 34.14, lon: -109.96 },
+  whiteriver: { lat: 33.83, lon: -109.98 },
+  mulakuzha: { lat: 9.26, lon: 76.64 },
+  enathu: { lat: 9.15, lon: 76.69 },
+  ezhamkulam: { lat: 9.13, lon: 76.71 },
+  thumpamon: { lat: 9.2, lon: 76.7 },
+  ziggida: { lat: 8.05, lon: -9.85 },
+  charlesville: { lat: 6.22, lon: -10.35 },
+  jaedae: { lat: 5.35, lon: -9.1 },
+  jlao: { lat: 5.3, lon: -9.0 },
 });
 
 function cartographicOf(position) {
