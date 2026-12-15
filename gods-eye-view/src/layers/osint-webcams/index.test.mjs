@@ -3624,6 +3624,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   phebe: { lat: 7.03, lon: -9.57 },
   bhai: { lat: 6.02, lon: -8.05 },
   bongmines: { lat: 6.82, lon: -10.35 },
+  smokthine: { lat: 40.42, lon: 19.72 },
+  terpan: { lat: 40.55, lon: 20.13 },
+  sinanaj: { lat: 40.37, lon: 19.94 },
+  terbac: { lat: 40.3, lon: 19.68 },
+  cornfields: { lat: 35.63, lon: -109.76 },
+  klagetoh: { lat: 35.49, lon: -109.53 },
+  wideruins: { lat: 35.41, lon: -109.49 },
+  houck: { lat: 35.29, lon: -109.23 },
+  thakazhi: { lat: 9.37, lon: 76.43 },
+  edathua: { lat: 9.38, lon: 76.47 },
+  champakulam: { lat: 9.43, lon: 76.41 },
+  pulinkunnu: { lat: 9.46, lon: 76.42 },
+  kparblee: { lat: 6.9, lon: -8.6 },
+  duo: { lat: 6.55, lon: -8.45 },
+  gblor: { lat: 6.85, lon: -8.95 },
+  unificationtown: { lat: 6.17, lon: -10.42 },
 });
 
 function cartographicOf(position) {
