@@ -3000,6 +3000,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   gbonkolenken: { lat: 8.85, lon: -11.92 },
   calabatown: { lat: 8.43, lon: -13.17 },
   moyambajunction: { lat: 8.1, lon: -12.15 },
+  lin: { lat: 41.07, lon: 20.65 },
+  udenisht: { lat: 40.93, lon: 20.65 },
+  memelisht: { lat: 40.95, lon: 20.68 },
+  piskupat: { lat: 40.9, lon: 20.7 },
+  monticello: { lat: 37.87, lon: -109.34 },
+  blanding: { lat: 37.62, lon: -109.48 },
+  bluff: { lat: 37.28, lon: -109.56 },
+  mexicanhat: { lat: 37.15, lon: -109.87 },
+  pasuvanthanai: { lat: 9.03, lon: 77.88 },
+  thattarmadam: { lat: 8.47, lon: 77.95 },
+  manadu: { lat: 8.5, lon: 78.02 },
+  arasadi: { lat: 8.55, lon: 77.98 },
+  kossothown: { lat: 8.35, lon: -13.13 },
+  bureh: { lat: 8.25, lon: -13.17 },
+  johnobey: { lat: 8.28, lon: -13.17 },
+  fogbo: { lat: 8.83, lon: -12.98 },
 });
 
 function cartographicOf(position) {
