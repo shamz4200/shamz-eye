@@ -3784,6 +3784,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   glaro: { lat: 5.55, lon: -8.25 },
   sarbo: { lat: 5.45, lon: -8.15 },
   nyenebo: { lat: 5.35, lon: -8.05 },
+  kutal: { lat: 40.23, lon: 20.4 },
+  gjanc: { lat: 40.4, lon: 20.55 },
+  caush: { lat: 40.06, lon: 20.18 },
+  hormove: { lat: 40.28, lon: 20.05 },
+  claypool: { lat: 33.4, lon: -110.85 },
+  strawberry: { lat: 34.41, lon: -111.51 },
+  nutrioso: { lat: 33.92, lon: -109.2 },
+  tsaile: { lat: 36.29, lon: -109.17 },
+  neduvathoor: { lat: 9.0, lon: 76.8 },
+  karukachal: { lat: 9.5, lon: 76.62 },
+  poonjar: { lat: 9.7, lon: 76.83 },
+  vattavada: { lat: 10.2, lon: 77.27 },
+  sanquin: { lat: 5.45, lon: -9.45 },
+  tarjuowon: { lat: 5.65, lon: -9.15 },
+  bongtown: { lat: 6.85, lon: -10.35 },
+  kahnple: { lat: 7.42, lon: -8.72 },
 });
 
 function cartographicOf(position) {
