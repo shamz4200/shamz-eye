@@ -3400,6 +3400,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   sophie: { lat: 6.3, lon: -10.74 },
   redlight: { lat: 6.28, lon: -10.68 },
   oldroad: { lat: 6.28, lon: -10.76 },
+  ardenice: { lat: 40.82, lon: 19.59 },
+  karbunare: { lat: 40.92, lon: 19.72 },
+  gradishte: { lat: 40.95, lon: 19.68 },
+  dushk: { lat: 40.99, lon: 19.74 },
+  moccasin: { lat: 36.91, lon: -112.77 },
+  canebeds: { lat: 36.9, lon: -113.05 },
+  kaibab: { lat: 36.71, lon: -112.65 },
+  tuweep: { lat: 36.28, lon: -113.06 },
+  thenmala: { lat: 8.96, lon: 77.06 },
+  aryankavu: { lat: 8.97, lon: 77.16 },
+  edamon: { lat: 8.96, lon: 77.0 },
+  piravanthoor: { lat: 9.03, lon: 76.97 },
+  harbel: { lat: 6.28, lon: -10.35 },
+  firestone: { lat: 6.3, lon: -10.33 },
+  cottontree: { lat: 6.35, lon: -10.55 },
+  dolotown: { lat: 6.48, lon: -10.53 },
 });
 
 function cartographicOf(position) {
