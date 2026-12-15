@@ -3128,6 +3128,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   karloken: { lat: 4.62, lon: -7.92 },
   tappita: { lat: 6.48, lon: -8.87 },
   yekepa: { lat: 7.58, lon: -8.54 },
+  dardhas: { lat: 40.89, lon: 20.7 },
+  proptisht: { lat: 40.9, lon: 20.78 },
+  floq: { lat: 40.58, lon: 20.82 },
+  ciflik: { lat: 40.65, lon: 20.73 },
+  greendale: { lat: 40.92, lon: -109.5 },
+  linwood: { lat: 40.98, lon: -109.62 },
+  flaminggorge: { lat: 40.91, lon: -109.42 },
+  mckinnon: { lat: 41.0, lon: -109.98 },
+  melmidalam: { lat: 8.16, lon: 77.29 },
+  thengapattanam: { lat: 8.24, lon: 77.16 },
+  erayumanthurai: { lat: 8.25, lon: 77.15 },
+  poothurai: { lat: 8.26, lon: 77.14 },
+  toetown: { lat: 6.45, lon: -8.32 },
+  kanweaken: { lat: 5.13, lon: -7.72 },
+  webbo: { lat: 5.05, lon: -7.65 },
+  putu: { lat: 5.65, lon: -8.2 },
 });
 
 function cartographicOf(position) {
