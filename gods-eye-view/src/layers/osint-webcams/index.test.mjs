@@ -3080,6 +3080,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   robertsport: { lat: 6.75, lon: -11.37 },
   tubmanburg: { lat: 6.87, lon: -10.82 },
   bopolu: { lat: 7.07, lon: -10.49 },
+  uznove: { lat: 40.7, lon: 19.94 },
+  lapardha: { lat: 40.68, lon: 19.92 },
+  sinje: { lat: 40.73, lon: 19.98 },
+  drobonik: { lat: 40.72, lon: 20.02 },
+  tridell: { lat: 40.45, lon: -109.85 },
+  whiterocks: { lat: 40.55, lon: -109.91 },
+  randlett: { lat: 40.2, lon: -109.78 },
+  ouray: { lat: 40.09, lon: -109.68 },
+  koottapuli: { lat: 8.28, lon: 77.86 },
+  navaladi: { lat: 8.22, lon: 77.78 },
+  leepuram: { lat: 8.1, lon: 77.55 },
+  chinnamuttom: { lat: 8.09, lon: 77.57 },
+  fishtown: { lat: 4.9, lon: -7.1 },
+  barclayville: { lat: 4.68, lon: -8.23 },
+  cestoscity: { lat: 5.45, lon: -9.58 },
+  sasstown: { lat: 4.67, lon: -8.83 },
 });
 
 function cartographicOf(position) {
