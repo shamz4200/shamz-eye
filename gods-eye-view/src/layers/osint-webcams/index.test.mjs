@@ -3560,6 +3560,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   behwan: { lat: 4.82, lon: -8.05 },
   bollo: { lat: 5.05, lon: -8.25 },
   worteh: { lat: 5.25, lon: -7.85 },
+  sauk: { lat: 41.29, lon: 19.81 },
+  peza: { lat: 41.26, lon: 19.65 },
+  selite: { lat: 41.35, lon: 19.92 },
+  mjull: { lat: 41.31, lon: 19.84 },
+  bellemont: { lat: 35.22, lon: -111.83 },
+  doneypark: { lat: 35.23, lon: -111.51 },
+  winona: { lat: 35.21, lon: -111.41 },
+  mountainaire: { lat: 35.1, lon: -111.65 },
+  menamkulam: { lat: 8.63, lon: 76.83 },
+  perumathura: { lat: 8.62, lon: 76.77 },
+  pallippuram: { lat: 8.54, lon: 76.84 },
+  mampally: { lat: 8.66, lon: 76.78 },
+  gbarzon: { lat: 6.25, lon: -8.15 },
+  flumpa: { lat: 6.92, lon: -8.62 },
+  zlehtown: { lat: 6.32, lon: -8.1 },
+  diallah: { lat: 6.55, lon: -7.95 },
 });
 
 function cartographicOf(position) {
