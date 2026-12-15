@@ -3544,6 +3544,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ganwee: { lat: 5.35, lon: -7.85 },
   gbeapo: { lat: 5.45, lon: -7.95 },
   jarkaken: { lat: 5.4, lon: -7.8 },
+  kamez: { lat: 41.38, lon: 19.76 },
+  babrru: { lat: 41.39, lon: 19.77 },
+  zallherr: { lat: 41.42, lon: 19.83 },
+  yzberisht: { lat: 41.32, lon: 19.79 },
+  villageofoakcreek: { lat: 34.78, lon: -111.76 },
+  mundspark: { lat: 34.93, lon: -111.65 },
+  kachinavillage: { lat: 35.12, lon: -111.69 },
+  flagstaff: { lat: 35.2, lon: -111.65 },
+  nadayara: { lat: 8.74, lon: 76.72 },
+  ayiroor: { lat: 8.77, lon: 76.75 },
+  puthenthope: { lat: 8.57, lon: 76.82 },
+  thumba: { lat: 8.6, lon: 76.86 },
+  dweken: { lat: 4.92, lon: -8.15 },
+  behwan: { lat: 4.82, lon: -8.05 },
+  bollo: { lat: 5.05, lon: -8.25 },
+  worteh: { lat: 5.25, lon: -7.85 },
 });
 
 function cartographicOf(position) {
