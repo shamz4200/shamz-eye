@@ -3730,6 +3730,24 @@ export const WINDY_REGIONS = Object.freeze({
   paynesville: Object.freeze({ lat: 6.28, lon: -10.72, radius: 50 }),
   caldwell: Object.freeze({ lat: 6.42, lon: -10.82, radius: 50 }),
   brewerville: Object.freeze({ lat: 6.45, lon: -10.85, radius: 50 }),
+  // Worldwide batch 204 (2026-12-15, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  valias: Object.freeze({ lat: 41.41, lon: 19.74, radius: 50 }),
+  manez: Object.freeze({ lat: 41.48, lon: 19.58, radius: 50 }),
+  ishem: Object.freeze({ lat: 41.52, lon: 19.62, radius: 50 }),
+  rrushkull: Object.freeze({ lat: 41.43, lon: 19.52, radius: 50 }),
+  pinon: Object.freeze({ lat: 36.11, lon: -110.22, radius: 50 }),
+  hardrock: Object.freeze({ lat: 36.28, lon: -110.05, radius: 50 }),
+  forestlake: Object.freeze({ lat: 36.27, lon: -110.18, radius: 50 }),
+  bluegap: Object.freeze({ lat: 36.08, lon: -109.98, radius: 50 }),
+  oachira: Object.freeze({ lat: 9.13, lon: 76.52, radius: 50 }),
+  sasthamkotta: Object.freeze({ lat: 9.04, lon: 76.63, radius: 50 }),
+  kunnathur: Object.freeze({ lat: 9.05, lon: 76.7, radius: 50 }),
+  sooranad: Object.freeze({ lat: 9.1, lon: 76.68, radius: 50 }),
+  virginia: Object.freeze({ lat: 6.55, lon: -10.72, radius: 50 }),
+  arthington: Object.freeze({ lat: 6.53, lon: -10.68, radius: 50 }),
+  millsburg: Object.freeze({ lat: 6.52, lon: -10.65, radius: 50 }),
+  clayashland: Object.freeze({ lat: 6.52, lon: -10.77, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
