@@ -3464,6 +3464,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   garwula: { lat: 6.95, lon: -11.22 },
   porkpa: { lat: 7.05, lon: -11.05 },
   golakonneh: { lat: 7.02, lon: -11.28 },
+  visoke: { lat: 40.52, lon: 19.85 },
+  greshice: { lat: 40.48, lon: 19.88 },
+  ngracan: { lat: 40.55, lon: 19.9 },
+  qarrike: { lat: 40.5, lon: 19.92 },
+  wikieup: { lat: 34.71, lon: -113.61 },
+  hillside: { lat: 34.42, lon: -112.92 },
+  kirkland: { lat: 34.42, lon: -112.71 },
+  yarnell: { lat: 34.22, lon: -112.74 },
+  anad: { lat: 8.65, lon: 77.02 },
+  panavoor: { lat: 8.68, lon: 77.03 },
+  karakulam: { lat: 8.58, lon: 76.98 },
+  aruvikkara: { lat: 8.57, lon: 77.02 },
+  bamballa: { lat: 7.05, lon: -11.35 },
+  jenneh: { lat: 7.1, lon: -11.25 },
+  gbah: { lat: 6.95, lon: -11.45 },
+  bomihills: { lat: 6.85, lon: -10.85 },
 });
 
 function cartographicOf(position) {
