@@ -3672,6 +3672,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   quardugboni: { lat: 8.05, lon: -9.92 },
   fasama: { lat: 7.3, lon: -10.55 },
   sosomo: { lat: 7.46, lon: -10.42 },
+  zervat: { lat: 39.98, lon: 20.37 },
+  koshovice: { lat: 39.94, lon: 20.4 },
+  vagalat: { lat: 39.91, lon: 20.44 },
+  sotire: { lat: 39.88, lon: 20.47 },
+  cowsprings: { lat: 36.33, lon: -110.84 },
+  birdsprings: { lat: 35.28, lon: -110.8 },
+  tolani: { lat: 35.39, lon: -111.04 },
+  winslow: { lat: 35.03, lon: -110.7 },
+  kareelakulangara: { lat: 9.12, lon: 76.36 },
+  neelamperoor: { lat: 9.52, lon: 76.46 },
+  budhanoor: { lat: 9.32, lon: 76.5 },
+  ennakkad: { lat: 9.3, lon: 76.56 },
+  bondi: { lat: 7.36, lon: -10.52 },
+  kukatonon: { lat: 7.5, lon: -10.6 },
+  kongba: { lat: 7.3, lon: -10.7 },
+  senjeh: { lat: 6.9, lon: -10.65 },
 });
 
 function cartographicOf(position) {
