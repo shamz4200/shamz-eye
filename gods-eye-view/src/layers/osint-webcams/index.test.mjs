@@ -3336,6 +3336,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   crozierville: { lat: 6.42, lon: -10.61 },
   suehn: { lat: 6.64, lon: -10.86 },
   mecca: { lat: 6.65, lon: -10.84 },
+  rrogozhina: { lat: 41.07, lon: 19.66 },
+  gose: { lat: 41.05, lon: 19.61 },
+  bashtova: { lat: 41.05, lon: 19.52 },
+  lekaj: { lat: 41.02, lon: 19.63 },
+  mishongnovi: { lat: 35.91, lon: -110.47 },
+  shungopavi: { lat: 35.91, lon: -110.53 },
+  sipaulovi: { lat: 35.9, lon: -110.5 },
+  walpi: { lat: 35.84, lon: -110.4 },
+  mulavana: { lat: 9.01, lon: 76.68 },
+  perumpuzha: { lat: 8.98, lon: 76.67 },
+  mukhathala: { lat: 8.93, lon: 76.67 },
+  elampalloor: { lat: 8.92, lon: 76.65 },
+  barnersville: { lat: 6.38, lon: -10.72 },
+  johnsonville: { lat: 6.36, lon: -10.68 },
+  newgeorgia: { lat: 6.34, lon: -10.74 },
+  gardnersville: { lat: 6.35, lon: -10.76 },
 });
 
 function cartographicOf(position) {
