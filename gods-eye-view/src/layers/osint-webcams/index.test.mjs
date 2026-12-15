@@ -3384,6 +3384,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   newkrutown: { lat: 6.35, lon: -10.82 },
   lakpazee: { lat: 6.29, lon: -10.77 },
   matadi: { lat: 6.28, lon: -10.75 },
+  portez: { lat: 40.73, lon: 19.48 },
+  kreshpan: { lat: 40.77, lon: 19.6 },
+  strum: { lat: 40.66, lon: 19.53 },
+  peshtan: { lat: 40.83, lon: 19.58 },
+  coloradocity: { lat: 36.99, lon: -112.98 },
+  littlefield: { lat: 36.89, lon: -113.93 },
+  scenic: { lat: 36.8, lon: -113.99 },
+  centennialpark: { lat: 36.96, lon: -112.99 },
+  chadayamangalam: { lat: 8.91, lon: 76.87 },
+  ittiva: { lat: 8.88, lon: 76.83 },
+  velinalloor: { lat: 8.92, lon: 76.79 },
+  kulathupuzha: { lat: 8.91, lon: 77.06 },
+  fiamah: { lat: 6.29, lon: -10.79 },
+  sophie: { lat: 6.3, lon: -10.74 },
+  redlight: { lat: 6.28, lon: -10.68 },
+  oldroad: { lat: 6.28, lon: -10.76 },
 });
 
 function cartographicOf(position) {
