@@ -3688,6 +3688,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kukatonon: { lat: 7.5, lon: -10.6 },
   kongba: { lat: 7.3, lon: -10.7 },
   senjeh: { lat: 6.9, lon: -10.65 },
+  frashtan: { lat: 39.85, lon: 20.5 },
+  bularat: { lat: 39.9, lon: 20.38 },
+  vodhine: { lat: 39.95, lon: 20.3 },
+  palokaster: { lat: 39.99, lon: 20.33 },
+  pinehaven: { lat: 35.36, lon: -108.88 },
+  mexicansprings: { lat: 36.03, lon: -108.97 },
+  holbrook: { lat: 34.9, lon: -110.16 },
+  josephcity: { lat: 34.96, lon: -110.34 },
+  kidangara: { lat: 9.54, lon: 76.48 },
+  venmony: { lat: 9.28, lon: 76.58 },
+  puliyoor: { lat: 9.29, lon: 76.62 },
+  bharanikkavu: { lat: 9.1, lon: 76.58 },
+  kpai: { lat: 7.2, lon: -9.3 },
+  jorquelleh: { lat: 7.1, lon: -9.4 },
+  dewoin: { lat: 6.6, lon: -10.95 },
+  hembe: { lat: 8.35, lon: -9.9 },
 });
 
 function cartographicOf(position) {
