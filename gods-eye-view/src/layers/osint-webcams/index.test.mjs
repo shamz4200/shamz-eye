@@ -3656,6 +3656,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   henrytown: { lat: 7.13, lon: -10.45 },
   weasua: { lat: 7.42, lon: -10.48 },
   popalahun: { lat: 8.12, lon: -10.18 },
+  sopik: { lat: 39.74, lon: 20.26 },
+  dervican: { lat: 40.02, lon: 20.2 },
+  goranxi: { lat: 40.05, lon: 20.24 },
+  krioner: { lat: 40.08, lon: 20.28 },
+  steamboat: { lat: 35.74, lon: -109.92 },
+  saintmichaels: { lat: 35.66, lon: -109.1 },
+  fortdefiance: { lat: 35.74, lon: -109.07 },
+  navajo: { lat: 35.9, lon: -109.03 },
+  muthukulam: { lat: 9.22, lon: 76.41 },
+  kandalloor: { lat: 9.2, lon: 76.4 },
+  keerikkad: { lat: 9.18, lon: 76.39 },
+  pathiyoor: { lat: 9.16, lon: 76.38 },
+  kamatahun: { lat: 8.02, lon: -10.08 },
+  quardugboni: { lat: 8.05, lon: -9.92 },
+  fasama: { lat: 7.3, lon: -10.55 },
+  sosomo: { lat: 7.46, lon: -10.42 },
 });
 
 function cartographicOf(position) {
