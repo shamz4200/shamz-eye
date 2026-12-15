@@ -3192,6 +3192,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   salala: { lat: 6.72, lon: -9.87 },
   bahn: { lat: 6.83, lon: -8.75 },
   ganglota: { lat: 8.17, lon: -10.35 },
+  kostenje: { lat: 41.18, lon: 20.39 },
+  letan: { lat: 41.28, lon: 20.31 },
+  sopot: { lat: 41.13, lon: 20.42 },
+  gizavesh: { lat: 41.22, lon: 20.36 },
+  salina: { lat: 38.96, lon: -111.86 },
+  redmond: { lat: 39.0, lon: -111.86 },
+  centerfield: { lat: 39.14, lon: -111.82 },
+  gunnison: { lat: 39.15, lon: -111.82 },
+  edava: { lat: 8.72, lon: 76.73 },
+  paravur: { lat: 8.82, lon: 76.67 },
+  pulluvila: { lat: 8.34, lon: 77.05 },
+  kanjiramkulam: { lat: 8.36, lon: 77.08 },
+  wanhassa: { lat: 5.45, lon: -8.75 },
+  klay: { lat: 6.75, lon: -10.87 },
+  butaw: { lat: 5.43, lon: -9.19 },
+  rivercess: { lat: 5.47, lon: -9.58 },
 });
 
 function cartographicOf(position) {
