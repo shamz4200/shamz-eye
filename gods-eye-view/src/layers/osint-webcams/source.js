@@ -1129,7 +1129,15 @@ export function createOsintWebcamsSource({
      * pangode, venjaramoodu,
      * bharathannoor, nagaroor,
      * buah, wedabo,
-     * garraway, cavalla).
+     * garraway, cavalla,
+     * orenje, gurakuq,
+     * ballgjin, neshtan,
+     * roundrock, rockpoint,
+     * roughrock, redmesa,
+     * pothencode, vakkom,
+     * kadakkavoor, andoorkonam,
+     * karluway, trenbo,
+     * nifu, tuobo).
      * Every call re-hits the Windy API server-side — free-tier image
      * URLs expire after 10 minutes, so nothing here is cached.
      * `offset` pages through the region 50 at a time (default 0);
