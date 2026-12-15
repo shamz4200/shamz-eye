@@ -3352,6 +3352,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   johnsonville: { lat: 6.36, lon: -10.68 },
   newgeorgia: { lat: 6.34, lon: -10.74 },
   gardnersville: { lat: 6.35, lon: -10.76 },
+  divjaka: { lat: 40.99, lon: 19.53 },
+  krutje: { lat: 40.95, lon: 19.59 },
+  cerme: { lat: 40.92, lon: 19.62 },
+  kolle: { lat: 40.91, lon: 19.68 },
+  sichomovi: { lat: 35.84, lon: -110.41 },
+  tewa: { lat: 35.85, lon: -110.42 },
+  moenkopi: { lat: 36.11, lon: -111.22 },
+  cameron: { lat: 35.88, lon: -111.41 },
+  thazhava: { lat: 9.08, lon: 76.52 },
+  clappana: { lat: 9.07, lon: 76.55 },
+  alappad: { lat: 9.1, lon: 76.53 },
+  kilikollur: { lat: 8.95, lon: 76.62 },
+  sinkor: { lat: 6.29, lon: -10.77 },
+  mambapoint: { lat: 6.32, lon: -10.81 },
+  claratown: { lat: 6.34, lon: -10.8 },
+  logantown: { lat: 6.35, lon: -10.79 },
 });
 
 function cartographicOf(position) {
