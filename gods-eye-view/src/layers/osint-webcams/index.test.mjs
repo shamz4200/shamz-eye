@@ -3096,6 +3096,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   barclayville: { lat: 4.68, lon: -8.23 },
   cestoscity: { lat: 5.45, lon: -9.58 },
   sasstown: { lat: 4.67, lon: -8.83 },
+  alarup: { lat: 40.86, lon: 20.51 },
+  pleshisht: { lat: 40.8, lon: 20.47 },
+  beragozhd: { lat: 40.87, lon: 20.57 },
+  homezh: { lat: 40.78, lon: 20.44 },
+  ballard: { lat: 40.3, lon: -109.93 },
+  maeser: { lat: 40.47, lon: -109.57 },
+  gusher: { lat: 40.28, lon: -109.75 },
+  fortduchesne: { lat: 40.29, lon: -109.87 },
+  muttom: { lat: 8.13, lon: 77.32 },
+  manavalakurichi: { lat: 8.15, lon: 77.3 },
+  kadiapattinam: { lat: 8.12, lon: 77.3 },
+  midalam: { lat: 8.16, lon: 77.24 },
+  pleebo: { lat: 4.58, lon: -7.67 },
+  grandcess: { lat: 4.56, lon: -8.04 },
+  saclepea: { lat: 7.08, lon: -8.83 },
+  karnplay: { lat: 7.32, lon: -8.7 },
 });
 
 function cartographicOf(position) {
