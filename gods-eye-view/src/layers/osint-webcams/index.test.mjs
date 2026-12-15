@@ -3800,6 +3800,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   tarjuowon: { lat: 5.65, lon: -9.15 },
   bongtown: { lat: 6.85, lon: -10.35 },
   kahnple: { lat: 7.42, lon: -8.72 },
+  gjergjevice: { lat: 40.35, lon: 20.65 },
+  qeshibesh: { lat: 40.38, lon: 20.6 },
+  podgorie: { lat: 40.38, lon: 20.72 },
+  kreshove: { lat: 40.12, lon: 20.32 },
+  christophercreek: { lat: 34.31, lon: -111.02 },
+  tontobasin: { lat: 33.87, lon: -111.3 },
+  gisela: { lat: 33.99, lon: -111.28 },
+  morenci: { lat: 33.05, lon: -109.33 },
+  pravithanam: { lat: 9.72, lon: 76.72 },
+  thidanad: { lat: 9.67, lon: 76.75 },
+  upputhara: { lat: 9.72, lon: 77.02 },
+  elappara: { lat: 9.63, lon: 76.98 },
+  dugbe: { lat: 5.35, lon: -9.3 },
+  morweh: { lat: 5.75, lon: -9.55 },
+  fenriver: { lat: 5.65, lon: -9.65 },
+  stjohnriver: { lat: 6.05, lon: -10.25 },
 });
 
 function cartographicOf(position) {
