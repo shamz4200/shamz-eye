@@ -3160,6 +3160,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   foya: { lat: 8.42, lon: -10.28 },
   vahun: { lat: 8.53, lon: -10.45 },
   bolahun: { lat: 8.35, lon: -10.2 },
+  shuec: { lat: 40.68, lon: 20.87 },
+  kallamas: { lat: 40.87, lon: 20.93 },
+  zagradec: { lat: 40.92, lon: 20.62 },
+  malisht: { lat: 40.62, lon: 20.78 },
+  meadowville: { lat: 41.82, lon: -111.42 },
+  burrville: { lat: 38.62, lon: -111.88 },
+  glenwood: { lat: 38.76, lon: -111.99 },
+  sigurd: { lat: 38.82, lon: -111.86 },
+  vizhinjam: { lat: 8.38, lon: 76.98 },
+  kovalam: { lat: 8.4, lon: 76.98 },
+  balaramapuram: { lat: 8.43, lon: 77.03 },
+  neyyattinkara: { lat: 8.4, lon: 77.09 },
+  zorzor: { lat: 7.78, lon: -9.43 },
+  salayea: { lat: 7.53, lon: -9.52 },
+  barkedu: { lat: 8.05, lon: -10.22 },
+  massabolahun: { lat: 8.07, lon: -10.25 },
 });
 
 function cartographicOf(position) {
