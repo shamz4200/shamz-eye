@@ -4090,6 +4090,24 @@ export const WINDY_REGIONS = Object.freeze({
   sanoyea: Object.freeze({ lat: 6.97, lon: -9.9, radius: 50 }),
   kungbor: Object.freeze({ lat: 7.02, lon: -10.38, radius: 50 }),
   konobo: Object.freeze({ lat: 6.18, lon: -8.18, radius: 50 }),
+  // Worldwide batch 224 (2026-12-15, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  gjorm: Object.freeze({ lat: 40.45, lon: 19.66, radius: 50 }),
+  cerkovine: Object.freeze({ lat: 40.43, lon: 19.55, radius: 50 }),
+  lepenice: Object.freeze({ lat: 40.36, lon: 19.56, radius: 50 }),
+  gumenice: Object.freeze({ lat: 40.38, lon: 19.6, radius: 50 }),
+  kaibito: Object.freeze({ lat: 36.58, lon: -111.09, radius: 50 }),
+  inscriptionhouse: Object.freeze({ lat: 36.67, lon: -110.78, radius: 50 }),
+  navajomountain: Object.freeze({ lat: 37.03, lon: -110.85, radius: 50 }),
+  chilchinbito: Object.freeze({ lat: 36.52, lon: -110.07, radius: 50 }),
+  thanneermukkom: Object.freeze({ lat: 9.64, lon: 76.4, radius: 50 }),
+  pattanakkad: Object.freeze({ lat: 9.8, lon: 76.32, radius: 50 }),
+  kainakary: Object.freeze({ lat: 9.55, lon: 76.4, radius: 50 }),
+  nedumudi: Object.freeze({ lat: 9.49, lon: 76.4, radius: 50 }),
+  suakoko: Object.freeze({ lat: 6.99, lon: -9.58, radius: 50 }),
+  phebe: Object.freeze({ lat: 7.03, lon: -9.57, radius: 50 }),
+  bhai: Object.freeze({ lat: 6.02, lon: -8.05, radius: 50 }),
+  bongmines: Object.freeze({ lat: 6.82, lon: -10.35, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
