@@ -3288,6 +3288,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   paynesville: { lat: 6.28, lon: -10.72 },
   caldwell: { lat: 6.42, lon: -10.82 },
   brewerville: { lat: 6.45, lon: -10.85 },
+  valias: { lat: 41.41, lon: 19.74 },
+  manez: { lat: 41.48, lon: 19.58 },
+  ishem: { lat: 41.52, lon: 19.62 },
+  rrushkull: { lat: 41.43, lon: 19.52 },
+  pinon: { lat: 36.11, lon: -110.22 },
+  hardrock: { lat: 36.28, lon: -110.05 },
+  forestlake: { lat: 36.27, lon: -110.18 },
+  bluegap: { lat: 36.08, lon: -109.98 },
+  oachira: { lat: 9.13, lon: 76.52 },
+  sasthamkotta: { lat: 9.04, lon: 76.63 },
+  kunnathur: { lat: 9.05, lon: 76.7 },
+  sooranad: { lat: 9.1, lon: 76.68 },
+  virginia: { lat: 6.55, lon: -10.72 },
+  arthington: { lat: 6.53, lon: -10.68 },
+  millsburg: { lat: 6.52, lon: -10.65 },
+  clayashland: { lat: 6.52, lon: -10.77 },
 });
 
 function cartographicOf(position) {
