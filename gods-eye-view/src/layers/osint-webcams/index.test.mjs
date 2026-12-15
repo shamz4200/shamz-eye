@@ -3032,6 +3032,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mateboi: { lat: 9.13, lon: -12.3 },
   masongbo: { lat: 9.05, lon: -12.05 },
   kamiendor: { lat: 8.63, lon: -10.83 },
+  voskop: { lat: 40.63, lon: 20.68 },
+  poceste: { lat: 40.62, lon: 20.72 },
+  terove: { lat: 40.62, lon: 20.69 },
+  barc: { lat: 40.6, lon: 20.7 },
+  vernal: { lat: 40.46, lon: -109.53 },
+  roosevelt: { lat: 40.3, lon: -109.99 },
+  duchesne: { lat: 40.16, lon: -110.4 },
+  myton: { lat: 40.19, lon: -110.06 },
+  nagalapuram: { lat: 9.25, lon: 78.05 },
+  kazhugumalai: { lat: 9.15, lon: 77.72 },
+  veerakeralampudur: { lat: 8.85, lon: 77.42 },
+  keezhapavoor: { lat: 8.87, lon: 77.38 },
+  monrovia: { lat: 6.32, lon: -10.8 },
+  gbarnga: { lat: 7.0, lon: -9.47 },
+  kakata: { lat: 6.53, lon: -10.35 },
+  buchanan: { lat: 5.88, lon: -10.05 },
 });
 
 function cartographicOf(position) {
