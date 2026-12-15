@@ -4144,6 +4144,24 @@ export const WINDY_REGIONS = Object.freeze({
   henrytown: Object.freeze({ lat: 7.13, lon: -10.45, radius: 50 }),
   weasua: Object.freeze({ lat: 7.42, lon: -10.48, radius: 50 }),
   popalahun: Object.freeze({ lat: 8.12, lon: -10.18, radius: 50 }),
+  // Worldwide batch 227 (2026-12-15, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  sopik: Object.freeze({ lat: 39.74, lon: 20.26, radius: 50 }),
+  dervican: Object.freeze({ lat: 40.02, lon: 20.2, radius: 50 }),
+  goranxi: Object.freeze({ lat: 40.05, lon: 20.24, radius: 50 }),
+  krioner: Object.freeze({ lat: 40.08, lon: 20.28, radius: 50 }),
+  steamboat: Object.freeze({ lat: 35.74, lon: -109.92, radius: 50 }),
+  saintmichaels: Object.freeze({ lat: 35.66, lon: -109.1, radius: 50 }),
+  fortdefiance: Object.freeze({ lat: 35.74, lon: -109.07, radius: 50 }),
+  navajo: Object.freeze({ lat: 35.9, lon: -109.03, radius: 50 }),
+  muthukulam: Object.freeze({ lat: 9.22, lon: 76.41, radius: 50 }),
+  kandalloor: Object.freeze({ lat: 9.2, lon: 76.4, radius: 50 }),
+  keerikkad: Object.freeze({ lat: 9.18, lon: 76.39, radius: 50 }),
+  pathiyoor: Object.freeze({ lat: 9.16, lon: 76.38, radius: 50 }),
+  kamatahun: Object.freeze({ lat: 8.02, lon: -10.08, radius: 50 }),
+  quardugboni: Object.freeze({ lat: 8.05, lon: -9.92, radius: 50 }),
+  fasama: Object.freeze({ lat: 7.3, lon: -10.55, radius: 50 }),
+  sosomo: Object.freeze({ lat: 7.46, lon: -10.42, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
