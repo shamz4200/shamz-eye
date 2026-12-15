@@ -3736,6 +3736,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   wologizi: { lat: 8.15, lon: -9.95 },
   kokoyah: { lat: 6.85, lon: -9.75 },
   mendikorma: { lat: 8.4, lon: -10.25 },
+  hundecove: { lat: 40.16, lon: 20.2 },
+  leftherhor: { lat: 39.89, lon: 20.14 },
+  navarice: { lat: 39.85, lon: 20.18 },
+  shales: { lat: 39.75, lon: 20.18 },
+  overgaard: { lat: 34.39, lon: -110.54 },
+  whitecone: { lat: 35.55, lon: -110.4 },
+  bidahochi: { lat: 35.68, lon: -110.3 },
+  sunvalley: { lat: 34.99, lon: -110.03 },
+  thuravoor: { lat: 9.74, lon: 76.3 },
+  kodamthuruthu: { lat: 9.85, lon: 76.32 },
+  angadickal: { lat: 9.28, lon: 76.72 },
+  omalloor: { lat: 9.24, lon: 76.75 },
+  bawor: { lat: 8.3, lon: -10.15 },
+  kpassagizia: { lat: 8.2, lon: -10.05 },
+  gbehlay: { lat: 7.35, lon: -8.85 },
+  mehnla: { lat: 7.05, lon: -8.6 },
 });
 
 function cartographicOf(position) {
