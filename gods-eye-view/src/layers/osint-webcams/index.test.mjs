@@ -3576,6 +3576,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   flumpa: { lat: 6.92, lon: -8.62 },
   zlehtown: { lat: 6.32, lon: -8.1 },
   diallah: { lat: 6.55, lon: -7.95 },
+  bunec: { lat: 39.85, lon: 20.05 },
+  prush: { lat: 41.32, lon: 19.72 },
+  gjokaj: { lat: 41.39, lon: 19.63 },
+  narta: { lat: 40.52, lon: 19.43 },
+  parks: { lat: 35.2, lon: -111.95 },
+  williams: { lat: 35.25, lon: -112.19 },
+  tusayan: { lat: 35.97, lon: -112.13 },
+  grandcanyonvillage: { lat: 36.05, lon: -112.14 },
+  cherthala: { lat: 9.68, lon: 76.34 },
+  aroor: { lat: 9.88, lon: 76.31 },
+  nemom: { lat: 8.46, lon: 77.01 },
+  pettah: { lat: 8.49, lon: 76.93 },
+  graie: { lat: 6.68, lon: -8.84 },
+  zekepa: { lat: 6.83, lon: -8.79 },
+  juazon: { lat: 5.15, lon: -8.85 },
+  kpaytuo: { lat: 7.02, lon: -8.73 },
 });
 
 function cartographicOf(position) {
