@@ -3784,6 +3784,24 @@ export const WINDY_REGIONS = Object.freeze({
   crozierville: Object.freeze({ lat: 6.42, lon: -10.61, radius: 50 }),
   suehn: Object.freeze({ lat: 6.64, lon: -10.86, radius: 50 }),
   mecca: Object.freeze({ lat: 6.65, lon: -10.84, radius: 50 }),
+  // Worldwide batch 207 (2026-12-15, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  rrogozhina: Object.freeze({ lat: 41.07, lon: 19.66, radius: 50 }),
+  gose: Object.freeze({ lat: 41.05, lon: 19.61, radius: 50 }),
+  bashtova: Object.freeze({ lat: 41.05, lon: 19.52, radius: 50 }),
+  lekaj: Object.freeze({ lat: 41.02, lon: 19.63, radius: 50 }),
+  mishongnovi: Object.freeze({ lat: 35.91, lon: -110.47, radius: 50 }),
+  shungopavi: Object.freeze({ lat: 35.91, lon: -110.53, radius: 50 }),
+  sipaulovi: Object.freeze({ lat: 35.9, lon: -110.5, radius: 50 }),
+  walpi: Object.freeze({ lat: 35.84, lon: -110.4, radius: 50 }),
+  mulavana: Object.freeze({ lat: 9.01, lon: 76.68, radius: 50 }),
+  perumpuzha: Object.freeze({ lat: 8.98, lon: 76.67, radius: 50 }),
+  mukhathala: Object.freeze({ lat: 8.93, lon: 76.67, radius: 50 }),
+  elampalloor: Object.freeze({ lat: 8.92, lon: 76.65, radius: 50 }),
+  barnersville: Object.freeze({ lat: 6.38, lon: -10.72, radius: 50 }),
+  johnsonville: Object.freeze({ lat: 6.36, lon: -10.68, radius: 50 }),
+  newgeorgia: Object.freeze({ lat: 6.34, lon: -10.74, radius: 50 }),
+  gardnersville: Object.freeze({ lat: 6.35, lon: -10.76, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
