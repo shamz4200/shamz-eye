@@ -3016,6 +3016,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bureh: { lat: 8.25, lon: -13.17 },
   johnobey: { lat: 8.28, lon: -13.17 },
   fogbo: { lat: 8.83, lon: -12.98 },
+  starove: { lat: 40.87, lon: 20.7 },
+  hudenisht: { lat: 40.95, lon: 20.63 },
+  gurras: { lat: 40.86, lon: 20.73 },
+  rremenj: { lat: 40.81, lon: 20.76 },
+  aneth: { lat: 37.22, lon: -109.27 },
+  montezumacreek: { lat: 37.26, lon: -109.31 },
+  halchita: { lat: 37.23, lon: -109.86 },
+  oljato: { lat: 37.04, lon: -110.32 },
+  meignanapuram: { lat: 8.55, lon: 77.88 },
+  kottarakurichi: { lat: 8.43, lon: 78.02 },
+  mukuperi: { lat: 8.48, lon: 77.98 },
+  padukkapathu: { lat: 8.38, lon: 78.05 },
+  karina: { lat: 9.28, lon: -12.28 },
+  mateboi: { lat: 9.13, lon: -12.3 },
+  masongbo: { lat: 9.05, lon: -12.05 },
+  kamiendor: { lat: 8.63, lon: -10.83 },
 });
 
 function cartographicOf(position) {
