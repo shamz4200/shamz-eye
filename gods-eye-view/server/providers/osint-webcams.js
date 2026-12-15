@@ -3622,6 +3622,24 @@ export const WINDY_REGIONS = Object.freeze({
   salala: Object.freeze({ lat: 6.72, lon: -9.87, radius: 50 }),
   bahn: Object.freeze({ lat: 6.83, lon: -8.75, radius: 50 }),
   ganglota: Object.freeze({ lat: 8.17, lon: -10.35, radius: 50 }),
+  // Worldwide batch 198 (2026-12-15, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  kostenje: Object.freeze({ lat: 41.18, lon: 20.39, radius: 50 }),
+  letan: Object.freeze({ lat: 41.28, lon: 20.31, radius: 50 }),
+  sopot: Object.freeze({ lat: 41.13, lon: 20.42, radius: 50 }),
+  gizavesh: Object.freeze({ lat: 41.22, lon: 20.36, radius: 50 }),
+  salina: Object.freeze({ lat: 38.96, lon: -111.86, radius: 50 }),
+  redmond: Object.freeze({ lat: 39.0, lon: -111.86, radius: 50 }),
+  centerfield: Object.freeze({ lat: 39.14, lon: -111.82, radius: 50 }),
+  gunnison: Object.freeze({ lat: 39.15, lon: -111.82, radius: 50 }),
+  edava: Object.freeze({ lat: 8.72, lon: 76.73, radius: 50 }),
+  paravur: Object.freeze({ lat: 8.82, lon: 76.67, radius: 50 }),
+  pulluvila: Object.freeze({ lat: 8.34, lon: 77.05, radius: 50 }),
+  kanjiramkulam: Object.freeze({ lat: 8.36, lon: 77.08, radius: 50 }),
+  wanhassa: Object.freeze({ lat: 5.45, lon: -8.75, radius: 50 }),
+  klay: Object.freeze({ lat: 6.75, lon: -10.87, radius: 50 }),
+  butaw: Object.freeze({ lat: 5.43, lon: -9.19, radius: 50 }),
+  rivercess: Object.freeze({ lat: 5.47, lon: -9.58, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
