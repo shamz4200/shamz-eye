@@ -3608,6 +3608,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   sanoyea: { lat: 6.97, lon: -9.9 },
   kungbor: { lat: 7.02, lon: -10.38 },
   konobo: { lat: 6.18, lon: -8.18 },
+  gjorm: { lat: 40.45, lon: 19.66 },
+  cerkovine: { lat: 40.43, lon: 19.55 },
+  lepenice: { lat: 40.36, lon: 19.56 },
+  gumenice: { lat: 40.38, lon: 19.6 },
+  kaibito: { lat: 36.58, lon: -111.09 },
+  inscriptionhouse: { lat: 36.67, lon: -110.78 },
+  navajomountain: { lat: 37.03, lon: -110.85 },
+  chilchinbito: { lat: 36.52, lon: -110.07 },
+  thanneermukkom: { lat: 9.64, lon: 76.4 },
+  pattanakkad: { lat: 9.8, lon: 76.32 },
+  kainakary: { lat: 9.55, lon: 76.4 },
+  nedumudi: { lat: 9.49, lon: 76.4 },
+  suakoko: { lat: 6.99, lon: -9.58 },
+  phebe: { lat: 7.03, lon: -9.57 },
+  bhai: { lat: 6.02, lon: -8.05 },
+  bongmines: { lat: 6.82, lon: -10.35 },
 });
 
 function cartographicOf(position) {
