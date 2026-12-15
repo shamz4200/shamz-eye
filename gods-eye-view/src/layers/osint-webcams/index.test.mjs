@@ -3208,6 +3208,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   klay: { lat: 6.75, lon: -10.87 },
   butaw: { lat: 5.43, lon: -9.19 },
   rivercess: { lat: 5.47, lon: -9.58 },
+  funares: { lat: 41.05, lon: 20.05 },
+  karkavec: { lat: 41.1, lon: 20.2 },
+  vrap: { lat: 41.18, lon: 19.85 },
+  mirake: { lat: 41.2, lon: 20.25 },
+  kayenta: { lat: 36.73, lon: -110.25 },
+  tubacity: { lat: 36.13, lon: -111.24 },
+  chinle: { lat: 36.15, lon: -109.55 },
+  windowrock: { lat: 35.68, lon: -109.05 },
+  karumkulam: { lat: 8.32, lon: 77.18 },
+  pozhiyoor: { lat: 8.28, lon: 77.17 },
+  chirayinkeezhu: { lat: 8.68, lon: 76.78 },
+  kilimanoor: { lat: 8.78, lon: 76.88 },
+  yarpah: { lat: 5.9, lon: -9.35 },
+  belleyellow: { lat: 7.55, lon: -10.35 },
+  gbarpolu: { lat: 7.0, lon: -10.3 },
+  lofa: { lat: 7.9, lon: -9.9 },
 });
 
 function cartographicOf(position) {
