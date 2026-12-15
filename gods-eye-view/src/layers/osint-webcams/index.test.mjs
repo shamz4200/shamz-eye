@@ -3320,6 +3320,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   royesville: { lat: 6.6, lon: -10.75 },
   careysburg: { lat: 6.49, lon: -10.45 },
   mountcoffee: { lat: 6.51, lon: -10.58 },
+  kryevidh: { lat: 41.16, lon: 19.55 },
+  synej: { lat: 41.15, lon: 19.52 },
+  helmes: { lat: 41.12, lon: 19.55 },
+  karpen: { lat: 41.08, lon: 19.46 },
+  kykotsmovi: { lat: 35.87, lon: -110.62 },
+  oraibi: { lat: 35.88, lon: -110.64 },
+  hotevilla: { lat: 35.91, lon: -110.67 },
+  bacavi: { lat: 35.92, lon: -110.66 },
+  ezhukone: { lat: 8.95, lon: 76.68 },
+  nedumpana: { lat: 8.94, lon: 76.65 },
+  perinad: { lat: 8.98, lon: 76.6 },
+  panayam: { lat: 8.96, lon: 76.61 },
+  fendell: { lat: 6.58, lon: -10.62 },
+  crozierville: { lat: 6.42, lon: -10.61 },
+  suehn: { lat: 6.64, lon: -10.86 },
+  mecca: { lat: 6.65, lon: -10.84 },
 });
 
 function cartographicOf(position) {
