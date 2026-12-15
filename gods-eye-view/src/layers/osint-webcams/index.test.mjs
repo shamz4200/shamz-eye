@@ -3848,6 +3848,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bellegala: { lat: 7.55, lon: -10.28 },
   kpayekoi: { lat: 7.15, lon: -10.15 },
   zoweinta: { lat: 7.02, lon: -9.35 },
+  pustec: { lat: 40.78, lon: 20.92 },
+  kapshice: { lat: 40.6, lon: 20.95 },
+  dushar: { lat: 40.42, lon: 20.42 },
+  poncare: { lat: 40.6, lon: 21.02 },
+  oatman: { lat: 35.03, lon: -114.38 },
+  topock: { lat: 34.72, lon: -114.48 },
+  goldenshores: { lat: 34.78, lon: -114.48 },
+  parker: { lat: 34.15, lon: -114.29 },
+  koyilandy: { lat: 11.44, lon: 75.69 },
+  vadakara: { lat: 11.59, lon: 75.59 },
+  perambra: { lat: 11.57, lon: 75.76 },
+  balussery: { lat: 11.45, lon: 75.82 },
+  gbartala: { lat: 6.9, lon: -9.72 },
+  jennepleta: { lat: 6.78, lon: -9.88 },
+  kpolokpalai: { lat: 6.85, lon: -9.6 },
+  gbazohn: { lat: 7.1, lon: -10.2 },
 });
 
 function cartographicOf(position) {
