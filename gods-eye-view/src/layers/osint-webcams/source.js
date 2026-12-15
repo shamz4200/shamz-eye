@@ -1289,7 +1289,15 @@ export function createOsintWebcamsSource({
      * menamkulam, perumathura,
      * pallippuram, mampally,
      * gbarzon, flumpa,
-     * zlehtown, diallah).
+     * zlehtown, diallah,
+     * bunec, prush,
+     * gjokaj, narta,
+     * parks, williams,
+     * tusayan, grandcanyonvillage,
+     * cherthala, aroor,
+     * nemom, pettah,
+     * graie, zekepa,
+     * juazon, kpaytuo).
      * Every call re-hits the Windy API server-side — free-tier image
      * URLs expire after 10 minutes, so nothing here is cached.
      * `offset` pages through the region 50 at a time (default 0);
