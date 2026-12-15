@@ -3816,6 +3816,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   morweh: { lat: 5.75, lon: -9.55 },
   fenriver: { lat: 5.65, lon: -9.65 },
   stjohnriver: { lat: 6.05, lon: -10.25 },
+  leshnice: { lat: 40.28, lon: 20.35 },
+  qinam: { lat: 40.28, lon: 20.55 },
+  lubonje: { lat: 40.25, lon: 20.58 },
+  zhep: { lat: 40.42, lon: 20.3 },
+  wheatfields: { lat: 36.2, lon: -109.1 },
+  secondmesa: { lat: 35.82, lon: -110.59 },
+  shumway: { lat: 34.52, lon: -110.02 },
+  claysprings: { lat: 34.24, lon: -110.3 },
+  peruvanthanam: { lat: 9.55, lon: 76.95 },
+  koottickal: { lat: 9.52, lon: 76.87 },
+  manimala: { lat: 9.52, lon: 76.75 },
+  vazhappally: { lat: 9.45, lon: 76.58 },
+  gbeyee: { lat: 7.38, lon: -8.68 },
+  gborplay: { lat: 7.28, lon: -8.62 },
+  bolobo: { lat: 4.9, lon: -8.45 },
+  wlowien: { lat: 4.95, lon: -8.55 },
 });
 
 function cartographicOf(position) {
