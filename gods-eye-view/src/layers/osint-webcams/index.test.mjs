@@ -2984,6 +2984,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kabonde: { lat: 7.28, lon: -11.75 },
   peje: { lat: 7.92, lon: -10.83 },
   ngolahun: { lat: 7.55, lon: -11.3 },
+  bitincke: { lat: 40.62, lon: 20.99 },
+  cangonj: { lat: 40.65, lon: 20.93 },
+  zvezde: { lat: 40.63, lon: 21.01 },
+  tushemisht: { lat: 40.9, lon: 20.72 },
+  moab: { lat: 38.57, lon: -109.55 },
+  greenriver: { lat: 38.99, lon: -110.16 },
+  thompsonsprings: { lat: 38.97, lon: -109.71 },
+  cisco: { lat: 38.97, lon: -109.32 },
+  eppodumvenran: { lat: 9.17, lon: 78.32 },
+  pannaikulam: { lat: 8.92, lon: 78.18 },
+  vannikonenthal: { lat: 8.98, lon: 78.1 },
+  sankaraperi: { lat: 8.95, lon: 78.03 },
+  madina: { lat: 9.65, lon: -12.75 },
+  gbonkolenken: { lat: 8.85, lon: -11.92 },
+  calabatown: { lat: 8.43, lon: -13.17 },
+  moyambajunction: { lat: 8.1, lon: -12.15 },
 });
 
 function cartographicOf(position) {
