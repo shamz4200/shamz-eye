@@ -3304,6 +3304,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   arthington: { lat: 6.53, lon: -10.68 },
   millsburg: { lat: 6.52, lon: -10.65 },
   clayashland: { lat: 6.52, lon: -10.77 },
+  vora: { lat: 41.4, lon: 19.65 },
+  gjepale: { lat: 41.48, lon: 19.47 },
+  rreth: { lat: 41.36, lon: 19.57 },
+  arapaj: { lat: 41.27, lon: 19.49 },
+  lowmountain: { lat: 35.96, lon: -110.38 },
+  jeddito: { lat: 35.73, lon: -110.23 },
+  keamscanyon: { lat: 35.82, lon: -110.2 },
+  polacca: { lat: 35.83, lon: -110.38 },
+  anchal: { lat: 8.93, lon: 76.92 },
+  pathanapuram: { lat: 9.1, lon: 76.86 },
+  thevalakkara: { lat: 8.96, lon: 76.62 },
+  neendakara: { lat: 8.93, lon: 76.54 },
+  whiteplains: { lat: 6.58, lon: -10.68 },
+  royesville: { lat: 6.6, lon: -10.75 },
+  careysburg: { lat: 6.49, lon: -10.45 },
+  mountcoffee: { lat: 6.51, lon: -10.58 },
 });
 
 function cartographicOf(position) {
