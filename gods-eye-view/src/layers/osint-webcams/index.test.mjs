@@ -3496,6 +3496,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   lofabridge: { lat: 6.85, lon: -11.2 },
   zodua: { lat: 6.9, lon: -11.3 },
   beafinie: { lat: 6.75, lon: -10.95 },
+  corovoda: { lat: 40.5, lon: 20.23 },
+  bogove: { lat: 40.55, lon: 20.18 },
+  vendreshe: { lat: 40.62, lon: 20.27 },
+  gjerbes: { lat: 40.58, lon: 20.05 },
+  prescott: { lat: 34.54, lon: -112.47 },
+  mayer: { lat: 34.4, lon: -112.23 },
+  dewey: { lat: 34.53, lon: -112.25 },
+  humboldt: { lat: 34.49, lon: -112.27 },
+  thonnakal: { lat: 8.62, lon: 76.85 },
+  murukkumpuzha: { lat: 8.65, lon: 76.87 },
+  kaniyapuram: { lat: 8.59, lon: 76.86 },
+  mangalapuram: { lat: 8.63, lon: 76.87 },
+  kondadou: { lat: 8.2, lon: -10.1 },
+  yandohun: { lat: 8.05, lon: -10.05 },
+  pasolahun: { lat: 7.95, lon: -9.95 },
+  fissibu: { lat: 8.3, lon: -9.85 },
 });
 
 function cartographicOf(position) {
