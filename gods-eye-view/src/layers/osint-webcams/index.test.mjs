@@ -3752,6 +3752,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kpassagizia: { lat: 8.2, lon: -10.05 },
   gbehlay: { lat: 7.35, lon: -8.85 },
   mehnla: { lat: 7.05, lon: -8.6 },
+  shelegar: { lat: 39.84, lon: 20.0 },
+  skore: { lat: 40.02, lon: 20.32 },
+  gline: { lat: 39.97, lon: 20.42 },
+  terbuq: { lat: 40.01, lon: 20.4 },
+  stjohns: { lat: 34.5, lon: -109.37 },
+  springerville: { lat: 34.14, lon: -109.28 },
+  eagar: { lat: 34.11, lon: -109.29 },
+  greer: { lat: 34.01, lon: -109.45 },
+  elanthoor: { lat: 9.28, lon: 76.75 },
+  westkallada: { lat: 9.03, lon: 76.6 },
+  poruvazhy: { lat: 9.07, lon: 76.65 },
+  thycattussery: { lat: 9.78, lon: 76.35 },
+  compoundthree: { lat: 6.05, lon: -10.1 },
+  compoundone: { lat: 6.02, lon: -10.08 },
+  compoundfour: { lat: 6.08, lon: -10.14 },
+  zoe: { lat: 7.55, lon: -8.75 },
 });
 
 function cartographicOf(position) {
