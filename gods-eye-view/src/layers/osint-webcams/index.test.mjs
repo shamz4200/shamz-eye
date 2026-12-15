@@ -3448,6 +3448,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   damballa: { lat: 6.92, lon: -11.05 },
   medina: { lat: 6.87, lon: -11.25 },
   sawmill: { lat: 6.98, lon: -10.83 },
+  kurjan: { lat: 40.62, lon: 19.72 },
+  mallakaster: { lat: 40.6, lon: 19.74 },
+  kute: { lat: 40.55, lon: 19.78 },
+  dames: { lat: 40.58, lon: 19.83 },
+  dolansprings: { lat: 35.61, lon: -114.28 },
+  chloride: { lat: 35.41, lon: -114.2 },
+  goldenvalley: { lat: 35.22, lon: -114.22 },
+  yucca: { lat: 34.87, lon: -114.15 },
+  vithura: { lat: 8.72, lon: 77.1 },
+  peringamala: { lat: 8.75, lon: 77.08 },
+  aryanad: { lat: 8.62, lon: 77.17 },
+  uzhamalakkal: { lat: 8.65, lon: 77.13 },
+  tewor: { lat: 6.85, lon: -11.2 },
+  garwula: { lat: 6.95, lon: -11.22 },
+  porkpa: { lat: 7.05, lon: -11.05 },
+  golakonneh: { lat: 7.02, lon: -11.28 },
 });
 
 function cartographicOf(position) {
