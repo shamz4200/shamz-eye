@@ -3864,6 +3864,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   jennepleta: { lat: 6.78, lon: -9.88 },
   kpolokpalai: { lat: 6.85, lon: -9.6 },
   gbazohn: { lat: 7.1, lon: -10.2 },
+  kucaka: { lat: 40.75, lon: 20.75 },
+  prodan: { lat: 40.58, lon: 20.9 },
+  menkulas: { lat: 40.52, lon: 20.9 },
+  kurile: { lat: 40.58, lon: 21.05 },
+  mojavevalley: { lat: 34.95, lon: -114.58 },
+  fortmohave: { lat: 35.1, lon: -114.58 },
+  lakehavasu: { lat: 34.48, lon: -114.32 },
+  quartzsite: { lat: 33.66, lon: -114.22 },
+  thalassery: { lat: 11.75, lon: 75.49 },
+  payyanur: { lat: 12.1, lon: 75.2 },
+  kanhangad: { lat: 12.32, lon: 75.08 },
+  kannapuram: { lat: 11.93, lon: 75.35 },
+  gbarpolucity: { lat: 7.5, lon: -10.2 },
+  klea: { lat: 7.3, lon: -9.3 },
+  gbedin: { lat: 7.38, lon: -8.78 },
+  zuol: { lat: 7.45, lon: -8.85 },
 });
 
 function cartographicOf(position) {
