@@ -4126,6 +4126,24 @@ export const WINDY_REGIONS = Object.freeze({
   duo: Object.freeze({ lat: 6.55, lon: -8.45, radius: 50 }),
   gblor: Object.freeze({ lat: 6.85, lon: -8.95, radius: 50 }),
   unificationtown: Object.freeze({ lat: 6.17, lon: -10.42, radius: 50 }),
+  // Worldwide batch 226 (2026-12-15, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  janjar: Object.freeze({ lat: 39.83, lon: 20.1, radius: 50 }),
+  markat: Object.freeze({ lat: 39.8, lon: 20.14, radius: 50 }),
+  dishat: Object.freeze({ lat: 39.78, lon: 20.18, radius: 50 }),
+  vernik: Object.freeze({ lat: 39.76, lon: 20.22, radius: 50 }),
+  lupton: Object.freeze({ lat: 35.36, lon: -109.05, radius: 50 }),
+  chambers: Object.freeze({ lat: 35.19, lon: -109.43, radius: 50 }),
+  indianwells: Object.freeze({ lat: 35.4, lon: -110.08, radius: 50 }),
+  greasewood: Object.freeze({ lat: 35.52, lon: -109.86, radius: 50 }),
+  veliyanad: Object.freeze({ lat: 9.47, lon: 76.45, radius: 50 }),
+  thalavady: Object.freeze({ lat: 9.36, lon: 76.49, radius: 50 }),
+  veeyapuram: Object.freeze({ lat: 9.32, lon: 76.46, radius: 50 }),
+  pallipad: Object.freeze({ lat: 9.26, lon: 76.43, radius: 50 }),
+  lloydsville: Object.freeze({ lat: 5.95, lon: -10.02, radius: 50 }),
+  henrytown: Object.freeze({ lat: 7.13, lon: -10.45, radius: 50 }),
+  weasua: Object.freeze({ lat: 7.42, lon: -10.48, radius: 50 }),
+  popalahun: Object.freeze({ lat: 8.12, lon: -10.18, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
