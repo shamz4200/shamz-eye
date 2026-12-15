@@ -164,6 +164,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'almaty',
     'alpine',
     'alta',
+    'altamont',
     'alton',
     'alunu',
     'aluva',
@@ -867,6 +868,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'erseke',
     'erumalainaickenpatti',
     'erumely',
+    'ervadi',
     'erwadi',
     'escalante',
     'escondido',
@@ -938,6 +940,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'fresno',
     'fria',
     'fruitheights',
+    'fruitland',
     'fukuoka',
     'fulacunda',
     'fullerton',
@@ -959,6 +962,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'gandy',
     'gangavathi',
     'ganguvarpatti',
+    'ganta',
     'gao',
     'gaoua',
     'gaoual',
@@ -1040,6 +1044,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'gorakhpur',
     'goramakono',
     'goramamende',
+    'gorice',
     'goshen',
     'gossas',
     'gostivar',
@@ -1302,6 +1307,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'kambaia',
     'kambam',
     'kambia',
+    'kamenice',
     'kamiendor',
     'kampala',
     'kamsar',
@@ -1448,6 +1454,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'konispol',
     'konni',
     'koodalur',
+    'koodankulam',
     'kookal',
     'koosharem',
     'koplik',
@@ -1650,6 +1657,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'louisville',
     'lovelock',
     'lowerbambara',
+    'lozhan',
     'loznica',
     'lozovo',
     'luanda',
@@ -1977,6 +1985,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'nellore',
     'nelson',
     'nenshat',
+    'neola',
     'nephi',
     'nerkuppai',
     'newark',
@@ -2144,6 +2153,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'pannaikulam',
     'pannaipuram',
     'panvel',
+    'papanasam',
     'paper',
     'paracin',
     'paradisevalley',
@@ -2237,6 +2247,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'pixley',
     'plaincity',
     'plano',
+    'plase',
     'plasnica',
     'pleasantgrove',
     'pleasantview',
@@ -2467,6 +2478,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'sanluisobispo',
     'sanmateo',
     'sanmiguel',
+    'sanniquellie',
     'sanrafael',
     'sansalvador',
     'santabarbara',
@@ -2711,6 +2723,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'sydney',
     'syracuse',
     'szeged',
+    'tabiona',
     'taft',
     'taggart',
     'tahoua',
@@ -2920,6 +2933,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'uthamapuram',
     'uthangudi',
     'uthirakosamangai',
+    'uvari',
     'uzhavoor',
     'uzice',
     'vacaville',
@@ -3016,6 +3030,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'vllahine',
     'vlore',
     'voineasa',
+    'voinjama',
     'vore',
     'voskop',
     'voskopoje',
@@ -3140,6 +3155,7 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
     'zvernec',
     'zvezde',
     'zvolen',
+    'zwedru',
   ]);
   assert.deepEqual(WINDY_REGIONS.london, { lat: 51.5074, lon: -0.1278, radius: 50 });
   // Reading is back at 50 km (2026-12-06): the 10 km radius made the
@@ -3718,6 +3734,9 @@ test('Windy regions are the UK, Europe, Americas, Asia-Pacific and Dubai set', (
   // Worldwide batch 188 2026-12-15: spot-pin two of the 16 new centres.
   assert.deepEqual(WINDY_REGIONS.voskop, { lat: 40.63, lon: 20.68, radius: 50 });
   assert.deepEqual(WINDY_REGIONS.buchanan, { lat: 5.88, lon: -10.05, radius: 50 });
+  // Worldwide batch 189 2026-12-15: spot-pin two of the 16 new centres.
+  assert.deepEqual(WINDY_REGIONS.kamenice, { lat: 40.61, lon: 20.79, radius: 50 });
+  assert.deepEqual(WINDY_REGIONS.zwedru, { lat: 6.07, lon: -8.13, radius: 50 });
   // Every region is a fixed 50 km circle with finite coordinates.
   for (const [key, region] of Object.entries(WINDY_REGIONS)) {
     assert.equal(Number.isFinite(region.lat), true, `${key} lat`);
@@ -5397,6 +5416,23 @@ test('every expansion region flows through the stubbed handler', async () => {
       'gbarnga',
       'kakata',
       'buchanan',
+      // Worldwide batch 189 2026-12-15 (push 267 candidate).
+      'kamenice',
+      'lozhan',
+      'plase',
+      'gorice',
+      'altamont',
+      'tabiona',
+      'fruitland',
+      'neola',
+      'uvari',
+      'koodankulam',
+      'ervadi',
+      'papanasam',
+      'ganta',
+      'sanniquellie',
+      'voinjama',
+      'zwedru',
     ]) {
       const res = await callHandler(handler, {
         url: `/windy?region=${key}`,
