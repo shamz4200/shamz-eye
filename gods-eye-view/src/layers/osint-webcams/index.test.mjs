@@ -4008,6 +4008,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   korma: { lat: 7.1, lon: -10.85 },
   kiazolu: { lat: 6.95, lon: -10.95 },
   bendaja: { lat: 7.0, lon: -11.0 },
+  malind: { lat: 40.58, lon: 20.3 },
+  gostencke: { lat: 40.5, lon: 20.42 },
+  shtylle: { lat: 40.48, lon: 20.5 },
+  lavdar: { lat: 40.45, lon: 20.55 },
+  pipespring: { lat: 36.87, lon: -112.73 },
+  northrim: { lat: 36.21, lon: -112.06 },
+  harquahala: { lat: 33.55, lon: -113.2 },
+  arlington: { lat: 33.33, lon: -112.78 },
+  mogral: { lat: 12.7, lon: 74.9 },
+  seethangoli: { lat: 12.62, lon: 75.02 },
+  belloor: { lat: 12.58, lon: 75.05 },
+  perdala: { lat: 12.6, lon: 75.22 },
+  kortuma: { lat: 8.2, lon: -10.25 },
+  lukasu: { lat: 7.95, lon: -9.85 },
+  gongbah: { lat: 6.65, lon: -10.7 },
+  dowdow: { lat: 6.45, lon: -10.65 },
 });
 
 function cartographicOf(position) {
