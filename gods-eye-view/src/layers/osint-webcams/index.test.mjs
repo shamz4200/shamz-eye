@@ -4536,6 +4536,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   sikensi: { lat: 5.67, lon: -4.57 },
   guitry: { lat: 5.52, lon: -5.23 },
   adiake: { lat: 5.29, lon: -3.3 },
+  roshnik: { lat: 40.62, lon: 19.95 },
+  nokove: { lat: 40.12, lon: 20.22 },
+  zavaline: { lat: 41.05, lon: 20.25 },
+  zaroshke: { lat: 40.85, lon: 20.98 },
+  coppermine: { lat: 36.45, lon: -111.35 },
+  graymountain: { lat: 35.75, lon: -111.48 },
+  rocksprings: { lat: 34.12, lon: -112.15 },
+  pirtleville: { lat: 31.42, lon: -109.55 },
+  kattoor: { lat: 10.35, lon: 76.15 },
+  kuzhur: { lat: 10.22, lon: 76.32 },
+  mattathur: { lat: 10.33, lon: 76.35 },
+  nattika: { lat: 10.37, lon: 76.08 },
+  hire: { lat: 6.19, lon: -5.28 },
+  kouassikouassikro: { lat: 7.25, lon: -4.42 },
+  yopougon: { lat: 5.34, lon: -4.07 },
+  treichville: { lat: 5.3, lon: -4.01 },
 });
 
 function cartographicOf(position) {
