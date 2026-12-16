@@ -4024,6 +4024,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   lukasu: { lat: 7.95, lon: -9.85 },
   gongbah: { lat: 6.65, lon: -10.7 },
   dowdow: { lat: 6.45, lon: -10.65 },
+  ploshtan: { lat: 40.65, lon: 20.45 },
+  hysgjokaj: { lat: 40.8, lon: 19.65 },
+  shemrize: { lat: 40.82, lon: 19.75 },
+  perondi: { lat: 40.75, lon: 19.82 },
+  paloverde: { lat: 33.37, lon: -112.72 },
+  hope: { lat: 33.72, lon: -113.72 },
+  vicksburg: { lat: 33.72, lon: -113.83 },
+  brenda: { lat: 33.68, lon: -113.95 },
+  nettanige: { lat: 12.68, lon: 75.05 },
+  muliyar: { lat: 12.55, lon: 75.05 },
+  chengala: { lat: 12.52, lon: 75.02 },
+  bedadka: { lat: 12.42, lon: 75.12 },
+  tartweh: { lat: 5.15, lon: -8.95 },
+  zodru: { lat: 6.3, lon: -8.2 },
+  wesseh: { lat: 5.9, lon: -8.0 },
+  kablaken: { lat: 4.9, lon: -7.9 },
 });
 
 function cartographicOf(position) {
