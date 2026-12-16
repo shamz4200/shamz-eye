@@ -3880,6 +3880,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   klea: { lat: 7.3, lon: -9.3 },
   gbedin: { lat: 7.38, lon: -8.78 },
   zuol: { lat: 7.45, lon: -8.85 },
+  baban: { lat: 40.52, lon: 20.98 },
+  dobranj: { lat: 40.55, lon: 21.05 },
+  qeramice: { lat: 40.55, lon: 20.75 },
+  sermen: { lat: 40.48, lon: 20.78 },
+  meadview: { lat: 35.93, lon: -114.07 },
+  whitehills: { lat: 35.75, lon: -114.35 },
+  templebar: { lat: 36.02, lon: -114.33 },
+  stocktonhill: { lat: 35.3, lon: -114.05 },
+  taliparamba: { lat: 12.03, lon: 75.36 },
+  pazhayangadi: { lat: 12.02, lon: 75.25 },
+  cherukunnu: { lat: 11.98, lon: 75.32 },
+  mattannur: { lat: 11.93, lon: 75.57 },
+  kpein: { lat: 7.18, lon: -8.9 },
+  yeakeh: { lat: 7.2, lon: -8.85 },
+  gbangay: { lat: 7.15, lon: -8.8 },
+  loelay: { lat: 7.28, lon: -8.55 },
 });
 
 function cartographicOf(position) {
