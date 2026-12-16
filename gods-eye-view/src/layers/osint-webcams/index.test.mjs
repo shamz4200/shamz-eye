@@ -3976,6 +3976,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bodowhea: { lat: 5.55, lon: -9.85 },
   filorken: { lat: 4.95, lon: -8.15 },
   colemanhill: { lat: 6.8, lon: -10.9 },
+  vertop: { lat: 40.68, lon: 19.98 },
+  otllak: { lat: 40.75, lon: 19.9 },
+  kutalli: { lat: 40.82, lon: 19.85 },
+  cukalat: { lat: 40.8, lon: 19.78 },
+  martinezlake: { lat: 32.98, lon: -114.47 },
+  castledome: { lat: 32.98, lon: -114.2 },
+  domevalley: { lat: 32.73, lon: -114.45 },
+  aztec: { lat: 32.8, lon: -113.4 },
+  nileshwaram: { lat: 12.25, lon: 75.12 },
+  thrikaripur: { lat: 12.18, lon: 75.17 },
+  padanna: { lat: 12.15, lon: 75.15 },
+  udma: { lat: 12.42, lon: 75.02 },
+  zeansue: { lat: 6.85, lon: -9.85 },
+  sinyea: { lat: 6.95, lon: -9.65 },
+  frelah: { lat: 7.02, lon: -9.45 },
+  porluma: { lat: 8.1, lon: -9.85 },
 });
 
 function cartographicOf(position) {
