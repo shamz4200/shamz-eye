@@ -4520,6 +4520,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ouaninou: { lat: 8.02, lon: -8.05 },
   facobly: { lat: 7.38, lon: -7.42 },
   kouibly: { lat: 7.25, lon: -7.58 },
+  nikla: { lat: 41.55, lon: 19.72 },
+  starje: { lat: 40.55, lon: 20.95 },
+  shesh: { lat: 41.18, lon: 19.62 },
+  humelice: { lat: 40.05, lon: 20.05 },
+  whippoorwill: { lat: 35.9, lon: -109.95 },
+  pinedale: { lat: 34.32, lon: -110.25 },
+  adamana: { lat: 34.98, lon: -109.82 },
+  oaksprings: { lat: 35.55, lon: -109.18 },
+  vandazhi: { lat: 10.58, lon: 76.52 },
+  anthikad: { lat: 10.45, lon: 76.15 },
+  cherpu: { lat: 10.43, lon: 76.22 },
+  kaipamangalam: { lat: 10.32, lon: 76.13 },
+  semien: { lat: 7.62, lon: -7.45 },
+  sikensi: { lat: 5.67, lon: -4.57 },
+  guitry: { lat: 5.52, lon: -5.23 },
+  adiake: { lat: 5.29, lon: -3.3 },
 });
 
 function cartographicOf(position) {
