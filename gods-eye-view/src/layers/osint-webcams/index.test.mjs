@@ -3896,6 +3896,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   yeakeh: { lat: 7.2, lon: -8.85 },
   gbangay: { lat: 7.15, lon: -8.8 },
   loelay: { lat: 7.28, lon: -8.55 },
+  strelce: { lat: 40.45, lon: 20.82 },
+  zicisht: { lat: 40.72, lon: 21.02 },
+  golloborde: { lat: 41.35, lon: 20.42 },
+  tullice: { lat: 41.28, lon: 20.38 },
+  wickenburg: { lat: 33.97, lon: -112.73 },
+  morristown: { lat: 33.86, lon: -112.62 },
+  wittmann: { lat: 33.77, lon: -112.53 },
+  willowbeach: { lat: 35.87, lon: -114.66 },
+  iritty: { lat: 12.0, lon: 75.67 },
+  peravoor: { lat: 11.9, lon: 75.75 },
+  kuthuparamba: { lat: 11.83, lon: 75.57 },
+  panoor: { lat: 11.75, lon: 75.59 },
+  nipliepo: { lat: 5.0, lon: -8.4 },
+  jloh: { lat: 4.8, lon: -8.3 },
+  bellefanai: { lat: 7.45, lon: -10.35 },
+  zota: { lat: 6.9, lon: -9.85 },
 });
 
 function cartographicOf(position) {
