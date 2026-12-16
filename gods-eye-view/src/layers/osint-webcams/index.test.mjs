@@ -4456,6 +4456,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bediala: { lat: 7.05, lon: -6.15 },
   gboguhe: { lat: 6.75, lon: -6.27 },
   azaguie: { lat: 5.63, lon: -4.08 },
+  qafemurre: { lat: 41.75, lon: 20.18 },
+  drisht: { lat: 42.13, lon: 19.62 },
+  mezes: { lat: 41.35, lon: 19.75 },
+  fushbardhe: { lat: 40.22, lon: 19.95 },
+  avravalley: { lat: 32.42, lon: -111.33 },
+  threepoints: { lat: 32.07, lon: -111.32 },
+  cochise: { lat: 32.12, lon: -109.92 },
+  coronadetucson: { lat: 31.98, lon: -110.8 },
+  pudukkad: { lat: 10.45, lon: 76.3 },
+  malampuzha: { lat: 10.83, lon: 76.68 },
+  karamana: { lat: 8.48, lon: 76.97 },
+  sreekaryam: { lat: 8.55, lon: 76.92 },
+  rubino: { lat: 5.65, lon: -4.25 },
+  prikro: { lat: 7.63, lon: -3.98 },
+  transua: { lat: 7.42, lon: -2.95 },
+  assuefry: { lat: 7.75, lon: -2.98 },
 });
 
 function cartographicOf(position) {
