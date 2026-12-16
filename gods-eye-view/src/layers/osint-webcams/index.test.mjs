@@ -4072,6 +4072,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   blamasee: { lat: 5.35, lon: -8.65 },
   seweaken: { lat: 5.05, lon: -8.75 },
   fleneken: { lat: 4.6, lon: -8.45 },
+  guribardhe: { lat: 41.58, lon: 20.18 },
+  gomsique: { lat: 42.1, lon: 19.78 },
+  kashnjet: { lat: 42.02, lon: 19.95 },
+  vukpalaj: { lat: 42.3, lon: 19.85 },
+  orovalley: { lat: 32.39, lon: -110.97 },
+  dudleyville: { lat: 32.92, lon: -110.72 },
+  redrock: { lat: 32.57, lon: -111.33 },
+  picacho: { lat: 32.66, lon: -111.53 },
+  parappa: { lat: 12.35, lon: 75.25 },
+  cheruvathur: { lat: 12.2, lon: 75.15 },
+  ramanthali: { lat: 12.05, lon: 75.2 },
+  chirakkal: { lat: 11.9, lon: 75.38 },
+  gbarken: { lat: 5.25, lon: -8.55 },
+  quiah: { lat: 5.7, lon: -7.8 },
+  gbalatuah: { lat: 7.05, lon: -9.85 },
+  daviddean: { lat: 6.9, lon: -9.75 },
 });
 
 function cartographicOf(position) {
