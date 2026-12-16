@@ -4216,6 +4216,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   dabou: { lat: 5.33, lon: -4.38 },
   adzope: { lat: 6.11, lon: -3.86 },
   agboville: { lat: 5.93, lon: -4.22 },
+  babice: { lat: 40.52, lon: 19.53 },
+  mbreshtan: { lat: 40.65, lon: 20.0 },
+  goskove: { lat: 40.55, lon: 20.9 },
+  kolonje: { lat: 40.1, lon: 20.1 },
+  suncitywest: { lat: 33.67, lon: -112.3 },
+  sunlakes: { lat: 33.22, lon: -111.88 },
+  ahwatukee: { lat: 33.32, lon: -111.98 },
+  safford: { lat: 32.83, lon: -109.71 },
+  vazhakkad: { lat: 11.24, lon: 75.94 },
+  karuvarakundu: { lat: 11.11, lon: 76.33 },
+  amarambalam: { lat: 11.32, lon: 76.18 },
+  vazhikkadavu: { lat: 11.38, lon: 76.43 },
+  tiassale: { lat: 5.9, lon: -4.82 },
+  dimbokro: { lat: 6.65, lon: -4.7 },
+  lakota: { lat: 5.85, lon: -5.68 },
+  sassandra: { lat: 4.95, lon: -6.08 },
 });
 
 function cartographicOf(position) {
