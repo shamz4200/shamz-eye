@@ -5098,6 +5098,24 @@ export const WINDY_REGIONS = Object.freeze({
   niofoin: Object.freeze({ lat: 9.58, lon: -6.12, radius: 50 }),
   kouto: Object.freeze({ lat: 10.4, lon: -6.47, radius: 50 }),
   madinani: Object.freeze({ lat: 9.62, lon: -7.95, radius: 50 }),
+  // Worldwide batch 280 (2026-12-16, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  cidhen: Object.freeze({ lat: 41.85, lon: 20.3, radius: 50 }),
+  kacni: Object.freeze({ lat: 41.75, lon: 20.25, radius: 50 }),
+  limjan: Object.freeze({ lat: 41.8, lon: 20.2, radius: 50 }),
+  corraj: Object.freeze({ lat: 40.1, lon: 19.9, radius: 50 }),
+  cortaro: Object.freeze({ lat: 32.35, lon: -111.09, radius: 50 }),
+  rillito: Object.freeze({ lat: 32.42, lon: -111.17, radius: 50 }),
+  shongopovi: Object.freeze({ lat: 35.82, lon: -110.52, radius: 50 }),
+  tselani: Object.freeze({ lat: 35.92, lon: -109.72, radius: 50 }),
+  elavanchery: Object.freeze({ lat: 10.58, lon: 76.7, radius: 50 }),
+  muthalamada: Object.freeze({ lat: 10.6, lon: 76.82, radius: 50 }),
+  pudunagaram: Object.freeze({ lat: 10.68, lon: 76.67, radius: 50 }),
+  thenkurissi: Object.freeze({ lat: 10.72, lon: 76.72, radius: 50 }),
+  samatiguila: Object.freeze({ lat: 9.82, lon: -7.57, radius: 50 }),
+  ouaninou: Object.freeze({ lat: 8.02, lon: -8.05, radius: 50 }),
+  facobly: Object.freeze({ lat: 7.38, lon: -7.42, radius: 50 }),
+  kouibly: Object.freeze({ lat: 7.25, lon: -7.58, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
