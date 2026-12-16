@@ -4104,6 +4104,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   yellequelleh: { lat: 7.18, lon: -9.7 },
   gbenequelleh: { lat: 7.22, lon: -9.78 },
   tokpaipolu: { lat: 7.05, lon: -9.75 },
+  hamallaj: { lat: 41.52, lon: 19.58 },
+  armath: { lat: 41.45, lon: 19.55 },
+  shenmeri: { lat: 41.38, lon: 20.12 },
+  fiershegan: { lat: 40.95, lon: 19.75 },
+  arizonacity: { lat: 32.75, lon: -111.67 },
+  toltec: { lat: 32.72, lon: -111.63 },
+  stanfield: { lat: 32.88, lon: -112.02 },
+  komatke: { lat: 33.32, lon: -112.17 },
+  kottiyoor: { lat: 11.88, lon: 75.88 },
+  kelakam: { lat: 11.92, lon: 75.85 },
+  kanichar: { lat: 11.9, lon: 75.8 },
+  kolayad: { lat: 11.82, lon: 75.72 },
+  kpayah: { lat: 6.75, lon: -9.65 },
+  bouake: { lat: 7.69, lon: -5.03 },
+  yamoussoukro: { lat: 6.83, lon: -5.29 },
+  korhogo: { lat: 9.46, lon: -5.63 },
 });
 
 function cartographicOf(position) {
