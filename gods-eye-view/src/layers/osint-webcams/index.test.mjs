@@ -4136,6 +4136,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   sanpedro: { lat: 4.75, lon: -6.64 },
   gagnoa: { lat: 6.13, lon: -5.95 },
   divo: { lat: 5.84, lon: -5.36 },
+  gjuricaj: { lat: 41.58, lon: 19.55 },
+  nizhavec: { lat: 40.75, lon: 20.82 },
+  uravajgore: { lat: 40.82, lon: 20.02 },
+  stergjan: { lat: 41.25, lon: 20.25 },
+  newriver: { lat: 33.87, lon: -112.08 },
+  anthem: { lat: 33.87, lon: -112.14 },
+  cavecreek: { lat: 33.83, lon: -111.95 },
+  fountainhills: { lat: 33.6, lon: -111.72 },
+  mokeri: { lat: 11.75, lon: 75.62 },
+  peralassery: { lat: 11.85, lon: 75.45 },
+  mayyil: { lat: 11.98, lon: 75.48 },
+  irikkur: { lat: 12.02, lon: 75.55 },
+  anyama: { lat: 5.49, lon: -4.05 },
+  bingerville: { lat: 5.36, lon: -3.89 },
+  grandbassam: { lat: 5.2, lon: -3.74 },
+  aboisso: { lat: 5.47, lon: -3.2 },
 });
 
 function cartographicOf(position) {
