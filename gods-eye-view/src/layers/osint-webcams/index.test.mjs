@@ -3960,6 +3960,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bellebaloma: { lat: 7.35, lon: -10.45 },
   yangaya: { lat: 7.2, lon: -10.3 },
   foequelleh: { lat: 6.95, lon: -9.6 },
+  sohodoll: { lat: 41.62, lon: 20.5 },
+  mashtrore: { lat: 41.82, lon: 20.05 },
+  postribe: { lat: 42.15, lon: 19.52 },
+  sebisht: { lat: 41.2, lon: 20.5 },
+  somerton: { lat: 32.59, lon: -114.71 },
+  gadsden: { lat: 32.56, lon: -114.77 },
+  foothills: { lat: 32.65, lon: -114.55 },
+  fortuna: { lat: 32.72, lon: -114.52 },
+  cherupuzha: { lat: 12.22, lon: 75.38 },
+  perigome: { lat: 12.22, lon: 75.32 },
+  karivellur: { lat: 12.18, lon: 75.25 },
+  kunhimangalam: { lat: 12.15, lon: 75.22 },
+  neekreen: { lat: 5.75, lon: -10.05 },
+  bodowhea: { lat: 5.55, lon: -9.85 },
+  filorken: { lat: 4.95, lon: -8.15 },
+  colemanhill: { lat: 6.8, lon: -10.9 },
 });
 
 function cartographicOf(position) {
