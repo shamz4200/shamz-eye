@@ -4468,6 +4468,24 @@ export const WINDY_REGIONS = Object.freeze({
   zaitown: Object.freeze({ lat: 6.3, lon: -8.5, radius: 50 }),
   sehyi: Object.freeze({ lat: 7.4, lon: -8.6, radius: 50 }),
   mountbarclay: Object.freeze({ lat: 6.42, lon: -10.68, radius: 50 }),
+  // Worldwide batch 245 (2026-12-16, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  nikaj: Object.freeze({ lat: 42.25, lon: 19.95, radius: 50 }),
+  mertur: Object.freeze({ lat: 42.22, lon: 20.0, radius: 50 }),
+  cerem: Object.freeze({ lat: 42.48, lon: 19.95, radius: 50 }),
+  rragam: Object.freeze({ lat: 42.43, lon: 19.92, radius: 50 }),
+  tacna: Object.freeze({ lat: 32.69, lon: -113.62, radius: 50 }),
+  wellton: Object.freeze({ lat: 32.67, lon: -114.15, radius: 50 }),
+  roll: Object.freeze({ lat: 32.75, lon: -113.99, radius: 50 }),
+  mohawk: Object.freeze({ lat: 32.72, lon: -113.75, radius: 50 }),
+  sreekandapuram: Object.freeze({ lat: 12.05, lon: 75.52, radius: 50 }),
+  alakkode: Object.freeze({ lat: 12.08, lon: 75.48, radius: 50 }),
+  naduvil: Object.freeze({ lat: 12.08, lon: 75.42, radius: 50 }),
+  udayagiri: Object.freeze({ lat: 12.15, lon: 75.42, radius: 50 }),
+  gibi: Object.freeze({ lat: 6.65, lon: -10.15, radius: 50 }),
+  bellebaloma: Object.freeze({ lat: 7.35, lon: -10.45, radius: 50 }),
+  yangaya: Object.freeze({ lat: 7.2, lon: -10.3, radius: 50 }),
+  foequelleh: Object.freeze({ lat: 6.95, lon: -9.6, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
