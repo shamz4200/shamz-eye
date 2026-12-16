@@ -4392,6 +4392,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   daoukro: { lat: 7.05, lon: -3.96 },
   bocanda: { lat: 7.06, lon: -4.5 },
   nassian: { lat: 8.45, lon: -3.47 },
+  zhapokike: { lat: 40.28, lon: 20.1 },
+  pirg: { lat: 40.78, lon: 20.68 },
+  harmas: { lat: 40.4, lon: 19.85 },
+  sevran: { lat: 40.48, lon: 20.45 },
+  bumblebee: { lat: 34.19, lon: -112.18 },
+  cleator: { lat: 34.28, lon: -112.24 },
+  cornville: { lat: 34.72, lon: -111.91 },
+  sansimon: { lat: 32.27, lon: -109.23 },
+  aralam: { lat: 11.97, lon: 75.68 },
+  bandadka: { lat: 12.48, lon: 75.17 },
+  chittarikkal: { lat: 12.33, lon: 75.28 },
+  vellarikundu: { lat: 12.28, lon: 75.25 },
+  mbatto: { lat: 6.47, lon: -4.37 },
+  ouelle: { lat: 7.28, lon: -4.01 },
+  tehini: { lat: 9.58, lon: -3.67 },
+  doropo: { lat: 9.82, lon: -3.35 },
 });
 
 function cartographicOf(position) {
