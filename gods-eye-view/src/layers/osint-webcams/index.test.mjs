@@ -3912,6 +3912,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   jloh: { lat: 4.8, lon: -8.3 },
   bellefanai: { lat: 7.45, lon: -10.35 },
   zota: { lat: 6.9, lon: -9.85 },
+  klenje: { lat: 41.32, lon: 20.4 },
+  iballe: { lat: 42.1, lon: 20.22 },
+  flet: { lat: 42.12, lon: 20.02 },
+  korthpule: { lat: 42.05, lon: 19.82 },
+  wintersburg: { lat: 33.45, lon: -112.88 },
+  dateland: { lat: 32.8, lon: -113.53 },
+  hyder: { lat: 33.01, lon: -113.35 },
+  salome: { lat: 33.78, lon: -113.62 },
+  chokli: { lat: 11.72, lon: 75.59 },
+  newmahe: { lat: 11.7, lon: 75.54 },
+  dharmadam: { lat: 11.78, lon: 75.47 },
+  anjarakandy: { lat: 11.83, lon: 75.5 },
+  yornee: { lat: 5.55, lon: -9.55 },
+  klibo: { lat: 5.15, lon: -8.65 },
+  nyanbo: { lat: 5.45, lon: -8.05 },
+  tuzon: { lat: 6.15, lon: -8.15 },
 });
 
 function cartographicOf(position) {
