@@ -1489,7 +1489,15 @@ export function createOsintWebcamsSource({
      * cherupuzha, perigome,
      * karivellur, kunhimangalam,
      * neekreen, bodowhea,
-     * filorken, colemanhill).
+     * filorken, colemanhill,
+     * vertop, otllak,
+     * kutalli, cukalat,
+     * martinezlake, castledome,
+     * domevalley, aztec,
+     * nileshwaram, thrikaripur,
+     * padanna, udma,
+     * zeansue, sinyea,
+     * frelah, porluma).
      * Every call re-hits the Windy API server-side — free-tier image
      * URLs expire after 10 minutes, so nothing here is cached.
      * `offset` pages through the region 50 at a time (default 0);
