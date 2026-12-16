@@ -4328,6 +4328,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   sakassou: { lat: 7.45, lon: -5.29 },
   beoumi: { lat: 7.67, lon: -5.58 },
   botro: { lat: 7.85, lon: -5.52 },
+  luf: { lat: 42.02, lon: 20.08 },
+  brekije: { lat: 42.1, lon: 20.52 },
+  luftinje: { lat: 40.42, lon: 20.02 },
+  sovjan: { lat: 40.73, lon: 20.9 },
+  sasabe: { lat: 31.48, lon: -111.54 },
+  tumacacori: { lat: 31.57, lon: -111.05 },
+  topawa: { lat: 31.8, lon: -111.79 },
+  pisinemo: { lat: 32.04, lon: -112.32 },
+  koduvayur: { lat: 10.68, lon: 76.7 },
+  chelakkara: { lat: 10.69, lon: 76.34 },
+  irinjalakuda: { lat: 10.34, lon: 76.21 },
+  agali: { lat: 11.07, lon: 76.59 },
+  zuenoula: { lat: 7.43, lon: -6.05 },
+  saioua: { lat: 6.48, lon: -6.1 },
+  zoukougbeu: { lat: 6.76, lon: -6.87 },
+  bettie: { lat: 6.32, lon: -3.42 },
 });
 
 function cartographicOf(position) {
