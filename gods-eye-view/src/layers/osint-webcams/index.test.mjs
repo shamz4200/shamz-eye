@@ -4376,6 +4376,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   meagui: { lat: 5.42, lon: -6.56 },
   grandzattry: { lat: 5.83, lon: -6.53 },
   djekanou: { lat: 6.61, lon: -5.13 },
+  cernice: { lat: 42.12, lon: 20.3 },
+  sylbice: { lat: 41.92, lon: 20.5 },
+  stebleve: { lat: 41.35, lon: 20.52 },
+  zallbastar: { lat: 41.43, lon: 19.93 },
+  crownking: { lat: 34.2, lon: -112.34 },
+  rimrock: { lat: 34.62, lon: -111.76 },
+  sunflower: { lat: 33.87, lon: -111.47 },
+  portal: { lat: 31.91, lon: -109.14 },
+  ulliyeri: { lat: 11.42, lon: 75.78 },
+  padinjarathara: { lat: 11.68, lon: 76.0 },
+  pozhuthana: { lat: 11.6, lon: 75.95 },
+  payyavoor: { lat: 12.05, lon: 75.55 },
+  bongouanou: { lat: 6.65, lon: -4.2 },
+  daoukro: { lat: 7.05, lon: -3.96 },
+  bocanda: { lat: 7.06, lon: -4.5 },
+  nassian: { lat: 8.45, lon: -3.47 },
 });
 
 function cartographicOf(position) {
