@@ -4248,6 +4248,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   duekoue: { lat: 6.74, lon: -7.35 },
   bangolo: { lat: 7.02, lon: -7.49 },
   abengourou: { lat: 6.73, lon: -3.5 },
+  gostince: { lat: 40.4, lon: 20.15 },
+  bujqez: { lat: 41.2, lon: 20.05 },
+  malavec: { lat: 40.52, lon: 20.63 },
+  panarit: { lat: 40.45, lon: 21.0 },
+  vail: { lat: 32.05, lon: -110.71 },
+  sahuarita: { lat: 31.96, lon: -110.96 },
+  tubac: { lat: 31.61, lon: -111.05 },
+  sierravista: { lat: 31.55, lon: -110.28 },
+  meppadi: { lat: 11.58, lon: 76.14 },
+  panamaram: { lat: 11.72, lon: 76.08 },
+  kenichira: { lat: 11.7, lon: 76.15 },
+  meenangadi: { lat: 11.66, lon: 76.16 },
+  akoupe: { lat: 6.38, lon: -3.89 },
+  alepe: { lat: 5.5, lon: -3.66 },
+  bonoua: { lat: 5.27, lon: -3.59 },
+  ayame: { lat: 5.6, lon: -3.16 },
 });
 
 function cartographicOf(position) {
