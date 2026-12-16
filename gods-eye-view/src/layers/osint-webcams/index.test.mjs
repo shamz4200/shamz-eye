@@ -4408,6 +4408,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ouelle: { lat: 7.28, lon: -4.01 },
   tehini: { lat: 9.58, lon: -3.67 },
   doropo: { lat: 9.82, lon: -3.35 },
+  karkanjoz: { lat: 40.68, lon: 20.02 },
+  tomor: { lat: 40.7, lon: 20.15 },
+  gjashte: { lat: 39.95, lon: 20.15 },
+  moglice: { lat: 40.7, lon: 20.62 },
+  lakemontezuma: { lat: 34.63, lon: -111.8 },
+  mcguireville: { lat: 34.67, lon: -111.81 },
+  doscabezas: { lat: 32.16, lon: -109.63 },
+  sunizona: { lat: 31.95, lon: -109.82 },
+  kavalkinaru: { lat: 8.75, lon: 77.55 },
+  karur: { lat: 10.96, lon: 78.08 },
+  edakkara: { lat: 11.28, lon: 76.27 },
+  kongad: { lat: 10.82, lon: 76.5 },
+  kounfao: { lat: 7.45, lon: -3.23 },
+  sandegue: { lat: 8.0, lon: -3.57 },
+  zouanhounien: { lat: 6.93, lon: -8.22 },
+  binhouye: { lat: 6.78, lon: -8.29 },
 });
 
 function cartographicOf(position) {
