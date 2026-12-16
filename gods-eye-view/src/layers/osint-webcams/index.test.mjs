@@ -4264,6 +4264,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   alepe: { lat: 5.5, lon: -3.66 },
   bonoua: { lat: 5.27, lon: -3.59 },
   ayame: { lat: 5.6, lon: -3.16 },
+  treblove: { lat: 40.6, lon: 19.53 },
+  nishove: { lat: 40.38, lon: 20.18 },
+  plloce: { lat: 40.48, lon: 20.58 },
+  shamoll: { lat: 40.4, lon: 20.5 },
+  greenvalley: { lat: 31.85, lon: -110.99 },
+  riorico: { lat: 31.46, lon: -111.02 },
+  patagonia: { lat: 31.54, lon: -110.75 },
+  bisbee: { lat: 31.45, lon: -109.91 },
+  edappal: { lat: 10.72, lon: 76.03 },
+  kuttippuram: { lat: 10.85, lon: 76.03 },
+  valanchery: { lat: 10.88, lon: 76.07 },
+  tirunavaya: { lat: 10.87, lon: 75.98 },
+  mafere: { lat: 5.42, lon: -3.05 },
+  assinie: { lat: 5.14, lon: -3.28 },
+  bereby: { lat: 4.65, lon: -6.98 },
+  blolequin: { lat: 6.58, lon: -7.7 },
 });
 
 function cartographicOf(position) {
