@@ -4120,6 +4120,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bouake: { lat: 7.69, lon: -5.03 },
   yamoussoukro: { lat: 6.83, lon: -5.29 },
   korhogo: { lat: 9.46, lon: -5.63 },
+  caje: { lat: 42.15, lon: 20.15 },
+  perbreg: { lat: 42.18, lon: 20.12 },
+  apripe: { lat: 42.15, lon: 20.02 },
+  shenpjeter: { lat: 41.55, lon: 19.5 },
+  rioverde: { lat: 33.72, lon: -111.68 },
+  goldcanyon: { lat: 33.37, lon: -111.43 },
+  santanvalley: { lat: 33.17, lon: -111.58 },
+  blackcanyoncity: { lat: 34.07, lon: -112.15 },
+  eranholi: { lat: 11.78, lon: 75.52 },
+  kadirur: { lat: 11.75, lon: 75.55 },
+  ezhome: { lat: 12.08, lon: 75.32 },
+  payangadi: { lat: 12.03, lon: 75.28 },
+  daloa: { lat: 6.88, lon: -6.45 },
+  sanpedro: { lat: 4.75, lon: -6.64 },
+  gagnoa: { lat: 6.13, lon: -5.95 },
+  divo: { lat: 5.84, lon: -5.36 },
 });
 
 function cartographicOf(position) {
