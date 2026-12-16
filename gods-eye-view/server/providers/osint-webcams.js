@@ -4666,6 +4666,24 @@ export const WINDY_REGIONS = Object.freeze({
   bouake: Object.freeze({ lat: 7.69, lon: -5.03, radius: 50 }),
   yamoussoukro: Object.freeze({ lat: 6.83, lon: -5.29, radius: 50 }),
   korhogo: Object.freeze({ lat: 9.46, lon: -5.63, radius: 50 }),
+  // Worldwide batch 256 (2026-12-16, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  caje: Object.freeze({ lat: 42.15, lon: 20.15, radius: 50 }),
+  perbreg: Object.freeze({ lat: 42.18, lon: 20.12, radius: 50 }),
+  apripe: Object.freeze({ lat: 42.15, lon: 20.02, radius: 50 }),
+  shenpjeter: Object.freeze({ lat: 41.55, lon: 19.5, radius: 50 }),
+  rioverde: Object.freeze({ lat: 33.72, lon: -111.68, radius: 50 }),
+  goldcanyon: Object.freeze({ lat: 33.37, lon: -111.43, radius: 50 }),
+  santanvalley: Object.freeze({ lat: 33.17, lon: -111.58, radius: 50 }),
+  blackcanyoncity: Object.freeze({ lat: 34.07, lon: -112.15, radius: 50 }),
+  eranholi: Object.freeze({ lat: 11.78, lon: 75.52, radius: 50 }),
+  kadirur: Object.freeze({ lat: 11.75, lon: 75.55, radius: 50 }),
+  ezhome: Object.freeze({ lat: 12.08, lon: 75.32, radius: 50 }),
+  payangadi: Object.freeze({ lat: 12.03, lon: 75.28, radius: 50 }),
+  daloa: Object.freeze({ lat: 6.88, lon: -6.45, radius: 50 }),
+  sanpedro: Object.freeze({ lat: 4.75, lon: -6.64, radius: 50 }),
+  gagnoa: Object.freeze({ lat: 6.13, lon: -5.95, radius: 50 }),
+  divo: Object.freeze({ lat: 5.84, lon: -5.36, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
