@@ -4200,6 +4200,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   sinfra: { lat: 6.62, lon: -5.91 },
   oume: { lat: 6.38, lon: -5.42 },
   grandlahou: { lat: 5.14, lon: -5.02 },
+  kocul: { lat: 40.47, lon: 19.6 },
+  shenvasil: { lat: 39.93, lon: 20.0 },
+  shkalle: { lat: 39.7, lon: 20.2 },
+  varibop: { lat: 40.58, lon: 19.68 },
+  litchfieldpark: { lat: 33.49, lon: -112.36 },
+  tolleson: { lat: 33.45, lon: -112.26 },
+  waddell: { lat: 33.59, lon: -112.46 },
+  suncity: { lat: 33.6, lon: -112.27 },
+  tirurangadi: { lat: 11.04, lon: 75.92 },
+  pulikkal: { lat: 11.18, lon: 75.96 },
+  melattur: { lat: 11.06, lon: 76.27 },
+  chungathara: { lat: 11.33, lon: 76.3 },
+  jacqueville: { lat: 5.2, lon: -4.42 },
+  dabou: { lat: 5.33, lon: -4.38 },
+  adzope: { lat: 6.11, lon: -3.86 },
+  agboville: { lat: 5.93, lon: -4.22 },
 });
 
 function cartographicOf(position) {
