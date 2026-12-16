@@ -3944,6 +3944,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   zaitown: { lat: 6.3, lon: -8.5 },
   sehyi: { lat: 7.4, lon: -8.6 },
   mountbarclay: { lat: 6.42, lon: -10.68 },
+  nikaj: { lat: 42.25, lon: 19.95 },
+  mertur: { lat: 42.22, lon: 20.0 },
+  cerem: { lat: 42.48, lon: 19.95 },
+  rragam: { lat: 42.43, lon: 19.92 },
+  tacna: { lat: 32.69, lon: -113.62 },
+  wellton: { lat: 32.67, lon: -114.15 },
+  roll: { lat: 32.75, lon: -113.99 },
+  mohawk: { lat: 32.72, lon: -113.75 },
+  sreekandapuram: { lat: 12.05, lon: 75.52 },
+  alakkode: { lat: 12.08, lon: 75.48 },
+  naduvil: { lat: 12.08, lon: 75.42 },
+  udayagiri: { lat: 12.15, lon: 75.42 },
+  gibi: { lat: 6.65, lon: -10.15 },
+  bellebaloma: { lat: 7.35, lon: -10.45 },
+  yangaya: { lat: 7.2, lon: -10.3 },
+  foequelleh: { lat: 6.95, lon: -9.6 },
 });
 
 function cartographicOf(position) {
