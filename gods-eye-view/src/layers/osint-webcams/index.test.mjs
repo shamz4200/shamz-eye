@@ -3992,6 +3992,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   sinyea: { lat: 6.95, lon: -9.65 },
   frelah: { lat: 7.02, lon: -9.45 },
   porluma: { lat: 8.1, lon: -9.85 },
+  grepcke: { lat: 40.42, lon: 20.35 },
+  radesh: { lat: 40.52, lon: 20.35 },
+  veleshnje: { lat: 40.55, lon: 20.28 },
+  priste: { lat: 40.6, lon: 20.22 },
+  sentinel: { lat: 32.86, lon: -113.22 },
+  paintedrock: { lat: 32.85, lon: -113.05 },
+  theba: { lat: 32.85, lon: -112.85 },
+  circlecity: { lat: 33.82, lon: -112.62 },
+  manjeshwar: { lat: 12.72, lon: 74.88 },
+  badiadka: { lat: 12.58, lon: 75.18 },
+  kumbadaje: { lat: 12.55, lon: 75.18 },
+  karadka: { lat: 12.48, lon: 75.12 },
+  mamboma: { lat: 6.9, lon: -11.2 },
+  korma: { lat: 7.1, lon: -10.85 },
+  kiazolu: { lat: 6.95, lon: -10.95 },
+  bendaja: { lat: 7.0, lon: -11.0 },
 });
 
 function cartographicOf(position) {
