@@ -4344,6 +4344,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   saioua: { lat: 6.48, lon: -6.1 },
   zoukougbeu: { lat: 6.76, lon: -6.87 },
   bettie: { lat: 6.32, lon: -3.42 },
+  qelez: { lat: 42.0, lon: 20.02 },
+  kryezi: { lat: 42.1, lon: 20.18 },
+  vicidol: { lat: 41.95, lon: 20.48 },
+  strembec: { lat: 40.2, lon: 20.45 },
+  cowlic: { lat: 31.9, lon: -111.9 },
+  guvo: { lat: 32.08, lon: -112.1 },
+  prescottvalley: { lat: 34.61, lon: -112.32 },
+  starvalley: { lat: 34.25, lon: -111.28 },
+  wadakkanchery: { lat: 10.66, lon: 76.24 },
+  pazhayannur: { lat: 10.67, lon: 76.42 },
+  kodungallur: { lat: 10.22, lon: 76.2 },
+  kottakkal: { lat: 11.0, lon: 75.99 },
+  vavoua: { lat: 7.38, lon: -6.48 },
+  guiberoua: { lat: 6.15, lon: -5.87 },
+  buyo: { lat: 6.27, lon: -7.05 },
+  tiebissou: { lat: 7.16, lon: -5.23 },
 });
 
 function cartographicOf(position) {
