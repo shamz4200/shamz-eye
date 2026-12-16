@@ -4088,6 +4088,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   quiah: { lat: 5.7, lon: -7.8 },
   gbalatuah: { lat: 7.05, lon: -9.85 },
   daviddean: { lat: 6.9, lon: -9.75 },
+  lumas: { lat: 40.85, lon: 19.95 },
+  nderlysaj: { lat: 42.22, lon: 19.83 },
+  breglume: { lat: 41.92, lon: 20.3 },
+  kalimash: { lat: 42.05, lon: 20.25 },
+  aravaipa: { lat: 32.92, lon: -110.55 },
+  casagrande: { lat: 32.88, lon: -111.76 },
+  coolidge: { lat: 32.98, lon: -111.52 },
+  sacaton: { lat: 33.08, lon: -111.74 },
+  padne: { lat: 12.18, lon: 75.12 },
+  puzhathi: { lat: 11.88, lon: 75.4 },
+  payyoli: { lat: 11.5, lon: 75.62 },
+  elathur: { lat: 11.35, lon: 75.75 },
+  kpanyan: { lat: 5.35, lon: -8.95 },
+  yellequelleh: { lat: 7.18, lon: -9.7 },
+  gbenequelleh: { lat: 7.22, lon: -9.78 },
+  tokpaipolu: { lat: 7.05, lon: -9.75 },
 });
 
 function cartographicOf(position) {
