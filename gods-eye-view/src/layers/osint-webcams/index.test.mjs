@@ -4056,6 +4056,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   todee: { lat: 6.55, lon: -10.45 },
   zuluyee: { lat: 7.45, lon: -8.75 },
   yederobo: { lat: 5.0, lon: -7.85 },
+  laknas: { lat: 41.38, lon: 19.72 },
+  gostime: { lat: 41.05, lon: 19.95 },
+  sinaballaj: { lat: 40.9, lon: 19.82 },
+  llugaj: { lat: 42.42, lon: 20.05 },
+  sanmanuel: { lat: 32.6, lon: -110.63 },
+  oracle: { lat: 32.61, lon: -110.77 },
+  catalina: { lat: 32.5, lon: -110.92 },
+  pinto: { lat: 33.42, lon: -110.8 },
+  maloth: { lat: 12.38, lon: 75.28 },
+  pilicode: { lat: 12.22, lon: 75.18 },
+  ezhimala: { lat: 12.02, lon: 75.22 },
+  azhikode: { lat: 11.92, lon: 75.32 },
+  larpea: { lat: 7.4, lon: -8.8 },
+  blamasee: { lat: 5.35, lon: -8.65 },
+  seweaken: { lat: 5.05, lon: -8.75 },
+  fleneken: { lat: 4.6, lon: -8.45 },
 });
 
 function cartographicOf(position) {
