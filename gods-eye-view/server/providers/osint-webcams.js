@@ -4990,6 +4990,24 @@ export const WINDY_REGIONS = Object.freeze({
   ouelle: Object.freeze({ lat: 7.28, lon: -4.01, radius: 50 }),
   tehini: Object.freeze({ lat: 9.58, lon: -3.67, radius: 50 }),
   doropo: Object.freeze({ lat: 9.82, lon: -3.35, radius: 50 }),
+  // Worldwide batch 274 (2026-12-16, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  karkanjoz: Object.freeze({ lat: 40.68, lon: 20.02, radius: 50 }),
+  tomor: Object.freeze({ lat: 40.7, lon: 20.15, radius: 50 }),
+  gjashte: Object.freeze({ lat: 39.95, lon: 20.15, radius: 50 }),
+  moglice: Object.freeze({ lat: 40.7, lon: 20.62, radius: 50 }),
+  lakemontezuma: Object.freeze({ lat: 34.63, lon: -111.8, radius: 50 }),
+  mcguireville: Object.freeze({ lat: 34.67, lon: -111.81, radius: 50 }),
+  doscabezas: Object.freeze({ lat: 32.16, lon: -109.63, radius: 50 }),
+  sunizona: Object.freeze({ lat: 31.95, lon: -109.82, radius: 50 }),
+  kavalkinaru: Object.freeze({ lat: 8.75, lon: 77.55, radius: 50 }),
+  karur: Object.freeze({ lat: 10.96, lon: 78.08, radius: 50 }),
+  edakkara: Object.freeze({ lat: 11.28, lon: 76.27, radius: 50 }),
+  kongad: Object.freeze({ lat: 10.82, lon: 76.5, radius: 50 }),
+  kounfao: Object.freeze({ lat: 7.45, lon: -3.23, radius: 50 }),
+  sandegue: Object.freeze({ lat: 8.0, lon: -3.57, radius: 50 }),
+  zouanhounien: Object.freeze({ lat: 6.93, lon: -8.22, radius: 50 }),
+  binhouye: Object.freeze({ lat: 6.78, lon: -8.29, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
