@@ -4440,6 +4440,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   dianra: { lat: 8.92, lon: -6.28 },
   sarhala: { lat: 8.42, lon: -6.25 },
   taabo: { lat: 6.22, lon: -5.13 },
+  lunik: { lat: 41.05, lon: 20.32 },
+  xhuxhe: { lat: 41.02, lon: 20.3 },
+  tapize: { lat: 41.5, lon: 19.68 },
+  shllak: { lat: 42.12, lon: 19.68 },
+  stark: { lat: 32.71, lon: -110.73 },
+  springvalley: { lat: 34.32, lon: -112.18 },
+  blue: { lat: 33.52, lon: -109.06 },
+  picturerocks: { lat: 32.35, lon: -111.25 },
+  angamaly: { lat: 10.2, lon: 76.39 },
+  kodakara: { lat: 10.37, lon: 76.3 },
+  ollur: { lat: 10.5, lon: 76.25 },
+  tripunithura: { lat: 9.94, lon: 76.35 },
+  gohitafla: { lat: 7.5, lon: -5.87 },
+  bediala: { lat: 7.05, lon: -6.15 },
+  gboguhe: { lat: 6.75, lon: -6.27 },
+  azaguie: { lat: 5.63, lon: -4.08 },
 });
 
 function cartographicOf(position) {
