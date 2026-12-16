@@ -4504,6 +4504,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   niofoin: { lat: 9.58, lon: -6.12 },
   kouto: { lat: 10.4, lon: -6.47 },
   madinani: { lat: 9.62, lon: -7.95 },
+  cidhen: { lat: 41.85, lon: 20.3 },
+  kacni: { lat: 41.75, lon: 20.25 },
+  limjan: { lat: 41.8, lon: 20.2 },
+  corraj: { lat: 40.1, lon: 19.9 },
+  cortaro: { lat: 32.35, lon: -111.09 },
+  rillito: { lat: 32.42, lon: -111.17 },
+  shongopovi: { lat: 35.82, lon: -110.52 },
+  tselani: { lat: 35.92, lon: -109.72 },
+  elavanchery: { lat: 10.58, lon: 76.7 },
+  muthalamada: { lat: 10.6, lon: 76.82 },
+  pudunagaram: { lat: 10.68, lon: 76.67 },
+  thenkurissi: { lat: 10.72, lon: 76.72 },
+  samatiguila: { lat: 9.82, lon: -7.57 },
+  ouaninou: { lat: 8.02, lon: -8.05 },
+  facobly: { lat: 7.38, lon: -7.42 },
+  kouibly: { lat: 7.25, lon: -7.58 },
 });
 
 function cartographicOf(position) {
