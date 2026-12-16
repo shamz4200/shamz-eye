@@ -4360,6 +4360,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   guiberoua: { lat: 6.15, lon: -5.87 },
   buyo: { lat: 6.27, lon: -7.05 },
   tiebissou: { lat: 7.16, lon: -5.23 },
+  rrape: { lat: 42.03, lon: 20.12 },
+  blerim: { lat: 42.15, lon: 20.2 },
+  berishe: { lat: 42.2, lon: 20.25 },
+  gostil: { lat: 42.38, lon: 20.22 },
+  fortthomas: { lat: 33.05, lon: -109.71 },
+  bylas: { lat: 33.15, lon: -110.13 },
+  peridot: { lat: 33.06, lon: -110.44 },
+  blackwater: { lat: 33.03, lon: -111.62 },
+  erumapetty: { lat: 10.65, lon: 76.17 },
+  vengara: { lat: 11.05, lon: 76.0 },
+  thenhipalam: { lat: 11.14, lon: 75.89 },
+  koorachundu: { lat: 11.53, lon: 75.84 },
+  ouragahio: { lat: 6.32, lon: -5.93 },
+  meagui: { lat: 5.42, lon: -6.56 },
+  grandzattry: { lat: 5.83, lon: -6.53 },
+  djekanou: { lat: 6.61, lon: -5.13 },
 });
 
 function cartographicOf(position) {
