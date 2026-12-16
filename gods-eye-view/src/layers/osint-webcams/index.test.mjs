@@ -4296,6 +4296,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   biankouma: { lat: 7.73, lon: -7.62 },
   mankono: { lat: 8.06, lon: -6.19 },
   katiola: { lat: 8.13, lon: -5.1 },
+  tudas: { lat: 40.38, lon: 21.08 },
+  muzine: { lat: 39.98, lon: 20.13 },
+  fterre: { lat: 40.13, lon: 19.85 },
+  marqinet: { lat: 41.38, lon: 19.68 },
+  mcneal: { lat: 31.62, lon: -109.67 },
+  whetstone: { lat: 31.97, lon: -110.38 },
+  sonoita: { lat: 31.68, lon: -110.66 },
+  elgin: { lat: 31.67, lon: -110.53 },
+  shoranur: { lat: 10.77, lon: 76.27 },
+  ottapalam: { lat: 10.77, lon: 76.38 },
+  chittur: { lat: 10.7, lon: 76.75 },
+  nenmara: { lat: 10.59, lon: 76.58 },
+  minignan: { lat: 10.0, lon: -7.83 },
+  tengrela: { lat: 10.48, lon: -6.48 },
+  ouangolodougou: { lat: 9.97, lon: -5.15 },
+  dabakala: { lat: 8.36, lon: -4.43 },
 });
 
 function cartographicOf(position) {
