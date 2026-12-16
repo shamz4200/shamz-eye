@@ -4152,6 +4152,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bingerville: { lat: 5.36, lon: -3.89 },
   grandbassam: { lat: 5.2, lon: -3.74 },
   aboisso: { lat: 5.47, lon: -3.2 },
+  katundiri: { lat: 41.35, lon: 19.62 },
+  shetaj: { lat: 41.52, lon: 19.42 },
+  lohja: { lat: 42.18, lon: 19.55 },
+  thirre: { lat: 41.92, lon: 20.05 },
+  apachejunction: { lat: 33.42, lon: -111.55 },
+  queencreek: { lat: 33.25, lon: -111.63 },
+  buckeye: { lat: 33.37, lon: -112.58 },
+  laveen: { lat: 33.36, lon: -112.17 },
+  kappad: { lat: 11.39, lon: 75.72 },
+  atholi: { lat: 11.43, lon: 75.75 },
+  nadapuram: { lat: 11.67, lon: 75.61 },
+  kuttiady: { lat: 11.65, lon: 75.75 },
+  bondoukou: { lat: 8.04, lon: -2.8 },
+  odienne: { lat: 9.51, lon: -7.57 },
+  seguela: { lat: 7.96, lon: -6.67 },
+  guiglo: { lat: 6.55, lon: -7.49 },
 });
 
 function cartographicOf(position) {
