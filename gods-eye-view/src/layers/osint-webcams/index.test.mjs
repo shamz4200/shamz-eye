@@ -3928,6 +3928,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   klibo: { lat: 5.15, lon: -8.65 },
   nyanbo: { lat: 5.45, lon: -8.05 },
   tuzon: { lat: 6.15, lon: -8.15 },
+  ganjolle: { lat: 42.12, lon: 19.48 },
+  zues: { lat: 42.15, lon: 19.45 },
+  dushman: { lat: 42.15, lon: 19.85 },
+  temal: { lat: 42.18, lon: 19.75 },
+  wenden: { lat: 34.0, lon: -113.55 },
+  aguila: { lat: 33.94, lon: -113.18 },
+  ehrenberg: { lat: 33.6, lon: -114.52 },
+  cibola: { lat: 33.3, lon: -114.66 },
+  edakkad: { lat: 11.8, lon: 75.45 },
+  chakkarakkal: { lat: 11.88, lon: 75.48 },
+  kannadiparamba: { lat: 11.95, lon: 75.45 },
+  valapattanam: { lat: 11.93, lon: 75.4 },
+  garleo: { lat: 6.4, lon: -8.45 },
+  zaitown: { lat: 6.3, lon: -8.5 },
+  sehyi: { lat: 7.4, lon: -8.6 },
+  mountbarclay: { lat: 6.42, lon: -10.68 },
 });
 
 function cartographicOf(position) {
