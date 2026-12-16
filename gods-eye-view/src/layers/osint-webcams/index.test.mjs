@@ -4168,6 +4168,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   odienne: { lat: 9.51, lon: -7.57 },
   seguela: { lat: 7.96, lon: -6.67 },
   guiglo: { lat: 6.55, lon: -7.49 },
+  trebisht: { lat: 41.42, lon: 20.55 },
+  rehove: { lat: 40.35, lon: 20.52 },
+  barmash: { lat: 40.38, lon: 20.45 },
+  benje: { lat: 40.15, lon: 20.42 },
+  surprise: { lat: 33.63, lon: -112.33 },
+  peoria: { lat: 33.58, lon: -112.24 },
+  avondale: { lat: 33.43, lon: -112.35 },
+  mesa: { lat: 33.42, lon: -111.83 },
+  thamarassery: { lat: 11.41, lon: 75.93 },
+  koduvally: { lat: 11.35, lon: 75.91 },
+  mukkam: { lat: 11.32, lon: 75.99 },
+  areekode: { lat: 11.24, lon: 76.05 },
+  soubre: { lat: 5.78, lon: -6.6 },
+  issia: { lat: 6.49, lon: -6.59 },
+  boundiali: { lat: 9.52, lon: -6.49 },
+  ferkessedougou: { lat: 9.59, lon: -5.2 },
 });
 
 function cartographicOf(position) {
