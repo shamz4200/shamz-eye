@@ -4040,6 +4040,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   zodru: { lat: 6.3, lon: -8.2 },
   wesseh: { lat: 5.9, lon: -8.0 },
   kablaken: { lat: 4.9, lon: -7.9 },
+  vashaj: { lat: 40.68, lon: 19.85 },
+  drenovice: { lat: 40.65, lon: 19.95 },
+  domje: { lat: 41.35, lon: 19.68 },
+  nikel: { lat: 41.45, lon: 19.78 },
+  vermilion: { lat: 36.85, lon: -112.35 },
+  parkerdam: { lat: 34.3, lon: -114.14 },
+  winkelman: { lat: 32.99, lon: -110.78 },
+  mammoth: { lat: 32.72, lon: -110.64 },
+  panathur: { lat: 12.45, lon: 75.35 },
+  bheemanady: { lat: 12.28, lon: 75.2 },
+  valiyaparamba: { lat: 12.05, lon: 75.15 },
+  kalliasseri: { lat: 11.98, lon: 75.35 },
+  rocktown: { lat: 4.45, lon: -8.35 },
+  todee: { lat: 6.55, lon: -10.45 },
+  zuluyee: { lat: 7.45, lon: -8.75 },
+  yederobo: { lat: 5.0, lon: -7.85 },
 });
 
 function cartographicOf(position) {
