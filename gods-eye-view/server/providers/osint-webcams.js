@@ -5134,6 +5134,24 @@ export const WINDY_REGIONS = Object.freeze({
   sikensi: Object.freeze({ lat: 5.67, lon: -4.57, radius: 50 }),
   guitry: Object.freeze({ lat: 5.52, lon: -5.23, radius: 50 }),
   adiake: Object.freeze({ lat: 5.29, lon: -3.3, radius: 50 }),
+  // Worldwide batch 282 (2026-12-16, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  roshnik: Object.freeze({ lat: 40.62, lon: 19.95, radius: 50 }),
+  nokove: Object.freeze({ lat: 40.12, lon: 20.22, radius: 50 }),
+  zavaline: Object.freeze({ lat: 41.05, lon: 20.25, radius: 50 }),
+  zaroshke: Object.freeze({ lat: 40.85, lon: 20.98, radius: 50 }),
+  coppermine: Object.freeze({ lat: 36.45, lon: -111.35, radius: 50 }),
+  graymountain: Object.freeze({ lat: 35.75, lon: -111.48, radius: 50 }),
+  rocksprings: Object.freeze({ lat: 34.12, lon: -112.15, radius: 50 }),
+  pirtleville: Object.freeze({ lat: 31.42, lon: -109.55, radius: 50 }),
+  kattoor: Object.freeze({ lat: 10.35, lon: 76.15, radius: 50 }),
+  kuzhur: Object.freeze({ lat: 10.22, lon: 76.32, radius: 50 }),
+  mattathur: Object.freeze({ lat: 10.33, lon: 76.35, radius: 50 }),
+  nattika: Object.freeze({ lat: 10.37, lon: 76.08, radius: 50 }),
+  hire: Object.freeze({ lat: 6.19, lon: -5.28, radius: 50 }),
+  kouassikouassikro: Object.freeze({ lat: 7.25, lon: -4.42, radius: 50 }),
+  yopougon: Object.freeze({ lat: 5.34, lon: -4.07, radius: 50 }),
+  treichville: Object.freeze({ lat: 5.3, lon: -4.01, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
