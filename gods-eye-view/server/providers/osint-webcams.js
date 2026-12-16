@@ -4504,6 +4504,24 @@ export const WINDY_REGIONS = Object.freeze({
   bodowhea: Object.freeze({ lat: 5.55, lon: -9.85, radius: 50 }),
   filorken: Object.freeze({ lat: 4.95, lon: -8.15, radius: 50 }),
   colemanhill: Object.freeze({ lat: 6.8, lon: -10.9, radius: 50 }),
+  // Worldwide batch 247 (2026-12-16, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  vertop: Object.freeze({ lat: 40.68, lon: 19.98, radius: 50 }),
+  otllak: Object.freeze({ lat: 40.75, lon: 19.9, radius: 50 }),
+  kutalli: Object.freeze({ lat: 40.82, lon: 19.85, radius: 50 }),
+  cukalat: Object.freeze({ lat: 40.8, lon: 19.78, radius: 50 }),
+  martinezlake: Object.freeze({ lat: 32.98, lon: -114.47, radius: 50 }),
+  castledome: Object.freeze({ lat: 32.98, lon: -114.2, radius: 50 }),
+  domevalley: Object.freeze({ lat: 32.73, lon: -114.45, radius: 50 }),
+  aztec: Object.freeze({ lat: 32.8, lon: -113.4, radius: 50 }),
+  nileshwaram: Object.freeze({ lat: 12.25, lon: 75.12, radius: 50 }),
+  thrikaripur: Object.freeze({ lat: 12.18, lon: 75.17, radius: 50 }),
+  padanna: Object.freeze({ lat: 12.15, lon: 75.15, radius: 50 }),
+  udma: Object.freeze({ lat: 12.42, lon: 75.02, radius: 50 }),
+  zeansue: Object.freeze({ lat: 6.85, lon: -9.85, radius: 50 }),
+  sinyea: Object.freeze({ lat: 6.95, lon: -9.65, radius: 50 }),
+  frelah: Object.freeze({ lat: 7.02, lon: -9.45, radius: 50 }),
+  porluma: Object.freeze({ lat: 8.1, lon: -9.85, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
