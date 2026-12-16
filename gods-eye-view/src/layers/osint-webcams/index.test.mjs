@@ -4184,6 +4184,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   issia: { lat: 6.49, lon: -6.59 },
   boundiali: { lat: 9.52, lon: -6.49 },
   ferkessedougou: { lat: 9.59, lon: -5.2 },
+  dragot: { lat: 40.35, lon: 20.05 },
+  iliras: { lat: 40.42, lon: 19.95 },
+  salari: { lat: 40.28, lon: 19.98 },
+  kemishtaj: { lat: 40.98, lon: 19.48 },
+  chandler: { lat: 33.3, lon: -111.84 },
+  gilbert: { lat: 33.35, lon: -111.79 },
+  tempe: { lat: 33.43, lon: -111.94 },
+  scottsdale: { lat: 33.49, lon: -111.93 },
+  kondotty: { lat: 11.15, lon: 75.96 },
+  parappanangadi: { lat: 11.05, lon: 75.86 },
+  edavanna: { lat: 11.2, lon: 76.13 },
+  pandikkad: { lat: 11.12, lon: 76.2 },
+  bouafle: { lat: 6.99, lon: -5.75 },
+  sinfra: { lat: 6.62, lon: -5.91 },
+  oume: { lat: 6.38, lon: -5.42 },
+  grandlahou: { lat: 5.14, lon: -5.02 },
 });
 
 function cartographicOf(position) {
