@@ -5494,6 +5494,24 @@ export const WINDY_REGIONS = Object.freeze({
   nielle: Object.freeze({ lat: 10.2, lon: -5.65, radius: 50 }),
   diawala: Object.freeze({ lat: 10.12, lon: -5.48, radius: 50 }),
   koumbala: Object.freeze({ lat: 9.85, lon: -5.55, radius: 50 }),
+  // Worldwide batch 302 (2026-12-17, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  bishtqethi: Object.freeze({ lat: 40.55, lon: 19.55, radius: 50 }),
+  cetinje: Object.freeze({ lat: 42.39, lon: 18.92, radius: 50 }),
+  tivat: Object.freeze({ lat: 42.43, lon: 18.7, radius: 50 }),
+  ulcinj: Object.freeze({ lat: 41.93, lon: 19.21, radius: 50 }),
+  buckhorn: Object.freeze({ lat: 33.1, lon: -108.68, radius: 50 }),
+  magdalena: Object.freeze({ lat: 34.12, lon: -107.24, radius: 50 }),
+  datil: Object.freeze({ lat: 34.15, lon: -107.85, radius: 50 }),
+  reserve: Object.freeze({ lat: 33.71, lon: -108.77, radius: 50 }),
+  choornikkara: Object.freeze({ lat: 10.08, lon: 76.32, radius: 50 }),
+  chendamangalam: Object.freeze({ lat: 10.18, lon: 76.22, radius: 50 }),
+  puthenvelikkara: Object.freeze({ lat: 10.2, lon: 76.25, radius: 50 }),
+  mankulam: Object.freeze({ lat: 10.08, lon: 76.95, radius: 50 }),
+  togoniere: Object.freeze({ lat: 9.72, lon: -5.65, radius: 50 }),
+  bilimono: Object.freeze({ lat: 9.1, lon: -4.75, radius: 50 }),
+  sikolo: Object.freeze({ lat: 9.32, lon: -4.68, radius: 50 }),
+  kafolo: Object.freeze({ lat: 9.58, lon: -4.32, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
