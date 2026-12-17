@@ -4664,6 +4664,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   diabo: { lat: 7.78, lon: -5.18 },
   brobo: { lat: 7.65, lon: -5.02 },
   didievi: { lat: 7.05, lon: -4.88 },
+  krajke: { lat: 41.38, lon: 20.25 },
+  togez: { lat: 41.28, lon: 20.45 },
+  farret: { lat: 41.22, lon: 20.45 },
+  sterkanj: { lat: 41.08, lon: 20.5 },
+  pineaz: { lat: 34.39, lon: -111.46 },
+  kittpeak: { lat: 31.96, lon: -111.6 },
+  kansassetttlement: { lat: 32.12, lon: -109.77 },
+  roblesjunction: { lat: 31.98, lon: -111.33 },
+  kaniyambetta: { lat: 11.65, lon: 76.08 },
+  thirunelly: { lat: 11.9, lon: 76.0 },
+  kattikulam: { lat: 11.83, lon: 76.02 },
+  noolpuzha: { lat: 11.68, lon: 76.33 },
+  raviart: { lat: 6.88, lon: -4.88 },
+  affery: { lat: 6.12, lon: -3.72 },
+  assikoi: { lat: 5.92, lon: -3.72 },
+  gomon: { lat: 5.78, lon: -4.72 },
 });
 
 function cartographicOf(position) {
