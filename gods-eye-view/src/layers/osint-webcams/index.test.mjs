@@ -5048,6 +5048,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   goudouko: { lat: 5.85, lon: -5.72 },
   kokumbo: { lat: 6.62, lon: -5.18 },
   molonou: { lat: 6.75, lon: -5.12 },
+  boan: { lat: 42.96, lon: 19.28 },
+  bukovicamn: { lat: 42.89, lon: 19.24 },
+  timar: { lat: 43.0, lon: 19.1 },
+  krnjajela: { lat: 42.9, lon: 19.17 },
+  portales: { lat: 34.18, lon: -103.33 },
+  clovis: { lat: 34.4, lon: -103.21 },
+  tucumcari: { lat: 35.17, lon: -103.73 },
+  wagonmound: { lat: 36.01, lon: -104.71 },
+  thattekad: { lat: 10.13, lon: 76.69 },
+  manjapra: { lat: 10.2, lon: 76.42 },
+  vannappuram: { lat: 10.02, lon: 76.77 },
+  kuttampuzha: { lat: 10.16, lon: 76.62 },
+  diegonefla: { lat: 6.23, lon: -5.85 },
+  gonate: { lat: 6.23, lon: -6.1 },
+  bazre: { lat: 6.65, lon: -5.9 },
+  languira: { lat: 7.35, lon: -4.95 },
 });
 
 function cartographicOf(position) {
