@@ -4856,6 +4856,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   nielle: { lat: 10.2, lon: -5.65 },
   diawala: { lat: 10.12, lon: -5.48 },
   koumbala: { lat: 9.85, lon: -5.55 },
+  bishtqethi: { lat: 40.55, lon: 19.55 },
+  cetinje: { lat: 42.39, lon: 18.92 },
+  tivat: { lat: 42.43, lon: 18.7 },
+  ulcinj: { lat: 41.93, lon: 19.21 },
+  buckhorn: { lat: 33.1, lon: -108.68 },
+  magdalena: { lat: 34.12, lon: -107.24 },
+  datil: { lat: 34.15, lon: -107.85 },
+  reserve: { lat: 33.71, lon: -108.77 },
+  choornikkara: { lat: 10.08, lon: 76.32 },
+  chendamangalam: { lat: 10.18, lon: 76.22 },
+  puthenvelikkara: { lat: 10.2, lon: 76.25 },
+  mankulam: { lat: 10.08, lon: 76.95 },
+  togoniere: { lat: 9.72, lon: -5.65 },
+  bilimono: { lat: 9.1, lon: -4.75 },
+  sikolo: { lat: 9.32, lon: -4.68 },
+  kafolo: { lat: 9.58, lon: -4.32 },
 });
 
 function cartographicOf(position) {
