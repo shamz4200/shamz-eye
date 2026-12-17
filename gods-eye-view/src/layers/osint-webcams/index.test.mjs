@@ -4712,6 +4712,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   yaou: { lat: 5.42, lon: -3.08 },
   tiapoum: { lat: 5.12, lon: -3.02 },
   zaranou: { lat: 6.25, lon: -3.45 },
+  prosek: { lat: 41.88, lon: 20.12 },
+  munelle: { lat: 41.92, lon: 20.15 },
+  tarazh: { lat: 41.78, lon: 19.92 },
+  jezull: { lat: 41.75, lon: 19.95 },
+  pageaz: { lat: 36.91, lon: -111.48 },
+  greenehaven: { lat: 36.98, lon: -111.55 },
+  sunsites: { lat: 31.94, lon: -109.87 },
+  oakcreekcanyon: { lat: 34.95, lon: -111.75 },
+  chathamangalam: { lat: 11.3, lon: 75.92 },
+  vallikkunnu: { lat: 11.08, lon: 75.85 },
+  moodadi: { lat: 11.47, lon: 75.67 },
+  purameri: { lat: 11.68, lon: 75.65 },
+  ebilassokro: { lat: 6.48, lon: -3.55 },
+  niable: { lat: 6.65, lon: -3.42 },
+  sorobango: { lat: 8.18, lon: -2.85 },
+  tabagne: { lat: 7.95, lon: -3.08 },
 });
 
 function cartographicOf(position) {
