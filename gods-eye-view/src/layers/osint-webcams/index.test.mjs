@@ -5064,6 +5064,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   gonate: { lat: 6.23, lon: -6.1 },
   bazre: { lat: 6.65, lon: -5.9 },
   languira: { lat: 7.35, lon: -4.95 },
+  cevo: { lat: 42.56, lon: 18.83 },
+  kosijeri: { lat: 42.36, lon: 18.87 },
+  velestovo: { lat: 42.4, lon: 18.96 },
+  markovina: { lat: 42.62, lon: 18.85 },
+  cimarronnm: { lat: 36.51, lon: -105.12 },
+  springernm: { lat: 36.37, lon: -104.6 },
+  maxwellnm: { lat: 36.54, lon: -104.55 },
+  mosquero: { lat: 35.78, lon: -103.95 },
+  neriamangalam: { lat: 10.06, lon: 76.77 },
+  paingottoor: { lat: 10.02, lon: 76.74 },
+  kalloorkad: { lat: 9.95, lon: 76.68 },
+  arakuzha: { lat: 9.93, lon: 76.62 },
+  cosrou: { lat: 5.33, lon: -4.55 },
+  etueboue: { lat: 5.25, lon: -3.17 },
+  nouamou: { lat: 5.11, lon: -2.93 },
+  djamandioke: { lat: 4.55, lon: -7.35 },
 });
 
 function cartographicOf(position) {
