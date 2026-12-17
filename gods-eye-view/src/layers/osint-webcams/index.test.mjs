@@ -5128,6 +5128,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kanoroba: { lat: 9.85, lon: -7.1 },
   samango: { lat: 9.55, lon: -7.65 },
   tienko: { lat: 10.05, lon: -7.45 },
+  vrulja: { lat: 43.25, lon: 19.3 },
+  kosanica: { lat: 43.22, lon: 19.22 },
+  lubnice: { lat: 42.88, lon: 19.85 },
+  trsa: { lat: 43.15, lon: 18.98 },
+  newkirk: { lat: 35.07, lon: -104.25 },
+  cuervo: { lat: 34.98, lon: -104.4 },
+  antonchico: { lat: 35.2, lon: -105.14 },
+  puertodeluna: { lat: 34.83, lon: -104.62 },
+  chelad: { lat: 10.08, lon: 76.62 },
+  pindimana: { lat: 10.03, lon: 76.6 },
+  adivadu: { lat: 10.15, lon: 76.72 },
+  oonnukal: { lat: 10.1, lon: 76.78 },
+  goulia: { lat: 10.1, lon: -7.85 },
+  blapleu: { lat: 7.65, lon: -8.05 },
+  danipleu: { lat: 7.55, lon: -8.15 },
+  teapleu: { lat: 7.2, lon: -8.05 },
 });
 
 function cartographicOf(position) {
