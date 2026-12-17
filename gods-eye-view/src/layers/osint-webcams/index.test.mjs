@@ -4968,6 +4968,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   gbapleu: { lat: 7.08, lon: -7.95 },
   kroziale: { lat: 6.95, lon: -8.05 },
   tieme: { lat: 9.32, lon: -7.32 },
+  tomashevo: { lat: 43.08, lon: 19.62 },
+  bioce: { lat: 42.52, lon: 19.3 },
+  matesevo: { lat: 42.75, lon: 19.55 },
+  lijevarijeka: { lat: 42.65, lon: 19.42 },
+  hondo: { lat: 33.38, lon: -105.28 },
+  glencoe: { lat: 33.43, lon: -105.43 },
+  sanpatricio: { lat: 33.4, lon: -105.32 },
+  arabela: { lat: 33.61, lon: -105.2 },
+  seethathodu: { lat: 9.32, lon: 76.92 },
+  angamoozhy: { lat: 9.35, lon: 76.99 },
+  mukkoottuthara: { lat: 9.45, lon: 76.85 },
+  parathode: { lat: 9.55, lon: 76.85 },
+  attecoube: { lat: 5.34, lon: -4.04 },
+  tiendiekro: { lat: 7.18, lon: -4.7 },
+  yezimala: { lat: 7.98, lon: -3.05 },
+  laoudiba: { lat: 8.17, lon: -2.95 },
 });
 
 function cartographicOf(position) {
