@@ -5032,6 +5032,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   okrouyo: { lat: 5.75, lon: -6.42 },
   yabayo: { lat: 6.08, lon: -6.65 },
   dakpadou: { lat: 5.05, lon: -6.35 },
+  krusevicemn: { lat: 42.51, lon: 18.58 },
+  krimovicamn: { lat: 42.33, lon: 18.78 },
+  zelenika: { lat: 42.45, lon: 18.58 },
+  orahovac: { lat: 42.49, lon: 18.77 },
+  carlsbad: { lat: 32.42, lon: -104.23 },
+  lovington: { lat: 32.95, lon: -103.35 },
+  eunice: { lat: 32.44, lon: -103.17 },
+  tatum: { lat: 33.26, lon: -103.31 },
+  bodimettu: { lat: 10.01, lon: 77.27 },
+  mariyapuram: { lat: 9.9, lon: 77.0 },
+  chengamanad: { lat: 10.16, lon: 76.37 },
+  kudayathoor: { lat: 9.86, lon: 76.88 },
+  niambezaria: { lat: 6.03, lon: -5.72 },
+  goudouko: { lat: 5.85, lon: -5.72 },
+  kokumbo: { lat: 6.62, lon: -5.18 },
+  molonou: { lat: 6.75, lon: -5.12 },
 });
 
 function cartographicOf(position) {
