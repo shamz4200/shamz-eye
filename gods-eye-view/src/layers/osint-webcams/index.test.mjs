@@ -4568,6 +4568,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   abobo: { lat: 5.42, lon: -4.02 },
   koumassi: { lat: 5.29, lon: -3.95 },
   portbouet: { lat: 5.25, lon: -3.93 },
+  guriiizi: { lat: 42.08, lon: 19.64 },
+  perlat: { lat: 41.82, lon: 19.95 },
+  simon: { lat: 41.88, lon: 20.0 },
+  zagore: { lat: 42.25, lon: 19.62 },
+  solomon: { lat: 32.82, lon: -109.62 },
+  fortgrant: { lat: 32.62, lon: -109.95 },
+  rye: { lat: 34.08, lon: -111.32 },
+  jakescorner: { lat: 34.05, lon: -111.35 },
+  valapad: { lat: 10.4, lon: 76.1 },
+  engandiyur: { lat: 10.55, lon: 76.08 },
+  vatanappally: { lat: 10.47, lon: 76.08 },
+  mannuthy: { lat: 10.53, lon: 76.27 },
+  mbahiakro: { lat: 7.47, lon: -4.33 },
+  logouale: { lat: 7.12, lon: -7.55 },
+  mahapleu: { lat: 7.25, lon: -7.95 },
+  sangouine: { lat: 7.52, lon: -7.72 },
 });
 
 function cartographicOf(position) {
