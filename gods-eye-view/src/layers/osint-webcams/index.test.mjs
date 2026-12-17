@@ -4632,6 +4632,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kanakono: { lat: 10.28, lon: -6.25 },
   papara: { lat: 10.35, lon: -6.45 },
   mbengue: { lat: 10.02, lon: -5.92 },
+  kllobcisht: { lat: 41.72, lon: 20.48 },
+  trepce: { lat: 41.55, lon: 20.55 },
+  grazhdan: { lat: 41.62, lon: 20.38 },
+  banisht: { lat: 41.65, lon: 20.35 },
+  houserock: { lat: 36.72, lon: -112.05 },
+  contentioncity: { lat: 31.87, lon: -110.17 },
+  geronimo: { lat: 32.95, lon: -110.05 },
+  stanton: { lat: 34.17, lon: -112.74 },
+  ongallur: { lat: 10.82, lon: 76.15 },
+  vallapuzha: { lat: 10.85, lon: 76.18 },
+  vilayur: { lat: 10.88, lon: 76.12 },
+  thiruvegappura: { lat: 10.92, lon: 76.08 },
+  niakaramadougou: { lat: 8.68, lon: -5.28 },
+  tafiren: { lat: 8.85, lon: -5.32 },
+  tortiya: { lat: 8.62, lon: -5.68 },
+  fronan: { lat: 8.68, lon: -5.08 },
 });
 
 function cartographicOf(position) {
