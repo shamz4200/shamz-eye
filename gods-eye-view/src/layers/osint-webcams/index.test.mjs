@@ -5016,6 +5016,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   dignago: { lat: 6.13, lon: -5.83 },
   yokoboue: { lat: 5.42, lon: -5.52 },
   monogaga: { lat: 4.92, lon: -6.47 },
+  radanovici: { lat: 42.39, lon: 18.72 },
+  lastva: { lat: 42.36, lon: 18.74 },
+  bigova: { lat: 42.35, lon: 18.68 },
+  rafailovici: { lat: 42.29, lon: 18.9 },
+  hobbs: { lat: 32.7, lon: -103.14 },
+  roswell: { lat: 33.39, lon: -104.52 },
+  dexter: { lat: 33.2, lon: -104.37 },
+  hagerman: { lat: 33.12, lon: -104.33 },
+  karimannoor: { lat: 9.89, lon: 76.75 },
+  udumbannoor: { lat: 9.85, lon: 76.78 },
+  arakkulam: { lat: 9.83, lon: 76.82 },
+  moolamattam: { lat: 9.79, lon: 76.83 },
+  liliyo: { lat: 6.0, lon: -6.28 },
+  okrouyo: { lat: 5.75, lon: -6.42 },
+  yabayo: { lat: 6.08, lon: -6.65 },
+  dakpadou: { lat: 5.05, lon: -6.35 },
 });
 
 function cartographicOf(position) {
