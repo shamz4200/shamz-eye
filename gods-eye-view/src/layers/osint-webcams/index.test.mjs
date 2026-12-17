@@ -4584,6 +4584,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   logouale: { lat: 7.12, lon: -7.55 },
   mahapleu: { lat: 7.25, lon: -7.95 },
   sangouine: { lat: 7.52, lon: -7.72 },
+  shpal: { lat: 41.92, lon: 19.95 },
+  bulshar: { lat: 41.98, lon: 20.05 },
+  geghysen: { lat: 42.15, lon: 20.38 },
+  kallabak: { lat: 41.9, lon: 20.4 },
+  mormonlake: { lat: 34.91, lon: -111.45 },
+  happyjack: { lat: 34.75, lon: -111.4 },
+  clintswell: { lat: 34.5, lon: -111.32 },
+  hondah: { lat: 34.07, lon: -109.93 },
+  desamangalam: { lat: 10.72, lon: 76.28 },
+  kadavallur: { lat: 10.72, lon: 76.08 },
+  chalissery: { lat: 10.75, lon: 76.05 },
+  thrithala: { lat: 10.8, lon: 76.02 },
+  goulaleu: { lat: 7.02, lon: -7.95 },
+  zagne: { lat: 6.25, lon: -7.48 },
+  kounahiri: { lat: 7.72, lon: -5.85 },
+  kongasso: { lat: 8.02, lon: -6.08 },
 });
 
 function cartographicOf(position) {
