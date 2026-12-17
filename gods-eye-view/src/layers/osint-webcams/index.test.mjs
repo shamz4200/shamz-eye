@@ -4920,6 +4920,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ettrokro: { lat: 7.03, lon: -4.42 },
   bengassou: { lat: 6.87, lon: -4.42 },
   anoumaba: { lat: 6.55, lon: -4.35 },
+  sutomore: { lat: 42.15, lon: 19.05 },
+  virpazar: { lat: 42.25, lon: 19.09 },
+  golubovci: { lat: 42.34, lon: 19.23 },
+  spuz: { lat: 42.51, lon: 19.2 },
+  sunlandpark: { lat: 31.8, lon: -106.57 },
+  lascruces: { lat: 32.31, lon: -106.78 },
+  pecos: { lat: 35.59, lon: -105.68 },
+  vaughn: { lat: 34.6, lon: -105.21 },
+  omallur: { lat: 9.23, lon: 76.78 },
+  eraviperoor: { lat: 9.38, lon: 76.64 },
+  kaviyoor: { lat: 9.4, lon: 76.62 },
+  puramattam: { lat: 9.4, lon: 76.67 },
+  pacobo: { lat: 5.72, lon: -4.85 },
+  singrobo: { lat: 6.15, lon: -4.92 },
+  krinjabo: { lat: 5.4, lon: -3.42 },
+  napie: { lat: 9.32, lon: -5.58 },
 });
 
 function cartographicOf(position) {
