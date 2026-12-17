@@ -4696,6 +4696,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   yakasseattobrou: { lat: 6.08, lon: -3.82 },
   toukouzou: { lat: 5.22, lon: -4.75 },
   hermankono: { lat: 5.72, lon: -4.92 },
+  haxhias: { lat: 40.95, lon: 20.05 },
+  kecaj: { lat: 40.9, lon: 19.98 },
+  kerraj: { lat: 40.88, lon: 20.05 },
+  kryezjarr: { lat: 40.85, lon: 20.08 },
+  drakeaz: { lat: 35.01, lon: -112.37 },
+  vallevista: { lat: 35.38, lon: -113.85 },
+  domeaz: { lat: 32.73, lon: -114.38 },
+  cedarridge: { lat: 36.32, lon: -111.42 },
+  thiruvambady: { lat: 11.47, lon: 76.0 },
+  puthuppadi: { lat: 11.48, lon: 76.08 },
+  omassery: { lat: 11.35, lon: 75.95 },
+  kodiyathur: { lat: 11.35, lon: 76.02 },
+  bianouan: { lat: 6.12, lon: -3.05 },
+  yaou: { lat: 5.42, lon: -3.08 },
+  tiapoum: { lat: 5.12, lon: -3.02 },
+  zaranou: { lat: 6.25, lon: -3.45 },
 });
 
 function cartographicOf(position) {
