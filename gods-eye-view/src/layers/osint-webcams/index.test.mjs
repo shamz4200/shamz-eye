@@ -4824,6 +4824,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   seguelon: { lat: 9.35, lon: -7.55 },
   dioulatiedougou: { lat: 9.45, lon: -7.48 },
   fengolo: { lat: 9.62, lon: -7.42 },
+  bardhaj: { lat: 42.18, lon: 20.35 },
+  kosturr: { lat: 42.32, lon: 20.35 },
+  xathe: { lat: 42.22, lon: 19.68 },
+  delbnisht: { lat: 41.55, lon: 19.78 },
+  tontoverde: { lat: 33.85, lon: -111.55 },
+  lordsburg: { lat: 32.35, lon: -108.71 },
+  deming: { lat: 32.27, lon: -107.76 },
+  bayard: { lat: 32.76, lon: -108.14 },
+  edathala: { lat: 10.08, lon: 76.35 },
+  nettoor: { lat: 9.91, lon: 76.32 },
+  thrikkakara: { lat: 10.03, lon: 76.34 },
+  northparavur: { lat: 10.15, lon: 76.23 },
+  bougousso: { lat: 9.78, lon: -7.35 },
+  kimbrilanord: { lat: 10.05, lon: -7.85 },
+  kimbirilasud: { lat: 9.95, lon: -7.72 },
+  blessegue: { lat: 10.18, lon: -6.42 },
 });
 
 function cartographicOf(position) {
