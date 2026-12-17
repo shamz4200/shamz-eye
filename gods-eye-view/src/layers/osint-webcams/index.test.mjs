@@ -4552,6 +4552,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kouassikouassikro: { lat: 7.25, lon: -4.42 },
   yopougon: { lat: 5.34, lon: -4.07 },
   treichville: { lat: 5.3, lon: -4.01 },
+  kercisht: { lat: 41.58, lon: 20.48 },
+  cermenike: { lat: 41.2, lon: 20.15 },
+  kllojke: { lat: 41.45, lon: 20.28 },
+  shtjefen: { lat: 42.15, lon: 19.75 },
+  pomerene: { lat: 31.98, lon: -110.25 },
+  cascabel: { lat: 32.28, lon: -110.38 },
+  redington: { lat: 32.42, lon: -110.45 },
+  saddlebrooke: { lat: 32.58, lon: -110.92 },
+  thriprayar: { lat: 10.42, lon: 76.12 },
+  varandarappilly: { lat: 10.35, lon: 76.28 },
+  velookkara: { lat: 10.25, lon: 76.27 },
+  vellangallur: { lat: 10.28, lon: 76.22 },
+  ndouci: { lat: 5.87, lon: -4.76 },
+  abobo: { lat: 5.42, lon: -4.02 },
+  koumassi: { lat: 5.29, lon: -3.95 },
+  portbouet: { lat: 5.25, lon: -3.93 },
 });
 
 function cartographicOf(position) {
