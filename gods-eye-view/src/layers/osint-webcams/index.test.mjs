@@ -4952,6 +4952,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   gueyo: { lat: 5.68, lon: -6.09 },
   bayota: { lat: 6.43, lon: -5.88 },
   agou: { lat: 6.13, lon: -4.22 },
+  rijekacrnojevica: { lat: 42.35, lon: 19.02 },
+  murino: { lat: 42.66, lon: 19.88 },
+  zaton: { lat: 43.02, lon: 19.68 },
+  dobrota: { lat: 42.46, lon: 18.77 },
+  truthconsequences: { lat: 33.13, lon: -107.25 },
+  jemez: { lat: 35.77, lon: -106.69 },
+  whiteoaks: { lat: 33.74, lon: -105.74 },
+  encino: { lat: 34.66, lon: -105.57 },
+  thazhakkara: { lat: 9.23, lon: 76.58 },
+  moonnilavu: { lat: 9.75, lon: 76.78 },
+  nedumkunnam: { lat: 9.5, lon: 76.65 },
+  njeezhoor: { lat: 9.8, lon: 76.58 },
+  kouetinfla: { lat: 7.2, lon: -6.02 },
+  gbapleu: { lat: 7.08, lon: -7.95 },
+  kroziale: { lat: 6.95, lon: -8.05 },
+  tieme: { lat: 9.32, lon: -7.32 },
 });
 
 function cartographicOf(position) {
