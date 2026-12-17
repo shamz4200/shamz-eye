@@ -5160,6 +5160,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   seupleu: { lat: 7.18, lon: -8.22 },
   doueleu: { lat: 6.98, lon: -8.05 },
   yelleu: { lat: 7.05, lon: -8.25 },
+  gradacmn: { lat: 43.3, lon: 19.58 },
+  kruscica: { lat: 43.32, lon: 19.35 },
+  zminica: { lat: 43.02, lon: 19.3 },
+  tulovo: { lat: 43.15, lon: 19.85 },
+  bloomfield: { lat: 36.71, lon: -107.98 },
+  floravista: { lat: 36.79, lon: -108.08 },
+  laplata: { lat: 36.98, lon: -108.18 },
+  waterflow: { lat: 36.78, lon: -108.48 },
+  ponjassery: { lat: 10.15, lon: 76.45 },
+  manjalloor: { lat: 9.95, lon: 76.65 },
+  arackal: { lat: 10.0, lon: 76.7 },
+  kavalangad: { lat: 10.1, lon: 76.72 },
+  gloleu: { lat: 7.15, lon: -8.3 },
+  kpanpleu: { lat: 7.25, lon: -8.2 },
+  gbingleu: { lat: 7.4, lon: -8.15 },
+  manpleu: { lat: 7.45, lon: -8.0 },
 });
 
 function cartographicOf(position) {
