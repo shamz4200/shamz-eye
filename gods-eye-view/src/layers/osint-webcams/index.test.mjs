@@ -5080,6 +5080,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   etueboue: { lat: 5.25, lon: -3.17 },
   nouamou: { lat: 5.11, lon: -2.93 },
   djamandioke: { lat: 4.55, lon: -7.35 },
+  ceklin: { lat: 42.38, lon: 19.02 },
+  rvasi: { lat: 42.31, lon: 19.02 },
+  dodosi: { lat: 42.35, lon: 19.08 },
+  vidrovan: { lat: 42.82, lon: 18.91 },
+  claytonnm: { lat: 36.45, lon: -103.18 },
+  folsomnm: { lat: 36.85, lon: -103.92 },
+  gradynm: { lat: 34.82, lon: -103.33 },
+  melrosenm: { lat: 34.43, lon: -103.63 },
+  keerampara: { lat: 10.06, lon: 76.66 },
+  elanji: { lat: 9.87, lon: 76.55 },
+  pampakuda: { lat: 9.91, lon: 76.58 },
+  malayattoor: { lat: 10.2, lon: 76.48 },
+  komborodougou: { lat: 9.32, lon: -5.72 },
+  attiegouakro: { lat: 6.95, lon: -5.18 },
+  diaradougou: { lat: 10.25, lon: -6.52 },
+  kiemou: { lat: 9.55, lon: -5.55 },
 });
 
 function cartographicOf(position) {
