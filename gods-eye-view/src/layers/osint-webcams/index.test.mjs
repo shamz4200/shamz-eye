@@ -4616,6 +4616,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   sifie: { lat: 8.15, lon: -6.88 },
   worofla: { lat: 8.28, lon: -6.55 },
   massala: { lat: 8.35, lon: -6.75 },
+  rec: { lat: 42.35, lon: 19.75 },
+  zagrad: { lat: 41.65, lon: 20.55 },
+  bellove: { lat: 41.7, lon: 20.52 },
+  bujaras: { lat: 41.08, lon: 19.98 },
+  paradiseaz: { lat: 31.93, lon: -109.22 },
+  gleeson: { lat: 31.73, lon: -109.87 },
+  courtland: { lat: 31.83, lon: -109.95 },
+  fairbank: { lat: 31.72, lon: -110.19 },
+  thirumittacode: { lat: 10.82, lon: 76.08 },
+  pananchery: { lat: 10.53, lon: 76.33 },
+  varavoor: { lat: 10.7, lon: 76.25 },
+  anakkara: { lat: 10.8, lon: 75.98 },
+  kassere: { lat: 10.15, lon: -6.32 },
+  kanakono: { lat: 10.28, lon: -6.25 },
+  papara: { lat: 10.35, lon: -6.45 },
+  mbengue: { lat: 10.02, lon: -5.92 },
 });
 
 function cartographicOf(position) {
