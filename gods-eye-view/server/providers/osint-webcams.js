@@ -5476,6 +5476,24 @@ export const WINDY_REGIONS = Object.freeze({
   kimbrilanord: Object.freeze({ lat: 10.05, lon: -7.85, radius: 50 }),
   kimbirilasud: Object.freeze({ lat: 9.95, lon: -7.72, radius: 50 }),
   blessegue: Object.freeze({ lat: 10.18, lon: -6.42, radius: 50 }),
+  // Worldwide batch 301 (2026-12-17, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  qafebuall: Object.freeze({ lat: 41.48, lon: 20.32, radius: 50 }),
+  kusarth: Object.freeze({ lat: 41.02, lon: 20.1, radius: 50 }),
+  mjekes: Object.freeze({ lat: 40.98, lon: 20.12, radius: 50 }),
+  bishqem: Object.freeze({ lat: 41.02, lon: 19.85, radius: 50 }),
+  hurley: Object.freeze({ lat: 32.7, lon: -108.13, radius: 50 }),
+  tyrone: Object.freeze({ lat: 32.68, lon: -108.3, radius: 50 }),
+  elephantbutte: Object.freeze({ lat: 33.19, lon: -107.25, radius: 50 }),
+  socorro: Object.freeze({ lat: 34.06, lon: -106.89, radius: 50 }),
+  pulamanthole: Object.freeze({ lat: 10.9, lon: 76.22, radius: 50 }),
+  thiruvali: Object.freeze({ lat: 11.08, lon: 76.2, radius: 50 }),
+  mampad: Object.freeze({ lat: 11.25, lon: 76.25, radius: 50 }),
+  kangazha: Object.freeze({ lat: 9.52, lon: 76.68, radius: 50 }),
+  debete: Object.freeze({ lat: 10.35, lon: -5.85, radius: 50 }),
+  nielle: Object.freeze({ lat: 10.2, lon: -5.65, radius: 50 }),
+  diawala: Object.freeze({ lat: 10.12, lon: -5.48, radius: 50 }),
+  koumbala: Object.freeze({ lat: 9.85, lon: -5.55, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
