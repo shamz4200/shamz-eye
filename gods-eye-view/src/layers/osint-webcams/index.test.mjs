@@ -5224,6 +5224,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kopleu: { lat: 7.45, lon: -7.85 },
   kouanleu: { lat: 7.15, lon: -8.05 },
   glanleu: { lat: 7.35, lon: -7.9 },
+  zlijebi: { lat: 42.65, lon: 18.55 },
+  kocelji: { lat: 42.7, lon: 18.82 },
+  gornjapolje: { lat: 42.85, lon: 18.95 },
+  donjapolje: { lat: 42.8, lon: 19.0 },
+  cordovamn: { lat: 36.0, lon: -105.87 },
+  holman: { lat: 36.12, lon: -105.58 },
+  elrito: { lat: 36.35, lon: -106.18 },
+  ojocaliente: { lat: 36.3, lon: -106.05 },
+  vandanmedu: { lat: 9.72, lon: 77.18 },
+  manakkad: { lat: 9.87, lon: 76.72 },
+  karimkunnam: { lat: 9.82, lon: 76.73 },
+  kodikulam: { lat: 9.92, lon: 76.78 },
+  douedy: { lat: 7.65, lon: -7.95 },
+  gbonpleu: { lat: 7.2, lon: -8.35 },
+  sianleu: { lat: 7.2, lon: -7.9 },
+  zonneu: { lat: 7.1, lon: -8.15 },
 });
 
 function cartographicOf(position) {
