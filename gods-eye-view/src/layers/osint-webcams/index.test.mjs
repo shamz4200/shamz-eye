@@ -4888,6 +4888,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   satamasokoro: { lat: 8.08, lon: -4.92 },
   goumere: { lat: 7.93, lon: -2.87 },
   seitifla: { lat: 7.62, lon: -6.27 },
+  mojkovac: { lat: 42.96, lon: 19.58 },
+  zabljak: { lat: 43.15, lon: 19.12 },
+  savnik: { lat: 42.95, lon: 19.1 },
+  pluzine: { lat: 43.15, lon: 18.84 },
+  carrizozo: { lat: 33.65, lon: -105.88 },
+  capitan: { lat: 33.54, lon: -105.58 },
+  ruidoso: { lat: 33.33, lon: -105.67 },
+  cloudcroft: { lat: 32.96, lon: -105.74 },
+  karunapuram: { lat: 9.68, lon: 77.2 },
+  pampadumpara: { lat: 9.82, lon: 77.22 },
+  vagamon: { lat: 9.69, lon: 76.91 },
+  bisonvalley: { lat: 10.02, lon: 77.07 },
+  foumbolo: { lat: 9.15, lon: -5.28 },
+  karakoro: { lat: 9.62, lon: -5.72 },
+  olodio: { lat: 4.73, lon: -7.55 },
+  gabiadji: { lat: 5.02, lon: -6.52 },
 });
 
 function cartographicOf(position) {
