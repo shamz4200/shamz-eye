@@ -1993,7 +1993,15 @@ export function createOsintWebcamsSource({
      * seethathodu, angamoozhy,
      * mukkoottuthara, parathode,
      * attecoube, tiendiekro,
-     * yezimala, laoudiba).
+     * yezimala, laoudiba,
+     * dobravoda, svetistefan,
+     * buljarica, canj,
+     * tinnie, fortstanton,
+     * ruidosodowns, laluz,
+     * gavi, moozhiyar,
+     * sabarimala, thampalakad,
+     * memni, oghlwapo,
+     * brofodoume, pogo).
      * Every call re-hits the Windy API server-side — free-tier image
      * URLs expire after 10 minutes, so nothing here is cached.
      * `offset` pages through the region 50 at a time (default 0);
