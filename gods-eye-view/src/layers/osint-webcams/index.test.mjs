@@ -5144,6 +5144,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   blapleu: { lat: 7.65, lon: -8.05 },
   danipleu: { lat: 7.55, lon: -8.15 },
   teapleu: { lat: 7.2, lon: -8.05 },
+  tustovo: { lat: 43.12, lon: 19.42 },
+  glusac: { lat: 43.18, lon: 19.48 },
+  potkrajci: { lat: 43.08, lon: 19.55 },
+  vlahovici: { lat: 43.22, lon: 19.62 },
+  gallupnm: { lat: 35.53, lon: -108.74 },
+  thoreau: { lat: 35.4, lon: -108.22 },
+  churchrock: { lat: 35.54, lon: -108.59 },
+  tohatchi: { lat: 35.85, lon: -108.74 },
+  mulavoor: { lat: 10.03, lon: 76.48 },
+  payipra: { lat: 10.05, lon: 76.52 },
+  arackappady: { lat: 10.12, lon: 76.45 },
+  valayanchirangara: { lat: 10.1, lon: 76.42 },
+  bantepleu: { lat: 7.3, lon: -8.28 },
+  seupleu: { lat: 7.18, lon: -8.22 },
+  doueleu: { lat: 6.98, lon: -8.05 },
+  yelleu: { lat: 7.05, lon: -8.25 },
 });
 
 function cartographicOf(position) {
