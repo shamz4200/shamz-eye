@@ -4600,6 +4600,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   zagne: { lat: 6.25, lon: -7.48 },
   kounahiri: { lat: 7.72, lon: -5.85 },
   kongasso: { lat: 8.02, lon: -6.08 },
+  domaj: { lat: 41.8, lon: 20.35 },
+  senice: { lat: 40.65, lon: 20.1 },
+  gimaj: { lat: 42.25, lon: 19.87 },
+  pepaj: { lat: 42.28, lon: 19.78 },
+  forestdale: { lat: 33.95, lon: -110.15 },
+  blackmesa: { lat: 36.47, lon: -110.32 },
+  kohlsranch: { lat: 34.32, lon: -111.09 },
+  hannaganmeadow: { lat: 33.64, lon: -109.32 },
+  mullassery: { lat: 10.58, lon: 76.1 },
+  thalikulam: { lat: 10.45, lon: 76.1 },
+  kolazhy: { lat: 10.57, lon: 76.2 },
+  kanimangalam: { lat: 10.5, lon: 76.22 },
+  morondo: { lat: 8.55, lon: -6.45 },
+  sifie: { lat: 8.15, lon: -6.88 },
+  worofla: { lat: 8.28, lon: -6.55 },
+  massala: { lat: 8.35, lon: -6.75 },
 });
 
 function cartographicOf(position) {
