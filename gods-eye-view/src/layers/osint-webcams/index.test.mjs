@@ -4936,6 +4936,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   singrobo: { lat: 6.15, lon: -4.92 },
   krinjabo: { lat: 5.4, lon: -3.42 },
   napie: { lat: 9.32, lon: -5.58 },
+  ostrog: { lat: 42.67, lon: 19.03 },
+  njegusi: { lat: 42.43, lon: 18.82 },
+  grahovo: { lat: 42.65, lon: 18.67 },
+  vilusi: { lat: 42.73, lon: 18.58 },
+  santateresa: { lat: 31.85, lon: -106.68 },
+  estancia: { lat: 34.76, lon: -106.06 },
+  mescalero: { lat: 33.15, lon: -105.78 },
+  nogal: { lat: 33.49, lon: -105.77 },
+  kadapra: { lat: 9.35, lon: 76.58 },
+  chirakkadavu: { lat: 9.56, lon: 76.72 },
+  cheppad: { lat: 9.25, lon: 76.46 },
+  vadasserikkara: { lat: 9.35, lon: 76.88 },
+  diennekro: { lat: 6.3, lon: -5.2 },
+  gueyo: { lat: 5.68, lon: -6.09 },
+  bayota: { lat: 6.43, lon: -5.88 },
+  agou: { lat: 6.13, lon: -4.22 },
 });
 
 function cartographicOf(position) {
