@@ -5872,6 +5872,24 @@ export const WINDY_REGIONS = Object.freeze({
   gouine: Object.freeze({ lat: 7.05, lon: -7.85, radius: 50 }),
   sakoure: Object.freeze({ lat: 6.85, lon: -7.95, radius: 50 }),
   pepleu: Object.freeze({ lat: 6.75, lon: -8.05, radius: 50 }),
+  // Worldwide batch 323 (2026-12-17, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  krstacmn: Object.freeze({ lat: 42.25, lon: 18.75, radius: 50 }),
+  velimlje: Object.freeze({ lat: 42.75, lon: 18.62, radius: 50 }),
+  trubjela: Object.freeze({ lat: 42.82, lon: 18.72, radius: 50 }),
+  povija: Object.freeze({ lat: 42.9, lon: 18.8, radius: 50 }),
+  embudo: Object.freeze({ lat: 36.21, lon: -105.96, radius: 50 }),
+  velarde: Object.freeze({ lat: 36.15, lon: -105.92, radius: 50 }),
+  alcalde: Object.freeze({ lat: 36.09, lon: -106.05, radius: 50 }),
+  espanola: Object.freeze({ lat: 35.99, lon: -106.08, radius: 50 }),
+  irumpupalam: Object.freeze({ lat: 10.03, lon: 76.93, radius: 50 }),
+  valara: Object.freeze({ lat: 10.03, lon: 76.89, radius: 50 }),
+  thookkupalam: Object.freeze({ lat: 9.78, lon: 77.2, radius: 50 }),
+  ayyappancoil: Object.freeze({ lat: 9.7, lon: 77.05, radius: 50 }),
+  koulinleu: Object.freeze({ lat: 7.35, lon: -8.15, radius: 50 }),
+  bounta: Object.freeze({ lat: 7.3, lon: -7.95, radius: 50 }),
+  yoleu: Object.freeze({ lat: 7.55, lon: -8.1, radius: 50 }),
+  glepleu: Object.freeze({ lat: 7.7, lon: -8.0, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
