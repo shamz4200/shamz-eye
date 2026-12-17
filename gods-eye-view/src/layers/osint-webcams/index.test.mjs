@@ -4680,6 +4680,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   affery: { lat: 6.12, lon: -3.72 },
   assikoi: { lat: 5.92, lon: -3.72 },
   gomon: { lat: 5.78, lon: -4.72 },
+  zgosht: { lat: 41.02, lon: 20.48 },
+  neshte: { lat: 41.08, lon: 20.25 },
+  xhyre: { lat: 40.9, lon: 20.45 },
+  hajdaraj: { lat: 40.98, lon: 20.08 },
+  chuichu: { lat: 32.74, lon: -111.8 },
+  tanqueverde: { lat: 32.25, lon: -110.73 },
+  tortillaflat: { lat: 33.53, lon: -111.39 },
+  crozier: { lat: 35.42, lon: -113.65 },
+  chundale: { lat: 11.57, lon: 76.06 },
+  cheeral: { lat: 11.57, lon: 76.3 },
+  thariode: { lat: 11.65, lon: 75.98 },
+  kodenchery: { lat: 11.35, lon: 75.85 },
+  grandmorie: { lat: 6.02, lon: -4.08 },
+  yakasseattobrou: { lat: 6.08, lon: -3.82 },
+  toukouzou: { lat: 5.22, lon: -4.75 },
+  hermankono: { lat: 5.72, lon: -4.92 },
 });
 
 function cartographicOf(position) {
