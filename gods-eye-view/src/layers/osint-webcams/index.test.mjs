@@ -4792,6 +4792,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   seydougou: { lat: 9.68, lon: -7.82 },
   booko: { lat: 8.88, lon: -7.92 },
   borotou: { lat: 8.68, lon: -7.65 },
+  rrjoll: { lat: 41.92, lon: 19.48 },
+  brrut: { lat: 42.12, lon: 20.62 },
+  zahrisht: { lat: 42.32, lon: 20.42 },
+  kerstec: { lat: 42.3, lon: 20.6 },
+  beavercreek: { lat: 34.65, lon: -111.75 },
+  eastfork: { lat: 33.85, lon: -109.95 },
+  canyondiablo: { lat: 35.17, lon: -111.1 },
+  groomcreek: { lat: 34.48, lon: -112.45 },
+  pattimattom: { lat: 10.05, lon: 76.42 },
+  kadamakkudy: { lat: 10.05, lon: 76.27 },
+  vazhakulam: { lat: 10.08, lon: 76.5 },
+  ayyampuzha: { lat: 10.22, lon: 76.55 },
+  guinteguela: { lat: 8.05, lon: -7.72 },
+  koonan: { lat: 8.32, lon: -7.98 },
+  mahandougou: { lat: 8.32, lon: -7.85 },
+  sokoro: { lat: 9.05, lon: -7.85 },
 });
 
 function cartographicOf(position) {
