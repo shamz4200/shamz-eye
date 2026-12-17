@@ -4872,6 +4872,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bilimono: { lat: 9.1, lon: -4.75 },
   sikolo: { lat: 9.32, lon: -4.68 },
   kafolo: { lat: 9.58, lon: -4.32 },
+  plav: { lat: 42.6, lon: 19.94 },
+  gusinje: { lat: 42.56, lon: 19.83 },
+  andrijevica: { lat: 42.73, lon: 19.79 },
+  kolasin: { lat: 42.82, lon: 19.52 },
+  virden: { lat: 32.7, lon: -109.0 },
+  animas: { lat: 31.95, lon: -108.81 },
+  rodeo: { lat: 31.84, lon: -109.03 },
+  playas: { lat: 31.91, lon: -108.54 },
+  pallivasal: { lat: 10.05, lon: 77.07 },
+  vellathooval: { lat: 9.98, lon: 77.02 },
+  konnathady: { lat: 9.92, lon: 77.02 },
+  thankamany: { lat: 9.88, lon: 77.05 },
+  kononfla: { lat: 6.75, lon: -5.62 },
+  satamasokoro: { lat: 8.08, lon: -4.92 },
+  goumere: { lat: 7.93, lon: -2.87 },
+  seitifla: { lat: 7.62, lon: -6.27 },
 });
 
 function cartographicOf(position) {
