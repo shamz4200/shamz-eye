@@ -4840,6 +4840,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kimbrilanord: { lat: 10.05, lon: -7.85 },
   kimbirilasud: { lat: 9.95, lon: -7.72 },
   blessegue: { lat: 10.18, lon: -6.42 },
+  qafebuall: { lat: 41.48, lon: 20.32 },
+  kusarth: { lat: 41.02, lon: 20.1 },
+  mjekes: { lat: 40.98, lon: 20.12 },
+  bishqem: { lat: 41.02, lon: 19.85 },
+  hurley: { lat: 32.7, lon: -108.13 },
+  tyrone: { lat: 32.68, lon: -108.3 },
+  elephantbutte: { lat: 33.19, lon: -107.25 },
+  socorro: { lat: 34.06, lon: -106.89 },
+  pulamanthole: { lat: 10.9, lon: 76.22 },
+  thiruvali: { lat: 11.08, lon: 76.2 },
+  mampad: { lat: 11.25, lon: 76.25 },
+  kangazha: { lat: 9.52, lon: 76.68 },
+  debete: { lat: 10.35, lon: -5.85 },
+  nielle: { lat: 10.2, lon: -5.65 },
+  diawala: { lat: 10.12, lon: -5.48 },
+  koumbala: { lat: 9.85, lon: -5.55 },
 });
 
 function cartographicOf(position) {
