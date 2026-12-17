@@ -4808,6 +4808,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   koonan: { lat: 8.32, lon: -7.98 },
   mahandougou: { lat: 8.32, lon: -7.85 },
   sokoro: { lat: 9.05, lon: -7.85 },
+  kollovoz: { lat: 41.85, lon: 20.55 },
+  spac: { lat: 41.82, lon: 20.12 },
+  kuzhnen: { lat: 41.72, lon: 19.95 },
+  qarr: { lat: 42.25, lon: 20.48 },
+  canyonday: { lat: 33.92, lon: -110.02 },
+  calva: { lat: 32.85, lon: -110.05 },
+  nothingaz: { lat: 34.48, lon: -113.33 },
+  sunriseaz: { lat: 33.98, lon: -109.55 },
+  kizhakkambalam: { lat: 10.05, lon: 76.38 },
+  varapuzha: { lat: 10.13, lon: 76.27 },
+  koovappady: { lat: 10.12, lon: 76.52 },
+  karukutty: { lat: 10.25, lon: 76.38 },
+  tiemba: { lat: 9.02, lon: -7.68 },
+  seguelon: { lat: 9.35, lon: -7.55 },
+  dioulatiedougou: { lat: 9.45, lon: -7.48 },
+  fengolo: { lat: 9.62, lon: -7.42 },
 });
 
 function cartographicOf(position) {
