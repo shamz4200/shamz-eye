@@ -4984,6 +4984,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   tiendiekro: { lat: 7.18, lon: -4.7 },
   yezimala: { lat: 7.98, lon: -3.05 },
   laoudiba: { lat: 8.17, lon: -2.95 },
+  dobravoda: { lat: 42.0, lon: 19.12 },
+  svetistefan: { lat: 42.26, lon: 18.89 },
+  buljarica: { lat: 42.19, lon: 18.96 },
+  canj: { lat: 42.17, lon: 19.02 },
+  tinnie: { lat: 33.45, lon: -105.48 },
+  fortstanton: { lat: 33.49, lon: -105.53 },
+  ruidosodowns: { lat: 33.33, lon: -105.59 },
+  laluz: { lat: 32.98, lon: -105.94 },
+  gavi: { lat: 9.44, lon: 77.16 },
+  moozhiyar: { lat: 9.33, lon: 77.02 },
+  sabarimala: { lat: 9.43, lon: 77.08 },
+  thampalakad: { lat: 9.57, lon: 76.81 },
+  memni: { lat: 5.68, lon: -3.83 },
+  oghlwapo: { lat: 5.63, lon: -3.7 },
+  brofodoume: { lat: 5.52, lon: -3.95 },
+  pogo: { lat: 9.85, lon: -5.47 },
 });
 
 function cartographicOf(position) {
