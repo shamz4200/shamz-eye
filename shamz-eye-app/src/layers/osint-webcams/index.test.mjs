@@ -5416,6 +5416,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   tiepleu: { lat: 7.05, lon: -7.7 },
   diapleu: { lat: 7.15, lon: -7.85 },
   serihio: { lat: 6.48, lon: -6.7 },
+  kopilje: { lat: 42.45, lon: 19.15 },
+  zatrijebac: { lat: 42.48, lon: 19.5 },
+  fundina: { lat: 42.5, lon: 19.45 },
+  korita: { lat: 42.52, lon: 19.4 },
+  lyden: { lat: 36.12, lon: -106.08 },
+  cuyamungue: { lat: 35.85, lon: -106.02 },
+  hernandez: { lat: 36.07, lon: -106.13 },
+  rinconada: { lat: 36.22, lon: -105.8 },
+  bellare: { lat: 12.55, lon: 75.3 },
+  sullia: { lat: 12.56, lon: 75.39 },
+  puttur: { lat: 12.76, lon: 75.2 },
+  vittal: { lat: 12.65, lon: 75.13 },
+  douanzon: { lat: 7.7, lon: -7.28 },
+  ganaoni: { lat: 9.85, lon: -6.55 },
+  lauzoua: { lat: 5.05, lon: -5.32 },
+  oupoyo: { lat: 5.63, lon: -6.74 },
 });
 
 function cartographicOf(position) {
