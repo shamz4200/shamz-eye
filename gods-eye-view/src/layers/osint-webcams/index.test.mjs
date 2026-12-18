@@ -5400,6 +5400,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   binao: { lat: 6.38, lon: -8.02 },
   zeregbo: { lat: 6.58, lon: -7.88 },
   totrodrou: { lat: 6.85, lon: -7.55 },
+  tolosi: { lat: 42.45, lon: 19.22 },
+  donjagorica: { lat: 42.41, lon: 19.2 },
+  miljes: { lat: 42.4, lon: 19.38 },
+  vranjina: { lat: 42.28, lon: 19.15 },
+  cochitilake: { lat: 35.65, lon: -106.38 },
+  labajada: { lat: 35.58, lon: -106.25 },
+  youngsville: { lat: 36.22, lon: -106.52 },
+  medanales: { lat: 36.08, lon: -106.32 },
+  chattanchal: { lat: 12.42, lon: 75.05 },
+  puthige: { lat: 12.55, lon: 75.02 },
+  vorkady: { lat: 12.62, lon: 74.95 },
+  meenja: { lat: 12.68, lon: 74.98 },
+  salleu: { lat: 7.45, lon: -7.75 },
+  tiepleu: { lat: 7.05, lon: -7.7 },
+  diapleu: { lat: 7.15, lon: -7.85 },
+  serihio: { lat: 6.48, lon: -6.7 },
 });
 
 function cartographicOf(position) {
