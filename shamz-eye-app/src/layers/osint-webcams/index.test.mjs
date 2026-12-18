@@ -5496,6 +5496,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bassawa: { lat: 8.05, lon: -4.08 },
   kouakro: { lat: 5.95, lon: -3.35 },
   badikaha: { lat: 9.2, lon: -5.15 },
+  stevanovac: { lat: 42.93, lon: 19.53 },
+  lepenac: { lat: 42.98, lon: 19.5 },
+  smokovac: { lat: 42.47, lon: 19.28 },
+  veljebrdo: { lat: 42.47, lon: 19.18 },
+  elmorro: { lat: 35.04, lon: -108.35 },
+  vanderwagen: { lat: 35.35, lon: -108.76 },
+  continentaldivide: { lat: 35.42, lon: -108.32 },
+  manuelito: { lat: 35.4, lon: -108.85 },
+  padukone: { lat: 13.45, lon: 74.78 },
+  koteshwara: { lat: 13.52, lon: 74.72 },
+  saligrama: { lat: 13.45, lon: 74.7 },
+  brahmavara: { lat: 13.42, lon: 74.73 },
+  yakpabo: { lat: 6.85, lon: -5.35 },
+  gouekan: { lat: 9.53, lon: -7.75 },
+  lopou: { lat: 5.35, lon: -4.45 },
+  djibrosso: { lat: 8.65, lon: -7.05 },
 });
 
 function cartographicOf(position) {
