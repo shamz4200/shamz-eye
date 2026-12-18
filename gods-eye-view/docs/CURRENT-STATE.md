@@ -3691,8 +3691,8 @@ Historical planning documents may not match runtime behavior.
 
 ## Current Baseline
 
-- Repository metadata and public URLs use the `bilawalsidhu/gods-eye-view`
-  project identity. Runtime behavior is defined by this document and the current
+- Repository metadata and public URLs use the `shamz4200/shamz-eye`
+  project identity ($shamz Eye). Runtime behavior is defined by this document and the current
   source tree rather than historical branch notes.
 
 ## Runtime Stack

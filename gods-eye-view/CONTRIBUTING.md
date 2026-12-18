@@ -7,8 +7,8 @@ Thanks for being here. $shamz Eye is an open foundation for live spatial intelli
 Use Node.js 24.14.x or 26.x (also enforced by `package.json`).
 
 ```bash
-git clone https://github.com/bilawalsidhu/gods-eye-view.git
-cd gods-eye-view
+git clone https://github.com/shamz4200/shamz-eye.git
+cd shamz-eye/gods-eye-view
 nvm install 24.14.0
 nvm use 24.14.0
 npm install
@@ -156,10 +156,7 @@ ownership and adoption process.
 
 ## Maintainers
 
-$shamz Eye is maintained by [Bilawal Sidhu](https://github.com/bilawalsidhu)
-and [Sameh Khamis](https://github.com/samehkhamis) at
-[Halfpixel](https://halfpixel.ai). Either maintainer can review and merge
-contributions.
+$shamz Eye is maintained by [$shamz](https://github.com/shamz4200), who reviews and merges contributions.
 
 ## Ground rules
 

@@ -1,12 +1,12 @@
 # Community PR review and integration
 
-Either maintainer listed in [CONTRIBUTING.md](../CONTRIBUTING.md) can accept a
+The maintainer listed in [CONTRIBUTING.md](../CONTRIBUTING.md) can accept a
 contribution. The [community-pr skill](../.agents/skills/community-pr/SKILL.md)
 uses this procedure; contributor setup remains in `CONTRIBUTING.md`.
 
 ## 1. Establish the review
 
-Verify upstream is `bilawalsidhu/gods-eye-view`, fetch `main`, and record its SHA
+Verify the repository is `shamz4200/shamz-eye`, fetch `main`, and record its SHA
 as the policy revision. Read this workflow, the skill,
 [SECURITY.md](../SECURITY.md), `CONTRIBUTING.md`, and relevant
 [CURRENT-STATE.md](CURRENT-STATE.md) sections from that revision with
