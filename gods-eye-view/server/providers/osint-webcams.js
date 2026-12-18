@@ -6052,6 +6052,24 @@ export const WINDY_REGIONS = Object.freeze({
   yorodougou: Object.freeze({ lat: 7.35, lon: -7.5, radius: 50 }),
   podiagouine: Object.freeze({ lat: 7.48, lon: -7.45, radius: 50 }),
   bogouine: Object.freeze({ lat: 7.55, lon: -7.42, radius: 50 }),
+  // Worldwide batch 333 (2026-12-18, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  rogami: Object.freeze({ lat: 42.58, lon: 19.38, radius: 50 }),
+  trmanje: Object.freeze({ lat: 42.55, lon: 19.3, radius: 50 }),
+  piperi: Object.freeze({ lat: 42.52, lon: 19.25, radius: 50 }),
+  verusa: Object.freeze({ lat: 42.65, lon: 19.65, radius: 50 }),
+  cabezon: Object.freeze({ lat: 35.6, lon: -107.08, radius: 50 }),
+  sanysidro: Object.freeze({ lat: 35.55, lon: -106.78, radius: 50 }),
+  ponderosa: Object.freeze({ lat: 35.65, lon: -106.68, radius: 50 }),
+  canones: Object.freeze({ lat: 36.58, lon: -106.52, radius: 50 }),
+  thamarakulam: Object.freeze({ lat: 9.1, lon: 76.62, radius: 50 }),
+  vallikunnam: Object.freeze({ lat: 9.05, lon: 76.58, radius: 50 }),
+  charummoodu: Object.freeze({ lat: 9.13, lon: 76.63, radius: 50 }),
+  kumarapuram: Object.freeze({ lat: 9.22, lon: 76.45, radius: 50 }),
+  pekan: Object.freeze({ lat: 6.65, lon: -8.35, radius: 50 }),
+  klobli: Object.freeze({ lat: 6.8, lon: -8.2, radius: 50 }),
+  krozaleu: Object.freeze({ lat: 7.72, lon: -7.68, radius: 50 }),
+  yapleu: Object.freeze({ lat: 7.18, lon: -7.85, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
