@@ -1,4 +1,4 @@
-# Build context is the repo root (gods-eye-view/ + osint/ + Dockerfile).
+# Build context is the repo root (shamz-eye-app/ + osint/ + Dockerfile).
 # Keep the host venv, job state, temp files and theHarvester clone OUT
 # of the image. node_modules and dist/ are rebuilt in the image.
 **/node_modules

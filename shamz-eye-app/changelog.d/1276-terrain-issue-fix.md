@@ -1,0 +1,1 @@
+- Bound each height request to one upstream chunk ($shamz, #1276).

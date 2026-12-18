@@ -10,8 +10,8 @@ _No place left behind._
 
 ## What's inside
 
-- `gods-eye-view/` — the $shamz Eye app: globe, live data layers, voice agent, OSINT panels, MCP server.
-  Full guide: [gods-eye-view/README.md](gods-eye-view/README.md)
+- `shamz-eye-app/` — the $shamz Eye app: globe, live data layers, voice agent, OSINT panels, MCP server.
+  Full guide: [shamz-eye-app/README.md](shamz-eye-app/README.md)
 - `osint/` — OSINT data files the app serves (framework data, webcams, provider helpers).
 - `Dockerfile` / `render.yaml` — production image and Render blueprint for the whole repo.
 
@@ -22,7 +22,7 @@ the app's **POWER UP** panel.
 
 ```bash
 git clone https://github.com/shamz4200/shamz-eye.git
-cd shamz-eye/gods-eye-view
+cd shamz-eye/shamz-eye-app
 npm ci
 npm run doctor
 npm run dev
@@ -30,14 +30,14 @@ npm run dev
 
 Open `http://localhost:4173`.
 
-Contributing: [gods-eye-view/CONTRIBUTING.md](gods-eye-view/CONTRIBUTING.md) ·
-Security: [gods-eye-view/SECURITY.md](gods-eye-view/SECURITY.md) ·
-Data sources and their terms: [gods-eye-view/DATA_SOURCES.md](gods-eye-view/DATA_SOURCES.md)
+Contributing: [shamz-eye-app/CONTRIBUTING.md](shamz-eye-app/CONTRIBUTING.md) ·
+Security: [shamz-eye-app/SECURITY.md](shamz-eye-app/SECURITY.md) ·
+Data sources and their terms: [shamz-eye-app/DATA_SOURCES.md](shamz-eye-app/DATA_SOURCES.md)
 
 ## Licence
 
 MIT — see [LICENSE](LICENSE). Bundled and live datasets carry their own terms; see
-[gods-eye-view/DATA_SOURCES.md](gods-eye-view/DATA_SOURCES.md).
+[shamz-eye-app/DATA_SOURCES.md](shamz-eye-app/DATA_SOURCES.md).
 
 ![Shamz](assets/016-shamz-gold-monogram.jpg)
 

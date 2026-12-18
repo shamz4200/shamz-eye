@@ -1,7 +1,7 @@
 # Shamz Eye — production image for Render (DRAFT, 2026-12-05, not deployed).
 #
 # BUILD CONTEXT: the repo root, which must contain:
-#   gods-eye-view/   (the fork — package.json, server/, src/, config/)
+#   shamz-eye-app/   (the fork — package.json, server/, src/, config/)
 #   osint/arf-trimmed.json   (OSINT Framework data, 112 KB)
 #   Dockerfile, render.yaml (this file's siblings)
 # Do NOT put osint/venv, osint/venv-maigret, osint/venv-spiderfoot,
@@ -22,10 +22,10 @@ FROM node:24.14.0-slim@sha256:d8e448a56fc63242f70026718378bd4b00f8c82e78d20eefb1
 
 ENV PUPPETEER_SKIP_DOWNLOAD=1
 
-WORKDIR /build/gods-eye-view
-COPY gods-eye-view/package.json gods-eye-view/package-lock.json ./
+WORKDIR /build/shamz-eye-app
+COPY shamz-eye-app/package.json shamz-eye-app/package-lock.json ./
 RUN npm ci
-COPY gods-eye-view/. ./
+COPY shamz-eye-app/. ./
 # Do NOT cap the heap here: the 512 MB cap aborts the Rollup build
 # (learned 2026-12-05). Default heap on the build machine is fine.
 RUN npm run build
@@ -50,7 +50,7 @@ WORKDIR /app
 
 # Copy the built app (dist/ + server/ + src/ + config/ + node_modules)
 # from the build stage.
-COPY --from=build --chown=node:node /build/gods-eye-view /app/gods-eye-view
+COPY --from=build --chown=node:node /build/shamz-eye-app /app/shamz-eye-app
 # OSINT Framework data file (read-only, served from disk, cached in memory).
 COPY --chown=node:node osint/arf-trimmed.json /app/osint/arf-trimmed.json
 COPY --chown=node:node osint/webcams.json /app/osint/webcams.json
@@ -174,7 +174,7 @@ RUN python3 -m venv /app/osint/venv-spiderfoot \
 # Runtime state dirs (ephemeral on Render free tier — jobs vanish on
 # redeploy/spin-down; the Sherlock panel reads a dead job as 'interrupted').
 RUN mkdir -p /app/osint/jobs /app/osint/tmp \
-  /app/gods-eye-view/.gev-cache /app/gods-eye-view/.gev-logs \
+  /app/shamz-eye-app/.gev-cache /app/shamz-eye-app/.gev-logs \
   && chown -R node:node /app
 
 # Path fix applied 2026-12-06 (clean fix, $shamz's call): the two OSINT
@@ -197,4 +197,4 @@ ENV GEV_KEY_SETUP_TRUSTED_PEERS=none
 # Render injects $PORT. vite preview does NOT read $PORT from the vite
 # config (only server.port does), so pass it explicitly. --host 0.0.0.0
 # is required: the default bind is localhost, which Render cannot reach.
-CMD ["sh", "-c", "cd /app/gods-eye-view && exec npx vite preview --port \"${PORT:-4173}\" --host 0.0.0.0"]
+CMD ["sh", "-c", "cd /app/shamz-eye-app && exec npx vite preview --port \"${PORT:-4173}\" --host 0.0.0.0"]

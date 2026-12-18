@@ -1,0 +1,1 @@
+- Respect provider cooldowns and bound tle groups ($shamz, #1270).

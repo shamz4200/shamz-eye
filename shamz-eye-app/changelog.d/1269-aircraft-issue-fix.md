@@ -1,0 +1,1 @@
+- Coalesce refreshes and cool down opensky failures ($shamz, #1269).

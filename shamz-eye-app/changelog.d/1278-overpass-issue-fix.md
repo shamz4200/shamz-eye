@@ -1,0 +1,1 @@
+- Reserve singleflight before disk cache reads ($shamz, #1278).
