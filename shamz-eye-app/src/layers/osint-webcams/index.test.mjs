@@ -5528,6 +5528,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   braffedon: { lat: 5.22, lon: -4.98 },
   sago: { lat: 5.05, lon: -5.55 },
   fadiadougou: { lat: 9.15, lon: -7.15 },
+  rudinice: { lat: 43.08, lon: 18.75 },
+  pisce: { lat: 43.12, lon: 18.83 },
+  pitomine: { lat: 43.15, lon: 19.08 },
+  kaludra: { lat: 42.88, lon: 19.95 },
+  sheepsprings: { lat: 36.15, lon: -108.8 },
+  beclabito: { lat: 36.85, lon: -109.05 },
+  twinlakes: { lat: 35.72, lon: -108.85 },
+  standingrock: { lat: 35.85, lon: -108.35 },
+  trasi: { lat: 13.65, lon: 74.65 },
+  shiroor: { lat: 13.75, lon: 74.68 },
+  mundkur: { lat: 13.2, lon: 74.95 },
+  barkur: { lat: 13.47, lon: 74.75 },
+  toupah: { lat: 5.55, lon: -4.75 },
+  dagadji: { lat: 5.15, lon: -5.75 },
+  neko: { lat: 5.35, lon: -5.85 },
+  nangbokro: { lat: 6.75, lon: -5.05 },
 });
 
 function cartographicOf(position) {
