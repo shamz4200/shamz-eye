@@ -5384,6 +5384,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   nezobly: { lat: 6.55, lon: -8.18 },
   gbeunta: { lat: 7.32, lon: -7.88 },
   kpangouin: { lat: 7.38, lon: -7.8 },
+  lutovo: { lat: 42.72, lon: 19.35 },
+  vukovci: { lat: 42.35, lon: 19.28 },
+  dinosa: { lat: 42.42, lon: 19.35 },
+  ponari: { lat: 42.3, lon: 19.18 },
+  sanfelipe: { lat: 35.43, lon: -106.45 },
+  placitas: { lat: 35.32, lon: -106.43 },
+  cerrillos: { lat: 35.44, lon: -105.92 },
+  penablanca: { lat: 35.6, lon: -106.33 },
+  delampady: { lat: 12.55, lon: 75.22 },
+  panathady: { lat: 12.45, lon: 75.25 },
+  edavaka: { lat: 11.72, lon: 75.95 },
+  enmakaje: { lat: 12.6, lon: 75.08 },
+  gouotro: { lat: 6.45, lon: -8.1 },
+  binao: { lat: 6.38, lon: -8.02 },
+  zeregbo: { lat: 6.58, lon: -7.88 },
+  totrodrou: { lat: 6.85, lon: -7.55 },
 });
 
 function cartographicOf(position) {
