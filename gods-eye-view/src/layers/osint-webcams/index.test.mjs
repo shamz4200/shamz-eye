@@ -5304,6 +5304,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   pauleoula: { lat: 6.02, lon: -7.48 },
   kaade: { lat: 6.68, lon: -7.58 },
   beoue: { lat: 6.85, lon: -7.45 },
+  bezuje: { lat: 43.2, lon: 18.9 },
+  smrijecno: { lat: 43.1, lon: 18.95 },
+  goransko: { lat: 43.05, lon: 18.85 },
+  maoce: { lat: 43.45, lon: 19.15 },
+  potcreek: { lat: 36.18, lon: -105.58 },
+  picurispueblo: { lat: 36.2, lon: -105.72 },
+  sancristobal: { lat: 36.52, lon: -105.52 },
+  cerro: { lat: 36.8, lon: -105.6 },
+  kalanjoor: { lat: 9.18, lon: 76.9 },
+  kadampanad: { lat: 9.1, lon: 76.78 },
+  mannady: { lat: 9.08, lon: 76.75 },
+  niranam: { lat: 9.38, lon: 76.52 },
+  zro: { lat: 6.62, lon: -7.55 },
+  diourouzon: { lat: 6.9, lon: -7.42 },
+  kahin: { lat: 6.95, lon: -7.4 },
+  blotile: { lat: 7.05, lon: -7.38 },
 });
 
 function cartographicOf(position) {
