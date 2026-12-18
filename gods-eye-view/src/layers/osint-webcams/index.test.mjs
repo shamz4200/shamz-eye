@@ -5288,6 +5288,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bakoubli: { lat: 6.48, lon: -7.98 },
   tinhou: { lat: 6.6, lon: -7.8 },
   sakre: { lat: 5.85, lon: -7.35 },
+  dragovolici: { lat: 42.65, lon: 19.0 },
+  mratinje: { lat: 43.27, lon: 18.83 },
+  tepca: { lat: 43.08, lon: 19.1 },
+  sutivan: { lat: 43.02, lon: 19.85 },
+  ojosarco: { lat: 36.13, lon: -105.63 },
+  valdez: { lat: 36.55, lon: -105.65 },
+  arroyoseco: { lat: 36.52, lon: -105.58 },
+  elprado: { lat: 36.42, lon: -105.6 },
+  kidangannur: { lat: 9.35, lon: 76.65 },
+  malayalapuzha: { lat: 9.28, lon: 76.82 },
+  athikkayam: { lat: 9.4, lon: 76.85 },
+  aruvappulam: { lat: 9.2, lon: 76.88 },
+  meo: { lat: 6.72, lon: -7.95 },
+  pauleoula: { lat: 6.02, lon: -7.48 },
+  kaade: { lat: 6.68, lon: -7.58 },
+  beoue: { lat: 6.85, lon: -7.45 },
 });
 
 function cartographicOf(position) {
