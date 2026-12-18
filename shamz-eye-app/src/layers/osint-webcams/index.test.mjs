@@ -5448,6 +5448,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   pehezon: { lat: 7.65, lon: -7.32 },
   galebre: { lat: 6.0, lon: -5.9 },
   prollo: { lat: 4.55, lon: -7.42 },
+  mokrine: { lat: 42.48, lon: 18.55 },
+  sutorina: { lat: 42.47, lon: 18.5 },
+  vijenac: { lat: 42.62, lon: 19.12 },
+  mirci: { lat: 42.6, lon: 18.9 },
+  sanildefonso: { lat: 35.89, lon: -106.12 },
+  elduende: { lat: 36.16, lon: -106.0 },
+  lindrith: { lat: 36.3, lon: -107.05 },
+  jemezpueblo: { lat: 35.6, lon: -106.73 },
+  bantwal: { lat: 12.89, lon: 75.03 },
+  moodbidri: { lat: 13.07, lon: 74.99 },
+  mulki: { lat: 13.08, lon: 74.8 },
+  ullal: { lat: 12.8, lon: 74.85 },
+  kouanhoule: { lat: 7.05, lon: -8.35 },
+  gnamienkro: { lat: 6.2, lon: -5.7 },
+  nzecrezessou: { lat: 7.05, lon: -4.72 },
+  koffikro: { lat: 7.4, lon: -4.9 },
 });
 
 function cartographicOf(position) {
