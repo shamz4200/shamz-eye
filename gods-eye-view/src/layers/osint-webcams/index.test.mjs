@@ -5368,6 +5368,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   klobli: { lat: 6.8, lon: -8.2 },
   krozaleu: { lat: 7.72, lon: -7.68 },
   yapleu: { lat: 7.18, lon: -7.85 },
+  brskut: { lat: 42.62, lon: 19.55 },
+  opasanica: { lat: 42.68, lon: 19.62 },
+  drezga: { lat: 42.62, lon: 19.08 },
+  stitarica: { lat: 42.92, lon: 19.45 },
+  regina: { lat: 36.2, lon: -107.05 },
+  gallina: { lat: 36.25, lon: -106.92 },
+  chacon: { lat: 36.18, lon: -105.28 },
+  watrous: { lat: 35.79, lon: -105.0 },
+  pavithreswaram: { lat: 9.0, lon: 76.65 },
+  kureepuzha: { lat: 8.92, lon: 76.6 },
+  thrikkadavoor: { lat: 8.95, lon: 76.58 },
+  mulleria: { lat: 12.52, lon: 75.15 },
+  guehiebly: { lat: 6.68, lon: -8.15 },
+  nezobly: { lat: 6.55, lon: -8.18 },
+  gbeunta: { lat: 7.32, lon: -7.88 },
+  kpangouin: { lat: 7.38, lon: -7.8 },
 });
 
 function cartographicOf(position) {
