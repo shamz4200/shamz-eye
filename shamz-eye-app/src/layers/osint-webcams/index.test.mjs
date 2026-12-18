@@ -5432,6 +5432,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ganaoni: { lat: 9.85, lon: -6.55 },
   lauzoua: { lat: 5.05, lon: -5.32 },
   oupoyo: { lat: 5.63, lon: -6.74 },
+  poscenje: { lat: 42.95, lon: 18.82 },
+  stublo: { lat: 43.12, lon: 19.08 },
+  odzak: { lat: 43.3, lon: 19.22 },
+  velembusi: { lat: 42.1, lon: 19.18 },
+  apodaca: { lat: 36.25, lon: -105.85 },
+  elrancho: { lat: 35.9, lon: -106.08 },
+  jacona: { lat: 35.93, lon: -106.03 },
+  lapuebla: { lat: 36.03, lon: -105.94 },
+  kadaba: { lat: 12.68, lon: 75.47 },
+  uppinangady: { lat: 12.83, lon: 75.25 },
+  bajpe: { lat: 12.98, lon: 74.88 },
+  belthangady: { lat: 12.98, lon: 75.27 },
+  glozon: { lat: 7.62, lon: -7.35 },
+  pehezon: { lat: 7.65, lon: -7.32 },
+  galebre: { lat: 6.0, lon: -5.9 },
+  prollo: { lat: 4.55, lon: -7.42 },
 });
 
 function cartographicOf(position) {
