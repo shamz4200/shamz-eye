@@ -5320,6 +5320,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   diourouzon: { lat: 6.9, lon: -7.42 },
   kahin: { lat: 6.95, lon: -7.4 },
   blotile: { lat: 7.05, lon: -7.38 },
+  livari: { lat: 42.08, lon: 19.22 },
+  brca: { lat: 42.12, lon: 19.12 },
+  klezna: { lat: 41.98, lon: 19.28 },
+  salcos: { lat: 42.0, lon: 19.38 },
+  talpa: { lat: 36.33, lon: -105.63 },
+  llanito: { lat: 36.45, lon: -105.75 },
+  servilleta: { lat: 36.75, lon: -105.75 },
+  elvalle: { lat: 36.28, lon: -105.65 },
+  nedumpuram: { lat: 9.35, lon: 76.55 },
+  peringara: { lat: 9.37, lon: 76.6 },
+  ezhumattoor: { lat: 9.45, lon: 76.68 },
+  madappally: { lat: 9.47, lon: 76.6 },
+  dieouzon: { lat: 7.1, lon: -7.35 },
+  gohouo: { lat: 7.15, lon: -7.32 },
+  zibiao: { lat: 7.2, lon: -7.3 },
+  douaguine: { lat: 7.35, lon: -7.22 },
 });
 
 function cartographicOf(position) {
