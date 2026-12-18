@@ -5240,6 +5240,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   gbonpleu: { lat: 7.2, lon: -8.35 },
   sianleu: { lat: 7.2, lon: -7.9 },
   zonneu: { lat: 7.1, lon: -8.15 },
+  brocanac: { lat: 42.78, lon: 18.85 },
+  jasenovopolje: { lat: 42.85, lon: 19.05 },
+  stubica: { lat: 42.88, lon: 18.9 },
+  komarnica: { lat: 43.08, lon: 19.05 },
+  truchas: { lat: 36.05, lon: -105.82 },
+  penasco: { lat: 36.17, lon: -105.68 },
+  questa: { lat: 36.7, lon: -105.6 },
+  redriver: { lat: 36.71, lon: -105.4 },
+  vazhathope: { lat: 9.87, lon: 76.98 },
+  kulamavu: { lat: 9.8, lon: 76.9 },
+  velliyamattom: { lat: 9.8, lon: 76.78 },
+  kadanad: { lat: 9.75, lon: 76.75 },
+  kavally: { lat: 6.45, lon: -7.85 },
+  diboke: { lat: 6.55, lon: -7.75 },
+  tiobly: { lat: 6.75, lon: -7.55 },
+  zeaglo: { lat: 6.85, lon: -7.62 },
 });
 
 function cartographicOf(position) {
