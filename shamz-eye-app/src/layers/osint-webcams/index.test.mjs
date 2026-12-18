@@ -5464,6 +5464,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   gnamienkro: { lat: 6.2, lon: -5.7 },
   nzecrezessou: { lat: 7.05, lon: -4.72 },
   koffikro: { lat: 7.4, lon: -4.9 },
+  petrovici: { lat: 42.8, lon: 18.65 },
+  bogetici: { lat: 42.72, lon: 19.02 },
+  mataguzi: { lat: 42.3, lon: 19.25 },
+  tresnjevo: { lat: 42.62, lon: 18.75 },
+  santodomingopueblo: { lat: 35.51, lon: -106.36 },
+  counselor: { lat: 36.25, lon: -107.25 },
+  lagunapueblo: { lat: 35.03, lon: -107.39 },
+  acomapueblo: { lat: 34.9, lon: -107.58 },
+  surathkal: { lat: 13.01, lon: 74.79 },
+  talapady: { lat: 12.78, lon: 74.87 },
+  venur: { lat: 13.02, lon: 75.08 },
+  padubidri: { lat: 13.13, lon: 74.77 },
+  nahio: { lat: 6.2, lon: -6.28 },
+  gnagbodougnoa: { lat: 6.25, lon: -5.95 },
+  djebonoua: { lat: 7.65, lon: -5.08 },
+  marabadiassa: { lat: 8.02, lon: -5.02 },
 });
 
 function cartographicOf(position) {
