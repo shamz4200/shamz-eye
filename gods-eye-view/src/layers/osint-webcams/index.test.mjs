@@ -5352,6 +5352,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   yorodougou: { lat: 7.35, lon: -7.5 },
   podiagouine: { lat: 7.48, lon: -7.45 },
   bogouine: { lat: 7.55, lon: -7.42 },
+  rogami: { lat: 42.58, lon: 19.38 },
+  trmanje: { lat: 42.55, lon: 19.3 },
+  piperi: { lat: 42.52, lon: 19.25 },
+  verusa: { lat: 42.65, lon: 19.65 },
+  cabezon: { lat: 35.6, lon: -107.08 },
+  sanysidro: { lat: 35.55, lon: -106.78 },
+  ponderosa: { lat: 35.65, lon: -106.68 },
+  canones: { lat: 36.58, lon: -106.52 },
+  thamarakulam: { lat: 9.1, lon: 76.62 },
+  vallikunnam: { lat: 9.05, lon: 76.58 },
+  charummoodu: { lat: 9.13, lon: 76.63 },
+  kumarapuram: { lat: 9.22, lon: 76.45 },
+  pekan: { lat: 6.65, lon: -8.35 },
+  klobli: { lat: 6.8, lon: -8.2 },
+  krozaleu: { lat: 7.72, lon: -7.68 },
+  yapleu: { lat: 7.18, lon: -7.85 },
 });
 
 function cartographicOf(position) {
