@@ -5544,6 +5544,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   dagadji: { lat: 5.15, lon: -5.75 },
   neko: { lat: 5.35, lon: -5.85 },
   nangbokro: { lat: 6.75, lon: -5.05 },
+  brijeg: { lat: 42.98, lon: 18.75 },
+  zagradje: { lat: 42.9, lon: 19.92 },
+  cecune: { lat: 42.65, lon: 19.92 },
+  drijenak: { lat: 42.78, lon: 19.48 },
+  prewitt: { lat: 35.38, lon: -108.05 },
+  marianolake: { lat: 35.55, lon: -108.25 },
+  horsesprings: { lat: 33.98, lon: -108.05 },
+  aragon: { lat: 33.88, lon: -108.48 },
+  kinnigoli: { lat: 13.08, lon: 74.85 },
+  malpe: { lat: 13.35, lon: 74.7 },
+  dharmasthala: { lat: 12.95, lon: 75.38 },
+  subrahmanya: { lat: 12.67, lon: 75.62 },
+  didi: { lat: 5.85, lon: -5.45 },
+  lobakuya: { lat: 5.25, lon: -6.45 },
+  zanzra: { lat: 7.35, lon: -6.05 },
+  taoudi: { lat: 8.05, lon: -3.05 },
 });
 
 function cartographicOf(position) {
