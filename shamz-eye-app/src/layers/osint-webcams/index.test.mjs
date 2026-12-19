@@ -5816,6 +5816,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   lataha: { lat: 9.55, lon: -5.58 },
   kagbolodougou: { lat: 9.45, lon: -5.35 },
   diarabana: { lat: 8.05, lon: -6.35 },
+  vasojevici: { lat: 42.75, lon: 19.75 },
+  drobnjaci: { lat: 43.05, lon: 19.15 },
+  strahovina: { lat: 42.8, lon: 18.95 },
+  zavrh: { lat: 42.75, lon: 19.05 },
+  bernalillo: { lat: 35.3, lon: -106.55 },
+  corrales: { lat: 35.24, lon: -106.61 },
+  loslunas: { lat: 34.81, lon: -106.73 },
+  belen: { lat: 34.66, lon: -106.78 },
+  chintamani: { lat: 13.4, lon: 78.05 },
+  sidlaghatta: { lat: 13.38, lon: 77.87 },
+  gowribidanur: { lat: 13.61, lon: 77.52 },
+  chikkaballapur: { lat: 13.43, lon: 77.73 },
+  sediego: { lat: 9.38, lon: -5.48 },
+  sobara: { lat: 9.25, lon: -5.55 },
+  saplisepingo: { lat: 7.92, lon: -3.62 },
+  ejura: { lat: 7.38, lon: -1.37 },
 });
 
 function cartographicOf(position) {
