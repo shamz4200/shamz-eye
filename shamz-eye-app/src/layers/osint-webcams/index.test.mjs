@@ -5720,6 +5720,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   boahia: { lat: 7.55, lon: -3.05 },
   dimandougou: { lat: 7.85, lon: -3.55 },
   iriefla: { lat: 7.55, lon: -6.05 },
+  marsenicar: { lat: 42.78, lon: 19.93 },
+  gornjarzanica: { lat: 42.85, lon: 19.93 },
+  saranci: { lat: 43.1, lon: 19.25 },
+  cerovice: { lat: 42.88, lon: 19.45 },
+  laspalomas: { lat: 33.06, lon: -107.28 },
+  engle: { lat: 33.18, lon: -106.99 },
+  serafina: { lat: 35.32, lon: -105.42 },
+  villanueva: { lat: 35.27, lon: -105.35 },
+  karwar: { lat: 14.81, lon: 74.13 },
+  joida: { lat: 15.1, lon: 74.47 },
+  castlerock: { lat: 15.4, lon: 74.33 },
+  ambikanagar: { lat: 15.2, lon: 74.55 },
+  gligbeadji: { lat: 5.48, lon: -6.25 },
+  voueboufla: { lat: 7.62, lon: -5.95 },
+  dania: { lat: 7.28, lon: -6.48 },
+  ketrobassam: { lat: 7.35, lon: -6.62 },
 });
 
 function cartographicOf(position) {
