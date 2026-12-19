@@ -6216,6 +6216,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   apekrom: { lat: 5.1, lon: -1.65 },
   akwidaa: { lat: 4.76, lon: -2.08 },
   princesstown: { lat: 4.79, lon: -2.13 },
+  milesi: { lat: 42.12, lon: 19.35 },
+  bileca: { lat: 42.87, lon: 18.43 },
+  gacko: { lat: 43.17, lon: 18.47 },
+  nevesinje: { lat: 43.26, lon: 18.11 },
+  mogollon: { lat: 33.4, lon: -108.8 },
+  santarita: { lat: 32.8, lon: -108.08 },
+  fortbayard: { lat: 32.8, lon: -108.15 },
+  queen: { lat: 32.18, lon: -104.75 },
+  kamalnagar: { lat: 18.05, lon: 77.35 },
+  nilanga: { lat: 18.12, lon: 76.75 },
+  deoni: { lat: 18.25, lon: 77.08 },
+  udgir: { lat: 18.4, lon: 77.12 },
+  kikam: { lat: 4.95, lon: -2.42 },
+  anyinase: { lat: 4.9, lon: -2.45 },
+  mpohor: { lat: 4.98, lon: -1.88 },
+  adumbanso: { lat: 5.02, lon: -1.95 },
 });
 
 function cartographicOf(position) {
