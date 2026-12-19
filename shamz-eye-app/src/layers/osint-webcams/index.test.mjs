@@ -5832,6 +5832,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   sobara: { lat: 9.25, lon: -5.55 },
   saplisepingo: { lat: 7.92, lon: -3.62 },
   ejura: { lat: 7.38, lon: -1.37 },
+  klucevo: { lat: 42.85, lon: 18.9 },
+  gornjeselo: { lat: 42.7, lon: 19.2 },
+  dragovica: { lat: 43.12, lon: 19.18 },
+  gradina: { lat: 42.68, lon: 19.35 },
+  fortsumner: { lat: 34.47, lon: -104.24 },
+  eaglenest: { lat: 36.56, lon: -105.26 },
+  angelfire: { lat: 36.39, lon: -105.29 },
+  tajique: { lat: 34.75, lon: -106.27 },
+  devanahalli: { lat: 13.25, lon: 77.71 },
+  nelamangala: { lat: 13.08, lon: 77.39 },
+  kanakapura: { lat: 12.55, lon: 77.42 },
+  kollegal: { lat: 12.15, lon: 77.11 },
+  mampong: { lat: 7.07, lon: -1.4 },
+  konongo: { lat: 6.62, lon: -1.22 },
+  kintampo: { lat: 8.05, lon: -1.73 },
+  wenchi: { lat: 7.73, lon: -2.1 },
 });
 
 function cartographicOf(position) {
