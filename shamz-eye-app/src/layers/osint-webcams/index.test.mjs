@@ -5784,6 +5784,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bonguera: { lat: 7.28, lon: -4.55 },
   kouadioblekro: { lat: 7.15, lon: -4.85 },
   mamini: { lat: 7.92, lon: -5.12 },
+  ugnji: { lat: 42.33, lon: 18.98 },
+  mosori: { lat: 42.5, lon: 19.02 },
+  bogicevici: { lat: 42.6, lon: 19.15 },
+  jelenak: { lat: 42.55, lon: 19.05 },
+  galisteo: { lat: 35.39, lon: -105.95 },
+  lamy: { lat: 35.48, lon: -105.88 },
+  glorieta: { lat: 35.57, lon: -105.77 },
+  pastura: { lat: 34.82, lon: -105.05 },
+  hirekerur: { lat: 14.46, lon: 75.38 },
+  shiggaon: { lat: 14.99, lon: 75.22 },
+  navalgund: { lat: 15.57, lon: 75.37 },
+  annigeri: { lat: 15.42, lon: 75.43 },
+  kondrobo: { lat: 7.68, lon: -5.25 },
+  ayaousran: { lat: 7.55, lon: -5.42 },
+  krofoinsou: { lat: 7.72, lon: -5.55 },
+  yaossedougou: { lat: 8.22, lon: -4.85 },
 });
 
 function cartographicOf(position) {
