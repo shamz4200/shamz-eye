@@ -5576,6 +5576,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   eloka: { lat: 5.35, lon: -3.85 },
   assouinde: { lat: 5.15, lon: -3.05 },
   ebonou: { lat: 5.12, lon: -4.95 },
+  mozura: { lat: 41.98, lon: 19.22 },
+  grbavci: { lat: 42.4, lon: 19.32 },
+  djurmani: { lat: 42.13, lon: 19.25 },
+  rezevici: { lat: 42.2, lon: 18.92 },
+  hillsboro: { lat: 32.92, lon: -107.57 },
+  bluewater: { lat: 35.28, lon: -108.03 },
+  yahtahey: { lat: 35.62, lon: -108.85 },
+  coyotecanyon: { lat: 35.75, lon: -108.65 },
+  gurupura: { lat: 12.98, lon: 74.92 },
+  naravi: { lat: 13.1, lon: 75.08 },
+  hiriyadka: { lat: 13.37, lon: 74.83 },
+  ajekar: { lat: 13.5, lon: 75.0 },
+  ebrah: { lat: 5.38, lon: -3.72 },
+  nzianouan: { lat: 5.98, lon: -4.92 },
+  ahouanou: { lat: 5.28, lon: -4.85 },
+  bouboury: { lat: 5.35, lon: -4.95 },
 });
 
 function cartographicOf(position) {
