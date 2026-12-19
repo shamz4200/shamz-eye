@@ -5736,6 +5736,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   voueboufla: { lat: 7.62, lon: -5.95 },
   dania: { lat: 7.28, lon: -6.48 },
   ketrobassam: { lat: 7.35, lon: -6.62 },
+  novsici: { lat: 42.68, lon: 19.95 },
+  zorici: { lat: 42.72, lon: 19.92 },
+  masnica: { lat: 42.75, lon: 19.88 },
+  skic: { lat: 42.78, lon: 19.85 },
+  lajoya: { lat: 34.32, lon: -106.85 },
+  bernardo: { lat: 34.42, lon: -106.83 },
+  rincon: { lat: 32.72, lon: -107.08 },
+  radiumsprings: { lat: 32.48, lon: -106.93 },
+  londa: { lat: 15.47, lon: 74.5 },
+  yellapur: { lat: 14.96, lon: 74.71 },
+  mundgod: { lat: 14.97, lon: 75.03 },
+  haliyal: { lat: 15.33, lon: 74.77 },
+  pakouabo: { lat: 6.98, lon: -5.85 },
+  tibeita: { lat: 7.05, lon: -5.72 },
+  guepahouo: { lat: 6.55, lon: -5.85 },
+  tonla: { lat: 6.48, lon: -5.72 },
 });
 
 function cartographicOf(position) {
