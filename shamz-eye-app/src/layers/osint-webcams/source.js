@@ -2313,7 +2313,15 @@ export function createOsintWebcamsSource({
      * palli, innanje,
      * nitte, moodubelle,
      * gadouan, namane,
-     * zaibo, grihiri).
+     * zaibo, grihiri,
+     * staribar, kolomza,
+     * gorovici, kazanci,
+     * breadsprings, jonesranch,
+     * budville, paraje,
+     * bommarabettu, padukere,
+     * hoode, tonse,
+     * tapeguia, dahiri,
+     * attoutou, adaou).
      * Every call re-hits the Windy API server-side — free-tier image
      * URLs expire after 10 minutes, so nothing here is cached.
      * `offset` pages through the region 50 at a time (default 0);
