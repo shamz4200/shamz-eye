@@ -5976,6 +5976,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   prestea: { lat: 5.43, lon: -2.13 },
   bogoso: { lat: 5.57, lon: -2.0 },
   axim: { lat: 4.87, lon: -2.24 },
+  ograde: { lat: 42.72, lon: 19.72 },
+  podvrs: { lat: 42.55, lon: 19.52 },
+  porije: { lat: 42.52, lon: 19.48 },
+  pozeg: { lat: 42.48, lon: 19.42 },
+  yeso: { lat: 34.43, lon: -104.61 },
+  mountdora: { lat: 36.28, lon: -103.22 },
+  naravisa: { lat: 35.61, lon: -103.1 },
+  stanley: { lat: 35.15, lon: -106.01 },
+  challakere: { lat: 14.31, lon: 76.65 },
+  hiriyur: { lat: 13.95, lon: 76.62 },
+  hosadurga: { lat: 13.8, lon: 76.28 },
+  molakalmuru: { lat: 14.73, lon: 76.77 },
+  hohoe: { lat: 7.15, lon: 0.47 },
+  kpando: { lat: 7.0, lon: 0.3 },
+  akatsi: { lat: 6.12, lon: 0.8 },
+  anloga: { lat: 5.78, lon: 0.9 },
 });
 
 function cartographicOf(position) {
