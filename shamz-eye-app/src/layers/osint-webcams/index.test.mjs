@@ -6056,6 +6056,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   winneba: { lat: 5.35, lon: -0.62 },
   apam: { lat: 5.28, lon: -0.73 },
   saltpond: { lat: 5.2, lon: -1.06 },
+  zalevo: { lat: 42.15, lon: 18.55 },
+  zecice: { lat: 42.1, lon: 18.5 },
+  zivkovici: { lat: 42.05, lon: 18.45 },
+  zvijerina: { lat: 42.0, lon: 18.4 },
+  maljamar: { lat: 32.85, lon: -103.78 },
+  granquivira: { lat: 34.27, lon: -106.09 },
+  laloma: { lat: 35.3, lon: -104.85 },
+  rociada: { lat: 35.83, lon: -105.42 },
+  hukkeri: { lat: 16.23, lon: 74.6 },
+  raibag: { lat: 16.48, lon: 74.78 },
+  hungund: { lat: 16.06, lon: 76.06 },
+  bilgi: { lat: 16.33, lon: 75.62 },
+  mankessim: { lat: 5.27, lon: -1.02 },
+  essam: { lat: 6.02, lon: -2.8 },
+  asamankese: { lat: 5.87, lon: -0.67 },
+  nsawam: { lat: 5.81, lon: -0.35 },
 });
 
 function cartographicOf(position) {
