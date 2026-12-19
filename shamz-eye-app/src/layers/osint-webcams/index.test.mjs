@@ -5864,6 +5864,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   nkoranza: { lat: 7.57, lon: -1.7 },
   atebubu: { lat: 7.75, lon: -0.98 },
   yeji: { lat: 8.23, lon: -0.65 },
+  djurdjevicatara: { lat: 43.15, lon: 19.3 },
+  stozer: { lat: 43.05, lon: 19.3 },
+  potrk: { lat: 43.02, lon: 19.62 },
+  srdjevac: { lat: 42.98, lon: 19.82 },
+  cliff: { lat: 32.96, lon: -108.63 },
+  monero: { lat: 36.98, lon: -106.87 },
+  dulce: { lat: 36.93, lon: -106.99 },
+  seboyeta: { lat: 35.2, lon: -107.35 },
+  halebidu: { lat: 13.21, lon: 75.99 },
+  banavara: { lat: 13.42, lon: 76.18 },
+  bhadravati: { lat: 13.85, lon: 75.7 },
+  nyamati: { lat: 14.14, lon: 75.58 },
+  berekum: { lat: 7.45, lon: -2.58 },
+  dormaa: { lat: 7.28, lon: -2.87 },
+  bechem: { lat: 7.08, lon: -2.03 },
+  goaso: { lat: 6.8, lon: -2.52 },
 });
 
 function cartographicOf(position) {
