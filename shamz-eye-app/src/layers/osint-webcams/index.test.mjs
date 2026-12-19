@@ -5880,6 +5880,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   dormaa: { lat: 7.28, lon: -2.87 },
   bechem: { lat: 7.08, lon: -2.03 },
   goaso: { lat: 6.8, lon: -2.52 },
+  botun: { lat: 42.4, lon: 19.27 },
+  zupa: { lat: 42.8, lon: 18.88 },
+  kovacevici: { lat: 42.75, lon: 19.1 },
+  meljak: { lat: 43.35, lon: 19.02 },
+  grants: { lat: 35.15, lon: -107.85 },
+  lybrook: { lat: 36.15, lon: -107.6 },
+  nageezi: { lat: 36.24, lon: -107.73 },
+  huerfano: { lat: 36.6, lon: -107.85 },
+  arasikere: { lat: 13.31, lon: 76.26 },
+  tarikere: { lat: 13.71, lon: 75.81 },
+  ajjampura: { lat: 13.72, lon: 76.01 },
+  harihar: { lat: 14.51, lon: 75.81 },
+  sampa: { lat: 7.95, lon: -2.7 },
+  nsawkaw: { lat: 7.82, lon: -2.32 },
+  damongo: { lat: 9.08, lon: -1.82 },
+  yendi: { lat: 9.43, lon: 0.01 },
 });
 
 function cartographicOf(position) {
