@@ -6232,6 +6232,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   anyinase: { lat: 4.9, lon: -2.45 },
   mpohor: { lat: 4.98, lon: -1.88 },
   adumbanso: { lat: 5.02, lon: -1.95 },
+  visegrad: { lat: 43.78, lon: 19.29 },
+  gorazde: { lat: 43.67, lon: 18.97 },
+  rogatica: { lat: 43.8, lon: 18.99 },
+  sokolac: { lat: 43.93, lon: 18.79 },
+  riorancho: { lat: 35.23, lon: -106.66 },
+  ziapueblo: { lat: 35.51, lon: -106.72 },
+  santaanapueblo: { lat: 35.33, lon: -106.55 },
+  losranchos: { lat: 35.17, lon: -106.65 },
+  surpur: { lat: 16.52, lon: 76.79 },
+  hunasagi: { lat: 16.47, lon: 76.57 },
+  ausa: { lat: 18.25, lon: 76.5 },
+  ahmedpur: { lat: 18.7, lon: 77.02 },
+  koforidua: { lat: 6.09, lon: -0.26 },
+  anyinam: { lat: 6.38, lon: -0.55 },
+  bunso: { lat: 6.28, lon: -0.46 },
+  akropong: { lat: 5.97, lon: -0.08 },
 });
 
 function cartographicOf(position) {
