@@ -6040,6 +6040,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   komenda: { lat: 5.05, lon: -1.5 },
   capecoast: { lat: 5.11, lon: -1.25 },
   elmina: { lat: 5.08, lon: -1.35 },
+  lastvagrbaljska: { lat: 42.3, lon: 18.78 },
+  zagorac: { lat: 42.25, lon: 18.65 },
+  vranovici: { lat: 42.4, lon: 18.8 },
+  vrsno: { lat: 42.3, lon: 18.7 },
+  veguita: { lat: 34.51, lon: -106.77 },
+  conchasdam: { lat: 35.4, lon: -104.19 },
+  milnesand: { lat: 33.65, lon: -103.2 },
+  monument: { lat: 32.62, lon: -103.28 },
+  jagalur: { lat: 14.52, lon: 76.32 },
+  pandavapura: { lat: 12.5, lon: 76.68 },
+  shravanabelagola: { lat: 12.86, lon: 76.49 },
+  hangal: { lat: 14.77, lon: 75.12 },
+  adafoah: { lat: 5.78, lon: 0.63 },
+  winneba: { lat: 5.35, lon: -0.62 },
+  apam: { lat: 5.28, lon: -0.73 },
+  saltpond: { lat: 5.2, lon: -1.06 },
 });
 
 function cartographicOf(position) {
