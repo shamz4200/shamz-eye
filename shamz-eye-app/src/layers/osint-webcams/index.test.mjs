@@ -5848,6 +5848,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   konongo: { lat: 6.62, lon: -1.22 },
   kintampo: { lat: 8.05, lon: -1.73 },
   wenchi: { lat: 7.73, lon: -2.1 },
+  bukovac: { lat: 42.55, lon: 19.45 },
+  trnovo: { lat: 42.95, lon: 19.62 },
+  mijakovici: { lat: 43.25, lon: 19.7 },
+  kremenjaca: { lat: 43.05, lon: 19.85 },
+  manzano: { lat: 34.62, lon: -106.35 },
+  scholle: { lat: 34.4, lon: -106.2 },
+  bosquefarms: { lat: 34.85, lon: -106.72 },
+  algodones: { lat: 35.35, lon: -106.48 },
+  kunigal: { lat: 13.02, lon: 77.03 },
+  gubbi: { lat: 13.31, lon: 77.1 },
+  tiptur: { lat: 13.26, lon: 76.48 },
+  nagamangala: { lat: 12.82, lon: 76.75 },
+  techiman: { lat: 7.58, lon: -1.93 },
+  nkoranza: { lat: 7.57, lon: -1.7 },
+  atebubu: { lat: 7.75, lon: -0.98 },
+  yeji: { lat: 8.23, lon: -0.65 },
 });
 
 function cartographicOf(position) {
