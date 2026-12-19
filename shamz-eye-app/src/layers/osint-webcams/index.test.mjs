@@ -6184,6 +6184,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kwanyako: { lat: 5.58, lon: -0.65 },
   hemang: { lat: 5.57, lon: -1.42 },
   agona: { lat: 5.52, lon: -0.72 },
+  sinanovice: { lat: 42.82, lon: 20.22 },
+  vuca: { lat: 42.75, lon: 20.15 },
+  tomici: { lat: 42.6, lon: 19.05 },
+  milici: { lat: 42.35, lon: 19.15 },
+  gage: { lat: 32.21, lon: -107.97 },
+  separ: { lat: 32.21, lon: -108.42 },
+  steins: { lat: 32.22, lon: -109.02 },
+  tsebonito: { lat: 35.55, lon: -109.05 },
+  chitaguppa: { lat: 17.7, lon: 77.32 },
+  mannaekheli: { lat: 17.85, lon: 77.05 },
+  kushnoor: { lat: 18.05, lon: 77.3 },
+  ekamba: { lat: 18.1, lon: 77.45 },
+  bompata: { lat: 6.42, lon: -1.28 },
+  juaben: { lat: 6.8, lon: -1.4 },
+  oyoko: { lat: 6.95, lon: -1.25 },
+  asokore: { lat: 6.92, lon: -1.22 },
 });
 
 function cartographicOf(position) {
