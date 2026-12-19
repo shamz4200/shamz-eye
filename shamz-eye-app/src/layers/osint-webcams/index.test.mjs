@@ -5960,6 +5960,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   jasikan: { lat: 7.45, lon: 0.47 },
   sawla: { lat: 9.28, lon: -2.42 },
   bimbilla: { lat: 8.85, lon: 0.05 },
+  vranjestica: { lat: 42.8, lon: 19.6 },
+  padez: { lat: 42.85, lon: 19.4 },
+  jasenova: { lat: 42.75, lon: 19.42 },
+  dragosava: { lat: 42.7, lon: 19.38 },
+  texico: { lat: 34.38, lon: -103.05 },
+  pinosaltos: { lat: 32.87, lon: -108.22 },
+  sanlorenzo: { lat: 32.83, lon: -107.92 },
+  lamesa: { lat: 32.12, lon: -106.7 },
+  chitradurga: { lat: 14.23, lon: 76.4 },
+  doddaballapur: { lat: 13.29, lon: 77.54 },
+  channapatna: { lat: 12.65, lon: 77.21 },
+  malavalli: { lat: 12.38, lon: 77.06 },
+  tarkwa: { lat: 5.3, lon: -1.98 },
+  prestea: { lat: 5.43, lon: -2.13 },
+  bogoso: { lat: 5.57, lon: -2.0 },
+  axim: { lat: 4.87, lon: -2.24 },
 });
 
 function cartographicOf(position) {
