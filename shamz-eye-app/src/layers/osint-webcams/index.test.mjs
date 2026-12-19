@@ -5992,6 +5992,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kpando: { lat: 7.0, lon: 0.3 },
   akatsi: { lat: 6.12, lon: 0.8 },
   anloga: { lat: 5.78, lon: 0.9 },
+  ljeskopolje: { lat: 42.42, lon: 19.15 },
+  gornjabukovica: { lat: 42.62, lon: 19.25 },
+  klopot: { lat: 42.58, lon: 19.42 },
+  brljevo: { lat: 43.15, lon: 18.78 },
+  solano: { lat: 35.92, lon: -104.07 },
+  pasamonte: { lat: 36.3, lon: -103.64 },
+  norton: { lat: 35.85, lon: -103.55 },
+  dawson: { lat: 36.63, lon: -104.78 },
+  pavagada: { lat: 14.1, lon: 77.28 },
+  sira: { lat: 13.74, lon: 76.91 },
+  koratagere: { lat: 13.52, lon: 77.24 },
+  madhugiri: { lat: 13.66, lon: 77.21 },
+  elubo: { lat: 5.29, lon: -2.77 },
+  halfassini: { lat: 5.05, lon: -2.88 },
+  eikwe: { lat: 4.99, lon: -2.72 },
+  samreboi: { lat: 5.6, lon: -2.55 },
 });
 
 function cartographicOf(position) {
