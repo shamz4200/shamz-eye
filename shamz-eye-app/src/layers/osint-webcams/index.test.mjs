@@ -6168,6 +6168,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   nkroful: { lat: 4.96, lon: -2.32 },
   atuabo: { lat: 4.98, lon: -2.6 },
   beyin: { lat: 5.03, lon: -2.58 },
+  koljeno: { lat: 42.92, lon: 20.08 },
+  plunce: { lat: 42.88, lon: 20.18 },
+  radetina: { lat: 42.76, lon: 20.05 },
+  seosnica: { lat: 42.9, lon: 20.22 },
+  whitescity: { lat: 32.18, lon: -104.37 },
+  lakewood: { lat: 32.65, lon: -104.38 },
+  montezuma: { lat: 35.65, lon: -105.28 },
+  guadalupita: { lat: 36.12, lon: -105.28 },
+  humnabad: { lat: 17.77, lon: 77.13 },
+  bhalki: { lat: 18.03, lon: 77.22 },
+  basavakalyan: { lat: 17.87, lon: 76.95 },
+  hulsur: { lat: 18.15, lon: 77.18 },
+  nsaba: { lat: 5.58, lon: -0.73 },
+  kwanyako: { lat: 5.58, lon: -0.65 },
+  hemang: { lat: 5.57, lon: -1.42 },
+  agona: { lat: 5.52, lon: -0.72 },
 });
 
 function cartographicOf(position) {
