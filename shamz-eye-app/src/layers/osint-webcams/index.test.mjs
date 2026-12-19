@@ -5768,6 +5768,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ogoudou: { lat: 5.85, lon: -5.18 },
   becedibrignan: { lat: 6.18, lon: -3.88 },
   ananguie: { lat: 6.12, lon: -3.98 },
+  majstori: { lat: 42.4, lon: 18.85 },
+  sekulici: { lat: 42.58, lon: 19.12 },
+  kujava: { lat: 42.47, lon: 19.03 },
+  pecurice: { lat: 42.05, lon: 19.18 },
+  fairacres: { lat: 32.32, lon: -106.83 },
+  chamberino: { lat: 32.02, lon: -106.68 },
+  santafe: { lat: 35.69, lon: -105.94 },
+  taos: { lat: 36.44, lon: -105.55 },
+  channagiri: { lat: 14.03, lon: 75.93 },
+  harapanahalli: { lat: 14.79, lon: 75.98 },
+  byadgi: { lat: 14.68, lon: 75.48 },
+  savnur: { lat: 14.97, lon: 75.33 },
+  kondossou: { lat: 7.35, lon: -4.48 },
+  bonguera: { lat: 7.28, lon: -4.55 },
+  kouadioblekro: { lat: 7.15, lon: -4.85 },
+  mamini: { lat: 7.92, lon: -5.12 },
 });
 
 function cartographicOf(position) {
