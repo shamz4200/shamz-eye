@@ -6700,6 +6700,24 @@ export const WINDY_REGIONS = Object.freeze({
   dadieso: Object.freeze({ lat: 6.08, lon: -3.08, radius: 50 }),
   akontombra: Object.freeze({ lat: 6.08, lon: -2.35, radius: 50 }),
   bandankwanta: Object.freeze({ lat: 8.37, lon: -2.35, radius: 50 }),
+  // Worldwide batch 369 (2026-12-19, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  radovce: Object.freeze({ lat: 42.52, lon: 18.92, radius: 50 }),
+  dobrakovo: Object.freeze({ lat: 43.0, lon: 19.78, radius: 50 }),
+  dubovo: Object.freeze({ lat: 42.98, lon: 19.62, radius: 50 }),
+  jablan: Object.freeze({ lat: 42.88, lon: 19.7, radius: 50 }),
+  cedarcrest: Object.freeze({ lat: 35.13, lon: -106.37, radius: 50 }),
+  eldorado: Object.freeze({ lat: 35.55, lon: -105.92, radius: 50 }),
+  isleta: Object.freeze({ lat: 34.91, lon: -106.69, radius: 50 }),
+  lakearthur: Object.freeze({ lat: 33.0, lon: -104.37, radius: 50 }),
+  lakshmeshwar: Object.freeze({ lat: 15.13, lon: 75.47, radius: 50 }),
+  shirahatti: Object.freeze({ lat: 15.23, lon: 75.58, radius: 50 }),
+  narasimharajapura: Object.freeze({ lat: 13.62, lon: 75.52, radius: 50 }),
+  channarayapatna: Object.freeze({ lat: 12.9, lon: 76.39, radius: 50 }),
+  kpandai: Object.freeze({ lat: 8.47, lon: -0.02, radius: 50 }),
+  ketekrachi: Object.freeze({ lat: 7.8, lon: 0.05, radius: 50 }),
+  dambai: Object.freeze({ lat: 8.07, lon: 0.18, radius: 50 }),
+  nkwanta: Object.freeze({ lat: 8.28, lon: 0.38, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
