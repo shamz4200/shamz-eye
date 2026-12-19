@@ -6200,6 +6200,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   juaben: { lat: 6.8, lon: -1.4 },
   oyoko: { lat: 6.95, lon: -1.25 },
   asokore: { lat: 6.92, lon: -1.22 },
+  moraca: { lat: 42.77, lon: 19.38 },
+  kovacici: { lat: 42.75, lon: 18.85 },
+  mokra: { lat: 42.97, lon: 19.15 },
+  frutak: { lat: 42.52, lon: 19.13 },
+  ilfeld: { lat: 35.38, lon: -105.51 },
+  lacueva: { lat: 35.86, lon: -106.66 },
+  riocommunities: { lat: 34.67, lon: -106.72 },
+  casacolorada: { lat: 34.55, lon: -106.75 },
+  dhannur: { lat: 17.95, lon: 77.15 },
+  shahabad: { lat: 17.13, lon: 76.93 },
+  jewargi: { lat: 17.08, lon: 76.78 },
+  yadrami: { lat: 17.03, lon: 77.03 },
+  effiakuma: { lat: 4.92, lon: -1.77 },
+  apekrom: { lat: 5.1, lon: -1.65 },
+  akwidaa: { lat: 4.76, lon: -2.08 },
+  princesstown: { lat: 4.79, lon: -2.13 },
 });
 
 function cartographicOf(position) {
