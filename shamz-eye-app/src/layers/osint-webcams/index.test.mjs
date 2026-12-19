@@ -5944,6 +5944,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ketekrachi: { lat: 7.8, lon: 0.05 },
   dambai: { lat: 8.07, lon: 0.18 },
   nkwanta: { lat: 8.28, lon: 0.38 },
+  lazi: { lat: 42.75, lon: 19.5 },
+  lepenci: { lat: 42.7, lon: 19.65 },
+  livadice: { lat: 42.65, lon: 19.55 },
+  negobratina: { lat: 42.78, lon: 19.78 },
+  mcintosh: { lat: 34.87, lon: -106.03 },
+  sapello: { lat: 35.73, lon: -105.25 },
+  loschavez: { lat: 34.75, lon: -106.75 },
+  sunspot: { lat: 32.79, lon: -105.82 },
+  holenarasipura: { lat: 12.78, lon: 76.24 },
+  arakalagud: { lat: 12.77, lon: 76.06 },
+  hosanagara: { lat: 13.92, lon: 75.07 },
+  thirthahalli: { lat: 13.69, lon: 75.24 },
+  kadjebi: { lat: 7.53, lon: 0.47 },
+  jasikan: { lat: 7.45, lon: 0.47 },
+  sawla: { lat: 9.28, lon: -2.42 },
+  bimbilla: { lat: 8.85, lon: 0.05 },
 });
 
 function cartographicOf(position) {
