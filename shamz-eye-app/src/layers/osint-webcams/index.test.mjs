@@ -5560,6 +5560,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   lobakuya: { lat: 5.25, lon: -6.45 },
   zanzra: { lat: 7.35, lon: -6.05 },
   taoudi: { lat: 8.05, lon: -3.05 },
+  meduzvalje: { lat: 43.05, lon: 19.02 },
+  rujista: { lat: 42.95, lon: 19.9 },
+  sjerogoste: { lat: 42.85, lon: 19.6 },
+  kodre: { lat: 41.95, lon: 19.25 },
+  smithlake: { lat: 35.65, lon: -107.98 },
+  fencelake: { lat: 35.05, lon: -108.68 },
+  apachecreek: { lat: 33.83, lon: -108.63 },
+  mimbres: { lat: 32.85, lon: -107.98 },
+  shankaranarayana: { lat: 13.5, lon: 74.9 },
+  katapady: { lat: 13.28, lon: 74.77 },
+  ujire: { lat: 13.0, lon: 75.33 },
+  perdoor: { lat: 13.42, lon: 74.95 },
+  yorobodi: { lat: 8.1, lon: -3.15 },
+  eloka: { lat: 5.35, lon: -3.85 },
+  assouinde: { lat: 5.15, lon: -3.05 },
+  ebonou: { lat: 5.12, lon: -4.95 },
 });
 
 function cartographicOf(position) {
