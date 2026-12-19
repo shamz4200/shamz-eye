@@ -5688,6 +5688,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   pindaboroko: { lat: 8.02, lon: -3.12 },
   youndouo: { lat: 9.55, lon: -2.85 },
   kalamon: { lat: 9.42, lon: -3.55 },
+  sustas: { lat: 42.12, lon: 19.05 },
+  zabrdje: { lat: 42.55, lon: 19.35 },
+  ljevaja: { lat: 43.05, lon: 19.65 },
+  pajkovir: { lat: 42.75, lon: 19.62 },
+  nutt: { lat: 32.55, lon: -107.55 },
+  lakevalley: { lat: 32.72, lon: -107.58 },
+  caballo: { lat: 32.9, lon: -107.3 },
+  garfield: { lat: 32.78, lon: -107.28 },
+  gokarna: { lat: 14.55, lon: 74.32 },
+  kumta: { lat: 14.42, lon: 74.42 },
+  murudeshwar: { lat: 14.09, lon: 74.49 },
+  someshwar: { lat: 13.1, lon: 74.78 },
+  boguedia: { lat: 6.65, lon: -6.35 },
+  kpouebo: { lat: 6.85, lon: -4.85 },
+  assakra: { lat: 6.85, lon: -4.75 },
+  kakpin: { lat: 8.42, lon: -3.42 },
 });
 
 function cartographicOf(position) {
