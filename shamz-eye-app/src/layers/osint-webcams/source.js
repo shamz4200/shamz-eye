@@ -2401,7 +2401,7 @@ export function createOsintWebcamsSource({
      * hirekerur, shiggaon,
      * navalgund, annigeri,
      * kondrobo, ayaousran,
-     * krofoinsou, yaossedougou,\n     * goranje, banjani,\n     * lukovica, bratonozici,\n     * moriarty, chilili,\n     * timberon, loving,\n     * mundargi, badami,\n     * ilkal, jamkhandi,\n     * arikokaha, lataha,\n     * kagbolodougou, diarabana,\n     * vasojevici, drobnjaci,\n     * strahovina, zavrh,\n     * bernalillo, corrales,\n     * loslunas, belen,\n     * chintamani, sidlaghatta,\n     * gowribidanur, chikkaballapur,\n     * sediego, sobara,\n     * saplisepingo, ejura).
+     * krofoinsou, yaossedougou,\n     * goranje, banjani,\n     * lukovica, bratonozici,\n     * moriarty, chilili,\n     * timberon, loving,\n     * mundargi, badami,\n     * ilkal, jamkhandi,\n     * arikokaha, lataha,\n     * kagbolodougou, diarabana,\n     * vasojevici, drobnjaci,\n     * strahovina, zavrh,\n     * bernalillo, corrales,\n     * loslunas, belen,\n     * chintamani, sidlaghatta,\n     * gowribidanur, chikkaballapur,\n     * sediego, sobara,\n     * saplisepingo, ejura,\n     * klucevo, gornjeselo,\n     * dragovica, gradina,\n     * fortsumner, eaglenest,\n     * angelfire, tajique,\n     * devanahalli, nelamangala,\n     * kanakapura, kollegal,\n     * mampong, konongo,\n     * kintampo, wenchi).
      * Every call re-hits the Windy API server-side — free-tier image
      * URLs expire after 10 minutes, so nothing here is cached.
      * `offset` pages through the region 50 at a time (default 0);
