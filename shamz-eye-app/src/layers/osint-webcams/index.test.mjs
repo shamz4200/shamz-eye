@@ -5592,6 +5592,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   nzianouan: { lat: 5.98, lon: -4.92 },
   ahouanou: { lat: 5.28, lon: -4.85 },
   bouboury: { lat: 5.35, lon: -4.95 },
+  velikipijesak: { lat: 42.03, lon: 19.15 },
+  mrkojevici: { lat: 42.03, lon: 19.28 },
+  brezojevice: { lat: 42.62, lon: 19.85 },
+  trpezi: { lat: 42.85, lon: 20.02 },
+  fortwingate: { lat: 35.47, lon: -108.55 },
+  crownpoint: { lat: 35.69, lon: -108.15 },
+  pueblopintado: { lat: 35.98, lon: -107.6 },
+  torreon: { lat: 35.78, lon: -107.2 },
+  bajagoli: { lat: 13.18, lon: 75.0 },
+  kateel: { lat: 13.05, lon: 74.87 },
+  palimar: { lat: 13.18, lon: 74.78 },
+  yermal: { lat: 13.18, lon: 74.75 },
+  boniere: { lat: 8.75, lon: -4.72 },
+  gbonhouye: { lat: 7.05, lon: -8.15 },
+  ziriglo: { lat: 5.55, lon: -7.25 },
+  daobly: { lat: 5.62, lon: -7.18 },
 });
 
 function cartographicOf(position) {
