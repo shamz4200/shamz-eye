@@ -5624,6 +5624,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   namane: { lat: 6.35, lon: -6.35 },
   zaibo: { lat: 6.75, lon: -6.55 },
   grihiri: { lat: 5.05, lon: -6.15 },
+  staribar: { lat: 42.08, lon: 19.13 },
+  kolomza: { lat: 42.08, lon: 19.28 },
+  gorovici: { lat: 42.32, lon: 18.85 },
+  kazanci: { lat: 42.95, lon: 18.65 },
+  breadsprings: { lat: 35.42, lon: -108.48 },
+  jonesranch: { lat: 35.44, lon: -108.25 },
+  budville: { lat: 35.05, lon: -107.55 },
+  paraje: { lat: 35.09, lon: -107.47 },
+  bommarabettu: { lat: 13.28, lon: 74.82 },
+  padukere: { lat: 13.38, lon: 74.68 },
+  hoode: { lat: 13.42, lon: 74.7 },
+  tonse: { lat: 13.48, lon: 74.72 },
+  tapeguia: { lat: 6.42, lon: -6.48 },
+  dahiri: { lat: 5.12, lon: -5.55 },
+  attoutou: { lat: 5.28, lon: -4.72 },
+  adaou: { lat: 5.42, lon: -3.18 },
 });
 
 function cartographicOf(position) {
