@@ -6088,6 +6088,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   donkorkrom: { lat: 6.72, lon: -0.02 },
   akosombo: { lat: 6.3, lon: 0.05 },
   kpong: { lat: 6.15, lon: 0.07 },
+  smrcevo: { lat: 42.65, lon: 19.3 },
+  pepice: { lat: 42.63, lon: 19.78 },
+  tusina: { lat: 42.92, lon: 19.22 },
+  lisina: { lat: 43.05, lon: 18.9 },
+  threerivers: { lat: 33.42, lon: -106.0 },
+  jicarilla: { lat: 33.87, lon: -105.67 },
+  montoya: { lat: 35.1, lon: -104.07 },
+  forrest: { lat: 34.68, lon: -103.7 },
+  basavanabagewadi: { lat: 16.57, lon: 75.97 },
+  talikoti: { lat: 16.48, lon: 76.32 },
+  devarahippargi: { lat: 16.63, lon: 76.15 },
+  sankeshwar: { lat: 16.25, lon: 74.48 },
+  somanya: { lat: 6.1, lon: -0.02 },
+  begoro: { lat: 6.38, lon: -0.38 },
+  akimoda: { lat: 5.93, lon: -0.99 },
+  mpraeso: { lat: 6.59, lon: -0.73 },
 });
 
 function cartographicOf(position) {
