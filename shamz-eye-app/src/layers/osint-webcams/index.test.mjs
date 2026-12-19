@@ -6008,6 +6008,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   halfassini: { lat: 5.05, lon: -2.88 },
   eikwe: { lat: 4.99, lon: -2.72 },
   samreboi: { lat: 5.6, lon: -2.55 },
+  sreckovo: { lat: 43.08, lon: 19.82 },
+  strasina: { lat: 43.12, lon: 19.72 },
+  sudovici: { lat: 42.95, lon: 19.35 },
+  svaric: { lat: 42.9, lon: 19.3 },
+  ocate: { lat: 36.18, lon: -105.05 },
+  colfax: { lat: 36.5, lon: -104.8 },
+  sandiapark: { lat: 35.18, lon: -106.38 },
+  lumberton: { lat: 36.93, lon: -106.92 },
+  turuvekere: { lat: 13.16, lon: 76.67 },
+  chikkanayakanahalli: { lat: 13.42, lon: 76.62 },
+  kallambella: { lat: 13.42, lon: 77.02 },
+  hoskote: { lat: 13.07, lon: 77.8 },
+  asankrangwa: { lat: 5.82, lon: -2.42 },
+  wassaakropong: { lat: 5.82, lon: -2.23 },
+  dunkwa: { lat: 5.97, lon: -1.78 },
+  assinfoso: { lat: 5.7, lon: -1.28 },
 });
 
 function cartographicOf(position) {
