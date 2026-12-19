@@ -5656,6 +5656,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   amelekia: { lat: 6.75, lon: -3.28 },
   aniassue: { lat: 6.85, lon: -3.22 },
   yakassefeyasse: { lat: 6.78, lon: -3.05 },
+  milogora: { lat: 42.98, lon: 19.05 },
+  doljani: { lat: 42.85, lon: 19.25 },
+  unijerina: { lat: 42.62, lon: 18.62 },
+  vrbanj: { lat: 42.55, lon: 18.55 },
+  faywood: { lat: 32.55, lon: -107.88 },
+  georgetown: { lat: 32.92, lon: -107.92 },
+  lemitar: { lat: 34.15, lon: -106.92 },
+  jarales: { lat: 34.72, lon: -106.78 },
+  padumarnad: { lat: 13.05, lon: 75.02 },
+  hosmar: { lat: 13.02, lon: 75.05 },
+  nellikar: { lat: 13.12, lon: 74.95 },
+  shirthady: { lat: 13.02, lon: 75.12 },
+  tougbo: { lat: 9.42, lon: -3.35 },
+  koutouba: { lat: 8.18, lon: -3.12 },
+  gnatroa: { lat: 6.35, lon: -6.15 },
+  ibogouhe: { lat: 6.18, lon: -6.32 },
 });
 
 function cartographicOf(position) {
