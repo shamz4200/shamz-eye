@@ -6072,6 +6072,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   essam: { lat: 6.02, lon: -2.8 },
   asamankese: { lat: 5.87, lon: -0.67 },
   nsawam: { lat: 5.81, lon: -0.35 },
+  vucjido: { lat: 42.83, lon: 18.45 },
+  zaslap: { lat: 42.75, lon: 18.52 },
+  osjecenica: { lat: 42.9, lon: 18.62 },
+  vojkovici: { lat: 42.45, lon: 18.95 },
+  vallecitos: { lat: 36.55, lon: -106.08 },
+  losojos: { lat: 36.73, lon: -106.58 },
+  tohajiilee: { lat: 35.08, lon: -107.08 },
+  canoncito: { lat: 35.17, lon: -106.95 },
+  guledgudda: { lat: 16.05, lon: 75.8 },
+  muddebihal: { lat: 16.34, lon: 76.13 },
+  sindgi: { lat: 16.92, lon: 76.23 },
+  indi: { lat: 17.17, lon: 75.95 },
+  suhum: { lat: 6.04, lon: -0.45 },
+  donkorkrom: { lat: 6.72, lon: -0.02 },
+  akosombo: { lat: 6.3, lon: 0.05 },
+  kpong: { lat: 6.15, lon: 0.07 },
 });
 
 function cartographicOf(position) {
