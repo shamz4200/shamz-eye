@@ -6024,6 +6024,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   wassaakropong: { lat: 5.82, lon: -2.23 },
   dunkwa: { lat: 5.97, lon: -1.78 },
   assinfoso: { lat: 5.7, lon: -1.28 },
+  todorici: { lat: 42.8, lon: 19.2 },
+  trnovice: { lat: 42.75, lon: 19.15 },
+  tunjevo: { lat: 42.7, lon: 19.1 },
+  ugljenica: { lat: 42.6, lon: 19.0 },
+  fierro: { lat: 32.86, lon: -108.09 },
+  cedarvale: { lat: 34.43, lon: -105.8 },
+  bosque: { lat: 34.57, lon: -106.83 },
+  trementina: { lat: 35.4, lon: -104.79 },
+  anekal: { lat: 12.71, lon: 77.7 },
+  bidadi: { lat: 12.8, lon: 77.39 },
+  maddur: { lat: 12.58, lon: 77.05 },
+  srirangapatna: { lat: 12.42, lon: 76.69 },
+  twifopraso: { lat: 5.61, lon: -1.55 },
+  komenda: { lat: 5.05, lon: -1.5 },
+  capecoast: { lat: 5.11, lon: -1.25 },
+  elmina: { lat: 5.08, lon: -1.35 },
 });
 
 function cartographicOf(position) {
