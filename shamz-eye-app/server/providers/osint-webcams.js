@@ -7618,6 +7618,24 @@ export const WINDY_REGIONS = Object.freeze({
   kitale: Object.freeze({ lat: 1.02, lon: 35.01, radius: 50 }),
   kakamega: Object.freeze({ lat: 0.28, lon: 34.75, radius: 50 }),
   jinja: Object.freeze({ lat: 0.42, lon: 33.2, radius: 50 }),
+  // Worldwide batch 420 (2026-12-20, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  groningen: Object.freeze({ lat: 53.22, lon: 6.57, radius: 50 }),
+  leeuwarden: Object.freeze({ lat: 53.2, lon: 5.8, radius: 50 }),
+  zwolle: Object.freeze({ lat: 52.51, lon: 6.09, radius: 50 }),
+  apeldoorn: Object.freeze({ lat: 52.21, lon: 5.97, radius: 50 }),
+  rockford: Object.freeze({ lat: 42.27, lon: -89.09, radius: 50 }),
+  champaign: Object.freeze({ lat: 40.12, lon: -88.24, radius: 50 }),
+  grandrapids: Object.freeze({ lat: 42.96, lon: -85.67, radius: 50 }),
+  lansing: Object.freeze({ lat: 42.73, lon: -84.56, radius: 50 }),
+  ipoh: Object.freeze({ lat: 4.6, lon: 101.09, radius: 50 }),
+  kotakinabalu: Object.freeze({ lat: 5.98, lon: 116.07, radius: 50 }),
+  kuantan: Object.freeze({ lat: 3.81, lon: 103.33, radius: 50 }),
+  malacca: Object.freeze({ lat: 2.19, lon: 102.25, radius: 50 }),
+  gondar: Object.freeze({ lat: 12.6, lon: 37.47, radius: 50 }),
+  bahirdar: Object.freeze({ lat: 11.57, lon: 37.39, radius: 50 }),
+  hawassa: Object.freeze({ lat: 7.05, lon: 38.48, radius: 50 }),
+  diredawa: Object.freeze({ lat: 9.59, lon: 41.87, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
