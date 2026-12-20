@@ -6792,6 +6792,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bujumbura: { lat: -3.38, lon: 29.36 },
   moroni: { lat: -11.72, lon: 43.87 },
   portlouis: { lat: -20.16, lon: 57.5 },
+  hamm: { lat: 51.68, lon: 7.82 },
+  herne: { lat: 51.54, lon: 7.22 },
+  solingen: { lat: 51.17, lon: 7.08 },
+  leverkusen: { lat: 51.03, lon: 6.98 },
+  masoncity: { lat: 43.15, lon: -93.2 },
+  fortdodge: { lat: 42.51, lon: -94.17 },
+  councilbluffs: { lat: 41.26, lon: -95.86 },
+  grandisland: { lat: 40.92, lon: -98.34 },
+  lucena: { lat: 13.94, lon: 121.62 },
+  batangas: { lat: 13.76, lon: 121.05 },
+  antipolo: { lat: 14.59, lon: 121.18 },
+  dasmarinas: { lat: 14.33, lon: 120.94 },
+  kabwe: { lat: -14.45, lon: 28.45 },
+  livingstone: { lat: -17.84, lon: 25.85 },
+  chipata: { lat: -13.63, lon: 32.65 },
+  solwezi: { lat: -12.17, lon: 26.4 },
 });
 
 function cartographicOf(position) {
