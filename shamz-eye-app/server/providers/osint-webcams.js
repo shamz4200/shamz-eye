@@ -7492,6 +7492,24 @@ export const WINDY_REGIONS = Object.freeze({
   maroua: Object.freeze({ lat: 10.59, lon: 14.32, radius: 50 }),
   bafoussam: Object.freeze({ lat: 5.48, lon: 10.42, radius: 50 }),
   ngaoundere: Object.freeze({ lat: 7.32, lon: 13.58, radius: 50 }),
+  // Worldwide batch 413 (2026-12-20, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  opole: Object.freeze({ lat: 50.68, lon: 17.92, radius: 50 }),
+  gorzowwielkopolski: Object.freeze({ lat: 52.73, lon: 15.24, radius: 50 }),
+  zielonagora: Object.freeze({ lat: 51.94, lon: 15.51, radius: 50 }),
+  legnica: Object.freeze({ lat: 51.21, lon: 16.16, radius: 50 }),
+  reddeer: Object.freeze({ lat: 52.27, lon: -113.81, radius: 50 }),
+  lethbridge: Object.freeze({ lat: 49.7, lon: -112.84, radius: 50 }),
+  medicinehat: Object.freeze({ lat: 50.04, lon: -110.68, radius: 50 }),
+  fortmcmurray: Object.freeze({ lat: 56.73, lon: -111.38, radius: 50 }),
+  darbhanga: Object.freeze({ lat: 26.15, lon: 85.9, radius: 50 }),
+  purnia: Object.freeze({ lat: 25.78, lon: 87.47, radius: 50 }),
+  begusarai: Object.freeze({ lat: 25.42, lon: 86.13, radius: 50 }),
+  katihar: Object.freeze({ lat: 25.54, lon: 87.57, radius: 50 }),
+  berberati: Object.freeze({ lat: 4.26, lon: 15.79, radius: 50 }),
+  bouar: Object.freeze({ lat: 5.95, lon: 15.6, radius: 50 }),
+  bambari: Object.freeze({ lat: 5.76, lon: 20.67, radius: 50 }),
+  bossangoa: Object.freeze({ lat: 6.49, lon: 17.45, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
