@@ -6552,6 +6552,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   tempane: { lat: 10.65, lon: -0.1 },
   pusiga: { lat: 11.08, lon: -0.13 },
   binduri: { lat: 10.99, lon: -0.3 },
+  klagenfurt: { lat: 46.62, lon: 14.31 },
+  villach: { lat: 46.61, lon: 13.85 },
+  wolfsberg: { lat: 46.84, lon: 14.84 },
+  spittal: { lat: 46.8, lon: 13.5 },
+  billings: { lat: 45.78, lon: -108.5 },
+  greatfalls: { lat: 47.51, lon: -111.28 },
+  helena: { lat: 46.59, lon: -112.04 },
+  bozeman: { lat: 45.68, lon: -111.04 },
+  hindupur: { lat: 13.83, lon: 77.49 },
+  dharmavaram: { lat: 14.41, lon: 77.72 },
+  puttaparthi: { lat: 14.16, lon: 77.81 },
+  madanapalle: { lat: 13.55, lon: 78.5 },
+  dapaong: { lat: 10.87, lon: 0.21 },
+  atakpame: { lat: 7.53, lon: 1.13 },
+  kpalime: { lat: 6.91, lon: 0.63 },
+  tsevie: { lat: 6.43, lon: 1.21 },
 });
 
 function cartographicOf(position) {
