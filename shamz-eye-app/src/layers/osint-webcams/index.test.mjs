@@ -6712,6 +6712,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   marondera: { lat: -18.19, lon: 31.55 },
   nampula: { lat: -15.12, lon: 39.27 },
   quelimane: { lat: -17.88, lon: 36.89 },
+  turku: { lat: 60.45, lon: 22.27 },
+  lahti: { lat: 60.98, lon: 25.66 },
+  kuopio: { lat: 62.89, lon: 27.68 },
+  jyvaskyla: { lat: 62.24, lon: 25.75 },
+  rochester: { lat: 43.16, lon: -77.61 },
+  yonkers: { lat: 40.93, lon: -73.9 },
+  newrochelle: { lat: 40.91, lon: -73.78 },
+  schenectady: { lat: 42.81, lon: -73.94 },
+  galle: { lat: 6.05, lon: 80.22 },
+  jaffna: { lat: 9.66, lon: 80.02 },
+  negombo: { lat: 7.21, lon: 79.84 },
+  anuradhapura: { lat: 8.31, lon: 80.4 },
+  walvisbay: { lat: -22.96, lon: 14.51 },
+  swakopmund: { lat: -22.68, lon: 14.53 },
+  oshakati: { lat: -17.78, lon: 15.7 },
+  rundu: { lat: -17.92, lon: 19.77 },
 });
 
 function cartographicOf(position) {
