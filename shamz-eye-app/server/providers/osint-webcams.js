@@ -7600,6 +7600,24 @@ export const WINDY_REGIONS = Object.freeze({
   swakopmund: Object.freeze({ lat: -22.68, lon: 14.53, radius: 50 }),
   oshakati: Object.freeze({ lat: -17.78, lon: 15.7, radius: 50 }),
   rundu: Object.freeze({ lat: -17.92, lon: 19.77, radius: 50 }),
+  // Worldwide batch 419 (2026-12-20, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  aalborg: Object.freeze({ lat: 57.05, lon: 9.92, radius: 50 }),
+  esbjerg: Object.freeze({ lat: 55.47, lon: 8.45, radius: 50 }),
+  kristiansand: Object.freeze({ lat: 58.15, lon: 8.0, radius: 50 }),
+  drammen: Object.freeze({ lat: 59.74, lon: 10.2, radius: 50 }),
+  toledo: Object.freeze({ lat: 41.65, lon: -83.54, radius: 50 }),
+  evansville: Object.freeze({ lat: 37.97, lon: -87.57, radius: 50 }),
+  southbend: Object.freeze({ lat: 41.68, lon: -86.25, radius: 50 }),
+  carmel: Object.freeze({ lat: 39.98, lon: -86.12, radius: 50 }),
+  khonkaen: Object.freeze({ lat: 16.43, lon: 102.83, radius: 50 }),
+  udonthani: Object.freeze({ lat: 17.41, lon: 102.79, radius: 50 }),
+  hatyai: Object.freeze({ lat: 7.01, lon: 100.47, radius: 50 }),
+  nakhonratchasima: Object.freeze({ lat: 14.98, lon: 102.1, radius: 50 }),
+  thika: Object.freeze({ lat: -1.04, lon: 37.07, radius: 50 }),
+  kitale: Object.freeze({ lat: 1.02, lon: 35.01, radius: 50 }),
+  kakamega: Object.freeze({ lat: 0.28, lon: 34.75, radius: 50 }),
+  jinja: Object.freeze({ lat: 0.42, lon: 33.2, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
