@@ -7654,6 +7654,24 @@ export const WINDY_REGIONS = Object.freeze({
   portsudan: Object.freeze({ lat: 19.62, lon: 37.22, radius: 50 }),
   elobeid: Object.freeze({ lat: 13.18, lon: 30.22, radius: 50 }),
   wadmadani: Object.freeze({ lat: 14.4, lon: 33.52, radius: 50 }),
+  // Worldwide batch 422 (2026-12-20, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  duisburg: Object.freeze({ lat: 51.43, lon: 6.76, radius: 50 }),
+  bochum: Object.freeze({ lat: 51.48, lon: 7.22, radius: 50 }),
+  dusseldorf: Object.freeze({ lat: 51.23, lon: 6.77, radius: 50 }),
+  frankfurt: Object.freeze({ lat: 50.11, lon: 8.68, radius: 50 }),
+  joplin: Object.freeze({ lat: 37.08, lon: -94.51, radius: 50 }),
+  topeka: Object.freeze({ lat: 39.05, lon: -95.68, radius: 50 }),
+  manhattanks: Object.freeze({ lat: 39.18, lon: -96.57, radius: 50 }),
+  bismarck: Object.freeze({ lat: 46.81, lon: -100.78, radius: 50 }),
+  iloilo: Object.freeze({ lat: 10.72, lon: 122.56, radius: 50 }),
+  bacolod: Object.freeze({ lat: 10.68, lon: 122.95, radius: 50 }),
+  cagayandeoro: Object.freeze({ lat: 8.48, lon: 124.65, radius: 50 }),
+  zamboanga: Object.freeze({ lat: 6.92, lon: 122.08, radius: 50 }),
+  asmara: Object.freeze({ lat: 15.32, lon: 38.93, radius: 50 }),
+  bujumbura: Object.freeze({ lat: -3.38, lon: 29.36, radius: 50 }),
+  moroni: Object.freeze({ lat: -11.72, lon: 43.87, radius: 50 }),
+  portlouis: Object.freeze({ lat: -20.16, lon: 57.5, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
