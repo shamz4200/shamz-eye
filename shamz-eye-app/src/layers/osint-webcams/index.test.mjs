@@ -6744,6 +6744,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kitale: { lat: 1.02, lon: 35.01 },
   kakamega: { lat: 0.28, lon: 34.75 },
   jinja: { lat: 0.42, lon: 33.2 },
+  groningen: { lat: 53.22, lon: 6.57 },
+  leeuwarden: { lat: 53.2, lon: 5.8 },
+  zwolle: { lat: 52.51, lon: 6.09 },
+  apeldoorn: { lat: 52.21, lon: 5.97 },
+  rockford: { lat: 42.27, lon: -89.09 },
+  champaign: { lat: 40.12, lon: -88.24 },
+  grandrapids: { lat: 42.96, lon: -85.67 },
+  lansing: { lat: 42.73, lon: -84.56 },
+  ipoh: { lat: 4.6, lon: 101.09 },
+  kotakinabalu: { lat: 5.98, lon: 116.07 },
+  kuantan: { lat: 3.81, lon: 103.33 },
+  malacca: { lat: 2.19, lon: 102.25 },
+  gondar: { lat: 12.6, lon: 37.47 },
+  bahirdar: { lat: 11.57, lon: 37.39 },
+  hawassa: { lat: 7.05, lon: 38.48 },
+  diredawa: { lat: 9.59, lon: 41.87 },
 });
 
 function cartographicOf(position) {
