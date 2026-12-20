@@ -7474,6 +7474,24 @@ export const WINDY_REGIONS = Object.freeze({
   jos: Object.freeze({ lat: 9.93, lon: 8.89, radius: 50 }),
   maiduguri: Object.freeze({ lat: 11.83, lon: 13.15, radius: 50 }),
   bauchi: Object.freeze({ lat: 10.31, lon: 9.84, radius: 50 }),
+  // Worldwide batch 412 (2026-12-20, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  szczecin: Object.freeze({ lat: 53.43, lon: 14.55, radius: 50 }),
+  bialystok: Object.freeze({ lat: 53.13, lon: 23.17, radius: 50 }),
+  katowice: Object.freeze({ lat: 50.26, lon: 19.02, radius: 50 }),
+  torun: Object.freeze({ lat: 53.01, lon: 18.6, radius: 50 }),
+  victoria: Object.freeze({ lat: 48.43, lon: -123.37, radius: 50 }),
+  kelowna: Object.freeze({ lat: 49.89, lon: -119.5, radius: 50 }),
+  kamloops: Object.freeze({ lat: 50.67, lon: -120.33, radius: 50 }),
+  nanaimo: Object.freeze({ lat: 49.17, lon: -123.94, radius: 50 }),
+  kharagpur: Object.freeze({ lat: 22.35, lon: 87.23, radius: 50 }),
+  haldia: Object.freeze({ lat: 22.07, lon: 88.06, radius: 50 }),
+  bardhaman: Object.freeze({ lat: 23.23, lon: 87.86, radius: 50 }),
+  malda: Object.freeze({ lat: 25.01, lon: 88.15, radius: 50 }),
+  bamenda: Object.freeze({ lat: 5.96, lon: 10.16, radius: 50 }),
+  maroua: Object.freeze({ lat: 10.59, lon: 14.32, radius: 50 }),
+  bafoussam: Object.freeze({ lat: 5.48, lon: 10.42, radius: 50 }),
+  ngaoundere: Object.freeze({ lat: 7.32, lon: 13.58, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
