@@ -6520,6 +6520,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   sefwibekwai: { lat: 6.2, lon: -2.32 },
   debiso: { lat: 6.63, lon: -3.08 },
   adabokrom: { lat: 6.75, lon: -3.05 },
+  novomesto: { lat: 45.8, lon: 15.17 },
+  krsko: { lat: 45.96, lon: 15.49 },
+  brezice: { lat: 45.9, lon: 15.59 },
+  sevnica: { lat: 46.01, lon: 15.31 },
+  kearney: { lat: 40.7, lon: -99.08 },
+  cozad: { lat: 40.86, lon: -99.99 },
+  hershey: { lat: 41.16, lon: -100.98 },
+  paxton: { lat: 41.12, lon: -101.35 },
+  chakan: { lat: 18.76, lon: 73.86 },
+  rajgurunagar: { lat: 18.85, lon: 73.89 },
+  narayangaon: { lat: 19.12, lon: 73.98 },
+  shirur: { lat: 18.83, lon: 74.38 },
+  lawra: { lat: 10.63, lon: -2.87 },
+  nandom: { lat: 10.85, lon: -2.75 },
+  hamile: { lat: 10.98, lon: -2.73 },
+  tumu: { lat: 10.88, lon: -1.98 },
 });
 
 function cartographicOf(position) {
