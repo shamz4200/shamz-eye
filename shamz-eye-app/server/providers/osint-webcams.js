@@ -7690,6 +7690,24 @@ export const WINDY_REGIONS = Object.freeze({
   livingstone: Object.freeze({ lat: -17.84, lon: 25.85, radius: 50 }),
   chipata: Object.freeze({ lat: -13.63, lon: 32.65, radius: 50 }),
   solwezi: Object.freeze({ lat: -12.17, lon: 26.4, radius: 50 }),
+  // Worldwide batch 424 (2026-12-20, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  siegen: Object.freeze({ lat: 50.87, lon: 8.02, radius: 50 }),
+  remscheid: Object.freeze({ lat: 51.18, lon: 7.19, radius: 50 }),
+  moers: Object.freeze({ lat: 51.45, lon: 6.63, radius: 50 }),
+  salzgitter: Object.freeze({ lat: 52.15, lon: 10.33, radius: 50 }),
+  columbusne: Object.freeze({ lat: 41.43, lon: -97.35, radius: 50 }),
+  fremontne: Object.freeze({ lat: 41.43, lon: -96.5, radius: 50 }),
+  scottsbluff: Object.freeze({ lat: 41.87, lon: -103.66, radius: 50 }),
+  lexingtonne: Object.freeze({ lat: 40.78, lon: -99.74, radius: 50 }),
+  tarlac: Object.freeze({ lat: 15.48, lon: 120.59, radius: 50 }),
+  cabanatuan: Object.freeze({ lat: 15.49, lon: 120.97, radius: 50 }),
+  sanfernandopampanga: Object.freeze({ lat: 15.03, lon: 120.68, radius: 50 }),
+  mabalacat: Object.freeze({ lat: 15.22, lon: 120.57, radius: 50 }),
+  chongwe: Object.freeze({ lat: -15.33, lon: 28.68, radius: 50 }),
+  mpulungu: Object.freeze({ lat: -8.77, lon: 31.11, radius: 50 }),
+  mbala: Object.freeze({ lat: -8.84, lon: 31.37, radius: 50 }),
+  lundazi: Object.freeze({ lat: -12.3, lon: 33.17, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
