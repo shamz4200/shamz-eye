@@ -6456,6 +6456,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kabile: { lat: 7.62, lon: -2.8 },
   jinijini: { lat: 7.47, lon: -2.65 },
   fetentaa: { lat: 7.47, lon: -2.72 },
+  vukovar: { lat: 45.35, lon: 19.0 },
+  vinkovci: { lat: 45.29, lon: 18.8 },
+  zupanja: { lat: 45.07, lon: 18.7 },
+  slavonskibrod: { lat: 45.16, lon: 18.01 },
+  norfolk: { lat: 42.03, lon: -97.42 },
+  wayne: { lat: 42.23, lon: -97.02 },
+  wakefield: { lat: 42.28, lon: -96.85 },
+  hartington: { lat: 42.62, lon: -97.27 },
+  sanguem: { lat: 15.24, lon: 74.15 },
+  rivona: { lat: 15.33, lon: 74.17 },
+  netravali: { lat: 15.09, lon: 74.22 },
+  loliem: { lat: 14.9, lon: 74.06 },
+  kukuom: { lat: 6.69, lon: -2.55 },
+  sankore: { lat: 6.55, lon: -2.62 },
+  hwidiem: { lat: 7.0, lon: -2.32 },
+  acherensua: { lat: 7.05, lon: -2.28 },
 });
 
 function cartographicOf(position) {
