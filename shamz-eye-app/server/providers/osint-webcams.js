@@ -7744,6 +7744,24 @@ export const WINDY_REGIONS = Object.freeze({
   mpongwe: Object.freeze({ lat: -13.52, lon: 28.15, radius: 50 }),
   masaiti: Object.freeze({ lat: -13.2, lon: 28.36, radius: 50 }),
   lufwanyama: Object.freeze({ lat: -13.42, lon: 27.58, radius: 50 }),
+  // Worldwide batch 427 (2026-12-20, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  mulhouse: Object.freeze({ lat: 47.75, lon: 7.34, radius: 50 }),
+  belfort: Object.freeze({ lat: 47.64, lon: 6.86, radius: 50 }),
+  besancon: Object.freeze({ lat: 47.24, lon: 6.02, radius: 50 }),
+  auxerre: Object.freeze({ lat: 47.8, lon: 3.57, radius: 50 }),
+  waterlooia: Object.freeze({ lat: 42.49, lon: -92.34, radius: 50 }),
+  dubuque: Object.freeze({ lat: 42.5, lon: -90.65, radius: 50 }),
+  iowacity: Object.freeze({ lat: 41.66, lon: -91.53, radius: 50 }),
+  marshalltown: Object.freeze({ lat: 42.05, lon: -92.91, radius: 50 }),
+  silang: Object.freeze({ lat: 14.23, lon: 120.97, radius: 50 }),
+  carmona: Object.freeze({ lat: 14.31, lon: 121.06, radius: 50 }),
+  generaltrias: Object.freeze({ lat: 14.39, lon: 120.88, radius: 50 }),
+  trecemartires: Object.freeze({ lat: 14.28, lon: 120.87, radius: 50 }),
+  chilanga: Object.freeze({ lat: -15.55, lon: 28.27, radius: 50 }),
+  shibuyunji: Object.freeze({ lat: -15.27, lon: 27.92, radius: 50 }),
+  chikankata: Object.freeze({ lat: -16.05, lon: 27.75, radius: 50 }),
+  pembazambia: Object.freeze({ lat: -16.51, lon: 27.62, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
