@@ -6664,6 +6664,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kananga: { lat: -5.9, lon: 22.42 },
   kisangani: { lat: 0.52, lon: 25.19 },
   bukavu: { lat: -2.51, lon: 28.86 },
+  gomel: { lat: 52.43, lon: 30.98 },
+  vitebsk: { lat: 55.19, lon: 30.2 },
+  grodno: { lat: 53.68, lon: 23.83 },
+  mogilev: { lat: 53.92, lon: 30.34 },
+  thunderbay: { lat: 48.38, lon: -89.25 },
+  sudbury: { lat: 46.49, lon: -81.01 },
+  saultstemarie: { lat: 46.52, lon: -84.35 },
+  northbay: { lat: 46.31, lon: -79.46 },
+  haridwar: { lat: 29.95, lon: 78.16 },
+  roorkee: { lat: 29.85, lon: 77.89 },
+  haldwani: { lat: 29.22, lon: 79.51 },
+  rudrapur: { lat: 28.98, lon: 79.4 },
+  huambo: { lat: -12.78, lon: 15.74 },
+  lobito: { lat: -12.36, lon: 13.55 },
+  benguela: { lat: -12.58, lon: 13.41 },
+  lubango: { lat: -14.92, lon: 13.49 },
 });
 
 function cartographicOf(position) {
