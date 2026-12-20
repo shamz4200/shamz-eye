@@ -6888,6 +6888,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   shamva: { lat: -17.32, lon: 31.57 },
   mazowe: { lat: -17.52, lon: 30.97 },
   chegutu: { lat: -18.13, lon: 30.14 },
+  rennes: { lat: 48.11, lon: -1.68 },
+  tours: { lat: 47.39, lon: 0.69 },
+  blois: { lat: 47.59, lon: 1.33 },
+  chateauroux: { lat: 46.81, lon: 1.69 },
+  danvilleil: { lat: 40.12, lon: -87.63 },
+  kankakee: { lat: 41.12, lon: -87.86 },
+  quincyil: { lat: 39.93, lon: -91.41 },
+  galesburg: { lat: 40.95, lon: -90.37 },
+  lucban: { lat: 14.11, lon: 121.56 },
+  tayabas: { lat: 14.02, lon: 121.59 },
+  candelariaquezon: { lat: 13.93, lon: 121.42 },
+  tiaong: { lat: 13.95, lon: 121.32 },
+  gokwe: { lat: -18.22, lon: 28.94 },
+  chipinge: { lat: -20.19, lon: 32.62 },
+  chivhu: { lat: -19.02, lon: 30.9 },
+  mvurwi: { lat: -17.03, lon: 30.86 },
 });
 
 function cartographicOf(position) {
