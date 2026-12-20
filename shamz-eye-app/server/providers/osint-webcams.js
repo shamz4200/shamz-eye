@@ -7672,6 +7672,24 @@ export const WINDY_REGIONS = Object.freeze({
   bujumbura: Object.freeze({ lat: -3.38, lon: 29.36, radius: 50 }),
   moroni: Object.freeze({ lat: -11.72, lon: 43.87, radius: 50 }),
   portlouis: Object.freeze({ lat: -20.16, lon: 57.5, radius: 50 }),
+  // Worldwide batch 423 (2026-12-20, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  hamm: Object.freeze({ lat: 51.68, lon: 7.82, radius: 50 }),
+  herne: Object.freeze({ lat: 51.54, lon: 7.22, radius: 50 }),
+  solingen: Object.freeze({ lat: 51.17, lon: 7.08, radius: 50 }),
+  leverkusen: Object.freeze({ lat: 51.03, lon: 6.98, radius: 50 }),
+  masoncity: Object.freeze({ lat: 43.15, lon: -93.2, radius: 50 }),
+  fortdodge: Object.freeze({ lat: 42.51, lon: -94.17, radius: 50 }),
+  councilbluffs: Object.freeze({ lat: 41.26, lon: -95.86, radius: 50 }),
+  grandisland: Object.freeze({ lat: 40.92, lon: -98.34, radius: 50 }),
+  lucena: Object.freeze({ lat: 13.94, lon: 121.62, radius: 50 }),
+  batangas: Object.freeze({ lat: 13.76, lon: 121.05, radius: 50 }),
+  antipolo: Object.freeze({ lat: 14.59, lon: 121.18, radius: 50 }),
+  dasmarinas: Object.freeze({ lat: 14.33, lon: 120.94, radius: 50 }),
+  kabwe: Object.freeze({ lat: -14.45, lon: 28.45, radius: 50 }),
+  livingstone: Object.freeze({ lat: -17.84, lon: 25.85, radius: 50 }),
+  chipata: Object.freeze({ lat: -13.63, lon: 32.65, radius: 50 }),
+  solwezi: Object.freeze({ lat: -12.17, lon: 26.4, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
