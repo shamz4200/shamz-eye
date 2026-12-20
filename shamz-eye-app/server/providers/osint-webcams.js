@@ -7438,6 +7438,24 @@ export const WINDY_REGIONS = Object.freeze({
   parakou: Object.freeze({ lat: 9.34, lon: 2.63, radius: 50 }),
   djougou: Object.freeze({ lat: 9.71, lon: 1.67, radius: 50 }),
   bohicon: Object.freeze({ lat: 7.18, lon: 2.07, radius: 50 }),
+  // Worldwide batch 410 (2026-12-20, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  trencin: Object.freeze({ lat: 48.89, lon: 18.04, radius: 50 }),
+  poprad: Object.freeze({ lat: 49.05, lon: 20.3, radius: 50 }),
+  prievidza: Object.freeze({ lat: 48.77, lon: 18.62, radius: 50 }),
+  povazskabystrica: Object.freeze({ lat: 49.12, lon: 18.45, radius: 50 }),
+  medford: Object.freeze({ lat: 42.33, lon: -122.87, radius: 50 }),
+  eugene: Object.freeze({ lat: 44.05, lon: -123.09, radius: 50 }),
+  corvallis: Object.freeze({ lat: 44.56, lon: -123.26, radius: 50 }),
+  albany: Object.freeze({ lat: 44.64, lon: -123.11, radius: 50 }),
+  rourkela: Object.freeze({ lat: 22.26, lon: 84.85, radius: 50 }),
+  berhampur: Object.freeze({ lat: 19.31, lon: 84.79, radius: 50 }),
+  sambalpur: Object.freeze({ lat: 21.47, lon: 83.97, radius: 50 }),
+  balasore: Object.freeze({ lat: 21.49, lon: 86.93, radius: 50 }),
+  ibadan: Object.freeze({ lat: 7.38, lon: 3.95, radius: 50 }),
+  abeokuta: Object.freeze({ lat: 7.15, lon: 3.35, radius: 50 }),
+  ilorin: Object.freeze({ lat: 8.5, lon: 4.54, radius: 50 }),
+  ogbomosho: Object.freeze({ lat: 8.13, lon: 4.25, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
