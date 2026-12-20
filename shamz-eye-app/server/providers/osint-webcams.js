@@ -7510,6 +7510,24 @@ export const WINDY_REGIONS = Object.freeze({
   bouar: Object.freeze({ lat: 5.95, lon: 15.6, radius: 50 }),
   bambari: Object.freeze({ lat: 5.76, lon: 20.67, radius: 50 }),
   bossangoa: Object.freeze({ lat: 6.49, lon: 17.45, radius: 50 }),
+  // Worldwide batch 414 (2026-12-20, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  zhytomyr: Object.freeze({ lat: 50.25, lon: 28.66, radius: 50 }),
+  vinnytsia: Object.freeze({ lat: 49.23, lon: 28.47, radius: 50 }),
+  khmelnytskyi: Object.freeze({ lat: 49.42, lon: 27.0, radius: 50 }),
+  ternopil: Object.freeze({ lat: 49.55, lon: 25.59, radius: 50 }),
+  saskatoon: Object.freeze({ lat: 52.13, lon: -106.67, radius: 50 }),
+  princealbert: Object.freeze({ lat: 53.2, lon: -105.75, radius: 50 }),
+  moosejaw: Object.freeze({ lat: 50.39, lon: -105.53, radius: 50 }),
+  swiftcurrent: Object.freeze({ lat: 50.29, lon: -107.79, radius: 50 }),
+  jhansi: Object.freeze({ lat: 25.45, lon: 78.57, radius: 50 }),
+  muzaffarnagar: Object.freeze({ lat: 29.47, lon: 77.71, radius: 50 }),
+  mathura: Object.freeze({ lat: 27.49, lon: 77.67, radius: 50 }),
+  shahjahanpur: Object.freeze({ lat: 27.88, lon: 79.91, radius: 50 }),
+  mbujimayi: Object.freeze({ lat: -6.15, lon: 23.6, radius: 50 }),
+  kananga: Object.freeze({ lat: -5.9, lon: 22.42, radius: 50 }),
+  kisangani: Object.freeze({ lat: 0.52, lon: 25.19, radius: 50 }),
+  bukavu: Object.freeze({ lat: -2.51, lon: 28.86, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
