@@ -6584,6 +6584,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   parakou: { lat: 9.34, lon: 2.63 },
   djougou: { lat: 9.71, lon: 1.67 },
   bohicon: { lat: 7.18, lon: 2.07 },
+  trencin: { lat: 48.89, lon: 18.04 },
+  poprad: { lat: 49.05, lon: 20.3 },
+  prievidza: { lat: 48.77, lon: 18.62 },
+  povazskabystrica: { lat: 49.12, lon: 18.45 },
+  medford: { lat: 42.33, lon: -122.87 },
+  eugene: { lat: 44.05, lon: -123.09 },
+  corvallis: { lat: 44.56, lon: -123.26 },
+  albany: { lat: 44.64, lon: -123.11 },
+  rourkela: { lat: 22.26, lon: 84.85 },
+  berhampur: { lat: 19.31, lon: 84.79 },
+  sambalpur: { lat: 21.47, lon: 83.97 },
+  balasore: { lat: 21.49, lon: 86.93 },
+  ibadan: { lat: 7.38, lon: 3.95 },
+  abeokuta: { lat: 7.15, lon: 3.35 },
+  ilorin: { lat: 8.5, lon: 4.54 },
+  ogbomosho: { lat: 8.13, lon: 4.25 },
 });
 
 function cartographicOf(position) {
