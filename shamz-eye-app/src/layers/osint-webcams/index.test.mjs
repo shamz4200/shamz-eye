@@ -6680,6 +6680,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   lobito: { lat: -12.36, lon: 13.55 },
   benguela: { lat: -12.58, lon: 13.41 },
   lubango: { lat: -14.92, lon: 13.49 },
+  brest: { lat: 52.1, lon: 23.69 },
+  baranovichi: { lat: 53.13, lon: 26.01 },
+  borisov: { lat: 54.23, lon: 28.51 },
+  pinsk: { lat: 52.12, lon: 26.1 },
+  quebeccity: { lat: 46.81, lon: -71.21 },
+  sherbrooke: { lat: 45.4, lon: -71.89 },
+  troisrivieres: { lat: 46.34, lon: -72.54 },
+  saguenay: { lat: 48.43, lon: -71.07 },
+  pokhara: { lat: 28.21, lon: 83.99 },
+  lalitpur: { lat: 27.68, lon: 85.32 },
+  bharatpur: { lat: 27.68, lon: 84.43 },
+  birgunj: { lat: 27.01, lon: 84.88 },
+  gweru: { lat: -19.45, lon: 29.82 },
+  kwekwe: { lat: -18.93, lon: 29.81 },
+  kadoma: { lat: -18.33, lon: 29.92 },
+  masvingo: { lat: -20.06, lon: 30.83 },
 });
 
 function cartographicOf(position) {
