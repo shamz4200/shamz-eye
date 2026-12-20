@@ -6824,6 +6824,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mpulungu: { lat: -8.77, lon: 31.11 },
   mbala: { lat: -8.84, lon: 31.37 },
   lundazi: { lat: -12.3, lon: 33.17 },
+  villingen: { lat: 48.06, lon: 8.46 },
+  konstanz: { lat: 47.66, lon: 9.18 },
+  tuebingen: { lat: 48.52, lon: 9.06 },
+  reutlingen: { lat: 48.49, lon: 9.21 },
+  mandan: { lat: 46.83, lon: -100.89 },
+  westfargo: { lat: 46.88, lon: -96.9 },
+  horace: { lat: 46.75, lon: -96.89 },
+  casselton: { lat: 46.9, lon: -97.21 },
+  baliuag: { lat: 14.95, lon: 120.9 },
+  bocaue: { lat: 14.8, lon: 120.93 },
+  marilao: { lat: 14.76, lon: 120.95 },
+  santamariabulacan: { lat: 14.82, lon: 120.96 },
+  luwingu: { lat: -10.25, lon: 29.39 },
+  mporokoso: { lat: -9.37, lon: 29.77 },
+  kawambwa: { lat: -9.79, lon: 29.08 },
+  nchelenge: { lat: -9.35, lon: 28.74 },
 });
 
 function cartographicOf(position) {
