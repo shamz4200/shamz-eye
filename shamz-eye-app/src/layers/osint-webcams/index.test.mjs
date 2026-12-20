@@ -6808,6 +6808,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   livingstone: { lat: -17.84, lon: 25.85 },
   chipata: { lat: -13.63, lon: 32.65 },
   solwezi: { lat: -12.17, lon: 26.4 },
+  siegen: { lat: 50.87, lon: 8.02 },
+  remscheid: { lat: 51.18, lon: 7.19 },
+  moers: { lat: 51.45, lon: 6.63 },
+  salzgitter: { lat: 52.15, lon: 10.33 },
+  columbusne: { lat: 41.43, lon: -97.35 },
+  fremontne: { lat: 41.43, lon: -96.5 },
+  scottsbluff: { lat: 41.87, lon: -103.66 },
+  lexingtonne: { lat: 40.78, lon: -99.74 },
+  tarlac: { lat: 15.48, lon: 120.59 },
+  cabanatuan: { lat: 15.49, lon: 120.97 },
+  sanfernandopampanga: { lat: 15.03, lon: 120.68 },
+  mabalacat: { lat: 15.22, lon: 120.57 },
+  chongwe: { lat: -15.33, lon: 28.68 },
+  mpulungu: { lat: -8.77, lon: 31.11 },
+  mbala: { lat: -8.84, lon: 31.37 },
+  lundazi: { lat: -12.3, lon: 33.17 },
 });
 
 function cartographicOf(position) {
