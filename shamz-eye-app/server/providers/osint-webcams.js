@@ -7798,6 +7798,24 @@ export const WINDY_REGIONS = Object.freeze({
   chipinge: Object.freeze({ lat: -20.19, lon: 32.62, radius: 50 }),
   chivhu: Object.freeze({ lat: -19.02, lon: 30.9, radius: 50 }),
   mvurwi: Object.freeze({ lat: -17.03, lon: 30.86, radius: 50 }),
+  // Worldwide batch 430 (2026-12-20, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  agen: Object.freeze({ lat: 44.2, lon: 0.62, radius: 50 }),
+  montauban: Object.freeze({ lat: 44.02, lon: 1.35, radius: 50 }),
+  aurillac: Object.freeze({ lat: 44.93, lon: 2.44, radius: 50 }),
+  lepuy: Object.freeze({ lat: 45.04, lon: 3.88, radius: 50 }),
+  hannibal: Object.freeze({ lat: 39.71, lon: -91.36, radius: 50 }),
+  kirksville: Object.freeze({ lat: 40.19, lon: -92.58, radius: 50 }),
+  chillicothemo: Object.freeze({ lat: 39.8, lon: -93.55, radius: 50 }),
+  sedalia: Object.freeze({ lat: 38.7, lon: -93.23, radius: 50 }),
+  catanauan: Object.freeze({ lat: 13.59, lon: 122.32, radius: 50 }),
+  mulanay: Object.freeze({ lat: 13.52, lon: 122.41, radius: 50 }),
+  sannarcisoquezon: Object.freeze({ lat: 13.57, lon: 122.59, radius: 50 }),
+  sanandresquezon: Object.freeze({ lat: 13.53, lon: 122.68, radius: 50 }),
+  ruwa: Object.freeze({ lat: -17.89, lon: 31.25, radius: 50 }),
+  epworth: Object.freeze({ lat: -17.89, lon: 31.15, radius: 50 }),
+  chitungwiza: Object.freeze({ lat: -18.01, lon: 31.08, radius: 50 }),
+  macheke: Object.freeze({ lat: -18.15, lon: 31.85, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
