@@ -6856,6 +6856,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mpongwe: { lat: -13.52, lon: 28.15 },
   masaiti: { lat: -13.2, lon: 28.36 },
   lufwanyama: { lat: -13.42, lon: 27.58 },
+  mulhouse: { lat: 47.75, lon: 7.34 },
+  belfort: { lat: 47.64, lon: 6.86 },
+  besancon: { lat: 47.24, lon: 6.02 },
+  auxerre: { lat: 47.8, lon: 3.57 },
+  waterlooia: { lat: 42.49, lon: -92.34 },
+  dubuque: { lat: 42.5, lon: -90.65 },
+  iowacity: { lat: 41.66, lon: -91.53 },
+  marshalltown: { lat: 42.05, lon: -92.91 },
+  silang: { lat: 14.23, lon: 120.97 },
+  carmona: { lat: 14.31, lon: 121.06 },
+  generaltrias: { lat: 14.39, lon: 120.88 },
+  trecemartires: { lat: 14.28, lon: 120.87 },
+  chilanga: { lat: -15.55, lon: 28.27 },
+  shibuyunji: { lat: -15.27, lon: 27.92 },
+  chikankata: { lat: -16.05, lon: 27.75 },
+  pembazambia: { lat: -16.51, lon: 27.62 },
 });
 
 function cartographicOf(position) {
