@@ -6632,6 +6632,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   maroua: { lat: 10.59, lon: 14.32 },
   bafoussam: { lat: 5.48, lon: 10.42 },
   ngaoundere: { lat: 7.32, lon: 13.58 },
+  opole: { lat: 50.68, lon: 17.92 },
+  gorzowwielkopolski: { lat: 52.73, lon: 15.24 },
+  zielonagora: { lat: 51.94, lon: 15.51 },
+  legnica: { lat: 51.21, lon: 16.16 },
+  reddeer: { lat: 52.27, lon: -113.81 },
+  lethbridge: { lat: 49.7, lon: -112.84 },
+  medicinehat: { lat: 50.04, lon: -110.68 },
+  fortmcmurray: { lat: 56.73, lon: -111.38 },
+  darbhanga: { lat: 26.15, lon: 85.9 },
+  purnia: { lat: 25.78, lon: 87.47 },
+  begusarai: { lat: 25.42, lon: 86.13 },
+  katihar: { lat: 25.54, lon: 87.57 },
+  berberati: { lat: 4.26, lon: 15.79 },
+  bouar: { lat: 5.95, lon: 15.6 },
+  bambari: { lat: 5.76, lon: 20.67 },
+  bossangoa: { lat: 6.49, lon: 17.45 },
 });
 
 function cartographicOf(position) {
