@@ -6840,6 +6840,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mporokoso: { lat: -9.37, lon: 29.77 },
   kawambwa: { lat: -9.79, lon: 29.08 },
   nchelenge: { lat: -9.35, lon: 28.74 },
+  offenburg: { lat: 48.47, lon: 7.94 },
+  lahr: { lat: 48.34, lon: 7.87 },
+  loerrach: { lat: 47.61, lon: 7.66 },
+  friedrichshafen: { lat: 47.65, lon: 9.48 },
+  detroitlakes: { lat: 46.82, lon: -95.85 },
+  fergusfalls: { lat: 46.28, lon: -96.08 },
+  alexandriamn: { lat: 45.89, lon: -95.38 },
+  willmar: { lat: 45.12, lon: -95.04 },
+  santotomasbatangas: { lat: 14.11, lon: 121.14 },
+  nasugbu: { lat: 14.07, lon: 120.63 },
+  balayan: { lat: 13.94, lon: 120.73 },
+  rosariobatangas: { lat: 13.85, lon: 121.2 },
+  chililabombwe: { lat: -12.36, lon: 27.83 },
+  mpongwe: { lat: -13.52, lon: 28.15 },
+  masaiti: { lat: -13.2, lon: 28.36 },
+  lufwanyama: { lat: -13.42, lon: 27.58 },
 });
 
 function cartographicOf(position) {
