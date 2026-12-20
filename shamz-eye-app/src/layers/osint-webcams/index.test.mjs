@@ -6536,6 +6536,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   nandom: { lat: 10.85, lon: -2.75 },
   hamile: { lat: 10.98, lon: -2.73 },
   tumu: { lat: 10.88, lon: -1.98 },
+  celje: { lat: 46.24, lon: 15.27 },
+  velenje: { lat: 46.36, lon: 15.11 },
+  slovenjgradec: { lat: 46.51, lon: 15.08 },
+  ravne: { lat: 46.55, lon: 14.95 },
+  cheyenne: { lat: 41.14, lon: -104.82 },
+  laramie: { lat: 41.31, lon: -105.59 },
+  rawlins: { lat: 41.79, lon: -107.24 },
+  evanston: { lat: 41.27, lon: -110.96 },
+  manipal: { lat: 13.35, lon: 74.79 },
+  virajpet: { lat: 12.2, lon: 75.8 },
+  somwarpet: { lat: 12.6, lon: 75.85 },
+  kushalnagar: { lat: 12.46, lon: 75.96 },
+  zebilla: { lat: 10.87, lon: -0.51 },
+  tempane: { lat: 10.65, lon: -0.1 },
+  pusiga: { lat: 11.08, lon: -0.13 },
+  binduri: { lat: 10.99, lon: -0.3 },
 });
 
 function cartographicOf(position) {
