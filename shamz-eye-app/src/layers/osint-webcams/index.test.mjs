@@ -6392,6 +6392,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   wulensi: { lat: 8.72, lon: -0.03 },
   gushegu: { lat: 9.95, lon: -0.21 },
   karaga: { lat: 9.93, lon: -0.43 },
+  zepce: { lat: 44.43, lon: 18.03 },
+  zavidovici: { lat: 44.44, lon: 18.15 },
+  kakanj: { lat: 44.13, lon: 18.12 },
+  vitez: { lat: 44.16, lon: 17.79 },
+  bennett: { lat: 39.76, lon: -104.43 },
+  byers: { lat: 39.72, lon: -104.22 },
+  watkins: { lat: 39.71, lon: -104.6 },
+  deertrail: { lat: 39.61, lon: -104.04 },
+  lonavala: { lat: 18.75, lon: 73.41 },
+  khandala: { lat: 18.76, lon: 73.37 },
+  karjat: { lat: 18.91, lon: 73.33 },
+  khopoli: { lat: 18.79, lon: 73.34 },
+  larabanga: { lat: 9.22, lon: -1.87 },
+  jirapa: { lat: 10.53, lon: -2.7 },
+  navrongo: { lat: 10.9, lon: -1.09 },
+  bolgatanga: { lat: 10.79, lon: -0.85 },
 });
 
 function cartographicOf(position) {
