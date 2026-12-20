@@ -6472,6 +6472,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   sankore: { lat: 6.55, lon: -2.62 },
   hwidiem: { lat: 7.0, lon: -2.32 },
   acherensua: { lat: 7.05, lon: -2.28 },
+  pakrac: { lat: 45.44, lon: 17.2 },
+  daruvar: { lat: 45.59, lon: 17.22 },
+  garesnica: { lat: 45.57, lon: 16.94 },
+  kutina: { lat: 45.48, lon: 16.78 },
+  gordon: { lat: 42.8, lon: -102.2 },
+  haysprings: { lat: 42.68, lon: -102.69 },
+  ainsworth: { lat: 42.55, lon: -99.86 },
+  bassett: { lat: 42.58, lon: -99.53 },
+  valpoi: { lat: 15.53, lon: 74.14 },
+  curchorem: { lat: 15.26, lon: 74.1 },
+  quepem: { lat: 15.21, lon: 74.07 },
+  canacona: { lat: 15.01, lon: 74.02 },
+  dromankese: { lat: 7.68, lon: -1.87 },
+  amantin: { lat: 7.47, lon: -1.65 },
+  jamasi: { lat: 7.12, lon: -1.8 },
+  offinso: { lat: 6.92, lon: -1.68 },
 });
 
 function cartographicOf(position) {
