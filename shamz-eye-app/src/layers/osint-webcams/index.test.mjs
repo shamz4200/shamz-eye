@@ -6600,6 +6600,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   abeokuta: { lat: 7.15, lon: 3.35 },
   ilorin: { lat: 8.5, lon: 4.54 },
   ogbomosho: { lat: 8.13, lon: 4.25 },
+  ceskebudejovice: { lat: 48.97, lon: 14.47 },
+  ustinadlabem: { lat: 50.66, lon: 14.03 },
+  karlovyvary: { lat: 50.23, lon: 12.87 },
+  chomutov: { lat: 50.46, lon: 13.42 },
+  tacoma: { lat: 47.25, lon: -122.44 },
+  everett: { lat: 47.98, lon: -122.2 },
+  bellingham: { lat: 48.75, lon: -122.48 },
+  olympia: { lat: 47.04, lon: -122.9 },
+  bhilai: { lat: 21.21, lon: 81.38 },
+  bilaspur: { lat: 22.08, lon: 82.14 },
+  durg: { lat: 21.19, lon: 81.28 },
+  rajnandgaon: { lat: 21.1, lon: 81.03 },
+  kaduna: { lat: 10.52, lon: 7.44 },
+  jos: { lat: 9.93, lon: 8.89 },
+  maiduguri: { lat: 11.83, lon: 13.15 },
+  bauchi: { lat: 10.31, lon: 9.84 },
 });
 
 function cartographicOf(position) {
