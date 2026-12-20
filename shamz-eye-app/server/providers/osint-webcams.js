@@ -7420,6 +7420,24 @@ export const WINDY_REGIONS = Object.freeze({
   atakpame: Object.freeze({ lat: 7.53, lon: 1.13, radius: 50 }),
   kpalime: Object.freeze({ lat: 6.91, lon: 0.63, radius: 50 }),
   tsevie: Object.freeze({ lat: 6.43, lon: 1.21, radius: 50 }),
+  // Worldwide batch 409 (2026-12-20, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  eisenstadt: Object.freeze({ lat: 47.85, lon: 16.52, radius: 50 }),
+  neusiedl: Object.freeze({ lat: 47.95, lon: 16.84, radius: 50 }),
+  mattersburg: Object.freeze({ lat: 47.74, lon: 16.4, radius: 50 }),
+  oberpullendorf: Object.freeze({ lat: 47.5, lon: 16.51, radius: 50 }),
+  meridian: Object.freeze({ lat: 43.61, lon: -116.39, radius: 50 }),
+  twinfalls: Object.freeze({ lat: 42.56, lon: -114.46, radius: 50 }),
+  pocatello: Object.freeze({ lat: 42.87, lon: -112.45, radius: 50 }),
+  idahofalls: Object.freeze({ lat: 43.49, lon: -112.03, radius: 50 }),
+  rajahmundry: Object.freeze({ lat: 17.0, lon: 81.78, radius: 50 }),
+  bhimavaram: Object.freeze({ lat: 16.54, lon: 81.52, radius: 50 }),
+  narsapur: Object.freeze({ lat: 16.43, lon: 81.7, radius: 50 }),
+  tadepalligudem: Object.freeze({ lat: 16.81, lon: 81.53, radius: 50 }),
+  portonovo: Object.freeze({ lat: 6.5, lon: 2.62, radius: 50 }),
+  parakou: Object.freeze({ lat: 9.34, lon: 2.63, radius: 50 }),
+  djougou: Object.freeze({ lat: 9.71, lon: 1.67, radius: 50 }),
+  bohicon: Object.freeze({ lat: 7.18, lon: 2.07, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
