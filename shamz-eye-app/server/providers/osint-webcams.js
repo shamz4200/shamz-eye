@@ -7582,6 +7582,24 @@ export const WINDY_REGIONS = Object.freeze({
   marondera: Object.freeze({ lat: -18.19, lon: 31.55, radius: 50 }),
   nampula: Object.freeze({ lat: -15.12, lon: 39.27, radius: 50 }),
   quelimane: Object.freeze({ lat: -17.88, lon: 36.89, radius: 50 }),
+  // Worldwide batch 418 (2026-12-20, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  turku: Object.freeze({ lat: 60.45, lon: 22.27, radius: 50 }),
+  lahti: Object.freeze({ lat: 60.98, lon: 25.66, radius: 50 }),
+  kuopio: Object.freeze({ lat: 62.89, lon: 27.68, radius: 50 }),
+  jyvaskyla: Object.freeze({ lat: 62.24, lon: 25.75, radius: 50 }),
+  rochester: Object.freeze({ lat: 43.16, lon: -77.61, radius: 50 }),
+  yonkers: Object.freeze({ lat: 40.93, lon: -73.9, radius: 50 }),
+  newrochelle: Object.freeze({ lat: 40.91, lon: -73.78, radius: 50 }),
+  schenectady: Object.freeze({ lat: 42.81, lon: -73.94, radius: 50 }),
+  galle: Object.freeze({ lat: 6.05, lon: 80.22, radius: 50 }),
+  jaffna: Object.freeze({ lat: 9.66, lon: 80.02, radius: 50 }),
+  negombo: Object.freeze({ lat: 7.21, lon: 79.84, radius: 50 }),
+  anuradhapura: Object.freeze({ lat: 8.31, lon: 80.4, radius: 50 }),
+  walvisbay: Object.freeze({ lat: -22.96, lon: 14.51, radius: 50 }),
+  swakopmund: Object.freeze({ lat: -22.68, lon: 14.53, radius: 50 }),
+  oshakati: Object.freeze({ lat: -17.78, lon: 15.7, radius: 50 }),
+  rundu: Object.freeze({ lat: -17.92, lon: 19.77, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
