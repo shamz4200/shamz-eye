@@ -6328,6 +6328,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   abutia: { lat: 6.47, lon: 0.46 },
   kpedze: { lat: 6.55, lon: 0.38 },
   dzolo: { lat: 6.52, lon: 0.42 },
+  modrica: { lat: 44.95, lon: 18.3 },
+  orasje: { lat: 45.03, lon: 18.69 },
+  pelagicevo: { lat: 44.89, lon: 18.67 },
+  donjizabar: { lat: 44.93, lon: 18.72 },
+  akron: { lat: 40.16, lon: -103.22 },
+  yuma: { lat: 40.12, lon: -102.72 },
+  wray: { lat: 40.08, lon: -102.22 },
+  holyoke: { lat: 40.59, lon: -102.3 },
+  igatpuri: { lat: 19.7, lon: 73.56 },
+  trimbak: { lat: 19.93, lon: 73.53 },
+  surgana: { lat: 20.57, lon: 73.62 },
+  harsul: { lat: 20.12, lon: 73.6 },
+  anfoega: { lat: 6.85, lon: 0.28 },
+  vakpo: { lat: 7.02, lon: 0.32 },
+  botoku: { lat: 6.92, lon: 0.35 },
+  tsito: { lat: 6.78, lon: 0.42 },
 });
 
 function cartographicOf(position) {
