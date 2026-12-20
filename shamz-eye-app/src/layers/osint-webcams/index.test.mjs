@@ -6568,6 +6568,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   atakpame: { lat: 7.53, lon: 1.13 },
   kpalime: { lat: 6.91, lon: 0.63 },
   tsevie: { lat: 6.43, lon: 1.21 },
+  eisenstadt: { lat: 47.85, lon: 16.52 },
+  neusiedl: { lat: 47.95, lon: 16.84 },
+  mattersburg: { lat: 47.74, lon: 16.4 },
+  oberpullendorf: { lat: 47.5, lon: 16.51 },
+  meridian: { lat: 43.61, lon: -116.39 },
+  twinfalls: { lat: 42.56, lon: -114.46 },
+  pocatello: { lat: 42.87, lon: -112.45 },
+  idahofalls: { lat: 43.49, lon: -112.03 },
+  rajahmundry: { lat: 17.0, lon: 81.78 },
+  bhimavaram: { lat: 16.54, lon: 81.52 },
+  narsapur: { lat: 16.43, lon: 81.7 },
+  tadepalligudem: { lat: 16.81, lon: 81.53 },
+  portonovo: { lat: 6.5, lon: 2.62 },
+  parakou: { lat: 9.34, lon: 2.63 },
+  djougou: { lat: 9.71, lon: 1.67 },
+  bohicon: { lat: 7.18, lon: 2.07 },
 });
 
 function cartographicOf(position) {
