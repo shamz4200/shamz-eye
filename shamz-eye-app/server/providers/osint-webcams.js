@@ -7564,6 +7564,24 @@ export const WINDY_REGIONS = Object.freeze({
   kwekwe: Object.freeze({ lat: -18.93, lon: 29.81, radius: 50 }),
   kadoma: Object.freeze({ lat: -18.33, lon: 29.92, radius: 50 }),
   masvingo: Object.freeze({ lat: -20.06, lon: 30.83, radius: 50 }),
+  // Worldwide batch 417 (2026-12-20, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  orsha: Object.freeze({ lat: 54.51, lon: 30.42, radius: 50 }),
+  mozyr: Object.freeze({ lat: 52.05, lon: 29.25, radius: 50 }),
+  soligorsk: Object.freeze({ lat: 52.79, lon: 27.54, radius: 50 }),
+  novopolotsk: Object.freeze({ lat: 55.53, lon: 28.66, radius: 50 }),
+  gatineau: Object.freeze({ lat: 45.48, lon: -75.7, radius: 50 }),
+  rimouski: Object.freeze({ lat: 48.45, lon: -68.53, radius: 50 }),
+  drummondville: Object.freeze({ lat: 45.88, lon: -72.48, radius: 50 }),
+  granby: Object.freeze({ lat: 45.4, lon: -72.73, radius: 50 }),
+  biratnagar: Object.freeze({ lat: 26.45, lon: 87.27, radius: 50 }),
+  dharan: Object.freeze({ lat: 26.81, lon: 87.28, radius: 50 }),
+  butwal: Object.freeze({ lat: 27.7, lon: 83.45, radius: 50 }),
+  hetauda: Object.freeze({ lat: 27.43, lon: 85.03, radius: 50 }),
+  chinhoyi: Object.freeze({ lat: -17.37, lon: 30.2, radius: 50 }),
+  marondera: Object.freeze({ lat: -18.19, lon: 31.55, radius: 50 }),
+  nampula: Object.freeze({ lat: -15.12, lon: 39.27, radius: 50 }),
+  quelimane: Object.freeze({ lat: -17.88, lon: 36.89, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
