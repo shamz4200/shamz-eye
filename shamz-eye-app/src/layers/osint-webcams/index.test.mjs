@@ -6728,6 +6728,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   swakopmund: { lat: -22.68, lon: 14.53 },
   oshakati: { lat: -17.78, lon: 15.7 },
   rundu: { lat: -17.92, lon: 19.77 },
+  aalborg: { lat: 57.05, lon: 9.92 },
+  esbjerg: { lat: 55.47, lon: 8.45 },
+  kristiansand: { lat: 58.15, lon: 8.0 },
+  drammen: { lat: 59.74, lon: 10.2 },
+  toledo: { lat: 41.65, lon: -83.54 },
+  evansville: { lat: 37.97, lon: -87.57 },
+  southbend: { lat: 41.68, lon: -86.25 },
+  carmel: { lat: 39.98, lon: -86.12 },
+  khonkaen: { lat: 16.43, lon: 102.83 },
+  udonthani: { lat: 17.41, lon: 102.79 },
+  hatyai: { lat: 7.01, lon: 100.47 },
+  nakhonratchasima: { lat: 14.98, lon: 102.1 },
+  thika: { lat: -1.04, lon: 37.07 },
+  kitale: { lat: 1.02, lon: 35.01 },
+  kakamega: { lat: 0.28, lon: 34.75 },
+  jinja: { lat: 0.42, lon: 33.2 },
 });
 
 function cartographicOf(position) {
