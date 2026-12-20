@@ -6344,6 +6344,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   vakpo: { lat: 7.02, lon: 0.32 },
   botoku: { lat: 6.92, lon: 0.35 },
   tsito: { lat: 6.78, lon: 0.42 },
+  kotorvaros: { lat: 44.62, lon: 17.37 },
+  celinac: { lat: 44.73, lon: 17.31 },
+  laktasi: { lat: 44.91, lon: 17.3 },
+  domaljevac: { lat: 45.06, lon: 18.58 },
+  severance: { lat: 40.52, lon: -104.85 },
+  windsor: { lat: 40.48, lon: -104.9 },
+  timnath: { lat: 40.53, lon: -104.99 },
+  nunn: { lat: 40.7, lon: -104.78 },
+  dahanu: { lat: 19.99, lon: 72.73 },
+  boisar: { lat: 19.8, lon: 72.75 },
+  virar: { lat: 19.46, lon: 72.81 },
+  nalasopara: { lat: 19.42, lon: 72.82 },
+  likpe: { lat: 7.18, lon: 0.58 },
+  santrokofi: { lat: 7.3, lon: 0.62 },
+  akpafu: { lat: 7.32, lon: 0.55 },
+  lolobi: { lat: 7.35, lon: 0.58 },
 });
 
 function cartographicOf(position) {
