@@ -6488,6 +6488,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   amantin: { lat: 7.47, lon: -1.65 },
   jamasi: { lat: 7.12, lon: -1.8 },
   offinso: { lat: 6.92, lon: -1.68 },
+  petrinja: { lat: 45.44, lon: 16.28 },
+  kostajnica: { lat: 45.23, lon: 16.54 },
+  brcko: { lat: 44.88, lon: 18.81 },
+  ugljevik: { lat: 44.69, lon: 18.99 },
+  creighton: { lat: 42.47, lon: -97.9 },
+  pierce: { lat: 42.2, lon: -97.53 },
+  tilden: { lat: 42.03, lon: -97.8 },
+  newmangrove: { lat: 41.77, lon: -97.76 },
+  kudligi: { lat: 14.9, lon: 76.38 },
+  hadagali: { lat: 15.02, lon: 75.94 },
+  hagaribommanahalli: { lat: 15.04, lon: 76.12 },
+  kampli: { lat: 15.41, lon: 76.6 },
+  kumawu: { lat: 6.91, lon: -1.28 },
+  abofour: { lat: 7.18, lon: -1.93 },
+  adugyama: { lat: 6.83, lon: -1.92 },
+  mankranso: { lat: 6.8, lon: -1.97 },
 });
 
 function cartographicOf(position) {
