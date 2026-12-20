@@ -7168,6 +7168,24 @@ export const WINDY_REGIONS = Object.freeze({
   vakpo: Object.freeze({ lat: 7.02, lon: 0.32, radius: 50 }),
   botoku: Object.freeze({ lat: 6.92, lon: 0.35, radius: 50 }),
   tsito: Object.freeze({ lat: 6.78, lon: 0.42, radius: 50 }),
+  // Worldwide batch 395 (2026-12-20, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  kotorvaros: Object.freeze({ lat: 44.62, lon: 17.37, radius: 50 }),
+  celinac: Object.freeze({ lat: 44.73, lon: 17.31, radius: 50 }),
+  laktasi: Object.freeze({ lat: 44.91, lon: 17.3, radius: 50 }),
+  domaljevac: Object.freeze({ lat: 45.06, lon: 18.58, radius: 50 }),
+  severance: Object.freeze({ lat: 40.52, lon: -104.85, radius: 50 }),
+  windsor: Object.freeze({ lat: 40.48, lon: -104.9, radius: 50 }),
+  timnath: Object.freeze({ lat: 40.53, lon: -104.99, radius: 50 }),
+  nunn: Object.freeze({ lat: 40.7, lon: -104.78, radius: 50 }),
+  dahanu: Object.freeze({ lat: 19.99, lon: 72.73, radius: 50 }),
+  boisar: Object.freeze({ lat: 19.8, lon: 72.75, radius: 50 }),
+  virar: Object.freeze({ lat: 19.46, lon: 72.81, radius: 50 }),
+  nalasopara: Object.freeze({ lat: 19.42, lon: 72.82, radius: 50 }),
+  likpe: Object.freeze({ lat: 7.18, lon: 0.58, radius: 50 }),
+  santrokofi: Object.freeze({ lat: 7.3, lon: 0.62, radius: 50 }),
+  akpafu: Object.freeze({ lat: 7.32, lon: 0.55, radius: 50 }),
+  lolobi: Object.freeze({ lat: 7.35, lon: 0.58, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
