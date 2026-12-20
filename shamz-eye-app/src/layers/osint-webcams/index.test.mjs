@@ -6280,6 +6280,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   dawhenya: { lat: 5.75, lon: 0.05 },
   afienya: { lat: 5.83, lon: 0.02 },
   asutsuare: { lat: 6.06, lon: 0.13 },
+  kupres: { lat: 43.99, lon: 17.28 },
+  fojnica: { lat: 43.96, lon: 17.9 },
+  kiseljak: { lat: 43.94, lon: 18.08 },
+  vares: { lat: 44.16, lon: 18.33 },
+  laveta: { lat: 37.51, lon: -105.01 },
+  walsenburg: { lat: 37.62, lon: -104.78 },
+  trinidad: { lat: 37.17, lon: -104.5 },
+  hoehne: { lat: 37.3, lon: -104.4 },
+  jintur: { lat: 19.61, lon: 76.7 },
+  aundha: { lat: 19.54, lon: 77.04 },
+  sengaon: { lat: 19.79, lon: 76.88 },
+  umri: { lat: 19.04, lon: 77.63 },
+  sege: { lat: 5.89, lon: 0.28 },
+  ningo: { lat: 5.75, lon: 0.17 },
+  tsopoli: { lat: 5.83, lon: 0.27 },
+  akuse: { lat: 6.1, lon: 0.12 },
 });
 
 function cartographicOf(position) {
