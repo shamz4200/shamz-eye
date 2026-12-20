@@ -6696,6 +6696,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kwekwe: { lat: -18.93, lon: 29.81 },
   kadoma: { lat: -18.33, lon: 29.92 },
   masvingo: { lat: -20.06, lon: 30.83 },
+  orsha: { lat: 54.51, lon: 30.42 },
+  mozyr: { lat: 52.05, lon: 29.25 },
+  soligorsk: { lat: 52.79, lon: 27.54 },
+  novopolotsk: { lat: 55.53, lon: 28.66 },
+  gatineau: { lat: 45.48, lon: -75.7 },
+  rimouski: { lat: 48.45, lon: -68.53 },
+  drummondville: { lat: 45.88, lon: -72.48 },
+  granby: { lat: 45.4, lon: -72.73 },
+  biratnagar: { lat: 26.45, lon: 87.27 },
+  dharan: { lat: 26.81, lon: 87.28 },
+  butwal: { lat: 27.7, lon: 83.45 },
+  hetauda: { lat: 27.43, lon: 85.03 },
+  chinhoyi: { lat: -17.37, lon: 30.2 },
+  marondera: { lat: -18.19, lon: 31.55 },
+  nampula: { lat: -15.12, lon: 39.27 },
+  quelimane: { lat: -17.88, lon: 36.89 },
 });
 
 function cartographicOf(position) {
