@@ -6920,6 +6920,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   epworth: { lat: -17.89, lon: 31.15 },
   chitungwiza: { lat: -18.01, lon: 31.08 },
   macheke: { lat: -18.15, lon: 31.85 },
+  saintes: { lat: 45.75, lon: -0.63 },
+  cognac: { lat: 45.7, lon: -0.33 },
+  bergerac: { lat: 44.85, lon: 0.48 },
+  perigueux: { lat: 45.18, lon: 0.72 },
+  moberly: { lat: 39.42, lon: -92.44 },
+  mexicomo: { lat: 39.17, lon: -91.88 },
+  fultonmo: { lat: 38.85, lon: -91.95 },
+  lebanonmo: { lat: 37.68, lon: -92.66 },
+  josepanganiban: { lat: 14.28, lon: 122.69 },
+  paracale: { lat: 14.28, lon: 122.79 },
+  vinzons: { lat: 14.17, lon: 122.91 },
+  mercedescamarines: { lat: 14.11, lon: 123.01 },
+  magunje: { lat: -17.38, lon: 29.52 },
+  siakobvu: { lat: -17.13, lon: 28.68 },
+  binga: { lat: -17.62, lon: 27.34 },
+  dete: { lat: -18.62, lon: 26.86 },
 });
 
 function cartographicOf(position) {
