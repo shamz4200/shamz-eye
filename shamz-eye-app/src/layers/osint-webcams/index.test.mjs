@@ -6504,6 +6504,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   abofour: { lat: 7.18, lon: -1.93 },
   adugyama: { lat: 6.83, lon: -1.92 },
   mankranso: { lat: 6.8, lon: -1.97 },
+  ogulin: { lat: 45.27, lon: 15.23 },
+  slunj: { lat: 45.12, lon: 15.59 },
+  vojnic: { lat: 45.32, lon: 15.7 },
+  topusko: { lat: 45.3, lon: 15.97 },
+  ord: { lat: 41.6, lon: -98.93 },
+  burwell: { lat: 41.78, lon: -99.13 },
+  sargent: { lat: 41.63, lon: -99.37 },
+  brokenbow: { lat: 41.4, lon: -99.64 },
+  chiplun: { lat: 17.53, lon: 73.52 },
+  khed: { lat: 17.72, lon: 73.4 },
+  dapoli: { lat: 17.77, lon: 73.19 },
+  mahad: { lat: 18.08, lon: 73.42 },
+  kenyasi: { lat: 6.99, lon: -2.38 },
+  sefwibekwai: { lat: 6.2, lon: -2.32 },
+  debiso: { lat: 6.63, lon: -3.08 },
+  adabokrom: { lat: 6.75, lon: -3.05 },
 });
 
 function cartographicOf(position) {
