@@ -6360,6 +6360,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   santrokofi: { lat: 7.3, lon: 0.62 },
   akpafu: { lat: 7.32, lon: 0.55 },
   lolobi: { lat: 7.35, lon: 0.58 },
+  prnjavor: { lat: 44.87, lon: 17.66 },
+  derventa: { lat: 44.98, lon: 17.91 },
+  teslic: { lat: 44.6, lon: 17.86 },
+  maglaj: { lat: 44.55, lon: 18.1 },
+  hillrose: { lat: 40.31, lon: -103.52 },
+  snyder: { lat: 40.32, lon: -103.59 },
+  proctor: { lat: 40.73, lon: -102.93 },
+  eckley: { lat: 40.11, lon: -102.49 },
+  deolali: { lat: 19.95, lon: 73.83 },
+  makhmalabad: { lat: 20.03, lon: 73.85 },
+  girnare: { lat: 20.1, lon: 73.72 },
+  pimpalgaon: { lat: 20.17, lon: 73.98 },
+  nkonya: { lat: 7.12, lon: 0.32 },
+  wurupong: { lat: 7.05, lon: 0.35 },
+  logba: { lat: 6.88, lon: 0.38 },
+  kpetoe: { lat: 6.55, lon: 0.47 },
 });
 
 function cartographicOf(position) {
