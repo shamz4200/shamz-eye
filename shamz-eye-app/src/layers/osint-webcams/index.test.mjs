@@ -6408,6 +6408,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   jirapa: { lat: 10.53, lon: -2.7 },
   navrongo: { lat: 10.9, lon: -1.09 },
   bolgatanga: { lat: 10.79, lon: -0.85 },
+  grude: { lat: 43.37, lon: 17.42 },
+  drvar: { lat: 44.37, lon: 16.39 },
+  glamoc: { lat: 43.85, lon: 16.85 },
+  bosanskograhovo: { lat: 44.18, lon: 16.37 },
+  wiggins: { lat: 40.23, lon: -104.07 },
+  fortmorgan: { lat: 40.25, lon: -103.8 },
+  haxtun: { lat: 40.64, lon: -102.63 },
+  lodgepole: { lat: 41.15, lon: -102.64 },
+  sawantwadi: { lat: 15.9, lon: 73.82 },
+  vengurla: { lat: 15.86, lon: 73.63 },
+  malvan: { lat: 16.06, lon: 73.47 },
+  kankavli: { lat: 16.27, lon: 73.7 },
+  funsi: { lat: 10.36, lon: -2.02 },
+  gwollu: { lat: 10.88, lon: -2.22 },
+  kaleo: { lat: 10.09, lon: -2.52 },
+  nadowli: { lat: 10.28, lon: -2.7 },
 });
 
 function cartographicOf(position) {
