@@ -6424,6 +6424,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   gwollu: { lat: 10.88, lon: -2.22 },
   kaleo: { lat: 10.09, lon: -2.52 },
   nadowli: { lat: 10.28, lon: -2.7 },
+  cazin: { lat: 44.97, lon: 15.93 },
+  velikakladusa: { lat: 45.18, lon: 16.01 },
+  buzim: { lat: 45.06, lon: 16.03 },
+  bosanskaotoka: { lat: 44.95, lon: 16.19 },
+  sterling: { lat: 40.63, lon: -103.21 },
+  atwood: { lat: 40.55, lon: -103.29 },
+  fleming: { lat: 40.68, lon: -102.84 },
+  amherst: { lat: 40.68, lon: -102.16 },
+  dodamarg: { lat: 15.67, lon: 73.92 },
+  pernem: { lat: 15.72, lon: 73.8 },
+  mapusa: { lat: 15.59, lon: 73.81 },
+  bicholim: { lat: 15.59, lon: 73.95 },
+  kpassa: { lat: 8.28, lon: 0.53 },
+  damanko: { lat: 8.53, lon: 0.47 },
+  babatokuma: { lat: 8.3, lon: -1.68 },
+  busunya: { lat: 7.83, lon: -1.93 },
 });
 
 function cartographicOf(position) {
