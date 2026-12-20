@@ -6296,6 +6296,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ningo: { lat: 5.75, lon: 0.17 },
   tsopoli: { lat: 5.83, lon: 0.27 },
   akuse: { lat: 6.1, lon: 0.12 },
+  olovo: { lat: 44.13, lon: 18.58 },
+  kladanj: { lat: 44.23, lon: 18.69 },
+  vlasenica: { lat: 44.18, lon: 18.94 },
+  busovaca: { lat: 44.1, lon: 17.88 },
+  branson: { lat: 37.02, lon: -103.88 },
+  springfield: { lat: 37.41, lon: -102.62 },
+  walsh: { lat: 37.38, lon: -102.28 },
+  vilas: { lat: 37.36, lon: -102.45 },
+  bhokar: { lat: 19.21, lon: 77.67 },
+  kinwat: { lat: 19.6, lon: 77.8 },
+  hadgaon: { lat: 19.5, lon: 77.65 },
+  sailu: { lat: 19.46, lon: 76.43 },
+  dzodze: { lat: 6.24, lon: 0.99 },
+  aflao: { lat: 6.12, lon: 1.19 },
+  sogakope: { lat: 6.0, lon: 0.59 },
+  adidome: { lat: 6.08, lon: 0.49 },
 });
 
 function cartographicOf(position) {
