@@ -6616,6 +6616,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   jos: { lat: 9.93, lon: 8.89 },
   maiduguri: { lat: 11.83, lon: 13.15 },
   bauchi: { lat: 10.31, lon: 9.84 },
+  szczecin: { lat: 53.43, lon: 14.55 },
+  bialystok: { lat: 53.13, lon: 23.17 },
+  katowice: { lat: 50.26, lon: 19.02 },
+  torun: { lat: 53.01, lon: 18.6 },
+  victoria: { lat: 48.43, lon: -123.37 },
+  kelowna: { lat: 49.89, lon: -119.5 },
+  kamloops: { lat: 50.67, lon: -120.33 },
+  nanaimo: { lat: 49.17, lon: -123.94 },
+  kharagpur: { lat: 22.35, lon: 87.23 },
+  haldia: { lat: 22.07, lon: 88.06 },
+  bardhaman: { lat: 23.23, lon: 87.86 },
+  malda: { lat: 25.01, lon: 88.15 },
+  bamenda: { lat: 5.96, lon: 10.16 },
+  maroua: { lat: 10.59, lon: 14.32 },
+  bafoussam: { lat: 5.48, lon: 10.42 },
+  ngaoundere: { lat: 7.32, lon: 13.58 },
 });
 
 function cartographicOf(position) {
