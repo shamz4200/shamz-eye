@@ -7546,6 +7546,24 @@ export const WINDY_REGIONS = Object.freeze({
   lobito: Object.freeze({ lat: -12.36, lon: 13.55, radius: 50 }),
   benguela: Object.freeze({ lat: -12.58, lon: 13.41, radius: 50 }),
   lubango: Object.freeze({ lat: -14.92, lon: 13.49, radius: 50 }),
+  // Worldwide batch 416 (2026-12-20, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  brest: Object.freeze({ lat: 52.1, lon: 23.69, radius: 50 }),
+  baranovichi: Object.freeze({ lat: 53.13, lon: 26.01, radius: 50 }),
+  borisov: Object.freeze({ lat: 54.23, lon: 28.51, radius: 50 }),
+  pinsk: Object.freeze({ lat: 52.12, lon: 26.1, radius: 50 }),
+  quebeccity: Object.freeze({ lat: 46.81, lon: -71.21, radius: 50 }),
+  sherbrooke: Object.freeze({ lat: 45.4, lon: -71.89, radius: 50 }),
+  troisrivieres: Object.freeze({ lat: 46.34, lon: -72.54, radius: 50 }),
+  saguenay: Object.freeze({ lat: 48.43, lon: -71.07, radius: 50 }),
+  pokhara: Object.freeze({ lat: 28.21, lon: 83.99, radius: 50 }),
+  lalitpur: Object.freeze({ lat: 27.68, lon: 85.32, radius: 50 }),
+  bharatpur: Object.freeze({ lat: 27.68, lon: 84.43, radius: 50 }),
+  birgunj: Object.freeze({ lat: 27.01, lon: 84.88, radius: 50 }),
+  gweru: Object.freeze({ lat: -19.45, lon: 29.82, radius: 50 }),
+  kwekwe: Object.freeze({ lat: -18.93, lon: 29.81, radius: 50 }),
+  kadoma: Object.freeze({ lat: -18.33, lon: 29.92, radius: 50 }),
+  masvingo: Object.freeze({ lat: -20.06, lon: 30.83, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
