@@ -6872,6 +6872,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   shibuyunji: { lat: -15.27, lon: 27.92 },
   chikankata: { lat: -16.05, lon: 27.75 },
   pembazambia: { lat: -16.51, lon: 27.62 },
+  chartres: { lat: 48.45, lon: 1.49 },
+  orleans: { lat: 47.9, lon: 1.91 },
+  bourges: { lat: 47.08, lon: 2.4 },
+  poitiers: { lat: 46.58, lon: 0.34 },
+  cedarfalls: { lat: 42.53, lon: -92.45 },
+  bettendorf: { lat: 41.52, lon: -90.51 },
+  springfieldil: { lat: 39.78, lon: -89.65 },
+  decaturil: { lat: 39.84, lon: -88.95 },
+  sanpedrolaguna: { lat: 14.34, lon: 121.06 },
+  baylaguna: { lat: 14.18, lon: 121.28 },
+  victorialaguna: { lat: 14.23, lon: 121.33 },
+  santacruzlaguna: { lat: 14.28, lon: 121.41 },
+  hwange: { lat: -18.37, lon: 26.5 },
+  shamva: { lat: -17.32, lon: 31.57 },
+  mazowe: { lat: -17.52, lon: 30.97 },
+  chegutu: { lat: -18.13, lon: 30.14 },
 });
 
 function cartographicOf(position) {
