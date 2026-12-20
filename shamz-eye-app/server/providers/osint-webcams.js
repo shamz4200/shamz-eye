@@ -7528,6 +7528,24 @@ export const WINDY_REGIONS = Object.freeze({
   kananga: Object.freeze({ lat: -5.9, lon: 22.42, radius: 50 }),
   kisangani: Object.freeze({ lat: 0.52, lon: 25.19, radius: 50 }),
   bukavu: Object.freeze({ lat: -2.51, lon: 28.86, radius: 50 }),
+  // Worldwide batch 415 (2026-12-20, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  gomel: Object.freeze({ lat: 52.43, lon: 30.98, radius: 50 }),
+  vitebsk: Object.freeze({ lat: 55.19, lon: 30.2, radius: 50 }),
+  grodno: Object.freeze({ lat: 53.68, lon: 23.83, radius: 50 }),
+  mogilev: Object.freeze({ lat: 53.92, lon: 30.34, radius: 50 }),
+  thunderbay: Object.freeze({ lat: 48.38, lon: -89.25, radius: 50 }),
+  sudbury: Object.freeze({ lat: 46.49, lon: -81.01, radius: 50 }),
+  saultstemarie: Object.freeze({ lat: 46.52, lon: -84.35, radius: 50 }),
+  northbay: Object.freeze({ lat: 46.31, lon: -79.46, radius: 50 }),
+  haridwar: Object.freeze({ lat: 29.95, lon: 78.16, radius: 50 }),
+  roorkee: Object.freeze({ lat: 29.85, lon: 77.89, radius: 50 }),
+  haldwani: Object.freeze({ lat: 29.22, lon: 79.51, radius: 50 }),
+  rudrapur: Object.freeze({ lat: 28.98, lon: 79.4, radius: 50 }),
+  huambo: Object.freeze({ lat: -12.78, lon: 15.74, radius: 50 }),
+  lobito: Object.freeze({ lat: -12.36, lon: 13.55, radius: 50 }),
+  benguela: Object.freeze({ lat: -12.58, lon: 13.41, radius: 50 }),
+  lubango: Object.freeze({ lat: -14.92, lon: 13.49, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
