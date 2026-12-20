@@ -6648,6 +6648,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bouar: { lat: 5.95, lon: 15.6 },
   bambari: { lat: 5.76, lon: 20.67 },
   bossangoa: { lat: 6.49, lon: 17.45 },
+  zhytomyr: { lat: 50.25, lon: 28.66 },
+  vinnytsia: { lat: 49.23, lon: 28.47 },
+  khmelnytskyi: { lat: 49.42, lon: 27.0 },
+  ternopil: { lat: 49.55, lon: 25.59 },
+  saskatoon: { lat: 52.13, lon: -106.67 },
+  princealbert: { lat: 53.2, lon: -105.75 },
+  moosejaw: { lat: 50.39, lon: -105.53 },
+  swiftcurrent: { lat: 50.29, lon: -107.79 },
+  jhansi: { lat: 25.45, lon: 78.57 },
+  muzaffarnagar: { lat: 29.47, lon: 77.71 },
+  mathura: { lat: 27.49, lon: 77.67 },
+  shahjahanpur: { lat: 27.88, lon: 79.91 },
+  mbujimayi: { lat: -6.15, lon: 23.6 },
+  kananga: { lat: -5.9, lon: 22.42 },
+  kisangani: { lat: 0.52, lon: 25.19 },
+  bukavu: { lat: -2.51, lon: 28.86 },
 });
 
 function cartographicOf(position) {
