@@ -7384,6 +7384,24 @@ export const WINDY_REGIONS = Object.freeze({
   nandom: Object.freeze({ lat: 10.85, lon: -2.75, radius: 50 }),
   hamile: Object.freeze({ lat: 10.98, lon: -2.73, radius: 50 }),
   tumu: Object.freeze({ lat: 10.88, lon: -1.98, radius: 50 }),
+  // Worldwide batch 407 (2026-12-20, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  celje: Object.freeze({ lat: 46.24, lon: 15.27, radius: 50 }),
+  velenje: Object.freeze({ lat: 46.36, lon: 15.11, radius: 50 }),
+  slovenjgradec: Object.freeze({ lat: 46.51, lon: 15.08, radius: 50 }),
+  ravne: Object.freeze({ lat: 46.55, lon: 14.95, radius: 50 }),
+  cheyenne: Object.freeze({ lat: 41.14, lon: -104.82, radius: 50 }),
+  laramie: Object.freeze({ lat: 41.31, lon: -105.59, radius: 50 }),
+  rawlins: Object.freeze({ lat: 41.79, lon: -107.24, radius: 50 }),
+  evanston: Object.freeze({ lat: 41.27, lon: -110.96, radius: 50 }),
+  manipal: Object.freeze({ lat: 13.35, lon: 74.79, radius: 50 }),
+  virajpet: Object.freeze({ lat: 12.2, lon: 75.8, radius: 50 }),
+  somwarpet: Object.freeze({ lat: 12.6, lon: 75.85, radius: 50 }),
+  kushalnagar: Object.freeze({ lat: 12.46, lon: 75.96, radius: 50 }),
+  zebilla: Object.freeze({ lat: 10.87, lon: -0.51, radius: 50 }),
+  tempane: Object.freeze({ lat: 10.65, lon: -0.1, radius: 50 }),
+  pusiga: Object.freeze({ lat: 11.08, lon: -0.13, radius: 50 }),
+  binduri: Object.freeze({ lat: 10.99, lon: -0.3, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
