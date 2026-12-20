@@ -6264,6 +6264,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   aburi: { lat: 5.85, lon: -0.17 },
   odumase: { lat: 6.13, lon: 0.01 },
   effiduase: { lat: 6.93, lon: -1.38 },
+  ljubuski: { lat: 43.2, lon: 17.55 },
+  posusje: { lat: 43.47, lon: 17.33 },
+  livno: { lat: 43.82, lon: 17.01 },
+  tomislavgrad: { lat: 43.72, lon: 17.22 },
+  seneca: { lat: 36.45, lon: -103.1 },
+  gladstone: { lat: 36.38, lon: -103.92 },
+  antonito: { lat: 37.08, lon: -106.01 },
+  manassa: { lat: 37.17, lon: -105.93 },
+  biloli: { lat: 18.77, lon: 77.73 },
+  dharmabad: { lat: 18.9, lon: 77.85 },
+  basmath: { lat: 19.42, lon: 77.17 },
+  kalamnuri: { lat: 19.6, lon: 77.3 },
+  prampram: { lat: 5.72, lon: 0.1 },
+  dawhenya: { lat: 5.75, lon: 0.05 },
+  afienya: { lat: 5.83, lon: 0.02 },
+  asutsuare: { lat: 6.06, lon: 0.13 },
 });
 
 function cartographicOf(position) {
