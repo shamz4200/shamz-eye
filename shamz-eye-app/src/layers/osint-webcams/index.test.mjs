@@ -6760,6 +6760,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bahirdar: { lat: 11.57, lon: 37.39 },
   hawassa: { lat: 7.05, lon: 38.48 },
   diredawa: { lat: 9.59, lon: 41.87 },
+  bielefeld: { lat: 52.03, lon: 8.53 },
+  wuppertal: { lat: 51.26, lon: 7.15 },
+  munster: { lat: 51.96, lon: 7.63 },
+  augsburg: { lat: 48.37, lon: 10.9 },
+  cedarrapids: { lat: 41.98, lon: -91.67 },
+  siouxcity: { lat: 42.49, lon: -96.41 },
+  columbiamo: { lat: 38.95, lon: -92.33 },
+  springfieldmo: { lat: 37.21, lon: -93.29 },
+  bandarlampung: { lat: -5.45, lon: 105.27 },
+  surakarta: { lat: -7.57, lon: 110.83 },
+  bogor: { lat: -6.6, lon: 106.8 },
+  depok: { lat: -6.4, lon: 106.79 },
+  omdurman: { lat: 15.64, lon: 32.48 },
+  portsudan: { lat: 19.62, lon: 37.22 },
+  elobeid: { lat: 13.18, lon: 30.22 },
+  wadmadani: { lat: 14.4, lon: 33.52 },
 });
 
 function cartographicOf(position) {
