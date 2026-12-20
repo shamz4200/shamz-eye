@@ -7636,6 +7636,24 @@ export const WINDY_REGIONS = Object.freeze({
   bahirdar: Object.freeze({ lat: 11.57, lon: 37.39, radius: 50 }),
   hawassa: Object.freeze({ lat: 7.05, lon: 38.48, radius: 50 }),
   diredawa: Object.freeze({ lat: 9.59, lon: 41.87, radius: 50 }),
+  // Worldwide batch 421 (2026-12-20, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  bielefeld: Object.freeze({ lat: 52.03, lon: 8.53, radius: 50 }),
+  wuppertal: Object.freeze({ lat: 51.26, lon: 7.15, radius: 50 }),
+  munster: Object.freeze({ lat: 51.96, lon: 7.63, radius: 50 }),
+  augsburg: Object.freeze({ lat: 48.37, lon: 10.9, radius: 50 }),
+  cedarrapids: Object.freeze({ lat: 41.98, lon: -91.67, radius: 50 }),
+  siouxcity: Object.freeze({ lat: 42.49, lon: -96.41, radius: 50 }),
+  columbiamo: Object.freeze({ lat: 38.95, lon: -92.33, radius: 50 }),
+  springfieldmo: Object.freeze({ lat: 37.21, lon: -93.29, radius: 50 }),
+  bandarlampung: Object.freeze({ lat: -5.45, lon: 105.27, radius: 50 }),
+  surakarta: Object.freeze({ lat: -7.57, lon: 110.83, radius: 50 }),
+  bogor: Object.freeze({ lat: -6.6, lon: 106.8, radius: 50 }),
+  depok: Object.freeze({ lat: -6.4, lon: 106.79, radius: 50 }),
+  omdurman: Object.freeze({ lat: 15.64, lon: 32.48, radius: 50 }),
+  portsudan: Object.freeze({ lat: 19.62, lon: 37.22, radius: 50 }),
+  elobeid: Object.freeze({ lat: 13.18, lon: 30.22, radius: 50 }),
+  wadmadani: Object.freeze({ lat: 14.4, lon: 33.52, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
