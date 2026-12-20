@@ -6904,6 +6904,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   chipinge: { lat: -20.19, lon: 32.62 },
   chivhu: { lat: -19.02, lon: 30.9 },
   mvurwi: { lat: -17.03, lon: 30.86 },
+  agen: { lat: 44.2, lon: 0.62 },
+  montauban: { lat: 44.02, lon: 1.35 },
+  aurillac: { lat: 44.93, lon: 2.44 },
+  lepuy: { lat: 45.04, lon: 3.88 },
+  hannibal: { lat: 39.71, lon: -91.36 },
+  kirksville: { lat: 40.19, lon: -92.58 },
+  chillicothemo: { lat: 39.8, lon: -93.55 },
+  sedalia: { lat: 38.7, lon: -93.23 },
+  catanauan: { lat: 13.59, lon: 122.32 },
+  mulanay: { lat: 13.52, lon: 122.41 },
+  sannarcisoquezon: { lat: 13.57, lon: 122.59 },
+  sanandresquezon: { lat: 13.53, lon: 122.68 },
+  ruwa: { lat: -17.89, lon: 31.25 },
+  epworth: { lat: -17.89, lon: 31.15 },
+  chitungwiza: { lat: -18.01, lon: 31.08 },
+  macheke: { lat: -18.15, lon: 31.85 },
 });
 
 function cartographicOf(position) {
