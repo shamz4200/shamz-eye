@@ -7224,6 +7224,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   westonaria: { lat: -26.32, lon: 27.65 },
   carletonville: { lat: -26.36, lon: 27.4 },
   fochville: { lat: -26.49, lon: 27.48 },
+  sassari: { lat: 40.73, lon: 8.56 },
+  oristano: { lat: 39.9, lon: 8.59 },
+  olbia: { lat: 40.92, lon: 9.5 },
+  alghero: { lat: 40.56, lon: 8.32 },
+  leesville: { lat: 31.14, lon: -93.26 },
+  deridder: { lat: 30.85, lon: -93.29 },
+  natchitoches: { lat: 31.76, lon: -93.09 },
+  ruston: { lat: 32.52, lon: -92.64 },
+  dipolog: { lat: 8.59, lon: 123.34 },
+  sindangan: { lat: 8.24, lon: 123.01 },
+  liloy: { lat: 8.11, lon: 122.69 },
+  labason: { lat: 8.04, lon: 122.52 },
+  kathu: { lat: -27.7, lon: 23.05 },
+  kuruman: { lat: -27.45, lon: 23.43 },
+  postmasburg: { lat: -28.33, lon: 23.06 },
+  danielskuil: { lat: -28.17, lon: 23.54 },
 });
 
 function cartographicOf(position) {
