@@ -8320,6 +8320,24 @@ export const WINDY_REGIONS = Object.freeze({
   leonardville: Object.freeze({ lat: -23.46, lon: 18.8, radius: 50 }),
   aminuis: Object.freeze({ lat: -23.73, lon: 19.35, radius: 50 }),
   epukiro: Object.freeze({ lat: -21.99, lon: 19.12, radius: 50 }),
+  // Worldwide batch 459 (2026-12-21, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  gioiadelcolle: Object.freeze({ lat: 40.8, lon: 16.92, radius: 50 }),
+  altamura: Object.freeze({ lat: 40.83, lon: 16.55, radius: 50 }),
+  gravinainpuglia: Object.freeze({ lat: 40.82, lon: 16.42, radius: 50 }),
+  santeramo: Object.freeze({ lat: 40.8, lon: 16.76, radius: 50 }),
+  oxfordal: Object.freeze({ lat: 33.61, lon: -85.83, radius: 50 }),
+  daphne: Object.freeze({ lat: 30.6, lon: -87.9, radius: 50 }),
+  fairhope: Object.freeze({ lat: 30.52, lon: -87.9, radius: 50 }),
+  foley: Object.freeze({ lat: 30.41, lon: -87.68, radius: 50 }),
+  sapad: Object.freeze({ lat: 7.87, lon: 123.92, radius: 50 }),
+  nunungan: Object.freeze({ lat: 7.79, lon: 123.89, radius: 50 }),
+  magsaysaylanao: Object.freeze({ lat: 7.72, lon: 123.85, radius: 50 }),
+  tangcal: Object.freeze({ lat: 8.06, lon: 123.93, radius: 50 }),
+  otjinene: Object.freeze({ lat: -21.11, lon: 18.67, radius: 50 }),
+  okakarara: Object.freeze({ lat: -20.58, lon: 17.43, radius: 50 }),
+  okamatapati: Object.freeze({ lat: -20.18, lon: 18.02, radius: 50 }),
+  tsumkwe: Object.freeze({ lat: -19.6, lon: 20.5, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
