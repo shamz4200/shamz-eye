@@ -7144,6 +7144,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   flagstaffec: { lat: -31.06, lon: 29.49 },
   bizana: { lat: -30.87, lon: 29.85 },
   mountayliff: { lat: -30.8, lon: 29.37 },
+  ciudadreal: { lat: 38.98, lon: -3.93 },
+  puertollano: { lat: 38.69, lon: -4.11 },
+  tomelloso: { lat: 39.16, lon: -3.02 },
+  alcazardesanjuan: { lat: 39.39, lon: -3.21 },
+  cheyenneok: { lat: 35.61, lon: -99.67 },
+  mangum: { lat: 34.87, lon: -99.5 },
+  altus: { lat: 34.64, lon: -99.33 },
+  frederickok: { lat: 34.39, lon: -98.99 },
+  cantilan: { lat: 9.33, lon: 125.97 },
+  madridsurigao: { lat: 9.25, lon: 126.01 },
+  carmensurigao: { lat: 9.24, lon: 126.04 },
+  cortessurigao: { lat: 9.3, lon: 126.19 },
+  teyateyaneng: { lat: -29.15, lon: 27.74 },
+  maputsoe: { lat: -28.88, lon: 28.18 },
+  hlotse: { lat: -28.87, lon: 28.05 },
+  buthabuthe: { lat: -28.77, lon: 28.25 },
 });
 
 function cartographicOf(position) {
