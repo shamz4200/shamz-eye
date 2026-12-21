@@ -8032,6 +8032,24 @@ export const WINDY_REGIONS = Object.freeze({
   ladyfrere: Object.freeze({ lat: -31.7, lon: 27.23, radius: 50 }),
   cathcart: Object.freeze({ lat: -32.29, lon: 27.14, radius: 50 }),
   stutterheim: Object.freeze({ lat: -32.57, lon: 27.42, radius: 50 }),
+  // Worldwide batch 443 (2026-12-21, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  elvas: Object.freeze({ lat: 38.88, lon: -7.16, radius: 50 }),
+  estremoz: Object.freeze({ lat: 38.84, lon: -7.59, radius: 50 }),
+  serpa: Object.freeze({ lat: 37.94, lon: -7.6, radius: 50 }),
+  aljustrel: Object.freeze({ lat: 37.88, lon: -8.16, radius: 50 }),
+  sharonsprings: Object.freeze({ lat: 38.89, lon: -101.75, radius: 50 }),
+  tribuneks: Object.freeze({ lat: 38.47, lon: -101.75, radius: 50 }),
+  leoti: Object.freeze({ lat: 38.48, lon: -101.36, radius: 50 }),
+  scottcity: Object.freeze({ lat: 38.48, lon: -100.91, radius: 50 }),
+  catbalogan: Object.freeze({ lat: 11.78, lon: 124.89, radius: 50 }),
+  calbayog: Object.freeze({ lat: 12.07, lon: 124.6, radius: 50 }),
+  catarman: Object.freeze({ lat: 12.5, lon: 124.63, radius: 50 }),
+  laoang: Object.freeze({ lat: 12.58, lon: 125.02, radius: 50 }),
+  whittlesea: Object.freeze({ lat: -32.17, lon: 26.82, radius: 50 }),
+  seymourza: Object.freeze({ lat: -32.54, lon: 26.77, radius: 50 }),
+  balfourza: Object.freeze({ lat: -32.54, lon: 26.68, radius: 50 }),
+  hogsback: Object.freeze({ lat: -32.59, lon: 26.93, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
