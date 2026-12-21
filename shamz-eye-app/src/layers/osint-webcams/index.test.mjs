@@ -7048,6 +7048,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   stellenbosch: { lat: -33.93, lon: 18.86 },
   hermanus: { lat: -34.42, lon: 19.24 },
   swellendam: { lat: -34.02, lon: 20.44 },
+  bande: { lat: 42.03, lon: -7.98 },
+  lobios: { lat: 41.91, lon: -8.08 },
+  entrimo: { lat: 41.93, lon: -8.12 },
+  salvaterrademino: { lat: 42.08, lon: -8.5 },
+  gibbon: { lat: 40.75, lon: -98.85 },
+  woodriver: { lat: 40.82, lon: -98.59 },
+  centralcity: { lat: 41.11, lon: -98.0 },
+  osceolane: { lat: 41.18, lon: -97.55 },
+  roxasorientalmindoro: { lat: 12.58, lon: 121.51 },
+  bongabong: { lat: 12.73, lon: 121.51 },
+  bansud: { lat: 12.81, lon: 121.46 },
+  gloriaorientalmindoro: { lat: 12.92, lon: 121.37 },
+  tulbagh: { lat: -33.28, lon: 19.14 },
+  wolseley: { lat: -33.42, lon: 19.2 },
+  robertson: { lat: -33.8, lon: 19.89 },
+  montagu: { lat: -33.79, lon: 20.12 },
 });
 
 function cartographicOf(position) {
