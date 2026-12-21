@@ -7852,6 +7852,24 @@ export const WINDY_REGIONS = Object.freeze({
   mhangura: Object.freeze({ lat: -16.9, lon: 30.17, radius: 50 }),
   nyamapanda: Object.freeze({ lat: -16.98, lon: 32.85, radius: 50 }),
   mutasa: Object.freeze({ lat: -18.62, lon: 32.83, radius: 50 }),
+  // Worldwide batch 433 (2026-12-21, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  condom: Object.freeze({ lat: 43.96, lon: 0.37, radius: 50 }),
+  eauze: Object.freeze({ lat: 43.86, lon: 0.1, radius: 50 }),
+  nogaro: Object.freeze({ lat: 43.76, lon: -0.03, radius: 50 }),
+  airesurladour: Object.freeze({ lat: 43.7, lon: -0.27, radius: 50 }),
+  gallatinmo: Object.freeze({ lat: 39.91, lon: -93.96, radius: 50 }),
+  princetonmo: Object.freeze({ lat: 40.4, lon: -93.58, radius: 50 }),
+  albanymo: Object.freeze({ lat: 40.25, lon: -94.33, radius: 50 }),
+  stanberry: Object.freeze({ lat: 40.21, lon: -94.6, radius: 50 }),
+  santodomingoalbay: Object.freeze({ lat: 13.24, lon: 123.77, radius: 50 }),
+  bacacay: Object.freeze({ lat: 13.28, lon: 123.79, radius: 50 }),
+  malilipot: Object.freeze({ lat: 13.32, lon: 123.74, radius: 50 }),
+  tabaco: Object.freeze({ lat: 13.36, lon: 123.73, radius: 50 }),
+  nalolo: Object.freeze({ lat: -15.35, lon: 23.15, radius: 50 }),
+  limulunga: Object.freeze({ lat: -15.13, lon: 23.17, radius: 50 }),
+  sioma: Object.freeze({ lat: -16.67, lon: 23.63, radius: 50 }),
+  liteta: Object.freeze({ lat: -14.85, lon: 28.05, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
