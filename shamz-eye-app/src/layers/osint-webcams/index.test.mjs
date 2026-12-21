@@ -7352,6 +7352,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   stampriet: { lat: -24.34, lon: 18.4 },
   kalkrand: { lat: -24.07, lon: 17.58 },
   witvlei: { lat: -22.4, lon: 18.5 },
+  bronte: { lat: 37.79, lon: 14.83 },
+  randazzo: { lat: 37.88, lon: 14.95 },
+  biancavilla: { lat: 37.65, lon: 14.87 },
+  belpasso: { lat: 37.59, lon: 14.98 },
+  vestaviahills: { lat: 33.45, lon: -86.79 },
+  alabaster: { lat: 33.24, lon: -86.82 },
+  pelhamal: { lat: 33.29, lon: -86.81 },
+  trussville: { lat: 33.62, lon: -86.61 },
+  calanogas: { lat: 7.66, lon: 124.36 },
+  pualas: { lat: 7.73, lon: 124.06 },
+  sultannagadimaporo: { lat: 7.82, lon: 123.87 },
+  kapatagan: { lat: 7.91, lon: 123.77 },
+  omitara: { lat: -22.32, lon: 18.03 },
+  leonardville: { lat: -23.46, lon: 18.8 },
+  aminuis: { lat: -23.73, lon: 19.35 },
+  epukiro: { lat: -21.99, lon: 19.12 },
 });
 
 function cartographicOf(position) {
