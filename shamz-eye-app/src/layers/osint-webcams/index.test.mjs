@@ -7240,6 +7240,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kuruman: { lat: -27.45, lon: 23.43 },
   postmasburg: { lat: -28.33, lon: 23.06 },
   danielskuil: { lat: -28.17, lon: 23.54 },
+  trapani: { lat: 38.02, lon: 12.51 },
+  agrigento: { lat: 37.31, lon: 13.58 },
+  caltanissetta: { lat: 37.49, lon: 14.06 },
+  enna: { lat: 37.57, lon: 14.28 },
+  hattiesburg: { lat: 31.33, lon: -89.29 },
+  gulfport: { lat: 30.37, lon: -89.09 },
+  meridianms: { lat: 32.36, lon: -88.7 },
+  tupelo: { lat: 34.26, lon: -88.7 },
+  cotabatocity: { lat: 7.22, lon: 124.25 },
+  ozamiz: { lat: 8.15, lon: 123.84 },
+  tangub: { lat: 8.06, lon: 123.75 },
+  oroquieta: { lat: 8.48, lon: 123.8 },
+  otjiwarongo: { lat: -20.46, lon: 16.65 },
+  grootfontein: { lat: -19.57, lon: 18.1 },
+  tsumeb: { lat: -19.25, lon: 17.72 },
+  outjo: { lat: -20.11, lon: 16.15 },
 });
 
 function cartographicOf(position) {
