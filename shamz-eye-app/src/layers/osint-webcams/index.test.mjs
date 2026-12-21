@@ -6936,6 +6936,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   siakobvu: { lat: -17.13, lon: 28.68 },
   binga: { lat: -17.62, lon: 27.34 },
   dete: { lat: -18.62, lon: 26.86 },
+  jonzac: { lat: 45.45, lon: -0.43 },
+  barbezieux: { lat: 45.47, lon: -0.15 },
+  ruffec: { lat: 46.03, lon: 0.2 },
+  confolens: { lat: 46.01, lon: 0.67 },
+  brookfieldmo: { lat: 39.78, lon: -93.08 },
+  trentonmo: { lat: 40.08, lon: -93.62 },
+  bethanymo: { lat: 40.27, lon: -94.03 },
+  cameronmo: { lat: 39.74, lon: -94.24 },
+  nabua: { lat: 13.41, lon: 123.37 },
+  buhi: { lat: 13.47, lon: 123.52 },
+  baao: { lat: 13.46, lon: 123.38 },
+  bulacamarines: { lat: 13.52, lon: 123.29 },
+  makuti: { lat: -16.22, lon: 29.22 },
+  mhangura: { lat: -16.9, lon: 30.17 },
+  nyamapanda: { lat: -16.98, lon: 32.85 },
+  mutasa: { lat: -18.62, lon: 32.83 },
 });
 
 function cartographicOf(position) {
