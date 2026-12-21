@@ -7288,6 +7288,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mariental: { lat: -24.63, lon: 17.97 },
   keetmanshoop: { lat: -26.58, lon: 18.13 },
   luderitz: { lat: -26.65, lon: 15.16 },
+  barcellonapozzodigotto: { lat: 38.15, lon: 15.21 },
+  patti: { lat: 38.15, lon: 14.97 },
+  santagatadimilitello: { lat: 38.07, lon: 14.63 },
+  nicosia: { lat: 37.75, lon: 14.4 },
+  clintonms: { lat: 32.34, lon: -90.32 },
+  madisonms: { lat: 32.46, lon: -90.12 },
+  brandonms: { lat: 32.27, lon: -89.99 },
+  pearlms: { lat: 32.27, lon: -90.13 },
+  polomolok: { lat: 6.22, lon: 125.06 },
+  surallah: { lat: 6.37, lon: 124.75 },
+  norala: { lat: 6.53, lon: 124.67 },
+  malungon: { lat: 6.34, lon: 125.28 },
+  oranjemund: { lat: -28.55, lon: 16.43 },
+  gobabis: { lat: -22.45, lon: 18.97 },
+  opuwo: { lat: -18.06, lon: 13.84 },
+  ondangwa: { lat: -17.91, lon: 15.98 },
 });
 
 function cartographicOf(position) {
