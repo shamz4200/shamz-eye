@@ -7978,6 +7978,24 @@ export const WINDY_REGIONS = Object.freeze({
   wolseley: Object.freeze({ lat: -33.42, lon: 19.2, radius: 50 }),
   robertson: Object.freeze({ lat: -33.8, lon: 19.89, radius: 50 }),
   montagu: Object.freeze({ lat: -33.79, lon: 20.12, radius: 50 }),
+  // Worldwide batch 440 (2026-12-21, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  guimaraes: Object.freeze({ lat: 41.44, lon: -8.29, radius: 50 }),
+  barcelos: Object.freeze({ lat: 41.54, lon: -8.62, radius: 50 }),
+  vianadocastelo: Object.freeze({ lat: 41.69, lon: -8.83, radius: 50 }),
+  pontedelima: Object.freeze({ lat: 41.77, lon: -8.58, radius: 50 }),
+  franklinne: Object.freeze({ lat: 40.1, lon: -98.95, radius: 50 }),
+  almane: Object.freeze({ lat: 40.1, lon: -99.36, radius: 50 }),
+  beavercity: Object.freeze({ lat: 40.14, lon: -99.83, radius: 50 }),
+  cambridgene: Object.freeze({ lat: 40.28, lon: -100.17, radius: 50 }),
+  ormoc: Object.freeze({ lat: 11.01, lon: 124.61, radius: 50 }),
+  baybay: Object.freeze({ lat: 10.68, lon: 124.8, radius: 50 }),
+  maasin: Object.freeze({ lat: 10.13, lon: 124.84, radius: 50 }),
+  sogod: Object.freeze({ lat: 10.39, lon: 124.98, radius: 50 }),
+  upington: Object.freeze({ lat: -28.45, lon: 21.25, radius: 50 }),
+  augrabies: Object.freeze({ lat: -28.59, lon: 20.34, radius: 50 }),
+  riemvasmaak: Object.freeze({ lat: -28.47, lon: 20.3, radius: 50 }),
+  garies: Object.freeze({ lat: -30.56, lon: 17.98, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
