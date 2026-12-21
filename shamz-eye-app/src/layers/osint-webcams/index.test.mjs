@@ -7160,6 +7160,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   maputsoe: { lat: -28.88, lon: 28.18 },
   hlotse: { lat: -28.87, lon: 28.05 },
   buthabuthe: { lat: -28.77, lon: 28.25 },
+  villarrobledo: { lat: 39.27, lon: -2.6 },
+  laroda: { lat: 39.21, lon: -2.16 },
+  hellin: { lat: 38.51, lon: -1.7 },
+  almansa: { lat: 38.87, lon: -1.09 },
+  childress: { lat: 34.43, lon: -100.2 },
+  memphistx: { lat: 34.73, lon: -100.54 },
+  wellingtontx: { lat: 34.85, lon: -100.21 },
+  shamrock: { lat: 35.22, lon: -100.25 },
+  banaybanay: { lat: 6.97, lon: 125.99 },
+  pantukan: { lat: 7.13, lon: 125.97 },
+  mabinidavao: { lat: 7.28, lon: 125.86 },
+  maragusan: { lat: 7.34, lon: 126.15 },
+  fauresmith: { lat: -29.76, lon: 25.32 },
+  jagersfontein: { lat: -29.76, lon: 25.42 },
+  koffiefontein: { lat: -29.42, lon: 25.0 },
+  luckhoff: { lat: -29.76, lon: 24.78 },
 });
 
 function cartographicOf(position) {
