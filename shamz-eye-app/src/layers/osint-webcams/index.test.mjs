@@ -7096,6 +7096,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   orania: { lat: -29.82, lon: 24.4 },
   petrusville: { lat: -30.08, lon: 24.65 },
   philippolis: { lat: -30.26, lon: 25.72 },
+  leiria: { lat: 39.74, lon: -8.81 },
+  pombal: { lat: 39.92, lon: -8.63 },
+  marinhagrande: { lat: 39.75, lon: -8.93 },
+  nazare: { lat: 39.6, lon: -9.07 },
+  phillipsburg: { lat: 39.76, lon: -99.33 },
+  nortonks: { lat: 39.83, lon: -99.89 },
+  oberlinks: { lat: 39.82, lon: -100.53 },
+  atwoodks: { lat: 39.81, lon: -101.04 },
+  abuyog: { lat: 10.74, lon: 125.01 },
+  javierleyte: { lat: 10.8, lon: 125.02 },
+  macarthurleyte: { lat: 10.9, lon: 125.03 },
+  mayorga: { lat: 10.93, lon: 125.03 },
+  elliotza: { lat: -31.33, lon: 27.85 },
+  ladyfrere: { lat: -31.7, lon: 27.23 },
+  cathcart: { lat: -32.29, lon: 27.14 },
+  stutterheim: { lat: -32.57, lon: 27.42 },
 });
 
 function cartographicOf(position) {
