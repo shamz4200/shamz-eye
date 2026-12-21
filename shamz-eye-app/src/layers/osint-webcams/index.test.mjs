@@ -7128,6 +7128,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   seymourza: { lat: -32.54, lon: 26.77 },
   balfourza: { lat: -32.54, lon: 26.68 },
   hogsback: { lat: -32.59, lon: 26.93 },
+  zafra: { lat: 38.43, lon: -6.42 },
+  almendralejo: { lat: 38.68, lon: -6.41 },
+  donbenito: { lat: 38.96, lon: -5.86 },
+  villanuevadelaserena: { lat: 38.97, lon: -5.8 },
+  coldwater: { lat: 37.27, lon: -99.32 },
+  medicinelodge: { lat: 37.28, lon: -98.58 },
+  anthonyks: { lat: 37.15, lon: -98.03 },
+  harperks: { lat: 37.29, lon: -98.02 },
+  tandag: { lat: 9.08, lon: 126.2 },
+  bislig: { lat: 8.21, lon: 126.32 },
+  bayugan: { lat: 8.72, lon: 125.77 },
+  cabadbaran: { lat: 9.12, lon: 125.53 },
+  lusikisiki: { lat: -31.37, lon: 29.58 },
+  flagstaffec: { lat: -31.06, lon: 29.49 },
+  bizana: { lat: -30.87, lon: 29.85 },
+  mountayliff: { lat: -30.8, lon: 29.37 },
 });
 
 function cartographicOf(position) {
