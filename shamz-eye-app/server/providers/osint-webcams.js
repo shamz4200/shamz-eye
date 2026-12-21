@@ -8068,6 +8068,24 @@ export const WINDY_REGIONS = Object.freeze({
   flagstaffec: Object.freeze({ lat: -31.06, lon: 29.49, radius: 50 }),
   bizana: Object.freeze({ lat: -30.87, lon: 29.85, radius: 50 }),
   mountayliff: Object.freeze({ lat: -30.8, lon: 29.37, radius: 50 }),
+  // Worldwide batch 445 (2026-12-21, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  ciudadreal: Object.freeze({ lat: 38.98, lon: -3.93, radius: 50 }),
+  puertollano: Object.freeze({ lat: 38.69, lon: -4.11, radius: 50 }),
+  tomelloso: Object.freeze({ lat: 39.16, lon: -3.02, radius: 50 }),
+  alcazardesanjuan: Object.freeze({ lat: 39.39, lon: -3.21, radius: 50 }),
+  cheyenneok: Object.freeze({ lat: 35.61, lon: -99.67, radius: 50 }),
+  mangum: Object.freeze({ lat: 34.87, lon: -99.5, radius: 50 }),
+  altus: Object.freeze({ lat: 34.64, lon: -99.33, radius: 50 }),
+  frederickok: Object.freeze({ lat: 34.39, lon: -98.99, radius: 50 }),
+  cantilan: Object.freeze({ lat: 9.33, lon: 125.97, radius: 50 }),
+  madridsurigao: Object.freeze({ lat: 9.25, lon: 126.01, radius: 50 }),
+  carmensurigao: Object.freeze({ lat: 9.24, lon: 126.04, radius: 50 }),
+  cortessurigao: Object.freeze({ lat: 9.3, lon: 126.19, radius: 50 }),
+  teyateyaneng: Object.freeze({ lat: -29.15, lon: 27.74, radius: 50 }),
+  maputsoe: Object.freeze({ lat: -28.88, lon: 28.18, radius: 50 }),
+  hlotse: Object.freeze({ lat: -28.87, lon: 28.05, radius: 50 }),
+  buthabuthe: Object.freeze({ lat: -28.77, lon: 28.25, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
