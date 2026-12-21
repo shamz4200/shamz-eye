@@ -7080,6 +7080,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   augrabies: { lat: -28.59, lon: 20.34 },
   riemvasmaak: { lat: -28.47, lon: 20.3 },
   garies: { lat: -30.56, lon: 17.98 },
+  viladoconde: { lat: 41.35, lon: -8.74 },
+  valongo: { lat: 41.19, lon: -8.5 },
+  santamariadafeira: { lat: 40.93, lon: -8.55 },
+  oliveiradeazemeis: { lat: 40.84, lon: -8.48 },
+  redcloud: { lat: 40.09, lon: -98.52 },
+  guiderock: { lat: 40.08, lon: -98.33 },
+  nelsonne: { lat: 40.2, lon: -98.06 },
+  deshler: { lat: 40.14, lon: -97.72 },
+  carigara: { lat: 11.3, lon: 124.69 },
+  capoocan: { lat: 11.12, lon: 124.55 },
+  albuera: { lat: 10.88, lon: 124.68 },
+  mahaplag: { lat: 10.61, lon: 124.94 },
+  hopetown: { lat: -29.62, lon: 24.08 },
+  orania: { lat: -29.82, lon: 24.4 },
+  petrusville: { lat: -30.08, lon: 24.65 },
+  philippolis: { lat: -30.26, lon: 25.72 },
 });
 
 function cartographicOf(position) {
