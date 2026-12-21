@@ -6984,6 +6984,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   gumare: { lat: -19.37, lon: 22.16 },
   sehithwa: { lat: -20.47, lon: 22.7 },
   toteng: { lat: -20.35, lon: 22.95 },
+  tamarite: { lat: 41.87, lon: 0.42 },
+  binefar: { lat: 41.85, lon: 0.29 },
+  graus: { lat: 42.19, lon: 0.34 },
+  benasque: { lat: 42.6, lon: 0.52 },
+  louisburgks: { lat: 38.62, lon: -94.68 },
+  springhillks: { lat: 38.75, lon: -94.83 },
+  edgertonks: { lat: 38.77, lon: -94.98 },
+  desotoks: { lat: 38.98, lon: -94.97 },
+  cawayan: { lat: 12.02, lon: 123.62 },
+  palanas: { lat: 12.1, lon: 123.86 },
+  dimasalang: { lat: 11.99, lon: 123.85 },
+  uson: { lat: 12.2, lon: 123.75 },
+  kazungulabw: { lat: -17.79, lon: 25.26 },
+  pandamatenga: { lat: -18.53, lon: 25.63 },
+  dukwi: { lat: -20.53, lon: 26.32 },
+  mosetse: { lat: -20.68, lon: 26.65 },
 });
 
 function cartographicOf(position) {
