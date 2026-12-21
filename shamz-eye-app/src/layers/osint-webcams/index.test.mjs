@@ -7432,6 +7432,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   baiafarta: { lat: -12.63, lon: 13.17 },
   chongoroi: { lat: -12.82, lon: 14.07 },
   cubal: { lat: -13.03, lon: 14.23 },
+  mesolongi: { lat: 38.37, lon: 21.43 },
+  nafpaktos: { lat: 38.39, lon: 21.83 },
+  aigio: { lat: 38.25, lon: 22.08 },
+  pyrgos: { lat: 37.67, lon: 21.44 },
+  richmondin: { lat: 39.83, lon: -84.89 },
+  muncie: { lat: 40.19, lon: -85.39 },
+  andersonin: { lat: 40.1, lon: -85.68 },
+  kokomo: { lat: 40.49, lon: -86.13 },
+  bangasouthcotabato: { lat: 6.42, lon: 124.78 },
+  santoninosouthcotabato: { lat: 6.48, lon: 124.65 },
+  lakesebu: { lat: 6.22, lon: 124.7 },
+  titay: { lat: 7.82, lon: 122.77 },
+  balombo: { lat: -12.38, lon: 14.77 },
+  bocoio: { lat: -12.47, lon: 14.12 },
+  caimbambo: { lat: -12.73, lon: 13.97 },
+  quilengues: { lat: -14.63, lon: 14.05 },
 });
 
 function cartographicOf(position) {
