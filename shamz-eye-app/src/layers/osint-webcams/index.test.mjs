@@ -7272,6 +7272,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   omaruru: { lat: -21.43, lon: 15.95 },
   karibib: { lat: -21.94, lon: 15.85 },
   usakos: { lat: -22.0, lon: 15.59 },
+  bagheria: { lat: 38.08, lon: 13.51 },
+  monreale: { lat: 38.08, lon: 13.29 },
+  cefalu: { lat: 38.03, lon: 14.02 },
+  milazzo: { lat: 38.22, lon: 15.24 },
+  natchez: { lat: 31.56, lon: -91.4 },
+  laurelms: { lat: 31.69, lon: -89.13 },
+  pascagoula: { lat: 30.37, lon: -88.56 },
+  oceansprings: { lat: 30.41, lon: -88.83 },
+  kidapawan: { lat: 7.01, lon: 125.09 },
+  koronadal: { lat: 6.5, lon: 124.85 },
+  tacurong: { lat: 6.69, lon: 124.68 },
+  digos: { lat: 6.75, lon: 125.36 },
+  okahandja: { lat: -21.98, lon: 16.92 },
+  mariental: { lat: -24.63, lon: 17.97 },
+  keetmanshoop: { lat: -26.58, lon: 18.13 },
+  luderitz: { lat: -26.65, lon: 15.16 },
 });
 
 function cartographicOf(position) {
