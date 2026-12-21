@@ -7304,6 +7304,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   gobabis: { lat: -22.45, lon: 18.97 },
   opuwo: { lat: -18.06, lon: 13.84 },
   ondangwa: { lat: -17.91, lon: 15.98 },
+  leonforte: { lat: 37.63, lon: 14.39 },
+  caltagirone: { lat: 37.24, lon: 14.51 },
+  comiso: { lat: 36.95, lon: 14.61 },
+  lentini: { lat: 37.29, lon: 14.99 },
+  hornlake: { lat: 34.96, lon: -90.03 },
+  ridgeland: { lat: 32.42, lon: -90.13 },
+  dothan: { lat: 31.22, lon: -85.39 },
+  auburnal: { lat: 32.61, lon: -85.48 },
+  alabel: { lat: 6.1, lon: 125.28 },
+  glan: { lat: 5.82, lon: 125.22 },
+  marantao: { lat: 7.98, lon: 124.25 },
+  balabagan: { lat: 7.52, lon: 124.07 },
+  ongwediva: { lat: -17.78, lon: 15.77 },
+  eenhana: { lat: -17.47, lon: 16.33 },
+  katimamulilo: { lat: -17.5, lon: 24.27 },
+  hentiesbay: { lat: -22.12, lon: 14.28 },
 });
 
 function cartographicOf(position) {
