@@ -8176,6 +8176,24 @@ export const WINDY_REGIONS = Object.freeze({
   kuruman: Object.freeze({ lat: -27.45, lon: 23.43, radius: 50 }),
   postmasburg: Object.freeze({ lat: -28.33, lon: 23.06, radius: 50 }),
   danielskuil: Object.freeze({ lat: -28.17, lon: 23.54, radius: 50 }),
+  // Worldwide batch 451 (2026-12-21, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  trapani: Object.freeze({ lat: 38.02, lon: 12.51, radius: 50 }),
+  agrigento: Object.freeze({ lat: 37.31, lon: 13.58, radius: 50 }),
+  caltanissetta: Object.freeze({ lat: 37.49, lon: 14.06, radius: 50 }),
+  enna: Object.freeze({ lat: 37.57, lon: 14.28, radius: 50 }),
+  hattiesburg: Object.freeze({ lat: 31.33, lon: -89.29, radius: 50 }),
+  gulfport: Object.freeze({ lat: 30.37, lon: -89.09, radius: 50 }),
+  meridianms: Object.freeze({ lat: 32.36, lon: -88.7, radius: 50 }),
+  tupelo: Object.freeze({ lat: 34.26, lon: -88.7, radius: 50 }),
+  cotabatocity: Object.freeze({ lat: 7.22, lon: 124.25, radius: 50 }),
+  ozamiz: Object.freeze({ lat: 8.15, lon: 123.84, radius: 50 }),
+  tangub: Object.freeze({ lat: 8.06, lon: 123.75, radius: 50 }),
+  oroquieta: Object.freeze({ lat: 8.48, lon: 123.8, radius: 50 }),
+  otjiwarongo: Object.freeze({ lat: -20.46, lon: 16.65, radius: 50 }),
+  grootfontein: Object.freeze({ lat: -19.57, lon: 18.1, radius: 50 }),
+  tsumeb: Object.freeze({ lat: -19.25, lon: 17.72, radius: 50 }),
+  outjo: Object.freeze({ lat: -20.11, lon: 16.15, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
