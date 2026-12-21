@@ -7320,6 +7320,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   eenhana: { lat: -17.47, lon: 16.33 },
   katimamulilo: { lat: -17.5, lon: 24.27 },
   hentiesbay: { lat: -22.12, lon: 14.28 },
+  pachino: { lat: 36.72, lon: 15.09 },
+  scicli: { lat: 36.79, lon: 14.71 },
+  ispica: { lat: 36.78, lon: 14.91 },
+  acireale: { lat: 37.61, lon: 15.17 },
+  florenceal: { lat: 34.8, lon: -87.68 },
+  anniston: { lat: 33.66, lon: -85.83 },
+  phenixcity: { lat: 32.47, lon: -85.0 },
+  prattville: { lat: 32.46, lon: -86.46 },
+  malabang: { lat: 7.62, lon: 124.07 },
+  picong: { lat: 7.71, lon: 124.13 },
+  tubaran: { lat: 7.82, lon: 124.22 },
+  bayang: { lat: 7.85, lon: 124.23 },
+  arandis: { lat: -22.42, lon: 14.98 },
+  karasburg: { lat: -28.02, lon: 18.75 },
+  aroab: { lat: -26.82, lon: 19.67 },
+  bethanie: { lat: -26.5, lon: 17.15 },
 });
 
 function cartographicOf(position) {
