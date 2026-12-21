@@ -6968,6 +6968,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   limulunga: { lat: -15.13, lon: 23.17 },
   sioma: { lat: -16.67, lon: 23.63 },
   liteta: { lat: -14.85, lon: 28.05 },
+  jaca: { lat: 42.57, lon: -0.55 },
+  sabinanigo: { lat: 42.52, lon: -0.36 },
+  huesca: { lat: 42.14, lon: -0.41 },
+  barbastro: { lat: 42.04, lon: 0.13 },
+  atchison: { lat: 39.56, lon: -95.12 },
+  leavenworth: { lat: 39.31, lon: -94.92 },
+  lansingks: { lat: 39.25, lon: -94.9 },
+  tonganoxie: { lat: 39.11, lon: -95.09 },
+  matnog: { lat: 12.58, lon: 124.08 },
+  santamagdalena: { lat: 12.65, lon: 124.1 },
+  barcelonasorsogon: { lat: 12.87, lon: 124.13 },
+  casiguransorsogon: { lat: 12.87, lon: 124.05 },
+  shakawe: { lat: -18.37, lon: 21.85 },
+  gumare: { lat: -19.37, lon: 22.16 },
+  sehithwa: { lat: -20.47, lon: 22.7 },
+  toteng: { lat: -20.35, lon: 22.95 },
 });
 
 function cartographicOf(position) {
