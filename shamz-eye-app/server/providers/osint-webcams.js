@@ -8464,6 +8464,24 @@ export const WINDY_REGIONS = Object.freeze({
   chinguar: Object.freeze({ lat: -13.08, lon: 16.38, radius: 50 }),
   chitembo: Object.freeze({ lat: -13.58, lon: 16.68, radius: 50 }),
   cuemba: Object.freeze({ lat: -12.12, lon: 18.12, radius: 50 }),
+  // Worldwide batch 467 (2026-12-21, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  agiosnikolaos: Object.freeze({ lat: 35.19, lon: 25.72, radius: 50 }),
+  ierapetra: Object.freeze({ lat: 35.01, lon: 25.73, radius: 50 }),
+  sitia: Object.freeze({ lat: 35.21, lon: 26.1, radius: 50 }),
+  kissamos: Object.freeze({ lat: 35.49, lon: 23.65, radius: 50 }),
+  fremontoh: Object.freeze({ lat: 41.35, lon: -83.12, radius: 50 }),
+  bucyrus: Object.freeze({ lat: 40.81, lon: -82.98, radius: 50 }),
+  marionoh: Object.freeze({ lat: 40.59, lon: -83.13, radius: 50 }),
+  delawareoh: Object.freeze({ lat: 40.3, lon: -83.07, radius: 50 }),
+  bayog: Object.freeze({ lat: 7.85, lon: 123.12, radius: 50 }),
+  josefina: Object.freeze({ lat: 8.08, lon: 123.55, radius: 50 }),
+  mahayag: Object.freeze({ lat: 8.07, lon: 123.45, radius: 50 }),
+  dumingag: Object.freeze({ lat: 8.15, lon: 123.37, radius: 50 }),
+  saurimo: Object.freeze({ lat: -9.66, lon: 20.39, radius: 50 }),
+  dundo: Object.freeze({ lat: -7.38, lon: 20.83, radius: 50 }),
+  lucapa: Object.freeze({ lat: -8.42, lon: 20.75, radius: 50 }),
+  cazombo: Object.freeze({ lat: -11.9, lon: 22.9, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
