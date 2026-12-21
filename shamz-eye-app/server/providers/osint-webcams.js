@@ -8338,6 +8338,24 @@ export const WINDY_REGIONS = Object.freeze({
   okakarara: Object.freeze({ lat: -20.58, lon: 17.43, radius: 50 }),
   okamatapati: Object.freeze({ lat: -20.18, lon: 18.02, radius: 50 }),
   tsumkwe: Object.freeze({ lat: -19.6, lon: 20.5, radius: 50 }),
+  // Worldwide batch 460 (2026-12-21, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  putignano: Object.freeze({ lat: 40.85, lon: 17.12, radius: 50 }),
+  noci: Object.freeze({ lat: 40.8, lon: 17.12, radius: 50 }),
+  alberobello: Object.freeze({ lat: 40.78, lon: 17.24, radius: 50 }),
+  locorotondo: Object.freeze({ lat: 40.75, lon: 17.33, radius: 50 }),
+  jasperin: Object.freeze({ lat: 38.39, lon: -86.93, radius: 50 }),
+  vincennes: Object.freeze({ lat: 38.68, lon: -87.53, radius: 50 }),
+  washingtonin: Object.freeze({ lat: 38.66, lon: -87.17, radius: 50 }),
+  bedfordin: Object.freeze({ lat: 38.86, lon: -86.49, radius: 50 }),
+  munai: Object.freeze({ lat: 8.02, lon: 123.99, radius: 50 }),
+  isulan: Object.freeze({ lat: 6.63, lon: 124.6, radius: 50 }),
+  esperanzasultankudarat: Object.freeze({ lat: 6.65, lon: 124.52, radius: 50 }),
+  bagumbayan: Object.freeze({ lat: 6.54, lon: 124.38, radius: 50 }),
+  divundu: Object.freeze({ lat: -18.1, lon: 21.6, radius: 50 }),
+  mukwe: Object.freeze({ lat: -18.1, lon: 21.43, radius: 50 }),
+  bailundo: Object.freeze({ lat: -12.2, lon: 15.85, radius: 50 }),
+  londuimbali: Object.freeze({ lat: -12.87, lon: 15.25, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
