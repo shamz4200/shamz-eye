@@ -7032,6 +7032,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   laingsburg: { lat: -33.19, lon: 20.86 },
   oudtshoorn: { lat: -33.59, lon: 22.2 },
   calitzdorp: { lat: -33.53, lon: 21.69 },
+  verin: { lat: 41.94, lon: -7.44 },
+  xinzodelimia: { lat: 42.06, lon: -7.73 },
+  allariz: { lat: 42.19, lon: -7.8 },
+  celanova: { lat: 42.15, lon: -7.96 },
+  schuyler: { lat: 41.45, lon: -97.06 },
+  davidcity: { lat: 41.25, lon: -97.13 },
+  sewardne: { lat: 40.91, lon: -97.1 },
+  yorkne: { lat: 40.87, lon: -97.59 },
+  dumaran: { lat: 10.52, lon: 119.77 },
+  araceli: { lat: 10.52, lon: 119.99 },
+  busuanga: { lat: 12.1, lon: 120.12 },
+  agutaya: { lat: 11.15, lon: 120.9 },
+  worcester: { lat: -33.65, lon: 19.45 },
+  stellenbosch: { lat: -33.93, lon: 18.86 },
+  hermanus: { lat: -34.42, lon: 19.24 },
+  swellendam: { lat: -34.02, lon: 20.44 },
 });
 
 function cartographicOf(position) {
