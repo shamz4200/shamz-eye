@@ -6952,6 +6952,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mhangura: { lat: -16.9, lon: 30.17 },
   nyamapanda: { lat: -16.98, lon: 32.85 },
   mutasa: { lat: -18.62, lon: 32.83 },
+  condom: { lat: 43.96, lon: 0.37 },
+  eauze: { lat: 43.86, lon: 0.1 },
+  nogaro: { lat: 43.76, lon: -0.03 },
+  airesurladour: { lat: 43.7, lon: -0.27 },
+  gallatinmo: { lat: 39.91, lon: -93.96 },
+  princetonmo: { lat: 40.4, lon: -93.58 },
+  albanymo: { lat: 40.25, lon: -94.33 },
+  stanberry: { lat: 40.21, lon: -94.6 },
+  santodomingoalbay: { lat: 13.24, lon: 123.77 },
+  bacacay: { lat: 13.28, lon: 123.79 },
+  malilipot: { lat: 13.32, lon: 123.74 },
+  tabaco: { lat: 13.36, lon: 123.73 },
+  nalolo: { lat: -15.35, lon: 23.15 },
+  limulunga: { lat: -15.13, lon: 23.17 },
+  sioma: { lat: -16.67, lon: 23.63 },
+  liteta: { lat: -14.85, lon: 28.05 },
 });
 
 function cartographicOf(position) {
