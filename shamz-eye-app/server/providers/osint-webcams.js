@@ -7924,6 +7924,24 @@ export const WINDY_REGIONS = Object.freeze({
   keimoes: Object.freeze({ lat: -28.7, lon: 21.01, radius: 50 }),
   springbok: Object.freeze({ lat: -29.67, lon: 17.89, radius: 50 }),
   portnolloth: Object.freeze({ lat: -29.25, lon: 16.87, radius: 50 }),
+  // Worldwide batch 437 (2026-12-21, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  reinosa: Object.freeze({ lat: 43.0, lon: -4.14, radius: 50 }),
+  cabezondelasal: Object.freeze({ lat: 43.31, lon: -4.23, radius: 50 }),
+  sanvicentedelabarquera: Object.freeze({ lat: 43.38, lon: -4.4, radius: 50 }),
+  potes: Object.freeze({ lat: 43.15, lon: -4.62, radius: 50 }),
+  blairne: Object.freeze({ lat: 41.54, lon: -96.13, radius: 50 }),
+  westpointne: Object.freeze({ lat: 41.84, lon: -96.71, radius: 50 }),
+  wisner: Object.freeze({ lat: 41.99, lon: -96.91, radius: 50 }),
+  ponca: Object.freeze({ lat: 42.57, lon: -96.7, radius: 50 }),
+  sanjosedebuenavista: Object.freeze({ lat: 10.74, lon: 121.94, radius: 50 }),
+  sibalom: Object.freeze({ lat: 10.79, lon: 122.01, radius: 50 }),
+  patnongon: Object.freeze({ lat: 10.9, lon: 122.02, radius: 50 }),
+  culasi: Object.freeze({ lat: 11.42, lon: 122.07, radius: 50 }),
+  beaufortwest: Object.freeze({ lat: -32.35, lon: 22.58, radius: 50 }),
+  laingsburg: Object.freeze({ lat: -33.19, lon: 20.86, radius: 50 }),
+  oudtshoorn: Object.freeze({ lat: -33.59, lon: 22.2, radius: 50 }),
+  calitzdorp: Object.freeze({ lat: -33.53, lon: 21.69, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
