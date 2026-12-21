@@ -7480,6 +7480,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   andulo: { lat: -11.5, lon: 16.68 },
   nharea: { lat: -11.85, lon: 17.08 },
   camacupa: { lat: -12.02, lon: 17.47 },
+  lamia: { lat: 38.9, lon: 22.43 },
+  chania: { lat: 35.51, lon: 24.02 },
+  rethymno: { lat: 35.37, lon: 24.47 },
+  heraklion: { lat: 35.34, lon: 25.18 },
+  ashlandoh: { lat: 40.87, lon: -82.32 },
+  wooster: { lat: 40.81, lon: -81.94 },
+  sandusky: { lat: 41.45, lon: -82.71 },
+  norwalkoh: { lat: 41.24, lon: -82.62 },
+  dumalinao: { lat: 7.92, lon: 123.48 },
+  sanmiguelzamboanga: { lat: 7.78, lon: 123.28 },
+  guipos: { lat: 7.75, lon: 123.35 },
+  kumalarang: { lat: 7.68, lon: 123.15 },
+  catabola: { lat: -12.12, lon: 17.3 },
+  chinguar: { lat: -13.08, lon: 16.38 },
+  chitembo: { lat: -13.58, lon: 16.68 },
+  cuemba: { lat: -12.12, lon: 18.12 },
 });
 
 function cartographicOf(position) {
