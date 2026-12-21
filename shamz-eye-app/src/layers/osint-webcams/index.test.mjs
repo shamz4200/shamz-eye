@@ -7464,6 +7464,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   caluquembe: { lat: -13.78, lon: 14.68 },
   chipindo: { lat: -13.85, lon: 15.32 },
   chicomba: { lat: -14.12, lon: 15.15 },
+  volos: { lat: 39.36, lon: 22.94 },
+  larissa: { lat: 39.64, lon: 22.42 },
+  trikala: { lat: 39.56, lon: 21.77 },
+  karditsa: { lat: 39.36, lon: 21.92 },
+  defiance: { lat: 41.28, lon: -84.36 },
+  findlay: { lat: 41.04, lon: -83.65 },
+  limaoh: { lat: 40.74, lon: -84.11 },
+  mansfieldoh: { lat: 40.76, lon: -82.52 },
+  pagadian: { lat: 7.83, lon: 123.43 },
+  aurorazamboanga: { lat: 7.95, lon: 123.37 },
+  labangan: { lat: 7.88, lon: 123.32 },
+  tukuran: { lat: 7.85, lon: 123.57 },
+  menongue: { lat: -14.66, lon: 17.69 },
+  andulo: { lat: -11.5, lon: 16.68 },
+  nharea: { lat: -11.85, lon: 17.08 },
+  camacupa: { lat: -12.02, lon: 17.47 },
 });
 
 function cartographicOf(position) {
