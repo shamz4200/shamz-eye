@@ -7448,6 +7448,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bocoio: { lat: -12.47, lon: 14.12 },
   caimbambo: { lat: -12.73, lon: 13.97 },
   quilengues: { lat: -14.63, lon: 14.05 },
+  amaliada: { lat: 37.8, lon: 21.35 },
+  patras: { lat: 38.25, lon: 21.73 },
+  kalamata: { lat: 37.04, lon: 22.11 },
+  sparta: { lat: 37.07, lon: 22.43 },
+  newcastlein: { lat: 39.93, lon: -85.37 },
+  marionin: { lat: 40.56, lon: -85.66 },
+  terrehaute: { lat: 39.47, lon: -87.41 },
+  crawfordsville: { lat: 40.04, lon: -86.9 },
+  ipil: { lat: 7.78, lon: 122.58 },
+  kabasalan: { lat: 7.73, lon: 122.77 },
+  tungawan: { lat: 7.25, lon: 122.32 },
+  rtlim: { lat: 7.7, lon: 122.32 },
+  cacula: { lat: -14.67, lon: 14.35 },
+  caluquembe: { lat: -13.78, lon: 14.68 },
+  chipindo: { lat: -13.85, lon: 15.32 },
+  chicomba: { lat: -14.12, lon: 15.15 },
 });
 
 function cartographicOf(position) {
