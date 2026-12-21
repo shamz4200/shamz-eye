@@ -8086,6 +8086,24 @@ export const WINDY_REGIONS = Object.freeze({
   maputsoe: Object.freeze({ lat: -28.88, lon: 28.18, radius: 50 }),
   hlotse: Object.freeze({ lat: -28.87, lon: 28.05, radius: 50 }),
   buthabuthe: Object.freeze({ lat: -28.77, lon: 28.25, radius: 50 }),
+  // Worldwide batch 446 (2026-12-21, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  villarrobledo: Object.freeze({ lat: 39.27, lon: -2.6, radius: 50 }),
+  laroda: Object.freeze({ lat: 39.21, lon: -2.16, radius: 50 }),
+  hellin: Object.freeze({ lat: 38.51, lon: -1.7, radius: 50 }),
+  almansa: Object.freeze({ lat: 38.87, lon: -1.09, radius: 50 }),
+  childress: Object.freeze({ lat: 34.43, lon: -100.2, radius: 50 }),
+  memphistx: Object.freeze({ lat: 34.73, lon: -100.54, radius: 50 }),
+  wellingtontx: Object.freeze({ lat: 34.85, lon: -100.21, radius: 50 }),
+  shamrock: Object.freeze({ lat: 35.22, lon: -100.25, radius: 50 }),
+  banaybanay: Object.freeze({ lat: 6.97, lon: 125.99, radius: 50 }),
+  pantukan: Object.freeze({ lat: 7.13, lon: 125.97, radius: 50 }),
+  mabinidavao: Object.freeze({ lat: 7.28, lon: 125.86, radius: 50 }),
+  maragusan: Object.freeze({ lat: 7.34, lon: 126.15, radius: 50 }),
+  fauresmith: Object.freeze({ lat: -29.76, lon: 25.32, radius: 50 }),
+  jagersfontein: Object.freeze({ lat: -29.76, lon: 25.42, radius: 50 }),
+  koffiefontein: Object.freeze({ lat: -29.42, lon: 25.0, radius: 50 }),
+  luckhoff: Object.freeze({ lat: -29.76, lon: 24.78, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
