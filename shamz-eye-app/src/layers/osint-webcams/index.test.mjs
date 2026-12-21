@@ -7336,6 +7336,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   karasburg: { lat: -28.02, lon: 18.75 },
   aroab: { lat: -26.82, lon: 19.67 },
   bethanie: { lat: -26.5, lon: 17.15 },
+  giarre: { lat: 37.73, lon: 15.18 },
+  adrano: { lat: 37.66, lon: 14.83 },
+  paterno: { lat: 37.57, lon: 14.9 },
+  misterbianco: { lat: 37.52, lon: 14.98 },
+  opelika: { lat: 32.65, lon: -85.38 },
+  enterpriseal: { lat: 31.32, lon: -85.85 },
+  bessemer: { lat: 33.4, lon: -86.95 },
+  homewood: { lat: 33.48, lon: -86.8 },
+  ganassi: { lat: 7.84, lon: 124.15 },
+  madalum: { lat: 7.87, lon: 124.14 },
+  bacolodkalawi: { lat: 7.9, lon: 124.11 },
+  tugaya: { lat: 7.92, lon: 124.16 },
+  maltahohe: { lat: -24.85, lon: 16.98 },
+  stampriet: { lat: -24.34, lon: 18.4 },
+  kalkrand: { lat: -24.07, lon: 17.58 },
+  witvlei: { lat: -22.4, lon: 18.5 },
 });
 
 function cartographicOf(position) {
