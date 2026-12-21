@@ -7176,6 +7176,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   jagersfontein: { lat: -29.76, lon: 25.42 },
   koffiefontein: { lat: -29.42, lon: 25.0 },
   luckhoff: { lat: -29.76, lon: 24.78 },
+  novelda: { lat: 38.39, lon: -0.77 },
+  elda: { lat: 38.48, lon: -0.79 },
+  villena: { lat: 38.63, lon: -0.86 },
+  alcoy: { lat: 38.7, lon: -0.47 },
+  brownfield: { lat: 33.18, lon: -102.27 },
+  seminoletx: { lat: 32.72, lon: -102.65 },
+  andrews: { lat: 32.32, lon: -102.64 },
+  monahans: { lat: 31.59, lon: -102.89 },
+  malita: { lat: 6.41, lon: 125.62 },
+  santamariadavao: { lat: 6.53, lon: 125.47 },
+  joseabadsantos: { lat: 6.1, lon: 125.64 },
+  donmarcelino: { lat: 6.28, lon: 125.72 },
+  botshabelo: { lat: -29.23, lon: 26.72 },
+  thabanchu: { lat: -29.2, lon: 26.83 },
+  ladybrand: { lat: -29.19, lon: 27.46 },
+  bethlehemza: { lat: -28.23, lon: 28.3 },
 });
 
 function cartographicOf(position) {
