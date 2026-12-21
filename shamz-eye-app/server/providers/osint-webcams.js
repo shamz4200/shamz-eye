@@ -8122,6 +8122,24 @@ export const WINDY_REGIONS = Object.freeze({
   thabanchu: Object.freeze({ lat: -29.2, lon: 26.83, radius: 50 }),
   ladybrand: Object.freeze({ lat: -29.19, lon: 27.46, radius: 50 }),
   bethlehemza: Object.freeze({ lat: -28.23, lon: 28.3, radius: 50 }),
+  // Worldwide batch 448 (2026-12-21, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  requena: Object.freeze({ lat: 39.49, lon: -1.1, radius: 50 }),
+  utiel: Object.freeze({ lat: 39.57, lon: -1.2, radius: 50 }),
+  chelva: Object.freeze({ lat: 39.75, lon: -0.99, radius: 50 }),
+  segorbe: Object.freeze({ lat: 39.85, lon: -0.49, radius: 50 }),
+  delrio: Object.freeze({ lat: 29.36, lon: -100.9, radius: 50 }),
+  eaglepass: Object.freeze({ lat: 28.71, lon: -100.5, radius: 50 }),
+  laredo: Object.freeze({ lat: 27.51, lon: -99.51, radius: 50 }),
+  zapata: Object.freeze({ lat: 26.91, lon: -99.27, radius: 50 }),
+  malaybalay: Object.freeze({ lat: 8.16, lon: 125.13, radius: 50 }),
+  valenciabukidnon: Object.freeze({ lat: 7.91, lon: 125.09, radius: 50 }),
+  maramag: Object.freeze({ lat: 7.76, lon: 125.0, radius: 50 }),
+  quezonbukidnon: Object.freeze({ lat: 7.71, lon: 125.08, radius: 50 }),
+  kroonstad: Object.freeze({ lat: -27.65, lon: 27.24, radius: 50 }),
+  sasolburg: Object.freeze({ lat: -26.81, lon: 27.82, radius: 50 }),
+  vanderbijlpark: Object.freeze({ lat: -26.71, lon: 27.84, radius: 50 }),
+  vereeniging: Object.freeze({ lat: -26.67, lon: 27.93, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
