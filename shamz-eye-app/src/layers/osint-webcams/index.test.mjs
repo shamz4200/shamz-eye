@@ -7416,6 +7416,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ukuma: { lat: -12.85, lon: 15.8 },
   chinjenje: { lat: -12.6, lon: 15.35 },
   longonjo: { lat: -12.95, lon: 15.18 },
+  igoumenitsa: { lat: 39.5, lon: 20.27 },
+  parga: { lat: 39.28, lon: 20.4 },
+  preveza: { lat: 38.96, lon: 20.75 },
+  agrinio: { lat: 38.62, lon: 21.41 },
+  madisonin: { lat: 38.74, lon: -85.38 },
+  lawrenceburgin: { lat: 39.1, lon: -84.85 },
+  batesvillein: { lat: 39.3, lon: -85.22 },
+  connersville: { lat: 39.64, lon: -85.14 },
+  maitum: { lat: 6.03, lon: 124.48 },
+  malapatan: { lat: 5.89, lon: 125.28 },
+  tampakan: { lat: 6.41, lon: 125.04 },
+  tantangan: { lat: 6.51, lon: 124.76 },
+  catumbela: { lat: -12.42, lon: 13.55 },
+  baiafarta: { lat: -12.63, lon: 13.17 },
+  chongoroi: { lat: -12.82, lon: 14.07 },
+  cubal: { lat: -13.03, lon: 14.23 },
 });
 
 function cartographicOf(position) {
