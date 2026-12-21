@@ -7016,6 +7016,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   keimoes: { lat: -28.7, lon: 21.01 },
   springbok: { lat: -29.67, lon: 17.89 },
   portnolloth: { lat: -29.25, lon: 16.87 },
+  reinosa: { lat: 43.0, lon: -4.14 },
+  cabezondelasal: { lat: 43.31, lon: -4.23 },
+  sanvicentedelabarquera: { lat: 43.38, lon: -4.4 },
+  potes: { lat: 43.15, lon: -4.62 },
+  blairne: { lat: 41.54, lon: -96.13 },
+  westpointne: { lat: 41.84, lon: -96.71 },
+  wisner: { lat: 41.99, lon: -96.91 },
+  ponca: { lat: 42.57, lon: -96.7 },
+  sanjosedebuenavista: { lat: 10.74, lon: 121.94 },
+  sibalom: { lat: 10.79, lon: 122.01 },
+  patnongon: { lat: 10.9, lon: 122.02 },
+  culasi: { lat: 11.42, lon: 122.07 },
+  beaufortwest: { lat: -32.35, lon: 22.58 },
+  laingsburg: { lat: -33.19, lon: 20.86 },
+  oudtshoorn: { lat: -33.59, lon: 22.2 },
+  calitzdorp: { lat: -33.53, lon: 21.69 },
 });
 
 function cartographicOf(position) {
