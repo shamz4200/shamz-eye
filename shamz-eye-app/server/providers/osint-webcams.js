@@ -8482,6 +8482,24 @@ export const WINDY_REGIONS = Object.freeze({
   dundo: Object.freeze({ lat: -7.38, lon: 20.83, radius: 50 }),
   lucapa: Object.freeze({ lat: -8.42, lon: 20.75, radius: 50 }),
   cazombo: Object.freeze({ lat: -11.9, lon: 22.9, radius: 50 }),
+  // Worldwide batch 468 (2026-12-21, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  aydin: Object.freeze({ lat: 37.85, lon: 27.84, radius: 50 }),
+  mugla: Object.freeze({ lat: 37.22, lon: 28.36, radius: 50 }),
+  denizli: Object.freeze({ lat: 37.77, lon: 29.09, radius: 50 }),
+  usak: Object.freeze({ lat: 38.68, lon: 29.41, radius: 50 }),
+  meadville: Object.freeze({ lat: 41.64, lon: -80.15, radius: 50 }),
+  oilcity: Object.freeze({ lat: 41.43, lon: -79.71, radius: 50 }),
+  bradfordpa: Object.freeze({ lat: 41.96, lon: -78.65, radius: 50 }),
+  warrenpa: Object.freeze({ lat: 41.84, lon: -79.15, radius: 50 }),
+  sanfranciscoagusan: Object.freeze({ lat: 8.5, lon: 125.98, radius: 50 }),
+  prosperidad: Object.freeze({ lat: 8.6, lon: 125.92, radius: 50 }),
+  bunawan: Object.freeze({ lat: 8.18, lon: 125.98, radius: 50 }),
+  rosarioagusan: Object.freeze({ lat: 8.38, lon: 126.0, radius: 50 }),
+  kalabo: Object.freeze({ lat: -14.98, lon: 22.68, radius: 50 }),
+  senanga: Object.freeze({ lat: -16.12, lon: 23.27, radius: 50 }),
+  sesheke: Object.freeze({ lat: -17.47, lon: 24.3, radius: 50 }),
+  lukulu: Object.freeze({ lat: -14.38, lon: 23.25, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
