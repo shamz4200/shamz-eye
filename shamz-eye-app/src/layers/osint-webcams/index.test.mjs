@@ -7512,6 +7512,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   dundo: { lat: -7.38, lon: 20.83 },
   lucapa: { lat: -8.42, lon: 20.75 },
   cazombo: { lat: -11.9, lon: 22.9 },
+  aydin: { lat: 37.85, lon: 27.84 },
+  mugla: { lat: 37.22, lon: 28.36 },
+  denizli: { lat: 37.77, lon: 29.09 },
+  usak: { lat: 38.68, lon: 29.41 },
+  meadville: { lat: 41.64, lon: -80.15 },
+  oilcity: { lat: 41.43, lon: -79.71 },
+  bradfordpa: { lat: 41.96, lon: -78.65 },
+  warrenpa: { lat: 41.84, lon: -79.15 },
+  sanfranciscoagusan: { lat: 8.5, lon: 125.98 },
+  prosperidad: { lat: 8.6, lon: 125.92 },
+  bunawan: { lat: 8.18, lon: 125.98 },
+  rosarioagusan: { lat: 8.38, lon: 126.0 },
+  kalabo: { lat: -14.98, lon: 22.68 },
+  senanga: { lat: -16.12, lon: 23.27 },
+  sesheke: { lat: -17.47, lon: 24.3 },
+  lukulu: { lat: -14.38, lon: 23.25 },
 });
 
 function cartographicOf(position) {
