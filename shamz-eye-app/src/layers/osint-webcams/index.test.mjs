@@ -7368,6 +7368,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   leonardville: { lat: -23.46, lon: 18.8 },
   aminuis: { lat: -23.73, lon: 19.35 },
   epukiro: { lat: -21.99, lon: 19.12 },
+  gioiadelcolle: { lat: 40.8, lon: 16.92 },
+  altamura: { lat: 40.83, lon: 16.55 },
+  gravinainpuglia: { lat: 40.82, lon: 16.42 },
+  santeramo: { lat: 40.8, lon: 16.76 },
+  oxfordal: { lat: 33.61, lon: -85.83 },
+  daphne: { lat: 30.6, lon: -87.9 },
+  fairhope: { lat: 30.52, lon: -87.9 },
+  foley: { lat: 30.41, lon: -87.68 },
+  sapad: { lat: 7.87, lon: 123.92 },
+  nunungan: { lat: 7.79, lon: 123.89 },
+  magsaysaylanao: { lat: 7.72, lon: 123.85 },
+  tangcal: { lat: 8.06, lon: 123.93 },
+  otjinene: { lat: -21.11, lon: 18.67 },
+  okakarara: { lat: -20.58, lon: 17.43 },
+  okamatapati: { lat: -20.18, lon: 18.02 },
+  tsumkwe: { lat: -19.6, lon: 20.5 },
 });
 
 function cartographicOf(position) {
