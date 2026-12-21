@@ -8302,6 +8302,24 @@ export const WINDY_REGIONS = Object.freeze({
   stampriet: Object.freeze({ lat: -24.34, lon: 18.4, radius: 50 }),
   kalkrand: Object.freeze({ lat: -24.07, lon: 17.58, radius: 50 }),
   witvlei: Object.freeze({ lat: -22.4, lon: 18.5, radius: 50 }),
+  // Worldwide batch 458 (2026-12-21, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  bronte: Object.freeze({ lat: 37.79, lon: 14.83, radius: 50 }),
+  randazzo: Object.freeze({ lat: 37.88, lon: 14.95, radius: 50 }),
+  biancavilla: Object.freeze({ lat: 37.65, lon: 14.87, radius: 50 }),
+  belpasso: Object.freeze({ lat: 37.59, lon: 14.98, radius: 50 }),
+  vestaviahills: Object.freeze({ lat: 33.45, lon: -86.79, radius: 50 }),
+  alabaster: Object.freeze({ lat: 33.24, lon: -86.82, radius: 50 }),
+  pelhamal: Object.freeze({ lat: 33.29, lon: -86.81, radius: 50 }),
+  trussville: Object.freeze({ lat: 33.62, lon: -86.61, radius: 50 }),
+  calanogas: Object.freeze({ lat: 7.66, lon: 124.36, radius: 50 }),
+  pualas: Object.freeze({ lat: 7.73, lon: 124.06, radius: 50 }),
+  sultannagadimaporo: Object.freeze({ lat: 7.82, lon: 123.87, radius: 50 }),
+  kapatagan: Object.freeze({ lat: 7.91, lon: 123.77, radius: 50 }),
+  omitara: Object.freeze({ lat: -22.32, lon: 18.03, radius: 50 }),
+  leonardville: Object.freeze({ lat: -23.46, lon: 18.8, radius: 50 }),
+  aminuis: Object.freeze({ lat: -23.73, lon: 19.35, radius: 50 }),
+  epukiro: Object.freeze({ lat: -21.99, lon: 19.12, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
