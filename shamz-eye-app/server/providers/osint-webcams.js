@@ -8140,6 +8140,24 @@ export const WINDY_REGIONS = Object.freeze({
   sasolburg: Object.freeze({ lat: -26.81, lon: 27.82, radius: 50 }),
   vanderbijlpark: Object.freeze({ lat: -26.71, lon: 27.84, radius: 50 }),
   vereeniging: Object.freeze({ lat: -26.67, lon: 27.93, radius: 50 }),
+  // Worldwide batch 449 (2026-12-21, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  balaguer: Object.freeze({ lat: 41.79, lon: 0.81, radius: 50 }),
+  tarrega: Object.freeze({ lat: 41.65, lon: 1.14, radius: 50 }),
+  cervera: Object.freeze({ lat: 41.67, lon: 1.27, radius: 50 }),
+  igualada: Object.freeze({ lat: 41.58, lon: 1.62, radius: 50 }),
+  uvalde: Object.freeze({ lat: 29.21, lon: -99.79, radius: 50 }),
+  crystalcity: Object.freeze({ lat: 28.68, lon: -99.82, radius: 50 }),
+  carrizosprings: Object.freeze({ lat: 28.52, lon: -99.86, radius: 50 }),
+  cotulla: Object.freeze({ lat: 28.43, lon: -99.24, radius: 50 }),
+  gingoog: Object.freeze({ lat: 8.82, lon: 125.1, radius: 50 }),
+  balingasag: Object.freeze({ lat: 8.74, lon: 124.78, radius: 50 }),
+  villanuevamisamis: Object.freeze({ lat: 8.6, lon: 124.79, radius: 50 }),
+  tagoloan: Object.freeze({ lat: 8.54, lon: 124.75, radius: 50 }),
+  randfontein: Object.freeze({ lat: -26.17, lon: 27.7, radius: 50 }),
+  westonaria: Object.freeze({ lat: -26.32, lon: 27.65, radius: 50 }),
+  carletonville: Object.freeze({ lat: -26.36, lon: 27.4, radius: 50 }),
+  fochville: Object.freeze({ lat: -26.49, lon: 27.48, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
