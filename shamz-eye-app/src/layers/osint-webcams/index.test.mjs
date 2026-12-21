@@ -7192,6 +7192,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   thabanchu: { lat: -29.2, lon: 26.83 },
   ladybrand: { lat: -29.19, lon: 27.46 },
   bethlehemza: { lat: -28.23, lon: 28.3 },
+  requena: { lat: 39.49, lon: -1.1 },
+  utiel: { lat: 39.57, lon: -1.2 },
+  chelva: { lat: 39.75, lon: -0.99 },
+  segorbe: { lat: 39.85, lon: -0.49 },
+  delrio: { lat: 29.36, lon: -100.9 },
+  eaglepass: { lat: 28.71, lon: -100.5 },
+  laredo: { lat: 27.51, lon: -99.51 },
+  zapata: { lat: 26.91, lon: -99.27 },
+  malaybalay: { lat: 8.16, lon: 125.13 },
+  valenciabukidnon: { lat: 7.91, lon: 125.09 },
+  maramag: { lat: 7.76, lon: 125.0 },
+  quezonbukidnon: { lat: 7.71, lon: 125.08 },
+  kroonstad: { lat: -27.65, lon: 27.24 },
+  sasolburg: { lat: -26.81, lon: 27.82 },
+  vanderbijlpark: { lat: -26.71, lon: 27.84 },
+  vereeniging: { lat: -26.67, lon: 27.93 },
 });
 
 function cartographicOf(position) {
