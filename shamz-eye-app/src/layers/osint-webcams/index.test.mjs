@@ -7000,6 +7000,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   pandamatenga: { lat: -18.53, lon: 25.63 },
   dukwi: { lat: -20.53, lon: 26.32 },
   mosetse: { lat: -20.68, lon: 26.65 },
+  estella: { lat: 42.67, lon: -2.03 },
+  tafalla: { lat: 42.53, lon: -1.67 },
+  sanguesa: { lat: 42.58, lon: -1.28 },
+  aoiz: { lat: 42.79, lon: -1.38 },
+  osceolaia: { lat: 41.03, lon: -93.77 },
+  chariton: { lat: 41.02, lon: -93.31 },
+  centervilleia: { lat: 40.73, lon: -92.87 },
+  corydon: { lat: 40.76, lon: -93.32 },
+  sanjoseoccidentalmindoro: { lat: 12.35, lon: 121.07 },
+  mamburao: { lat: 13.22, lon: 120.59 },
+  sablayan: { lat: 12.84, lon: 120.78 },
+  abradeilog: { lat: 13.44, lon: 120.73 },
+  kakamas: { lat: -28.77, lon: 20.62 },
+  keimoes: { lat: -28.7, lon: 21.01 },
+  springbok: { lat: -29.67, lon: 17.89 },
+  portnolloth: { lat: -29.25, lon: 16.87 },
 });
 
 function cartographicOf(position) {
