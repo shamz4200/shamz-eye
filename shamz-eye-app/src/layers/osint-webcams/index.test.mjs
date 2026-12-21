@@ -7400,6 +7400,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mukwe: { lat: -18.1, lon: 21.43 },
   bailundo: { lat: -12.2, lon: 15.85 },
   londuimbali: { lat: -12.87, lon: 15.25 },
+  martinafranca: { lat: 40.7, lon: 17.34 },
+  ostuni: { lat: 40.73, lon: 17.58 },
+  cisternino: { lat: 40.74, lon: 17.43 },
+  fasano: { lat: 40.83, lon: 17.36 },
+  seymourin: { lat: 38.96, lon: -85.89 },
+  greensburgin: { lat: 39.34, lon: -85.48 },
+  shelbyvillein: { lat: 39.52, lon: -85.78 },
+  franklinin: { lat: 39.48, lon: -86.06 },
+  senatorninoyaquino: { lat: 6.39, lon: 124.35 },
+  kalamansig: { lat: 6.54, lon: 124.05 },
+  lebak: { lat: 6.63, lon: 124.07 },
+  lutayan: { lat: 6.7, lon: 124.78 },
+  ekunha: { lat: -12.72, lon: 15.62 },
+  ukuma: { lat: -12.85, lon: 15.8 },
+  chinjenje: { lat: -12.6, lon: 15.35 },
+  longonjo: { lat: -12.95, lon: 15.18 },
 });
 
 function cartographicOf(position) {
