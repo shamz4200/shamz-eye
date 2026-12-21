@@ -7384,6 +7384,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   okakarara: { lat: -20.58, lon: 17.43 },
   okamatapati: { lat: -20.18, lon: 18.02 },
   tsumkwe: { lat: -19.6, lon: 20.5 },
+  putignano: { lat: 40.85, lon: 17.12 },
+  noci: { lat: 40.8, lon: 17.12 },
+  alberobello: { lat: 40.78, lon: 17.24 },
+  locorotondo: { lat: 40.75, lon: 17.33 },
+  jasperin: { lat: 38.39, lon: -86.93 },
+  vincennes: { lat: 38.68, lon: -87.53 },
+  washingtonin: { lat: 38.66, lon: -87.17 },
+  bedfordin: { lat: 38.86, lon: -86.49 },
+  munai: { lat: 8.02, lon: 123.99 },
+  isulan: { lat: 6.63, lon: 124.6 },
+  esperanzasultankudarat: { lat: 6.65, lon: 124.52 },
+  bagumbayan: { lat: 6.54, lon: 124.38 },
+  divundu: { lat: -18.1, lon: 21.6 },
+  mukwe: { lat: -18.1, lon: 21.43 },
+  bailundo: { lat: -12.2, lon: 15.85 },
+  londuimbali: { lat: -12.87, lon: 15.25 },
 });
 
 function cartographicOf(position) {
