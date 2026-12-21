@@ -8410,6 +8410,24 @@ export const WINDY_REGIONS = Object.freeze({
   bocoio: Object.freeze({ lat: -12.47, lon: 14.12, radius: 50 }),
   caimbambo: Object.freeze({ lat: -12.73, lon: 13.97, radius: 50 }),
   quilengues: Object.freeze({ lat: -14.63, lon: 14.05, radius: 50 }),
+  // Worldwide batch 464 (2026-12-21, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  amaliada: Object.freeze({ lat: 37.8, lon: 21.35, radius: 50 }),
+  patras: Object.freeze({ lat: 38.25, lon: 21.73, radius: 50 }),
+  kalamata: Object.freeze({ lat: 37.04, lon: 22.11, radius: 50 }),
+  sparta: Object.freeze({ lat: 37.07, lon: 22.43, radius: 50 }),
+  newcastlein: Object.freeze({ lat: 39.93, lon: -85.37, radius: 50 }),
+  marionin: Object.freeze({ lat: 40.56, lon: -85.66, radius: 50 }),
+  terrehaute: Object.freeze({ lat: 39.47, lon: -87.41, radius: 50 }),
+  crawfordsville: Object.freeze({ lat: 40.04, lon: -86.9, radius: 50 }),
+  ipil: Object.freeze({ lat: 7.78, lon: 122.58, radius: 50 }),
+  kabasalan: Object.freeze({ lat: 7.73, lon: 122.77, radius: 50 }),
+  tungawan: Object.freeze({ lat: 7.25, lon: 122.32, radius: 50 }),
+  rtlim: Object.freeze({ lat: 7.7, lon: 122.32, radius: 50 }),
+  cacula: Object.freeze({ lat: -14.67, lon: 14.35, radius: 50 }),
+  caluquembe: Object.freeze({ lat: -13.78, lon: 14.68, radius: 50 }),
+  chipindo: Object.freeze({ lat: -13.85, lon: 15.32, radius: 50 }),
+  chicomba: Object.freeze({ lat: -14.12, lon: 15.15, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
