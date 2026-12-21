@@ -7870,6 +7870,24 @@ export const WINDY_REGIONS = Object.freeze({
   limulunga: Object.freeze({ lat: -15.13, lon: 23.17, radius: 50 }),
   sioma: Object.freeze({ lat: -16.67, lon: 23.63, radius: 50 }),
   liteta: Object.freeze({ lat: -14.85, lon: 28.05, radius: 50 }),
+  // Worldwide batch 434 (2026-12-21, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  jaca: Object.freeze({ lat: 42.57, lon: -0.55, radius: 50 }),
+  sabinanigo: Object.freeze({ lat: 42.52, lon: -0.36, radius: 50 }),
+  huesca: Object.freeze({ lat: 42.14, lon: -0.41, radius: 50 }),
+  barbastro: Object.freeze({ lat: 42.04, lon: 0.13, radius: 50 }),
+  atchison: Object.freeze({ lat: 39.56, lon: -95.12, radius: 50 }),
+  leavenworth: Object.freeze({ lat: 39.31, lon: -94.92, radius: 50 }),
+  lansingks: Object.freeze({ lat: 39.25, lon: -94.9, radius: 50 }),
+  tonganoxie: Object.freeze({ lat: 39.11, lon: -95.09, radius: 50 }),
+  matnog: Object.freeze({ lat: 12.58, lon: 124.08, radius: 50 }),
+  santamagdalena: Object.freeze({ lat: 12.65, lon: 124.1, radius: 50 }),
+  barcelonasorsogon: Object.freeze({ lat: 12.87, lon: 124.13, radius: 50 }),
+  casiguransorsogon: Object.freeze({ lat: 12.87, lon: 124.05, radius: 50 }),
+  shakawe: Object.freeze({ lat: -18.37, lon: 21.85, radius: 50 }),
+  gumare: Object.freeze({ lat: -19.37, lon: 22.16, radius: 50 }),
+  sehithwa: Object.freeze({ lat: -20.47, lon: 22.7, radius: 50 }),
+  toteng: Object.freeze({ lat: -20.35, lon: 22.95, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
