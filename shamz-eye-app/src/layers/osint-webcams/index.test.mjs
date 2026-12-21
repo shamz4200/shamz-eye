@@ -7112,6 +7112,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ladyfrere: { lat: -31.7, lon: 27.23 },
   cathcart: { lat: -32.29, lon: 27.14 },
   stutterheim: { lat: -32.57, lon: 27.42 },
+  elvas: { lat: 38.88, lon: -7.16 },
+  estremoz: { lat: 38.84, lon: -7.59 },
+  serpa: { lat: 37.94, lon: -7.6 },
+  aljustrel: { lat: 37.88, lon: -8.16 },
+  sharonsprings: { lat: 38.89, lon: -101.75 },
+  tribuneks: { lat: 38.47, lon: -101.75 },
+  leoti: { lat: 38.48, lon: -101.36 },
+  scottcity: { lat: 38.48, lon: -100.91 },
+  catbalogan: { lat: 11.78, lon: 124.89 },
+  calbayog: { lat: 12.07, lon: 124.6 },
+  catarman: { lat: 12.5, lon: 124.63 },
+  laoang: { lat: 12.58, lon: 125.02 },
+  whittlesea: { lat: -32.17, lon: 26.82 },
+  seymourza: { lat: -32.54, lon: 26.77 },
+  balfourza: { lat: -32.54, lon: 26.68 },
+  hogsback: { lat: -32.59, lon: 26.93 },
 });
 
 function cartographicOf(position) {
