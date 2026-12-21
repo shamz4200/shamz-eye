@@ -7208,6 +7208,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   sasolburg: { lat: -26.81, lon: 27.82 },
   vanderbijlpark: { lat: -26.71, lon: 27.84 },
   vereeniging: { lat: -26.67, lon: 27.93 },
+  balaguer: { lat: 41.79, lon: 0.81 },
+  tarrega: { lat: 41.65, lon: 1.14 },
+  cervera: { lat: 41.67, lon: 1.27 },
+  igualada: { lat: 41.58, lon: 1.62 },
+  uvalde: { lat: 29.21, lon: -99.79 },
+  crystalcity: { lat: 28.68, lon: -99.82 },
+  carrizosprings: { lat: 28.52, lon: -99.86 },
+  cotulla: { lat: 28.43, lon: -99.24 },
+  gingoog: { lat: 8.82, lon: 125.1 },
+  balingasag: { lat: 8.74, lon: 124.78 },
+  villanuevamisamis: { lat: 8.6, lon: 124.79 },
+  tagoloan: { lat: 8.54, lon: 124.75 },
+  randfontein: { lat: -26.17, lon: 27.7 },
+  westonaria: { lat: -26.32, lon: 27.65 },
+  carletonville: { lat: -26.36, lon: 27.4 },
+  fochville: { lat: -26.49, lon: 27.48 },
 });
 
 function cartographicOf(position) {
