@@ -8374,6 +8374,24 @@ export const WINDY_REGIONS = Object.freeze({
   ukuma: Object.freeze({ lat: -12.85, lon: 15.8, radius: 50 }),
   chinjenje: Object.freeze({ lat: -12.6, lon: 15.35, radius: 50 }),
   longonjo: Object.freeze({ lat: -12.95, lon: 15.18, radius: 50 }),
+  // Worldwide batch 462 (2026-12-21, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  igoumenitsa: Object.freeze({ lat: 39.5, lon: 20.27, radius: 50 }),
+  parga: Object.freeze({ lat: 39.28, lon: 20.4, radius: 50 }),
+  preveza: Object.freeze({ lat: 38.96, lon: 20.75, radius: 50 }),
+  agrinio: Object.freeze({ lat: 38.62, lon: 21.41, radius: 50 }),
+  madisonin: Object.freeze({ lat: 38.74, lon: -85.38, radius: 50 }),
+  lawrenceburgin: Object.freeze({ lat: 39.1, lon: -84.85, radius: 50 }),
+  batesvillein: Object.freeze({ lat: 39.3, lon: -85.22, radius: 50 }),
+  connersville: Object.freeze({ lat: 39.64, lon: -85.14, radius: 50 }),
+  maitum: Object.freeze({ lat: 6.03, lon: 124.48, radius: 50 }),
+  malapatan: Object.freeze({ lat: 5.89, lon: 125.28, radius: 50 }),
+  tampakan: Object.freeze({ lat: 6.41, lon: 125.04, radius: 50 }),
+  tantangan: Object.freeze({ lat: 6.51, lon: 124.76, radius: 50 }),
+  catumbela: Object.freeze({ lat: -12.42, lon: 13.55, radius: 50 }),
+  baiafarta: Object.freeze({ lat: -12.63, lon: 13.17, radius: 50 }),
+  chongoroi: Object.freeze({ lat: -12.82, lon: 14.07, radius: 50 }),
+  cubal: Object.freeze({ lat: -13.03, lon: 14.23, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
