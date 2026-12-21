@@ -7064,6 +7064,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   wolseley: { lat: -33.42, lon: 19.2 },
   robertson: { lat: -33.8, lon: 19.89 },
   montagu: { lat: -33.79, lon: 20.12 },
+  guimaraes: { lat: 41.44, lon: -8.29 },
+  barcelos: { lat: 41.54, lon: -8.62 },
+  vianadocastelo: { lat: 41.69, lon: -8.83 },
+  pontedelima: { lat: 41.77, lon: -8.58 },
+  franklinne: { lat: 40.1, lon: -98.95 },
+  almane: { lat: 40.1, lon: -99.36 },
+  beavercity: { lat: 40.14, lon: -99.83 },
+  cambridgene: { lat: 40.28, lon: -100.17 },
+  ormoc: { lat: 11.01, lon: 124.61 },
+  baybay: { lat: 10.68, lon: 124.8 },
+  maasin: { lat: 10.13, lon: 124.84 },
+  sogod: { lat: 10.39, lon: 124.98 },
+  upington: { lat: -28.45, lon: 21.25 },
+  augrabies: { lat: -28.59, lon: 20.34 },
+  riemvasmaak: { lat: -28.47, lon: 20.3 },
+  garies: { lat: -30.56, lon: 17.98 },
 });
 
 function cartographicOf(position) {
