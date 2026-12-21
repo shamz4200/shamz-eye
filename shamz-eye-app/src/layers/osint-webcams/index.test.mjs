@@ -7496,6 +7496,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   chinguar: { lat: -13.08, lon: 16.38 },
   chitembo: { lat: -13.58, lon: 16.68 },
   cuemba: { lat: -12.12, lon: 18.12 },
+  agiosnikolaos: { lat: 35.19, lon: 25.72 },
+  ierapetra: { lat: 35.01, lon: 25.73 },
+  sitia: { lat: 35.21, lon: 26.1 },
+  kissamos: { lat: 35.49, lon: 23.65 },
+  fremontoh: { lat: 41.35, lon: -83.12 },
+  bucyrus: { lat: 40.81, lon: -82.98 },
+  marionoh: { lat: 40.59, lon: -83.13 },
+  delawareoh: { lat: 40.3, lon: -83.07 },
+  bayog: { lat: 7.85, lon: 123.12 },
+  josefina: { lat: 8.08, lon: 123.55 },
+  mahayag: { lat: 8.07, lon: 123.45 },
+  dumingag: { lat: 8.15, lon: 123.37 },
+  saurimo: { lat: -9.66, lon: 20.39 },
+  dundo: { lat: -7.38, lon: 20.83 },
+  lucapa: { lat: -8.42, lon: 20.75 },
+  cazombo: { lat: -11.9, lon: 22.9 },
 });
 
 function cartographicOf(position) {
