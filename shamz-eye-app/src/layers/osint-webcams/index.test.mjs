@@ -7256,6 +7256,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   grootfontein: { lat: -19.57, lon: 18.1 },
   tsumeb: { lat: -19.25, lon: 17.72 },
   outjo: { lat: -20.11, lon: 16.15 },
+  ragusa: { lat: 36.93, lon: 14.72 },
+  gela: { lat: 37.07, lon: 14.25 },
+  sciacca: { lat: 37.51, lon: 13.08 },
+  mazaradelvallo: { lat: 37.65, lon: 12.59 },
+  southaven: { lat: 34.99, lon: -90.01 },
+  olivebranch: { lat: 34.96, lon: -89.83 },
+  starkville: { lat: 33.45, lon: -88.82 },
+  columbusms: { lat: 33.5, lon: -88.43 },
+  isabelacity: { lat: 6.7, lon: 121.97 },
+  lamitan: { lat: 6.66, lon: 122.15 },
+  jolo: { lat: 6.05, lon: 121.0 },
+  bongao: { lat: 5.03, lon: 119.77 },
+  khorixas: { lat: -20.37, lon: 14.96 },
+  omaruru: { lat: -21.43, lon: 15.95 },
+  karibib: { lat: -21.94, lon: 15.85 },
+  usakos: { lat: -22.0, lon: 15.59 },
 });
 
 function cartographicOf(position) {
