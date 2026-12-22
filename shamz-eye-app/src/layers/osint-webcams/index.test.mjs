@@ -8040,6 +8040,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mossuril: { lat: -14.97, lon: 40.66 },
   memba: { lat: -14.18, lon: 40.5 },
   erati: { lat: -13.92, lon: 39.95 },
+  zarasivas: { lat: 39.9, lon: 37.75 },
+  imranli: { lat: 39.88, lon: 38.12 },
+  divrigi: { lat: 39.37, lon: 38.12 },
+  gurun: { lat: 38.72, lon: 37.27 },
+  elmernj: { lat: 39.6, lon: -75.18 },
+  alloway: { lat: 39.57, lon: -75.37 },
+  pittsgrove: { lat: 39.55, lon: -75.2 },
+  quintonnj: { lat: 39.57, lon: -75.52 },
+  sapangdalaga: { lat: 8.57, lon: 123.84 },
+  baliangao: { lat: 8.68, lon: 123.67 },
+  lopezjaenamisamis: { lat: 8.45, lon: 123.83 },
+  calambamisamis: { lat: 8.57, lon: 123.72 },
+  nacalaporto: { lat: -14.54, lon: 40.68 },
+  altomolocue: { lat: -15.63, lon: 37.68 },
+  ilemoz: { lat: -16.02, lon: 37.2 },
+  maganjadacosta: { lat: -17.3, lon: 37.52 },
 });
 
 function cartographicOf(position) {
