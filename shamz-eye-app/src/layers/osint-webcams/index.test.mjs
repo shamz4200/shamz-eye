@@ -7752,6 +7752,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   chibabava: { lat: -19.87, lon: 34.33 },
   mabalane: { lat: -23.87, lon: 32.8 },
   chicualacuala: { lat: -22.08, lon: 31.68 },
+  cobanlar: { lat: 38.7, lon: 30.8 },
+  bolvadin: { lat: 38.72, lon: 31.05 },
+  emirdag: { lat: 39.02, lon: 31.15 },
+  bayatafyon: { lat: 38.98, lon: 30.92 },
+  collegeville: { lat: 40.19, lon: -75.45 },
+  phoenixville: { lat: 40.13, lon: -75.51 },
+  malvern: { lat: 40.04, lon: -75.51 },
+  westgrove: { lat: 39.82, lon: -75.85 },
+  rajahbuayan: { lat: 6.8, lon: 124.55 },
+  sultansabarongis: { lat: 6.72, lon: 124.52 },
+  lambayong: { lat: 6.73, lon: 124.68 },
+  presidentquirino: { lat: 6.6, lon: 124.68 },
+  xinavane: { lat: -25.05, lon: 32.8 },
+  manhica: { lat: -25.4, lon: 32.8 },
+  marracuene: { lat: -25.67, lon: 32.67 },
+  ressanogarcia: { lat: -25.45, lon: 32.02 },
 });
 
 function cartographicOf(position) {
