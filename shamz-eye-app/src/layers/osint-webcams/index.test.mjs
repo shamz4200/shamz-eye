@@ -8008,6 +8008,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   larde: { lat: -16.43, lon: 39.7 },
   mogincual: { lat: -15.58, lon: 40.42 },
   liupo: { lat: -15.42, lon: 40.13 },
+  resadiye: { lat: 40.38, lon: 37.33 },
+  pazar: { lat: 40.28, lon: 36.3 },
+  artova: { lat: 40.12, lon: 36.3 },
+  sulusaray: { lat: 40.0, lon: 36.1 },
+  glassboro: { lat: 39.7, lon: -75.11 },
+  woodburynj: { lat: 39.84, lon: -75.15 },
+  paulsboro: { lat: 39.83, lon: -75.24 },
+  swedesboro: { lat: 39.75, lon: -75.31 },
+  tagoloanlanao: { lat: 8.28, lon: 124.2 },
+  baloilanao: { lat: 8.17, lon: 124.2 },
+  matungao: { lat: 8.1, lon: 124.13 },
+  lalalanao: { lat: 7.92, lon: 123.83 },
+  nacalaavelha: { lat: -14.52, lon: 40.63 },
+  monapo: { lat: -14.93, lon: 40.3 },
+  meconta: { lat: -14.98, lon: 39.88 },
+  corrane: { lat: -14.95, lon: 39.55 },
 });
 
 function cartographicOf(position) {
