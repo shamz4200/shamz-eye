@@ -7880,6 +7880,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   sussundenga: { lat: -19.3, lon: 33.28 },
   mossurize: { lat: -20.45, lon: 32.85 },
   machaze: { lat: -20.87, lon: 33.35 },
+  kaymakli: { lat: 38.46, lon: 34.75 },
+  acigol: { lat: 38.55, lon: 34.52 },
+  kozakli: { lat: 39.22, lon: 34.85 },
+  gulsehir: { lat: 38.74, lon: 34.62 },
+  kingofprussia: { lat: 40.09, lon: -75.39 },
+  havertown: { lat: 39.98, lon: -75.31 },
+  waynepa: { lat: 40.04, lon: -75.39 },
+  conshohocken: { lat: 40.08, lon: -75.3 },
+  initao: { lat: 8.5, lon: 124.35 },
+  naawan: { lat: 8.43, lon: 124.3 },
+  manticao: { lat: 8.4, lon: 124.28 },
+  manolofortich: { lat: 8.37, lon: 124.87 },
+  cheringoma: { lat: -18.18, lon: 35.05 },
+  lugela: { lat: -16.43, lon: 36.43 },
+  namarroi: { lat: -15.97, lon: 36.87 },
+  pebane: { lat: -17.27, lon: 38.15 },
 });
 
 function cartographicOf(position) {
