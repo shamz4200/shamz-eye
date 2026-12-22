@@ -7992,6 +7992,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   namapa: { lat: -13.72, lon: 39.83 },
   ilhademocambique: { lat: -15.03, lon: 40.73 },
   muecate: { lat: -15.65, lon: 39.72 },
+  turhal: { lat: 40.38, lon: 36.08 },
+  zile: { lat: 40.3, lon: 35.89 },
+  niksar: { lat: 40.59, lon: 36.95 },
+  erbaa: { lat: 40.67, lon: 36.57 },
+  deptfordnj: { lat: 39.83, lon: -75.1 },
+  washingtontownshipnj: { lat: 39.74, lon: -75.06 },
+  williamstownnj: { lat: 39.69, lon: -74.99 },
+  sewell: { lat: 39.75, lon: -75.14 },
+  malitbogbukidnon: { lat: 8.53, lon: 124.9 },
+  pantar: { lat: 8.1, lon: 124.27 },
+  poonapiagapo: { lat: 7.95, lon: 123.98 },
+  pantaoragat: { lat: 8.03, lon: 124.05 },
+  angoche: { lat: -16.23, lon: 39.9 },
+  larde: { lat: -16.43, lon: 39.7 },
+  mogincual: { lat: -15.58, lon: 40.42 },
+  liupo: { lat: -15.42, lon: 40.13 },
 });
 
 function cartographicOf(position) {
