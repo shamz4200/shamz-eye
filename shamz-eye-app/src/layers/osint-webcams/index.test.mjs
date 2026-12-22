@@ -7624,6 +7624,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   chiradzulu: { lat: -15.7, lon: 35.18 },
   thyolo: { lat: -16.07, lon: 35.13 },
   mulanje: { lat: -16.03, lon: 35.5 },
+  dosemealti: { lat: 37.0, lon: 30.6 },
+  korkuteli: { lat: 37.07, lon: 30.2 },
+  elmali: { lat: 36.74, lon: 29.92 },
+  koycegiz: { lat: 36.97, lon: 28.69 },
+  pottsville: { lat: 40.69, lon: -76.2 },
+  hazleton: { lat: 40.96, lon: -75.97 },
+  scranton: { lat: 41.41, lon: -75.66 },
+  bloomsburg: { lat: 41.0, lon: -76.45 },
+  hinatuan: { lat: 8.37, lon: 126.33 },
+  lingig: { lat: 8.03, lon: 126.33 },
+  bostondavao: { lat: 7.87, lon: 126.35 },
+  baganga: { lat: 7.57, lon: 126.56 },
+  phalombe: { lat: -15.8, lon: 35.65 },
+  mwanzamw: { lat: -15.6, lon: 34.52 },
+  chikhwawa: { lat: -16.03, lon: 34.8 },
+  nsanje: { lat: -16.92, lon: 35.27 },
 });
 
 function cartographicOf(position) {
