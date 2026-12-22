@@ -7704,6 +7704,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   nicoadala: { lat: -17.65, lon: 37.02 },
   namacurra: { lat: -17.49, lon: 37.02 },
   molumbo: { lat: -15.48, lon: 37.42 },
+  keciborlu: { lat: 37.95, lon: 30.3 },
+  uluborlu: { lat: 38.08, lon: 30.45 },
+  sarkikaraagac: { lat: 38.08, lon: 31.37 },
+  yenisarbademli: { lat: 37.71, lon: 31.4 },
+  topton: { lat: 40.5, lon: -75.7 },
+  fleetwood: { lat: 40.45, lon: -75.82 },
+  hamburgpa: { lat: 40.55, lon: -75.98 },
+  womelsdorf: { lat: 40.36, lon: -76.19 },
+  datuodinsinsuat: { lat: 7.02, lon: 124.32 },
+  parangmag: { lat: 7.35, lon: 124.25 },
+  barira: { lat: 7.47, lon: 124.33 },
+  buldon: { lat: 7.45, lon: 124.42 },
+  catandica: { lat: -18.07, lon: 33.17 },
+  tambara: { lat: -16.92, lon: 33.93 },
+  macossa: { lat: -17.92, lon: 33.48 },
+  vanduzi: { lat: -19.05, lon: 33.32 },
 });
 
 function cartographicOf(position) {
