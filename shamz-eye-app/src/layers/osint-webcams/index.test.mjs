@@ -7608,6 +7608,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   nkhotakota: { lat: -12.93, lon: 34.3 },
   dedza: { lat: -14.38, lon: 34.33 },
   ntcheu: { lat: -14.82, lon: 34.63 },
+  finike: { lat: 36.3, lon: 30.15 },
+  kumluca: { lat: 36.37, lon: 30.29 },
+  serik: { lat: 36.92, lon: 31.1 },
+  aksuantalya: { lat: 36.95, lon: 30.85 },
+  ebensburg: { lat: 40.49, lon: -78.72 },
+  lancasterpa: { lat: 40.04, lon: -76.31 },
+  readingpa: { lat: 40.34, lon: -75.93 },
+  eastonpa: { lat: 40.69, lon: -75.22 },
+  marihatag: { lat: 8.77, lon: 126.32 },
+  sanagustinsurigao: { lat: 8.7, lon: 126.18 },
+  lianga: { lat: 8.64, lon: 126.08 },
+  tagbina: { lat: 8.57, lon: 126.08 },
+  zomba: { lat: -15.39, lon: 35.32 },
+  chiradzulu: { lat: -15.7, lon: 35.18 },
+  thyolo: { lat: -16.07, lon: 35.13 },
+  mulanje: { lat: -16.03, lon: 35.5 },
 });
 
 function cartographicOf(position) {
