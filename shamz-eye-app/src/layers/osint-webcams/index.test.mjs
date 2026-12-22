@@ -7944,6 +7944,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   jangamo: { lat: -24.05, lon: 35.32 },
   morrumbene: { lat: -23.97, lon: 35.38 },
   maxixe: { lat: -23.86, lon: 35.35 },
+  ortakoycorum: { lat: 40.27, lon: 35.27 },
+  iskilip: { lat: 40.73, lon: 34.47 },
+  osmancik: { lat: 40.97, lon: 34.8 },
+  dodurga: { lat: 40.32, lon: 34.32 },
+  oreland: { lat: 40.12, lon: -75.18 },
+  mapleglen: { lat: 40.18, lon: -75.18 },
+  lafayettehill: { lat: 40.09, lon: -75.25 },
+  northwalespa: { lat: 40.21, lon: -75.28 },
+  salay: { lat: 8.88, lon: 124.8 },
+  lagonglong: { lat: 8.85, lon: 124.78 },
+  binuangan: { lat: 8.92, lon: 124.92 },
+  sugbongcogon: { lat: 8.92, lon: 124.83 },
+  muvamba: { lat: -24.02, lon: 34.85 },
+  chidenguele: { lat: -24.95, lon: 34.05 },
+  zandamela: { lat: -24.42, lon: 34.75 },
+  bungane: { lat: -24.6, lon: 33.65 },
 });
 
 function cartographicOf(position) {
