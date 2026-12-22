@@ -8136,6 +8136,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mavago: { lat: -11.88, lon: 35.87 },
   metangula: { lat: -12.73, lon: 34.8 },
   cobue: { lat: -12.18, lon: 34.77 },
+  eynesil: { lat: 41.03, lon: 39.13 },
+  kesap: { lat: 40.94, lon: 38.52 },
+  bulancak: { lat: 40.93, lon: 38.23 },
+  piraziz: { lat: 40.95, lon: 38.13 },
+  seaislecity: { lat: 39.15, lon: -74.69 },
+  avalonnj: { lat: 39.09, lon: -74.72 },
+  stoneharbor: { lat: 39.05, lon: -74.76 },
+  wildwood: { lat: 38.99, lon: -74.82 },
+  olutanga: { lat: 7.3, lon: 122.83 },
+  talusan: { lat: 7.33, lon: 122.93 },
+  sanpablozamboanga: { lat: 7.63, lon: 123.35 },
+  pitogozamboanga: { lat: 7.58, lon: 123.33 },
+  angonia: { lat: -14.72, lon: 34.42 },
+  tsangano: { lat: -15.08, lon: 34.65 },
+  furancungo: { lat: -14.85, lon: 33.62 },
+  namuno: { lat: -13.58, lon: 39.18 },
 });
 
 function cartographicOf(position) {
