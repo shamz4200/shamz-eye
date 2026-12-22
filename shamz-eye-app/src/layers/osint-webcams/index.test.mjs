@@ -7928,6 +7928,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mandlakazi: { lat: -24.78, lon: 34.12 },
   chissano: { lat: -24.72, lon: 33.32 },
   palmeira: { lat: -25.68, lon: 32.75 },
+  elmadag: { lat: 39.92, lon: 33.23 },
+  kalecik: { lat: 40.1, lon: 33.41 },
+  cubuk: { lat: 40.24, lon: 33.03 },
+  akyurt: { lat: 40.13, lon: 33.09 },
+  jenkintown: { lat: 40.1, lon: -75.12 },
+  willowgrove: { lat: 40.14, lon: -75.12 },
+  ambler: { lat: 40.15, lon: -75.22 },
+  flourtown: { lat: 40.11, lon: -75.22 },
+  dangcagan: { lat: 7.63, lon: 125.02 },
+  cabanglasan: { lat: 8.03, lon: 125.32 },
+  claveriamisamis: { lat: 8.62, lon: 124.88 },
+  balingoan: { lat: 8.97, lon: 124.85 },
+  homoine: { lat: -23.87, lon: 35.17 },
+  jangamo: { lat: -24.05, lon: 35.32 },
+  morrumbene: { lat: -23.97, lon: 35.38 },
+  maxixe: { lat: -23.86, lon: 35.35 },
 });
 
 function cartographicOf(position) {
