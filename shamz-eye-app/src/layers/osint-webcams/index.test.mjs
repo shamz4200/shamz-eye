@@ -7800,6 +7800,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   inhassoro: { lat: -21.52, lon: 35.18 },
   govuro: { lat: -21.03, lon: 34.93 },
   mambone: { lat: -21.08, lon: 35.05 },
+  sivrihisar: { lat: 39.45, lon: 31.53 },
+  alpu: { lat: 39.78, lon: 30.97 },
+  beylikova: { lat: 39.69, lon: 31.2 },
+  mahmudiye: { lat: 39.51, lon: 30.98 },
+  perkasie: { lat: 40.37, lon: -75.29 },
+  doylestown: { lat: 40.31, lon: -75.13 },
+  newtownpa: { lat: 40.23, lon: -74.94 },
+  yardley: { lat: 40.24, lon: -74.84 },
+  pikit: { lat: 7.03, lon: 124.77 },
+  kabacan: { lat: 7.12, lon: 124.83 },
+  carmencotabato: { lat: 7.37, lon: 124.82 },
+  banisilan: { lat: 7.47, lon: 124.78 },
+  chicumbane: { lat: -25.12, lon: 33.58 },
+  lindela: { lat: -23.95, lon: 35.35 },
+  cambine: { lat: -23.9, lon: 35.3 },
+  quissico: { lat: -24.7, lon: 34.83 },
 });
 
 function cartographicOf(position) {
