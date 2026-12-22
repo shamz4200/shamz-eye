@@ -7784,6 +7784,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   guija: { lat: -24.58, lon: 32.82 },
   massingir: { lat: -23.88, lon: 32.17 },
   chibuto: { lat: -24.68, lon: 33.53 },
+  polatli: { lat: 39.58, lon: 32.15 },
+  beypazari: { lat: 40.17, lon: 31.92 },
+  nallihan: { lat: 40.18, lon: 31.35 },
+  mihaliccik: { lat: 39.87, lon: 31.5 },
+  lansdale: { lat: 40.24, lon: -75.28 },
+  hatfieldpa: { lat: 40.28, lon: -75.3 },
+  souderton: { lat: 40.31, lon: -75.32 },
+  quakertown: { lat: 40.44, lon: -75.34 },
+  midsayap: { lat: 7.19, lon: 124.53 },
+  pigcawayan: { lat: 7.29, lon: 124.48 },
+  libungan: { lat: 7.24, lon: 124.56 },
+  aleosan: { lat: 7.28, lon: 124.6 },
+  vilanculos: { lat: -22.0, lon: 35.32 },
+  inhassoro: { lat: -21.52, lon: 35.18 },
+  govuro: { lat: -21.03, lon: 34.93 },
+  mambone: { lat: -21.08, lon: 35.05 },
 });
 
 function cartographicOf(position) {
