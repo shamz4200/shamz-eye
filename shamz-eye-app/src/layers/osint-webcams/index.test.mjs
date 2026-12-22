@@ -7560,6 +7560,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   itezhi: { lat: -15.75, lon: 26.03 },
   mumbwa: { lat: -15.02, lon: 27.06 },
   kapirimposhi: { lat: -13.98, lon: 28.67 },
+  alanya: { lat: 36.54, lon: 31.99 },
+  fethiye: { lat: 36.62, lon: 29.12 },
+  bodrum: { lat: 37.03, lon: 27.43 },
+  marmaris: { lat: 36.85, lon: 28.27 },
+  lockhaven: { lat: 41.14, lon: -77.45 },
+  clearfieldpa: { lat: 41.02, lon: -78.44 },
+  kittanning: { lat: 40.81, lon: -79.52 },
+  butlerpa: { lat: 40.86, lon: -79.9 },
+  magallanesagusan: { lat: 9.02, lon: 125.51 },
+  remediosromualdez: { lat: 9.05, lon: 125.6 },
+  kitcharao: { lat: 9.45, lon: 125.54 },
+  jabonga: { lat: 9.33, lon: 125.53 },
+  mkushi: { lat: -13.62, lon: 29.39 },
+  serenje: { lat: -13.23, lon: 30.23 },
+  mpika: { lat: -11.83, lon: 31.43 },
+  nakonde: { lat: -9.33, lon: 32.75 },
 });
 
 function cartographicOf(position) {
