@@ -9346,6 +9346,24 @@ export const WINDY_REGIONS = Object.freeze({
   maravia: Object.freeze({ lat: -14.52, lon: 32.22, radius: 50 }),
   macate: Object.freeze({ lat: -19.02, lon: 33.08, radius: 50 }),
   espungabera: Object.freeze({ lat: -20.45, lon: 32.77, radius: 50 }),
+  // Worldwide batch 516 (2026-12-22, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  ardanuc: Object.freeze({ lat: 41.12, lon: 42.06, radius: 50 }),
+  posof: Object.freeze({ lat: 41.51, lon: 42.73, radius: 50 }),
+  hanak: Object.freeze({ lat: 41.23, lon: 42.85, radius: 50 }),
+  ardahan: Object.freeze({ lat: 41.11, lon: 42.7, radius: 50 }),
+  lowerallowayscreek: Object.freeze({ lat: 39.47, lon: -75.45, radius: 50 }),
+  deerfieldnj: Object.freeze({ lat: 39.48, lon: -75.18, radius: 50 }),
+  fairfieldcumberland: Object.freeze({ lat: 39.37, lon: -75.3, radius: 50 }),
+  oldmans: Object.freeze({ lat: 39.72, lon: -75.42, radius: 50 }),
+  malimono: Object.freeze({ lat: 9.52, lon: 125.43, radius: 50 }),
+  placersurigao: Object.freeze({ lat: 9.63, lon: 125.61, radius: 50 }),
+  taganaan: Object.freeze({ lat: 9.72, lon: 125.57, radius: 50 }),
+  sisonsurigao: Object.freeze({ lat: 9.68, lon: 125.53, radius: 50 }),
+  inchope: Object.freeze({ lat: -19.25, lon: 34.02, radius: 50 }),
+  mafambisse: Object.freeze({ lat: -19.43, lon: 34.07, radius: 50 }),
+  pandamozambique: Object.freeze({ lat: -24.07, lon: 34.72, radius: 50 }),
+  matutuine: Object.freeze({ lat: -26.52, lon: 32.72, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
