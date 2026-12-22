@@ -8280,6 +8280,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   maravia: { lat: -14.52, lon: 32.22 },
   macate: { lat: -19.02, lon: 33.08 },
   espungabera: { lat: -20.45, lon: 32.77 },
+  ardanuc: { lat: 41.12, lon: 42.06 },
+  posof: { lat: 41.51, lon: 42.73 },
+  hanak: { lat: 41.23, lon: 42.85 },
+  ardahan: { lat: 41.11, lon: 42.7 },
+  lowerallowayscreek: { lat: 39.47, lon: -75.45 },
+  deerfieldnj: { lat: 39.48, lon: -75.18 },
+  fairfieldcumberland: { lat: 39.37, lon: -75.3 },
+  oldmans: { lat: 39.72, lon: -75.42 },
+  malimono: { lat: 9.52, lon: 125.43 },
+  placersurigao: { lat: 9.63, lon: 125.61 },
+  taganaan: { lat: 9.72, lon: 125.57 },
+  sisonsurigao: { lat: 9.68, lon: 125.53 },
+  inchope: { lat: -19.25, lon: 34.02 },
+  mafambisse: { lat: -19.43, lon: 34.07 },
+  pandamozambique: { lat: -24.07, lon: 34.72 },
+  matutuine: { lat: -26.52, lon: 32.72 },
 });
 
 function cartographicOf(position) {
