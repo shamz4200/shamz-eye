@@ -8752,6 +8752,24 @@ export const WINDY_REGIONS = Object.freeze({
   chibabava: Object.freeze({ lat: -19.87, lon: 34.33, radius: 50 }),
   mabalane: Object.freeze({ lat: -23.87, lon: 32.8, radius: 50 }),
   chicualacuala: Object.freeze({ lat: -22.08, lon: 31.68, radius: 50 }),
+  // Worldwide batch 483 (2026-12-22, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  cobanlar: Object.freeze({ lat: 38.7, lon: 30.8, radius: 50 }),
+  bolvadin: Object.freeze({ lat: 38.72, lon: 31.05, radius: 50 }),
+  emirdag: Object.freeze({ lat: 39.02, lon: 31.15, radius: 50 }),
+  bayatafyon: Object.freeze({ lat: 38.98, lon: 30.92, radius: 50 }),
+  collegeville: Object.freeze({ lat: 40.19, lon: -75.45, radius: 50 }),
+  phoenixville: Object.freeze({ lat: 40.13, lon: -75.51, radius: 50 }),
+  malvern: Object.freeze({ lat: 40.04, lon: -75.51, radius: 50 }),
+  westgrove: Object.freeze({ lat: 39.82, lon: -75.85, radius: 50 }),
+  rajahbuayan: Object.freeze({ lat: 6.8, lon: 124.55, radius: 50 }),
+  sultansabarongis: Object.freeze({ lat: 6.72, lon: 124.52, radius: 50 }),
+  lambayong: Object.freeze({ lat: 6.73, lon: 124.68, radius: 50 }),
+  presidentquirino: Object.freeze({ lat: 6.6, lon: 124.68, radius: 50 }),
+  xinavane: Object.freeze({ lat: -25.05, lon: 32.8, radius: 50 }),
+  manhica: Object.freeze({ lat: -25.4, lon: 32.8, radius: 50 }),
+  marracuene: Object.freeze({ lat: -25.67, lon: 32.67, radius: 50 }),
+  ressanogarcia: Object.freeze({ lat: -25.45, lon: 32.02, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
