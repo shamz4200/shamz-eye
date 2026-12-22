@@ -8248,6 +8248,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   netia: { lat: -14.92, lon: 39.95 },
   imala: { lat: -14.55, lon: 39.55 },
   anchilo: { lat: -15.05, lon: 39.55 },
+  pazarrize: { lat: 41.18, lon: 40.89 },
+  ardesen: { lat: 41.19, lon: 41.0 },
+  findikli: { lat: 41.27, lon: 41.15 },
+  arhavi: { lat: 41.35, lon: 41.31 },
+  weymouthnj: { lat: 39.43, lon: -74.86 },
+  estellmanor: { lat: 39.4, lon: -74.8 },
+  rosenhayn: { lat: 39.52, lon: -75.13 },
+  upperdeerfield: { lat: 39.5, lon: -75.24 },
+  buenavistaagusan: { lat: 8.98, lon: 125.42 },
+  santiagoagusan: { lat: 9.28, lon: 125.55 },
+  carmenagusan: { lat: 9.01, lon: 125.34 },
+  alegriasurigao: { lat: 9.48, lon: 125.49 },
+  quixaxe: { lat: -16.55, lon: 39.85 },
+  namige: { lat: -15.9, lon: 40.25 },
+  muatua: { lat: -15.75, lon: 39.75 },
+  mutarara: { lat: -17.45, lon: 35.02 },
 });
 
 function cartographicOf(position) {
