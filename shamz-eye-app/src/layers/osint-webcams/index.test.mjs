@@ -8088,6 +8088,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   metarica: { lat: -14.32, lon: 36.85 },
   maua: { lat: -13.88, lon: 37.17 },
   nipepe: { lat: -14.03, lon: 37.87 },
+  refahiye: { lat: 39.9, lon: 38.77 },
+  ilic: { lat: 39.45, lon: 38.57 },
+  kemah: { lat: 39.6, lon: 39.03 },
+  otlukbeli: { lat: 40.02, lon: 40.02 },
+  millvillenj: { lat: 39.4, lon: -75.04 },
+  hammonton: { lat: 39.64, lon: -74.8 },
+  mayslanding: { lat: 39.45, lon: -74.73 },
+  eggharborcity: { lat: 39.53, lon: -74.65 },
+  margosatubig: { lat: 7.58, lon: 123.17 },
+  dimataling: { lat: 7.62, lon: 123.32 },
+  lakewoodzamboanga: { lat: 7.83, lon: 123.15 },
+  vincenzosagun: { lat: 7.53, lon: 123.18 },
+  majune: { lat: -13.65, lon: 36.42 },
+  muembe: { lat: -13.02, lon: 35.88 },
+  ngauma: { lat: -13.85, lon: 36.35 },
+  mecanhelas: { lat: -15.35, lon: 36.02 },
 });
 
 function cartographicOf(position) {
