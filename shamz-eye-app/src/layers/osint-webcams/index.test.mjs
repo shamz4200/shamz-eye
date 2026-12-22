@@ -8024,6 +8024,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   monapo: { lat: -14.93, lon: 40.3 },
   meconta: { lat: -14.98, lon: 39.88 },
   corrane: { lat: -14.95, lon: 39.55 },
+  basciftlik: { lat: 40.53, lon: 37.17 },
+  koyulhisar: { lat: 40.3, lon: 37.83 },
+  susehri: { lat: 40.17, lon: 38.1 },
+  yesilyurttokat: { lat: 40.17, lon: 36.42 },
+  mullicahill: { lat: 39.73, lon: -75.22 },
+  woodstown: { lat: 39.65, lon: -75.33 },
+  pennsville: { lat: 39.65, lon: -75.52 },
+  mantuanj: { lat: 39.78, lon: -75.15 },
+  salvadorlanao: { lat: 7.97, lon: 123.93 },
+  clarinmisamis: { lat: 8.2, lon: 123.85 },
+  panaon: { lat: 8.32, lon: 123.82 },
+  aloran: { lat: 8.23, lon: 123.83 },
+  rapale: { lat: -15.05, lon: 39.35 },
+  mossuril: { lat: -14.97, lon: 40.66 },
+  memba: { lat: -14.18, lon: 40.5 },
+  erati: { lat: -13.92, lon: 39.95 },
 });
 
 function cartographicOf(position) {
