@@ -7528,6 +7528,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   senanga: { lat: -16.12, lon: 23.27 },
   sesheke: { lat: -17.47, lon: 24.3 },
   lukulu: { lat: -14.38, lon: 23.25 },
+  kutahya: { lat: 39.42, lon: 29.98 },
+  balikesir: { lat: 39.65, lon: 27.89 },
+  canakkale: { lat: 40.16, lon: 26.41 },
+  edirne: { lat: 41.68, lon: 26.56 },
+  duboispa: { lat: 41.12, lon: -78.76 },
+  punxsutawney: { lat: 40.94, lon: -78.97 },
+  indianapa: { lat: 40.62, lon: -79.15 },
+  somersetpa: { lat: 40.01, lon: -79.08 },
+  talacogon: { lat: 8.3, lon: 125.78 },
+  lapazagusan: { lat: 8.28, lon: 125.85 },
+  loretoagusan: { lat: 8.18, lon: 125.62 },
+  santajosefa: { lat: 7.98, lon: 126.05 },
+  shangombo: { lat: -16.32, lon: 21.98 },
+  mwandi: { lat: -17.08, lon: 23.42 },
+  mazabuka: { lat: -15.86, lon: 27.75 },
+  kalomo: { lat: -17.05, lon: 26.48 },
 });
 
 function cartographicOf(position) {
