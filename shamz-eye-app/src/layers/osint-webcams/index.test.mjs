@@ -8216,6 +8216,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mecufi: { lat: -13.3, lon: 40.55 },
   momamozambique: { lat: -16.77, lon: 39.72 },
   namialo: { lat: -15.07, lon: 39.98 },
+  arakli: { lat: 40.94, lon: 40.05 },
+  yomra: { lat: 40.95, lon: 39.85 },
+  golkoy: { lat: 40.68, lon: 37.62 },
+  kabatas: { lat: 40.8, lon: 37.48 },
+  newportnj: { lat: 39.4, lon: -75.18 },
+  cedarville: { lat: 39.34, lon: -75.21 },
+  fairton: { lat: 39.35, lon: -75.15 },
+  palermonj: { lat: 39.22, lon: -74.7 },
+  sibutad: { lat: 8.6, lon: 123.3 },
+  katipunanzamboanga: { lat: 8.51, lon: 123.28 },
+  tambulig: { lat: 7.99, lon: 123.56 },
+  sirawai: { lat: 7.62, lon: 122.15 },
+  quinga: { lat: -15.67, lon: 40.57 },
+  chalaua: { lat: -16.52, lon: 39.62 },
+  unango: { lat: -12.03, lon: 35.45 },
+  lapala: { lat: -14.25, lon: 36.15 },
 });
 
 function cartographicOf(position) {
