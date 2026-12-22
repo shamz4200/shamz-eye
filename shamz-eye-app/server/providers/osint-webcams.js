@@ -9202,6 +9202,24 @@ export const WINDY_REGIONS = Object.freeze({
   tsangano: Object.freeze({ lat: -15.08, lon: 34.65, radius: 50 }),
   furancungo: Object.freeze({ lat: -14.85, lon: 33.62, radius: 50 }),
   namuno: Object.freeze({ lat: -13.58, lon: 39.18, radius: 50 }),
+  // Worldwide batch 508 (2026-12-22, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  dereli: Object.freeze({ lat: 40.74, lon: 38.45, radius: 50 }),
+  mesudiye: Object.freeze({ lat: 40.46, lon: 37.77, radius: 50 }),
+  aybasti: Object.freeze({ lat: 40.67, lon: 37.39, radius: 50 }),
+  kabaduz: Object.freeze({ lat: 40.73, lon: 37.77, radius: 50 }),
+  dennisville: Object.freeze({ lat: 39.17, lon: -74.82, radius: 50 }),
+  goshennj: Object.freeze({ lat: 39.13, lon: -74.85, radius: 50 }),
+  riograndenj: Object.freeze({ lat: 39.02, lon: -74.88, radius: 50 }),
+  capemay: Object.freeze({ lat: 38.93, lon: -74.91, radius: 50 }),
+  roxaszamboanga: Object.freeze({ lat: 8.58, lon: 123.52, radius: 50 }),
+  manukan: Object.freeze({ lat: 8.57, lon: 123.27, radius: 50 }),
+  josedalman: Object.freeze({ lat: 8.2, lon: 123.22, radius: 50 }),
+  siocon: Object.freeze({ lat: 7.7, lon: 122.14, radius: 50 }),
+  montepuez: Object.freeze({ lat: -13.13, lon: 39.0, radius: 50 }),
+  mueda: Object.freeze({ lat: -11.67, lon: 39.57, radius: 50 }),
+  mocimboadapraia: Object.freeze({ lat: -11.35, lon: 40.35, radius: 50 }),
+  palmamozambique: Object.freeze({ lat: -10.77, lon: 40.47, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
