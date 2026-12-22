@@ -7848,6 +7848,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   zumbo: { lat: -15.62, lon: 30.45 },
   magoe: { lat: -15.82, lon: 32.02 },
   cahorabassa: { lat: -15.6, lon: 32.72 },
+  sorgun: { lat: 39.81, lon: 35.18 },
+  yerkoy: { lat: 39.64, lon: 34.47 },
+  keskin: { lat: 39.67, lon: 33.61 },
+  sulakyurt: { lat: 40.17, lon: 33.71 },
+  coatesville: { lat: 39.98, lon: -75.82 },
+  parkesburg: { lat: 39.96, lon: -75.92 },
+  oxfordpa: { lat: 39.79, lon: -75.98 },
+  chaddsford: { lat: 39.87, lon: -75.59 },
+  maigo: { lat: 8.13, lon: 123.98 },
+  kolambugan: { lat: 8.11, lon: 123.9 },
+  tubodlanao: { lat: 8.05, lon: 123.79 },
+  baroy: { lat: 8.03, lon: 123.75 },
+  changara: { lat: -16.92, lon: 33.25 },
+  moatize: { lat: -16.12, lon: 33.73 },
+  chiuta: { lat: -15.72, lon: 33.68 },
+  macanga: { lat: -14.85, lon: 33.35 },
 });
 
 function cartographicOf(position) {
