@@ -8168,6 +8168,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mueda: { lat: -11.67, lon: 39.57 },
   mocimboadapraia: { lat: -11.35, lon: 40.35 },
   palmamozambique: { lat: -10.77, lon: 40.47 },
+  ulubeyordu: { lat: 40.86, lon: 37.75 },
+  gurgentepe: { lat: 40.8, lon: 37.6 },
+  catalpinar: { lat: 41.08, lon: 37.24 },
+  macka: { lat: 40.82, lon: 39.62 },
+  oceanviewnj: { lat: 39.19, lon: -74.74 },
+  tuckahoenj: { lat: 39.3, lon: -74.76 },
+  marmora: { lat: 39.27, lon: -74.64 },
+  woodbinenj: { lat: 39.34, lon: -74.82 },
+  sibuco: { lat: 7.35, lon: 122.07 },
+  gutalac: { lat: 8.03, lon: 122.82 },
+  baliguian: { lat: 8.02, lon: 122.97 },
+  salug: { lat: 8.08, lon: 122.85 },
+  nangade: { lat: -11.09, lon: 39.72 },
+  macomia: { lat: -12.25, lon: 40.13 },
+  quissanga: { lat: -12.42, lon: 40.49 },
+  meluco: { lat: -12.53, lon: 39.65 },
 });
 
 function cartographicOf(position) {
