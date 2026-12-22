@@ -8056,6 +8056,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   altomolocue: { lat: -15.63, lon: 37.68 },
   ilemoz: { lat: -16.02, lon: 37.2 },
   maganjadacosta: { lat: -17.3, lon: 37.52 },
+  gemerek: { lat: 39.18, lon: 36.08 },
+  sarkisla: { lat: 39.35, lon: 36.42 },
+  ulassivas: { lat: 39.6, lon: 37.02 },
+  altinyaylasivas: { lat: 39.3, lon: 36.75 },
+  franklinvillenj: { lat: 39.62, lon: -75.02 },
+  newfieldnj: { lat: 39.55, lon: -75.02 },
+  buenanj: { lat: 39.52, lon: -74.95 },
+  dorothynj: { lat: 39.38, lon: -74.92 },
+  donvictoriano: { lat: 8.33, lon: 123.65 },
+  bonifaciomisamis: { lat: 8.05, lon: 123.63 },
+  ramonmagsaysay: { lat: 7.92, lon: 123.45 },
+  sominot: { lat: 7.97, lon: 123.53 },
+  nacaroa: { lat: -14.08, lon: 40.23 },
+  mocubela: { lat: -17.05, lon: 37.55 },
+  mulevala: { lat: -16.83, lon: 37.03 },
+  mocuba: { lat: -16.83, lon: 36.98 },
 });
 
 function cartographicOf(position) {
