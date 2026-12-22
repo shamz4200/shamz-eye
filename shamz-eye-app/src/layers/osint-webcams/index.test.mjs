@@ -7768,6 +7768,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   manhica: { lat: -25.4, lon: 32.8 },
   marracuene: { lat: -25.67, lon: 32.67 },
   ressanogarcia: { lat: -25.45, lon: 32.02 },
+  ihsaniye: { lat: 39.03, lon: 30.42 },
+  seyitgazi: { lat: 39.45, lon: 30.7 },
+  haneskisehir: { lat: 39.17, lon: 30.87 },
+  cifteler: { lat: 39.38, lon: 31.03 },
+  downingtown: { lat: 40.01, lon: -75.71 },
+  exton: { lat: 40.03, lon: -75.62 },
+  westchesterpa: { lat: 39.96, lon: -75.61 },
+  kennettsquare: { lat: 39.85, lon: -75.71 },
+  datublahsinsuat: { lat: 7.38, lon: 124.15 },
+  southupi: { lat: 6.95, lon: 124.28 },
+  sultanmastura: { lat: 7.27, lon: 124.32 },
+  kabuntalan: { lat: 7.12, lon: 124.42 },
+  chokwe: { lat: -24.53, lon: 33.0 },
+  guija: { lat: -24.58, lon: 32.82 },
+  massingir: { lat: -23.88, lon: 32.17 },
+  chibuto: { lat: -24.68, lon: 33.53 },
 });
 
 function cartographicOf(position) {
