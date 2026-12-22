@@ -8120,6 +8120,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   chimbunila: { lat: -13.45, lon: 35.05 },
   sangamozambique: { lat: -12.85, lon: 35.95 },
   lagoniassa: { lat: -12.55, lon: 34.85 },
+  kurtun: { lat: 40.68, lon: 39.17 },
+  dogankent: { lat: 40.79, lon: 39.17 },
+  espiye: { lat: 40.95, lon: 38.72 },
+  tirebolu: { lat: 41.0, lon: 38.82 },
+  margatecity: { lat: 39.33, lon: -74.51 },
+  brigantine: { lat: 39.4, lon: -74.36 },
+  oceancitynj: { lat: 39.28, lon: -74.57 },
+  eggharbortownship: { lat: 39.42, lon: -74.6 },
+  siay: { lat: 7.68, lon: 122.85 },
+  nagazamboanga: { lat: 7.77, lon: 122.68 },
+  payao: { lat: 7.6, lon: 122.62 },
+  mabuhay: { lat: 7.42, lon: 122.93 },
+  mecula: { lat: -12.12, lon: 37.68 },
+  mavago: { lat: -11.88, lon: 35.87 },
+  metangula: { lat: -12.73, lon: 34.8 },
+  cobue: { lat: -12.18, lon: 34.77 },
 });
 
 function cartographicOf(position) {
