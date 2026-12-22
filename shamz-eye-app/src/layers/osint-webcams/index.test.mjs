@@ -7720,6 +7720,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   tambara: { lat: -16.92, lon: 33.93 },
   macossa: { lat: -17.92, lon: 33.48 },
   vanduzi: { lat: -19.05, lon: 33.32 },
+  beyshehir: { lat: 37.68, lon: 31.72 },
+  seydisehir: { lat: 37.42, lon: 31.85 },
+  akseki: { lat: 37.05, lon: 31.79 },
+  dinar: { lat: 38.07, lon: 30.17 },
+  myerstown: { lat: 40.37, lon: -76.31 },
+  richlandpa: { lat: 40.37, lon: -76.26 },
+  wernersville: { lat: 40.32, lon: -76.08 },
+  sinkingspring: { lat: 40.33, lon: -76.02 },
+  datupiang: { lat: 6.85, lon: 124.57 },
+  shariffaguak: { lat: 6.85, lon: 124.43 },
+  datuhoffer: { lat: 6.9, lon: 124.38 },
+  datuabdullahsangki: { lat: 6.78, lon: 124.42 },
+  nhamatanda: { lat: -19.27, lon: 34.22 },
+  gorongosa: { lat: -18.68, lon: 34.07 },
+  maringue: { lat: -17.98, lon: 34.45 },
+  marromeu: { lat: -18.28, lon: 35.95 },
 });
 
 function cartographicOf(position) {
