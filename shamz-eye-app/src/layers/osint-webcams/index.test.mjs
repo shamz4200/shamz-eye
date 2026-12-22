@@ -7672,6 +7672,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   domasi: { lat: -15.3, lon: 35.42 },
   namwera: { lat: -14.42, lon: 35.48 },
   machinga: { lat: -15.17, lon: 35.63 },
+  egirdir: { lat: 37.88, lon: 30.85 },
+  yalvac: { lat: 38.3, lon: 31.18 },
+  senirkent: { lat: 38.1, lon: 30.98 },
+  gelendost: { lat: 38.12, lon: 31.03 },
+  bangorpa: { lat: 40.87, lon: -75.21 },
+  penargyl: { lat: 40.87, lon: -75.26 },
+  nazarethpa: { lat: 40.74, lon: -75.31 },
+  bathpa: { lat: 40.73, lon: -75.39 },
+  monkayo: { lat: 7.83, lon: 126.05 },
+  mawab: { lat: 7.5, lon: 125.96 },
+  carmendavao: { lat: 7.33, lon: 125.7 },
+  santotomasdavao: { lat: 7.53, lon: 125.63 },
+  milange: { lat: -16.1, lon: 35.77 },
+  morrumbala: { lat: -17.28, lon: 35.58 },
+  mopeia: { lat: -17.98, lon: 35.72 },
+  luabo: { lat: -18.38, lon: 36.1 },
 });
 
 function cartographicOf(position) {
