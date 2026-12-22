@@ -7640,6 +7640,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mwanzamw: { lat: -15.6, lon: 34.52 },
   chikhwawa: { lat: -16.03, lon: 34.8 },
   nsanje: { lat: -16.92, lon: 35.27 },
+  bucak: { lat: 37.46, lon: 30.59 },
+  aglasun: { lat: 37.65, lon: 30.83 },
+  golhisar: { lat: 37.15, lon: 29.5 },
+  cavdir: { lat: 37.16, lon: 29.7 },
+  wilkesbarre: { lat: 41.25, lon: -75.88 },
+  pittston: { lat: 41.33, lon: -75.79 },
+  carbondalepa: { lat: 41.57, lon: -75.5 },
+  honesdale: { lat: 41.58, lon: -75.26 },
+  governorgeneroso: { lat: 6.67, lon: 126.1 },
+  sanisidrodavaooriental: { lat: 7.06, lon: 126.25 },
+  nabunturan: { lat: 7.6, lon: 125.96 },
+  composteladavao: { lat: 7.67, lon: 126.08 },
+  mangochi: { lat: -14.48, lon: 35.26 },
+  balaka: { lat: -14.98, lon: 34.93 },
+  liwonde: { lat: -15.07, lon: 35.23 },
+  monkeybay: { lat: -14.08, lon: 34.92 },
 });
 
 function cartographicOf(position) {
