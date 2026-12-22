@@ -8184,6 +8184,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   macomia: { lat: -12.25, lon: 40.13 },
   quissanga: { lat: -12.42, lon: 40.49 },
   meluco: { lat: -12.53, lon: 39.65 },
+  surmene: { lat: 40.92, lon: 40.17 },
+  vakfikebir: { lat: 41.05, lon: 39.28 },
+  besikduzu: { lat: 41.06, lon: 39.21 },
+  fatsa: { lat: 41.03, lon: 37.5 },
+  eldora: { lat: 39.2, lon: -74.97 },
+  capemaycourthouse: { lat: 39.08, lon: -74.82 },
+  villasnj: { lat: 38.99, lon: -74.91 },
+  belleplain: { lat: 39.25, lon: -74.86 },
+  siayan: { lat: 8.29, lon: 123.17 },
+  mutia: { lat: 8.3, lon: 123.33 },
+  polanco: { lat: 8.52, lon: 123.35 },
+  sergioosmena: { lat: 8.47, lon: 123.5 },
+  ancuabe: { lat: -13.0, lon: 39.87 },
+  chiure: { lat: -13.32, lon: 39.9 },
+  pembamozambique: { lat: -12.97, lon: 40.52 },
+  metuge: { lat: -13.0, lon: 40.35 },
 });
 
 function cartographicOf(position) {
