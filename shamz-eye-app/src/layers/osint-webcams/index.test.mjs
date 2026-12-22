@@ -7544,6 +7544,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mwandi: { lat: -17.08, lon: 23.42 },
   mazabuka: { lat: -15.86, lon: 27.75 },
   kalomo: { lat: -17.05, lon: 26.48 },
+  tekirdag: { lat: 40.98, lon: 27.51 },
+  kirklareli: { lat: 41.73, lon: 27.22 },
+  afyonkarahisar: { lat: 38.76, lon: 30.54 },
+  burdur: { lat: 37.72, lon: 30.29 },
+  bedfordpa: { lat: 40.02, lon: -78.5 },
+  huntingdonpa: { lat: 40.48, lon: -78.01 },
+  lewistownpa: { lat: 40.6, lon: -77.57 },
+  sunburypa: { lat: 40.86, lon: -76.79 },
+  veruela: { lat: 7.95, lon: 125.92 },
+  esperanzaagusan: { lat: 8.65, lon: 125.68 },
+  sibagat: { lat: 8.82, lon: 125.72 },
+  lasnieves: { lat: 8.85, lon: 125.52 },
+  namwala: { lat: -15.75, lon: 26.43 },
+  itezhi: { lat: -15.75, lon: 26.03 },
+  mumbwa: { lat: -15.02, lon: 27.06 },
+  kapirimposhi: { lat: -13.98, lon: 28.67 },
 });
 
 function cartographicOf(position) {
