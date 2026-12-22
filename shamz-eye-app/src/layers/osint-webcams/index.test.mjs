@@ -7688,6 +7688,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   morrumbala: { lat: -17.28, lon: 35.58 },
   mopeia: { lat: -17.98, lon: 35.72 },
   luabo: { lat: -18.38, lon: 36.1 },
+  sutculer: { lat: 37.5, lon: 30.98 },
+  aksuisparta: { lat: 37.8, lon: 31.08 },
+  atabey: { lat: 37.93, lon: 30.62 },
+  gonenisparta: { lat: 37.98, lon: 30.52 },
+  northamptonpa: { lat: 40.68, lon: -75.49 },
+  catasauqua: { lat: 40.65, lon: -75.46 },
+  macungie: { lat: 40.51, lon: -75.56 },
+  kutztown: { lat: 40.52, lon: -75.78 },
+  brauliodujali: { lat: 7.53, lon: 125.78 },
+  newcorella: { lat: 7.62, lon: 125.8 },
+  kapalong: { lat: 7.6, lon: 125.58 },
+  talaingod: { lat: 7.85, lon: 125.6 },
+  inhassunge: { lat: -18.0, lon: 36.74 },
+  nicoadala: { lat: -17.65, lon: 37.02 },
+  namacurra: { lat: -17.49, lon: 37.02 },
+  molumbo: { lat: -15.48, lon: 37.42 },
 });
 
 function cartographicOf(position) {
