@@ -7576,6 +7576,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   serenje: { lat: -13.23, lon: 30.23 },
   mpika: { lat: -11.83, lon: 31.43 },
   nakonde: { lat: -9.33, lon: 32.75 },
+  kusadasi: { lat: 37.86, lon: 27.26 },
+  nazilli: { lat: 37.91, lon: 28.32 },
+  manavgat: { lat: 36.79, lon: 31.44 },
+  kemer: { lat: 36.6, lon: 30.56 },
+  newcastlepa: { lat: 41.0, lon: -80.35 },
+  greensburgpa: { lat: 40.3, lon: -79.54 },
+  uniontownpa: { lat: 39.9, lon: -79.72 },
+  washingtonpa: { lat: 40.17, lon: -80.25 },
+  cagdianao: { lat: 9.93, lon: 125.72 },
+  dinagat: { lat: 10.13, lon: 125.6 },
+  libjo: { lat: 10.2, lon: 125.55 },
+  loretodinagat: { lat: 10.32, lon: 125.6 },
+  isoka: { lat: -10.15, lon: 32.64 },
+  mzuzu: { lat: -11.47, lon: 34.02 },
+  karonga: { lat: -9.93, lon: 33.93 },
+  rumphi: { lat: -11.02, lon: 33.86 },
 });
 
 function cartographicOf(position) {
