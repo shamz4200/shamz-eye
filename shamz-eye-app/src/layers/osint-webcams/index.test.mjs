@@ -7736,6 +7736,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   gorongosa: { lat: -18.68, lon: 34.07 },
   maringue: { lat: -17.98, lon: 34.45 },
   marromeu: { lat: -18.28, lon: 35.95 },
+  sandikli: { lat: 38.47, lon: 30.27 },
+  iscehisar: { lat: 38.87, lon: 30.75 },
+  sultandagi: { lat: 38.53, lon: 31.22 },
+  cay: { lat: 38.6, lon: 31.03 },
+  royersford: { lat: 40.18, lon: -75.54 },
+  birdsboro: { lat: 40.26, lon: -75.8 },
+  boyertown: { lat: 40.33, lon: -75.64 },
+  gilbertsville: { lat: 40.32, lon: -75.59 },
+  mamasapano: { lat: 6.95, lon: 124.43 },
+  datupaglas: { lat: 6.68, lon: 124.85 },
+  talitay: { lat: 7.02, lon: 124.42 },
+  guindulungan: { lat: 6.92, lon: 124.4 },
+  inhaminga: { lat: -18.42, lon: 35.02 },
+  chibabava: { lat: -19.87, lon: 34.33 },
+  mabalane: { lat: -23.87, lon: 32.8 },
+  chicualacuala: { lat: -22.08, lon: 31.68 },
 });
 
 function cartographicOf(position) {
