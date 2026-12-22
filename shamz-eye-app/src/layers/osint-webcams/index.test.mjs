@@ -8200,6 +8200,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   chiure: { lat: -13.32, lon: 39.9 },
   pembamozambique: { lat: -12.97, lon: 40.52 },
   metuge: { lat: -13.0, lon: 40.35 },
+  akkus: { lat: 40.8, lon: 37.02 },
+  caybasi: { lat: 40.97, lon: 37.2 },
+  persembe: { lat: 41.06, lon: 37.77 },
+  caykara: { lat: 40.75, lon: 40.23 },
+  portelizabethnj: { lat: 39.3, lon: -74.98 },
+  heislerville: { lat: 39.22, lon: -75.0 },
+  mauricetown: { lat: 39.28, lon: -75.02 },
+  dividingcreek: { lat: 39.27, lon: -75.12 },
+  tampilisan: { lat: 7.98, lon: 122.72 },
+  godod: { lat: 8.03, lon: 122.72 },
+  lalibertadzamboanga: { lat: 8.45, lon: 123.17 },
+  rizalzamboanga: { lat: 8.63, lon: 123.48 },
+  muidumbe: { lat: -11.75, lon: 40.07 },
+  mecufi: { lat: -13.3, lon: 40.55 },
+  momamozambique: { lat: -16.77, lon: 39.72 },
+  namialo: { lat: -15.07, lon: 39.98 },
 });
 
 function cartographicOf(position) {
