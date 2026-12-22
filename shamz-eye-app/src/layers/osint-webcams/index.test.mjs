@@ -8264,6 +8264,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   namige: { lat: -15.9, lon: 40.25 },
   muatua: { lat: -15.75, lon: 39.75 },
   mutarara: { lat: -17.45, lon: 35.02 },
+  borcka: { lat: 41.4, lon: 41.68 },
+  murgul: { lat: 41.28, lon: 41.57 },
+  yusufeli: { lat: 40.82, lon: 41.55 },
+  savsat: { lat: 41.25, lon: 42.35 },
+  leesburgnj: { lat: 39.25, lon: -74.98 },
+  clermontnj: { lat: 39.14, lon: -74.78 },
+  carneyspoint: { lat: 39.71, lon: -75.46 },
+  mannington: { lat: 39.65, lon: -75.47 },
+  mainit: { lat: 9.43, lon: 125.52 },
+  bacuag: { lat: 9.53, lon: 125.65 },
+  gigaquit: { lat: 9.55, lon: 125.85 },
+  claver: { lat: 9.6, lon: 125.83 },
+  chifunde: { lat: -14.88, lon: 32.53 },
+  maravia: { lat: -14.52, lon: 32.22 },
+  macate: { lat: -19.02, lon: 33.08 },
+  espungabera: { lat: -20.45, lon: 32.77 },
 });
 
 function cartographicOf(position) {
