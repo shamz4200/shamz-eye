@@ -7832,6 +7832,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   funhalouro: { lat: -23.08, lon: 34.42 },
   zavala: { lat: -24.72, lon: 34.98 },
   inharrime: { lat: -24.47, lon: 35.02 },
+  hacibektas: { lat: 38.94, lon: 34.56 },
+  bogazliyan: { lat: 39.19, lon: 35.25 },
+  sarikaya: { lat: 39.5, lon: 35.37 },
+  akdagmadeni: { lat: 39.66, lon: 35.89 },
+  villanova: { lat: 40.04, lon: -75.34 },
+  chestersprings: { lat: 40.1, lon: -75.62 },
+  lionville: { lat: 40.04, lon: -75.68 },
+  thorndale: { lat: 39.99, lon: -75.74 },
+  lugait: { lat: 8.33, lon: 124.25 },
+  linamon: { lat: 8.07, lon: 124.22 },
+  kauswagan: { lat: 8.18, lon: 124.1 },
+  bacolodlanao: { lat: 8.32, lon: 124.05 },
+  pafuri: { lat: -22.45, lon: 31.3 },
+  zumbo: { lat: -15.62, lon: 30.45 },
+  magoe: { lat: -15.82, lon: 32.02 },
+  cahorabassa: { lat: -15.6, lon: 32.72 },
 });
 
 function cartographicOf(position) {
