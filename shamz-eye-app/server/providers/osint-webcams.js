@@ -8536,6 +8536,24 @@ export const WINDY_REGIONS = Object.freeze({
   itezhi: Object.freeze({ lat: -15.75, lon: 26.03, radius: 50 }),
   mumbwa: Object.freeze({ lat: -15.02, lon: 27.06, radius: 50 }),
   kapirimposhi: Object.freeze({ lat: -13.98, lon: 28.67, radius: 50 }),
+  // Worldwide batch 471 (2026-12-22, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  alanya: Object.freeze({ lat: 36.54, lon: 31.99, radius: 50 }),
+  fethiye: Object.freeze({ lat: 36.62, lon: 29.12, radius: 50 }),
+  bodrum: Object.freeze({ lat: 37.03, lon: 27.43, radius: 50 }),
+  marmaris: Object.freeze({ lat: 36.85, lon: 28.27, radius: 50 }),
+  lockhaven: Object.freeze({ lat: 41.14, lon: -77.45, radius: 50 }),
+  clearfieldpa: Object.freeze({ lat: 41.02, lon: -78.44, radius: 50 }),
+  kittanning: Object.freeze({ lat: 40.81, lon: -79.52, radius: 50 }),
+  butlerpa: Object.freeze({ lat: 40.86, lon: -79.9, radius: 50 }),
+  magallanesagusan: Object.freeze({ lat: 9.02, lon: 125.51, radius: 50 }),
+  remediosromualdez: Object.freeze({ lat: 9.05, lon: 125.6, radius: 50 }),
+  kitcharao: Object.freeze({ lat: 9.45, lon: 125.54, radius: 50 }),
+  jabonga: Object.freeze({ lat: 9.33, lon: 125.53, radius: 50 }),
+  mkushi: Object.freeze({ lat: -13.62, lon: 29.39, radius: 50 }),
+  serenje: Object.freeze({ lat: -13.23, lon: 30.23, radius: 50 }),
+  mpika: Object.freeze({ lat: -11.83, lon: 31.43, radius: 50 }),
+  nakonde: Object.freeze({ lat: -9.33, lon: 32.75, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
