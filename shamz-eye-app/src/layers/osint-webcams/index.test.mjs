@@ -8072,6 +8072,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mocubela: { lat: -17.05, lon: 37.55 },
   mulevala: { lat: -16.83, lon: 37.03 },
   mocuba: { lat: -16.83, lon: 36.98 },
+  hafik: { lat: 39.85, lon: 37.38 },
+  akincilar: { lat: 40.08, lon: 38.32 },
+  golova: { lat: 40.05, lon: 38.62 },
+  dogansar: { lat: 40.2, lon: 37.8 },
+  vinelandnj: { lat: 39.49, lon: -75.03 },
+  bridgetonnj: { lat: 39.43, lon: -75.23 },
+  salemnj: { lat: 39.57, lon: -75.47 },
+  monroevillenj: { lat: 39.65, lon: -75.1 },
+  jimenez: { lat: 8.33, lon: 123.85 },
+  sinacaban: { lat: 8.28, lon: 123.77 },
+  tudelamisamis: { lat: 8.28, lon: 123.85 },
+  plaridelmisamis: { lat: 8.62, lon: 123.72 },
+  mandimba: { lat: -14.35, lon: 35.65 },
+  metarica: { lat: -14.32, lon: 36.85 },
+  maua: { lat: -13.88, lon: 37.17 },
+  nipepe: { lat: -14.03, lon: 37.87 },
 });
 
 function cartographicOf(position) {
