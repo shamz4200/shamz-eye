@@ -8104,6 +8104,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   muembe: { lat: -13.02, lon: 35.88 },
   ngauma: { lat: -13.85, lon: 36.35 },
   mecanhelas: { lat: -15.35, lon: 36.02 },
+  uzumlu: { lat: 39.7, lon: 39.68 },
+  cayirli: { lat: 39.82, lon: 39.05 },
+  kelkit: { lat: 40.13, lon: 39.43 },
+  gumushane: { lat: 40.46, lon: 39.48 },
+  pleasantvillenj: { lat: 39.39, lon: -74.52 },
+  absecon: { lat: 39.43, lon: -74.5 },
+  somerspoint: { lat: 39.32, lon: -74.59 },
+  northfieldnj: { lat: 39.37, lon: -74.56 },
+  lapuyan: { lat: 7.62, lon: 123.02 },
+  aliciazamboanga: { lat: 7.57, lon: 123.03 },
+  diplahan: { lat: 7.68, lon: 122.98 },
+  imeldazamboanga: { lat: 7.65, lon: 122.93 },
+  marrupa: { lat: -13.2, lon: 37.55 },
+  chimbunila: { lat: -13.45, lon: 35.05 },
+  sangamozambique: { lat: -12.85, lon: 35.95 },
+  lagoniassa: { lat: -12.55, lon: 34.85 },
 });
 
 function cartographicOf(position) {
