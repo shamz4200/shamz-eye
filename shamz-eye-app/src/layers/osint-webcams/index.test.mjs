@@ -7656,6 +7656,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   balaka: { lat: -14.98, lon: 34.93 },
   liwonde: { lat: -15.07, lon: 35.23 },
   monkeybay: { lat: -14.08, lon: 34.92 },
+  tefenni: { lat: 37.32, lon: 29.78 },
+  karamanli: { lat: 37.4, lon: 29.82 },
+  yesilova: { lat: 37.5, lon: 29.75 },
+  kemerburdur: { lat: 37.42, lon: 30.11 },
+  hawley: { lat: 41.48, lon: -75.18 },
+  milfordpa: { lat: 41.32, lon: -74.8 },
+  stroudsburg: { lat: 40.99, lon: -75.19 },
+  mountpocono: { lat: 41.12, lon: -75.36 },
+  newbataan: { lat: 7.55, lon: 126.15 },
+  laak: { lat: 7.82, lon: 125.78 },
+  manay: { lat: 7.2, lon: 126.55 },
+  tarragonadavao: { lat: 6.95, lon: 126.45 },
+  capemaclear: { lat: -14.02, lon: 34.85 },
+  domasi: { lat: -15.3, lon: 35.42 },
+  namwera: { lat: -14.42, lon: 35.48 },
+  machinga: { lat: -15.17, lon: 35.63 },
 });
 
 function cartographicOf(position) {
