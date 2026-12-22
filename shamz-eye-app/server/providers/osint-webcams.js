@@ -8698,6 +8698,24 @@ export const WINDY_REGIONS = Object.freeze({
   nicoadala: Object.freeze({ lat: -17.65, lon: 37.02, radius: 50 }),
   namacurra: Object.freeze({ lat: -17.49, lon: 37.02, radius: 50 }),
   molumbo: Object.freeze({ lat: -15.48, lon: 37.42, radius: 50 }),
+  // Worldwide batch 480 (2026-12-22, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  keciborlu: Object.freeze({ lat: 37.95, lon: 30.3, radius: 50 }),
+  uluborlu: Object.freeze({ lat: 38.08, lon: 30.45, radius: 50 }),
+  sarkikaraagac: Object.freeze({ lat: 38.08, lon: 31.37, radius: 50 }),
+  yenisarbademli: Object.freeze({ lat: 37.71, lon: 31.4, radius: 50 }),
+  topton: Object.freeze({ lat: 40.5, lon: -75.7, radius: 50 }),
+  fleetwood: Object.freeze({ lat: 40.45, lon: -75.82, radius: 50 }),
+  hamburgpa: Object.freeze({ lat: 40.55, lon: -75.98, radius: 50 }),
+  womelsdorf: Object.freeze({ lat: 40.36, lon: -76.19, radius: 50 }),
+  datuodinsinsuat: Object.freeze({ lat: 7.02, lon: 124.32, radius: 50 }),
+  parangmag: Object.freeze({ lat: 7.35, lon: 124.25, radius: 50 }),
+  barira: Object.freeze({ lat: 7.47, lon: 124.33, radius: 50 }),
+  buldon: Object.freeze({ lat: 7.45, lon: 124.42, radius: 50 }),
+  catandica: Object.freeze({ lat: -18.07, lon: 33.17, radius: 50 }),
+  tambara: Object.freeze({ lat: -16.92, lon: 33.93, radius: 50 }),
+  macossa: Object.freeze({ lat: -17.92, lon: 33.48, radius: 50 }),
+  vanduzi: Object.freeze({ lat: -19.05, lon: 33.32, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
