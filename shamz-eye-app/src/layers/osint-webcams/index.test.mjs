@@ -7592,6 +7592,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mzuzu: { lat: -11.47, lon: 34.02 },
   karonga: { lat: -9.93, lon: 33.93 },
   rumphi: { lat: -11.02, lon: 33.86 },
+  kas: { lat: 36.2, lon: 29.64 },
+  datca: { lat: 36.73, lon: 27.69 },
+  ortaca: { lat: 36.84, lon: 28.76 },
+  dalaman: { lat: 36.77, lon: 28.8 },
+  altoonapa: { lat: 40.52, lon: -78.39 },
+  johnstownpa: { lat: 40.33, lon: -78.92 },
+  statecollege: { lat: 40.79, lon: -77.86 },
+  williamsport: { lat: 41.24, lon: -77.0 },
+  tubajondinagat: { lat: 10.28, lon: 125.62 },
+  sanjosedinagat: { lat: 10.02, lon: 125.6 },
+  carrascal: { lat: 9.35, lon: 125.75 },
+  lanuza: { lat: 9.23, lon: 126.1 },
+  nkhatabay: { lat: -11.61, lon: 34.3 },
+  nkhotakota: { lat: -12.93, lon: 34.3 },
+  dedza: { lat: -14.38, lon: 34.33 },
+  ntcheu: { lat: -14.82, lon: 34.63 },
 });
 
 function cartographicOf(position) {
