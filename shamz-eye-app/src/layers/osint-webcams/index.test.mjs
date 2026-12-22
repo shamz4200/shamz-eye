@@ -7816,6 +7816,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   lindela: { lat: -23.95, lon: 35.35 },
   cambine: { lat: -23.9, lon: 35.3 },
   quissico: { lat: -24.7, lon: 34.83 },
+  cumra: { lat: 37.57, lon: 32.78 },
+  karapinar: { lat: 37.71, lon: 33.55 },
+  ereglikonya: { lat: 37.51, lon: 34.05 },
+  halkapinar: { lat: 37.44, lon: 34.18 },
+  warminster: { lat: 40.2, lon: -75.09 },
+  horsham: { lat: 40.18, lon: -75.13 },
+  warringtonpa: { lat: 40.25, lon: -75.13 },
+  chalfont: { lat: 40.29, lon: -75.21 },
+  lantapan: { lat: 8.02, lon: 125.02 },
+  talakag: { lat: 8.33, lon: 124.72 },
+  baungon: { lat: 8.28, lon: 124.72 },
+  libona: { lat: 8.32, lon: 124.83 },
+  massinga: { lat: -23.32, lon: 35.4 },
+  funhalouro: { lat: -23.08, lon: 34.42 },
+  zavala: { lat: -24.72, lon: 34.98 },
+  inharrime: { lat: -24.47, lon: 35.02 },
 });
 
 function cartographicOf(position) {
