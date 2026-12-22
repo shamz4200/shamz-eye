@@ -7912,6 +7912,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   chigubo: { lat: -22.85, lon: 33.55 },
   namaacha: { lat: -25.97, lon: 32.02 },
   magude: { lat: -25.03, lon: 32.65 },
+  delice: { lat: 39.72, lon: 33.98 },
+  baliseyh: { lat: 39.61, lon: 33.72 },
+  yahsihan: { lat: 39.85, lon: 33.44 },
+  karakecili: { lat: 39.6, lon: 33.42 },
+  ardmorepa: { lat: 40.01, lon: -75.29 },
+  upperdarby: { lat: 39.96, lon: -75.26 },
+  springfieldpa: { lat: 39.93, lon: -75.32 },
+  chesterpa: { lat: 39.85, lon: -75.36 },
+  sumilao: { lat: 8.3, lon: 124.98 },
+  impasugong: { lat: 8.28, lon: 125.07 },
+  doncarlos: { lat: 7.68, lon: 124.98 },
+  kitaotao: { lat: 7.47, lon: 125.15 },
+  manjacaze: { lat: -24.72, lon: 33.88 },
+  mandlakazi: { lat: -24.78, lon: 34.12 },
+  chissano: { lat: -24.72, lon: 33.32 },
+  palmeira: { lat: -25.68, lon: 32.75 },
 });
 
 function cartographicOf(position) {
