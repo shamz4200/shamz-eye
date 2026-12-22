@@ -7896,6 +7896,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   lugela: { lat: -16.43, lon: 36.43 },
   namarroi: { lat: -15.97, lon: 36.87 },
   pebane: { lat: -17.27, lon: 38.15 },
+  mucur: { lat: 39.06, lon: 34.38 },
+  akpinar: { lat: 39.45, lon: 33.97 },
+  boztepekirsehir: { lat: 39.27, lon: 34.14 },
+  cicekdagi: { lat: 39.6, lon: 34.02 },
+  bridgeportpa: { lat: 40.1, lon: -75.35 },
+  eagleville: { lat: 40.14, lon: -75.42 },
+  limerickpa: { lat: 40.23, lon: -75.54 },
+  douglassville: { lat: 40.26, lon: -75.72 },
+  pangantucan: { lat: 7.8, lon: 124.83 },
+  kadingilan: { lat: 7.52, lon: 124.92 },
+  kibawe: { lat: 7.49, lon: 125.02 },
+  sanfernandobukidnon: { lat: 7.97, lon: 125.34 },
+  massangena: { lat: -21.55, lon: 32.95 },
+  chigubo: { lat: -22.85, lon: 33.55 },
+  namaacha: { lat: -25.97, lon: 32.02 },
+  magude: { lat: -25.03, lon: 32.65 },
 });
 
 function cartographicOf(position) {
