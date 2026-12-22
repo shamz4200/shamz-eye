@@ -7864,6 +7864,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   moatize: { lat: -16.12, lon: 33.73 },
   chiuta: { lat: -15.72, lon: 33.68 },
   macanga: { lat: -14.85, lon: 33.35 },
+  avanos: { lat: 38.72, lon: 34.85 },
+  urgup: { lat: 38.63, lon: 34.91 },
+  goreme: { lat: 38.64, lon: 34.83 },
+  derinkuyu: { lat: 38.37, lon: 34.73 },
+  mediapa: { lat: 39.92, lon: -75.39 },
+  brookhavenpa: { lat: 39.87, lon: -75.4 },
+  marcushook: { lat: 39.82, lon: -75.41 },
+  swarthmore: { lat: 39.9, lon: -75.35 },
+  jasaan: { lat: 8.65, lon: 124.75 },
+  elsalvador: { lat: 8.56, lon: 124.53 },
+  alubijid: { lat: 8.57, lon: 124.47 },
+  gitagum: { lat: 8.55, lon: 124.42 },
+  gondola: { lat: -19.1, lon: 33.65 },
+  sussundenga: { lat: -19.3, lon: 33.28 },
+  mossurize: { lat: -20.45, lon: 32.85 },
+  machaze: { lat: -20.87, lon: 33.35 },
 });
 
 function cartographicOf(position) {
