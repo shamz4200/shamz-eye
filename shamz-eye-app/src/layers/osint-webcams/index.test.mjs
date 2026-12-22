@@ -8232,6 +8232,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   chalaua: { lat: -16.52, lon: 39.62 },
   unango: { lat: -12.03, lon: 35.45 },
   lapala: { lat: -14.25, lon: 36.15 },
+  unye: { lat: 41.13, lon: 37.29 },
+  ikizdere: { lat: 40.78, lon: 40.55 },
+  camlihemsin: { lat: 41.06, lon: 40.98 },
+  hemsin: { lat: 41.05, lon: 40.88 },
+  petersburgnj: { lat: 39.26, lon: -74.73 },
+  greenwichnj: { lat: 39.4, lon: -75.34 },
+  shilohnj: { lat: 39.47, lon: -75.26 },
+  stowcreek: { lat: 39.47, lon: -75.37 },
+  concepcionmisamis: { lat: 8.55, lon: 123.47 },
+  magsaysaymisamis: { lat: 8.95, lon: 125.18 },
+  damulog: { lat: 7.47, lon: 124.83 },
+  nasipit: { lat: 8.98, lon: 125.34 },
+  itoculo: { lat: -15.02, lon: 40.13 },
+  netia: { lat: -14.92, lon: 39.95 },
+  imala: { lat: -14.55, lon: 39.55 },
+  anchilo: { lat: -15.05, lon: 39.55 },
 });
 
 function cartographicOf(position) {
