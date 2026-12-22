@@ -7976,6 +7976,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ribaue: { lat: -14.93, lon: 38.35 },
   murrupula: { lat: -15.45, lon: 38.68 },
   mogovolas: { lat: -15.88, lon: 38.55 },
+  sungurlu: { lat: 40.17, lon: 34.37 },
+  bogazkale: { lat: 40.02, lon: 34.61 },
+  suluova: { lat: 40.83, lon: 35.65 },
+  tasova: { lat: 40.75, lon: 36.33 },
+  voorhees: { lat: 39.85, lon: -74.95 },
+  haddonfield: { lat: 39.9, lon: -75.03 },
+  collingswood: { lat: 39.92, lon: -75.07 },
+  medfordnj: { lat: 39.9, lon: -74.82 },
+  talisayan: { lat: 9.0, lon: 125.02 },
+  medinamisamis: { lat: 8.92, lon: 125.08 },
+  laguindingan: { lat: 8.62, lon: 124.47 },
+  libertadmisamis: { lat: 8.72, lon: 124.35 },
+  mecuburi: { lat: -14.07, lon: 39.02 },
+  namapa: { lat: -13.72, lon: 39.83 },
+  ilhademocambique: { lat: -15.03, lon: 40.73 },
+  muecate: { lat: -15.65, lon: 39.72 },
 });
 
 function cartographicOf(position) {
