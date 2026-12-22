@@ -7960,6 +7960,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   chidenguele: { lat: -24.95, lon: 34.05 },
   zandamela: { lat: -24.42, lon: 34.75 },
   bungane: { lat: -24.6, lon: 33.65 },
+  alaca: { lat: 40.17, lon: 34.85 },
+  mecitozu: { lat: 40.53, lon: 35.3 },
+  gumushacikoy: { lat: 40.87, lon: 35.22 },
+  merzifon: { lat: 40.87, lon: 35.47 },
+  montgomeryville: { lat: 40.25, lon: -75.24 },
+  cherryhill: { lat: 39.93, lon: -75.03 },
+  mountlaurel: { lat: 39.93, lon: -74.89 },
+  marlton: { lat: 39.89, lon: -74.92 },
+  mambajao: { lat: 9.25, lon: 124.72 },
+  catarmancamiguin: { lat: 9.12, lon: 124.72 },
+  sagaycamiguin: { lat: 9.12, lon: 124.78 },
+  mahinog: { lat: 9.17, lon: 124.78 },
+  lalaua: { lat: -13.95, lon: 38.55 },
+  ribaue: { lat: -14.93, lon: 38.35 },
+  murrupula: { lat: -15.45, lon: 38.68 },
+  mogovolas: { lat: -15.88, lon: 38.55 },
 });
 
 function cartographicOf(position) {
