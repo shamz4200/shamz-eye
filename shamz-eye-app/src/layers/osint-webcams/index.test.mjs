@@ -8152,6 +8152,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   tsangano: { lat: -15.08, lon: 34.65 },
   furancungo: { lat: -14.85, lon: 33.62 },
   namuno: { lat: -13.58, lon: 39.18 },
+  dereli: { lat: 40.74, lon: 38.45 },
+  mesudiye: { lat: 40.46, lon: 37.77 },
+  aybasti: { lat: 40.67, lon: 37.39 },
+  kabaduz: { lat: 40.73, lon: 37.77 },
+  dennisville: { lat: 39.17, lon: -74.82 },
+  goshennj: { lat: 39.13, lon: -74.85 },
+  riograndenj: { lat: 39.02, lon: -74.88 },
+  capemay: { lat: 38.93, lon: -74.91 },
+  roxaszamboanga: { lat: 8.58, lon: 123.52 },
+  manukan: { lat: 8.57, lon: 123.27 },
+  josedalman: { lat: 8.2, lon: 123.22 },
+  siocon: { lat: 7.7, lon: 122.14 },
+  montepuez: { lat: -13.13, lon: 39.0 },
+  mueda: { lat: -11.67, lon: 39.57 },
+  mocimboadapraia: { lat: -11.35, lon: 40.35 },
+  palmamozambique: { lat: -10.77, lon: 40.47 },
 });
 
 function cartographicOf(position) {
