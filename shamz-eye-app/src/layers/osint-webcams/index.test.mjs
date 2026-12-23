@@ -8440,6 +8440,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   vohemar: { lat: -13.36, lon: 50.0 },
   andapa: { lat: -14.65, lon: 49.65 },
   maroantsetra: { lat: -15.43, lon: 49.74 },
+  ergani: { lat: 38.27, lon: 39.75 },
+  kulp: { lat: 38.5, lon: 41.02 },
+  silvan: { lat: 38.14, lon: 41.0 },
+  bismil: { lat: 37.85, lon: 40.67 },
+  randallstown: { lat: 39.37, lon: -76.8 },
+  owingsmills: { lat: 39.42, lon: -76.78 },
+  reisterstown: { lat: 39.47, lon: -76.82 },
+  pikesville: { lat: 39.38, lon: -76.72 },
+  tanauanleyte: { lat: 11.11, lon: 125.02 },
+  dulag: { lat: 10.96, lon: 125.03 },
+  caibiran: { lat: 11.58, lon: 124.58 },
+  cabucgayan: { lat: 11.47, lon: 124.52 },
+  ambilobe: { lat: -13.2, lon: 49.05 },
+  ambanja: { lat: -13.68, lon: 48.45 },
+  hellville: { lat: -13.4, lon: 48.27 },
+  boriziny: { lat: -15.58, lon: 47.62 },
 });
 
 function cartographicOf(position) {
