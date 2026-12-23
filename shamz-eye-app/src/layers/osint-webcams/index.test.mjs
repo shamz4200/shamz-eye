@@ -8632,6 +8632,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   tabora: { lat: -5.02, lon: 32.8 },
   kigoma: { lat: -4.88, lon: 29.63 },
   sumbawanga: { lat: -7.97, lon: 31.62 },
+  zonguldak: { lat: 41.45, lon: 31.79 },
+  bolu: { lat: 40.74, lon: 31.61 },
+  sakarya: { lat: 40.77, lon: 30.4 },
+  kocaeli: { lat: 40.77, lon: 29.92 },
+  adrianmichigan: { lat: 41.9, lon: -84.04 },
+  chillicothe: { lat: 39.33, lon: -82.98 },
+  portsmouthohio: { lat: 38.73, lon: -82.99 },
+  steubenville: { lat: 40.37, lon: -80.63 },
+  cabatuaniloilo: { lat: 10.88, lon: 122.48 },
+  paviailoilo: { lat: 10.78, lon: 122.54 },
+  iligan: { lat: 8.23, lon: 124.24 },
+  zamboanguita: { lat: 9.08, lon: 123.22 },
+  njombe: { lat: -9.33, lon: 34.77 },
+  mafinga: { lat: -8.28, lon: 35.29 },
+  babati: { lat: -4.22, lon: 35.75 },
+  singida: { lat: -4.82, lon: 34.75 },
 });
 
 function cartographicOf(position) {
