@@ -8520,6 +8520,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   belotsiribihina: { lat: -19.7, lon: 44.54 },
   besalampy: { lat: -16.75, lon: 44.48 },
   mitsinjo: { lat: -16.02, lon: 45.87 },
+  trabzon: { lat: 41.0, lon: 39.72 },
+  rize: { lat: 41.02, lon: 40.52 },
+  bayburt: { lat: 40.26, lon: 40.22 },
+  erzincan: { lat: 39.75, lon: 39.49 },
+  shamokin: { lat: 40.79, lon: -76.56 },
+  berwick: { lat: 41.06, lon: -76.24 },
+  danvillepennsylvania: { lat: 40.96, lon: -76.62 },
+  lewisburg: { lat: 40.96, lon: -76.88 },
+  dumaguete: { lat: 9.31, lon: 123.31 },
+  valencianegros: { lat: 9.28, lon: 123.24 },
+  sibulan: { lat: 9.36, lon: 123.29 },
+  bacong: { lat: 9.25, lon: 123.3 },
+  mitsamiouli: { lat: -11.38, lon: 43.87 },
+  mbeni: { lat: -11.42, lon: 43.96 },
+  domoni: { lat: -12.26, lon: 44.53 },
+  mutsamudu: { lat: -12.17, lon: 44.4 },
 });
 
 function cartographicOf(position) {
