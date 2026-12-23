@@ -9796,6 +9796,24 @@ export const WINDY_REGIONS = Object.freeze({
   kilosa: Object.freeze({ lat: -6.83, lon: 36.99, radius: 50 }),
   nyeri: Object.freeze({ lat: -0.42, lon: 36.95, radius: 50 }),
   meru: Object.freeze({ lat: 0.05, lon: 37.65, radius: 50 }),
+  // Worldwide batch 541 (2026-12-23, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  etimesgut: Object.freeze({ lat: 39.95, lon: 32.66, radius: 50 }),
+  sincan: Object.freeze({ lat: 39.97, lon: 32.58, radius: 50 }),
+  yenimahalle: Object.freeze({ lat: 39.97, lon: 32.81, radius: 50 }),
+  pervari: Object.freeze({ lat: 37.93, lon: 42.48, radius: 50 }),
+  columbusindiana: Object.freeze({ lat: 39.2, lon: -85.92, radius: 50 }),
+  eldersburg: Object.freeze({ lat: 39.41, lon: -76.95, radius: 50 }),
+  sykesville: Object.freeze({ lat: 39.36, lon: -76.97, radius: 50 }),
+  mountairymaryland: Object.freeze({ lat: 39.38, lon: -77.15, radius: 50 }),
+  sanjorgesamar: Object.freeze({ lat: 11.93, lon: 124.83, radius: 50 }),
+  santamargaritasamar: Object.freeze({ lat: 12.02, lon: 124.65, radius: 50 }),
+  borongan: Object.freeze({ lat: 11.61, lon: 125.43, radius: 50 }),
+  guiuan: Object.freeze({ lat: 11.03, lon: 125.72, radius: 50 }),
+  embu: Object.freeze({ lat: -0.54, lon: 37.45, radius: 50 }),
+  machakos: Object.freeze({ lat: -1.52, lon: 37.26, radius: 50 }),
+  kericho: Object.freeze({ lat: -0.37, lon: 35.28, radius: 50 }),
+  bungoma: Object.freeze({ lat: 0.57, lon: 34.56, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
