@@ -8824,6 +8824,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   rubavu: { lat: -1.68, lon: 29.26 },
   byumba: { lat: -1.58, lon: 30.07 },
   cyangugu: { lat: -2.48, lon: 28.9 },
+  sumqayit: { lat: 40.59, lon: 49.63 },
+  mingachevir: { lat: 40.77, lon: 47.06 },
+  lankaran: { lat: 38.75, lon: 48.85 },
+  limassol: { lat: 34.67, lon: 33.04 },
+  urbandale: { lat: 41.63, lon: -93.71 },
+  marioniowa: { lat: 42.03, lon: -91.6 },
+  ottumwa: { lat: 41.02, lon: -92.41 },
+  leessummit: { lat: 38.91, lon: -94.38 },
+  vungtau: { lat: 10.35, lon: 107.08 },
+  namdinh: { lat: 20.42, lon: 106.16 },
+  phanthiet: { lat: 10.93, lon: 108.1 },
+  longxuyen: { lat: 10.38, lon: 105.44 },
+  kibuye: { lat: -2.06, lon: 29.35 },
+  rwamagana: { lat: -1.95, lon: 30.43 },
+  gitega: { lat: -3.43, lon: 29.92 },
+  ngozi: { lat: -2.91, lon: 29.83 },
 });
 
 function cartographicOf(position) {
