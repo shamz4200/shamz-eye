@@ -8840,6 +8840,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   rwamagana: { lat: -1.95, lon: 30.43 },
   gitega: { lat: -3.43, lon: 29.92 },
   ngozi: { lat: -2.91, lon: 29.83 },
+  larnaca: { lat: 34.92, lon: 33.64 },
+  paphos: { lat: 34.77, lon: 32.42 },
+  famagusta: { lat: 35.12, lon: 33.94 },
+  rhodes: { lat: 36.43, lon: 28.22 },
+  stjoseph: { lat: 39.77, lon: -94.85 },
+  stcharles: { lat: 38.79, lon: -90.5 },
+  bluesprings: { lat: 39.02, lon: -94.28 },
+  florissant: { lat: 38.79, lon: -90.32 },
+  thainguyen: { lat: 21.59, lon: 105.85 },
+  thanhhoa: { lat: 19.81, lon: 105.78 },
+  pattaya: { lat: 12.92, lon: 100.88 },
+  suratthani: { lat: 9.14, lon: 99.33 },
+  rumonge: { lat: -3.97, lon: 29.44 },
+  kayanza: { lat: -2.92, lon: 29.63 },
+  muyinga: { lat: -2.85, lon: 30.34 },
+  ruyigi: { lat: -3.48, lon: 30.25 },
 });
 
 function cartographicOf(position) {
