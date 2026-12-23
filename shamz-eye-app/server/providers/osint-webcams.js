@@ -9688,6 +9688,24 @@ export const WINDY_REGIONS = Object.freeze({
   moshi: Object.freeze({ lat: -3.35, lon: 37.34, radius: 50 }),
   bukoba: Object.freeze({ lat: -1.33, lon: 31.81, radius: 50 }),
   musoma: Object.freeze({ lat: -1.5, lon: 33.8, radius: 50 }),
+  // Worldwide batch 535 (2026-12-23, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  antalya: Object.freeze({ lat: 36.88, lon: 30.7, radius: 50 }),
+  mersin: Object.freeze({ lat: 36.81, lon: 34.64, radius: 50 }),
+  adana: Object.freeze({ lat: 37.0, lon: 35.32, radius: 50 }),
+  gaziantep: Object.freeze({ lat: 37.07, lon: 37.38, radius: 50 }),
+  flint: Object.freeze({ lat: 43.01, lon: -83.69, radius: 50 }),
+  annarbor: Object.freeze({ lat: 42.28, lon: -83.74, radius: 50 }),
+  kalamazoo: Object.freeze({ lat: 42.29, lon: -85.59, radius: 50 }),
+  jacksonmichigan: Object.freeze({ lat: 42.25, lon: -84.4, radius: 50 }),
+  butuan: Object.freeze({ lat: 8.95, lon: 125.54, radius: 50 }),
+  generalsantos: Object.freeze({ lat: 6.12, lon: 125.17, radius: 50 }),
+  panabo: Object.freeze({ lat: 7.31, lon: 125.68, radius: 50 }),
+  surigaocity: Object.freeze({ lat: 9.79, lon: 125.49, radius: 50 }),
+  entebbe: Object.freeze({ lat: 0.05, lon: 32.46, radius: 50 }),
+  mbarara: Object.freeze({ lat: -0.61, lon: 30.65, radius: 50 }),
+  arua: Object.freeze({ lat: 3.02, lon: 30.91, radius: 50 }),
+  fortportal: Object.freeze({ lat: 0.67, lon: 30.27, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
