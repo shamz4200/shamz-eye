@@ -8952,6 +8952,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kanye: { lat: -24.98, lon: 25.35 },
   mahalapye: { lat: -23.1, lon: 26.81 },
   mogoditshane: { lat: -24.63, lon: 25.87 },
+  michalovce: { lat: 48.75, lon: 21.92 },
+  spisskanovaves: { lat: 48.94, lon: 20.57 },
+  dubrovnik: { lat: 42.65, lon: 18.09 },
+  sisak: { lat: 45.49, lon: 16.37 },
+  fayettevillearkansas: { lat: 36.06, lon: -94.16 },
+  fortsmith: { lat: 35.39, lon: -94.4 },
+  jonesboro: { lat: 35.84, lon: -90.7 },
+  northlittlerock: { lat: 34.77, lon: -92.27 },
+  thakhek: { lat: 17.4, lon: 104.8 },
+  xamneua: { lat: 20.42, lon: 104.04 },
+  phonsavan: { lat: 19.45, lon: 103.22 },
+  luangnamtha: { lat: 20.95, lon: 101.4 },
+  mochudi: { lat: -24.42, lon: 26.15 },
+  palapye: { lat: -22.55, lon: 27.12 },
+  ramotswa: { lat: -25.87, lon: 25.87 },
+  lobatse: { lat: -25.22, lon: 25.67 },
 });
 
 function cartographicOf(position) {
