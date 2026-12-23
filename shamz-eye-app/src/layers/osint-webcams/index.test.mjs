@@ -8792,6 +8792,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ankazobe: { lat: -18.32, lon: 47.12 },
   ambositra: { lat: -20.53, lon: 47.25 },
   ambatofinandrahana: { lat: -20.55, lon: 46.8 },
+  guroymak: { lat: 38.57, lon: 42.02 },
+  hizan: { lat: 38.22, lon: 42.42 },
+  batumi: { lat: 41.65, lon: 41.64 },
+  kutaisi: { lat: 42.27, lon: 42.7 },
+  eauclaire: { lat: 44.81, lon: -91.5 },
+  saintpaul: { lat: 44.95, lon: -93.09 },
+  rochesterminnesota: { lat: 44.02, lon: -92.48 },
+  duluth: { lat: 46.79, lon: -92.1 },
+  pontianak: { lat: -0.02, lon: 109.34 },
+  padang: { lat: -0.95, lon: 100.35 },
+  haiphong: { lat: 20.86, lon: 106.68 },
+  cantho: { lat: 10.03, lon: 105.79 },
+  ambohimahasoa: { lat: -21.09, lon: 47.22 },
+  ikalamavony: { lat: -21.15, lon: 46.58 },
+  betroka: { lat: -23.27, lon: 46.1 },
+  ambalavao: { lat: -21.83, lon: 46.93 },
 });
 
 function cartographicOf(position) {
