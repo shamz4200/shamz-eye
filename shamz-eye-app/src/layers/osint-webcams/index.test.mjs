@@ -8392,6 +8392,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   beloha: { lat: -25.17, lon: 45.05 },
   manja: { lat: -21.43, lon: 44.33 },
   morombe: { lat: -21.75, lon: 43.35 },
+  gurpinar: { lat: 38.32, lon: 43.41 },
+  sarayvan: { lat: 38.65, lon: 44.12 },
+  yuksekova: { lat: 37.57, lon: 44.28 },
+  semdinli: { lat: 37.3, lon: 44.58 },
+  crofton: { lat: 39.01, lon: -76.68 },
+  columbiamaryland: { lat: 39.2, lon: -76.86 },
+  ellicottcity: { lat: 39.27, lon: -76.8 },
+  catonsville: { lat: 39.27, lon: -76.73 },
+  villaba: { lat: 11.2, lon: 124.38 },
+  tabango: { lat: 11.32, lon: 124.38 },
+  sanisidroleyte: { lat: 11.42, lon: 124.35 },
+  calubian: { lat: 11.45, lon: 124.42 },
+  ampanihy: { lat: -24.7, lon: 44.75 },
+  bekily: { lat: -24.23, lon: 45.3 },
+  vangaindrano: { lat: -23.35, lon: 47.6 },
+  midongy: { lat: -23.6, lon: 47.03 },
 });
 
 function cartographicOf(position) {
