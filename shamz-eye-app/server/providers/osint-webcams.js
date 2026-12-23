@@ -9652,6 +9652,24 @@ export const WINDY_REGIONS = Object.freeze({
   bagamoyo: Object.freeze({ lat: -6.44, lon: 38.91, radius: 50 }),
   morogoro: Object.freeze({ lat: -6.82, lon: 37.66, radius: 50 }),
   iringa: Object.freeze({ lat: -7.77, lon: 35.69, radius: 50 }),
+  // Worldwide batch 533 (2026-12-23, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  amasya: Object.freeze({ lat: 40.65, lon: 35.83, radius: 50 }),
+  tokat: Object.freeze({ lat: 40.32, lon: 36.55, radius: 50 }),
+  sivas: Object.freeze({ lat: 39.75, lon: 37.02, radius: 50 }),
+  corum: Object.freeze({ lat: 40.55, lon: 34.95, radius: 50 }),
+  warrenohio: Object.freeze({ lat: 41.24, lon: -80.82, radius: 50 }),
+  ashtabula: Object.freeze({ lat: 41.87, lon: -80.79, radius: 50 }),
+  kentohio: Object.freeze({ lat: 41.15, lon: -81.36, radius: 50 }),
+  cantonohio: Object.freeze({ lat: 40.8, lon: -81.38, radius: 50 }),
+  sipalay: Object.freeze({ lat: 9.75, lon: 122.4, radius: 50 }),
+  hinobaan: Object.freeze({ lat: 9.6, lon: 122.47, radius: 50 }),
+  guihulngan: Object.freeze({ lat: 10.12, lon: 123.27, radius: 50 }),
+  canlaon: Object.freeze({ lat: 10.38, lon: 123.2, radius: 50 }),
+  mbeya: Object.freeze({ lat: -8.9, lon: 33.45, radius: 50 }),
+  songea: Object.freeze({ lat: -10.68, lon: 35.65, radius: 50 }),
+  mtwara: Object.freeze({ lat: -10.27, lon: 40.18, radius: 50 }),
+  kilwa: Object.freeze({ lat: -8.96, lon: 39.51, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
