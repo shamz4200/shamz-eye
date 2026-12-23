@@ -8360,6 +8360,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   maevatanana: { lat: -16.95, lon: 46.83 },
   maintirano: { lat: -18.07, lon: 44.03 },
   vohipeno: { lat: -22.35, lon: 47.85 },
+  ercis: { lat: 39.03, lon: 43.35 },
+  muradiye: { lat: 38.99, lon: 43.77 },
+  caldiran: { lat: 39.13, lon: 43.93 },
+  ozalp: { lat: 38.65, lon: 43.98 },
+  salisburymaryland: { lat: 38.36, lon: -75.6 },
+  eastontown: { lat: 38.77, lon: -76.08 },
+  cambridgemaryland: { lat: 38.56, lon: -76.08 },
+  dentonmaryland: { lat: 38.88, lon: -75.83 },
+  liloan: { lat: 10.17, lon: 125.12 },
+  pintuyan: { lat: 10.16, lon: 125.28 },
+  sanricardo: { lat: 10.03, lon: 125.27 },
+  libagon: { lat: 10.28, lon: 124.97 },
+  ambatomainty: { lat: -17.42, lon: 46.62 },
+  tsaratanana: { lat: -16.8, lon: 47.65 },
+  ankazoabo: { lat: -22.3, lon: 44.52 },
+  sakaraha: { lat: -22.92, lon: 44.53 },
 });
 
 function cartographicOf(position) {
