@@ -8488,6 +8488,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   fenoarivoatsinanana: { lat: -17.39, lon: 49.41 },
   vohibinany: { lat: -18.03, lon: 49.36 },
   brickaville: { lat: -18.82, lon: 49.07 },
+  kozluk: { lat: 38.21, lon: 41.5 },
+  sason: { lat: 38.35, lon: 41.42 },
+  kurtalan: { lat: 37.93, lon: 41.7 },
+  siirt: { lat: 37.93, lon: 41.94 },
+  jarrettsville: { lat: 39.6, lon: -76.47 },
+  hampsteadmaryland: { lat: 39.61, lon: -76.85 },
+  manchestermaryland: { lat: 39.66, lon: -76.88 },
+  westminstermaryland: { lat: 39.58, lon: -77.0 },
+  calbiga: { lat: 11.67, lon: 125.06 },
+  hinabangan: { lat: 11.72, lon: 125.04 },
+  motiong: { lat: 11.83, lon: 125.03 },
+  jiabong: { lat: 11.77, lon: 124.98 },
+  vatomandry: { lat: -19.33, lon: 48.98 },
+  mahanoro: { lat: -19.9, lon: 48.8 },
+  mananjary: { lat: -21.23, lon: 48.34 },
+  nosyvarika: { lat: -20.58, lon: 48.54 },
 });
 
 function cartographicOf(position) {
