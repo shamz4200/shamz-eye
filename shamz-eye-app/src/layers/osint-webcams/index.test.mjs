@@ -8328,6 +8328,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   antsiranana: { lat: -12.28, lon: 49.29 },
   ambovombe: { lat: -25.18, lon: 46.08 },
   taolagnaro: { lat: -25.03, lon: 46.98 },
+  igdir: { lat: 39.92, lon: 44.04 },
+  karakoyunlu: { lat: 39.97, lon: 44.22 },
+  aralik: { lat: 39.87, lon: 44.52 },
+  dogubayazit: { lat: 39.55, lon: 44.08 },
+  bethanybeach: { lat: 38.54, lon: -75.06 },
+  selbyville: { lat: 38.46, lon: -75.22 },
+  laureldelaware: { lat: 38.56, lon: -75.57 },
+  bridgeville: { lat: 38.74, lon: -75.6 },
+  hinunangan: { lat: 10.4, lon: 125.2 },
+  socorrosurigao: { lat: 9.62, lon: 125.95 },
+  sanisidrosurigao: { lat: 10.08, lon: 126.05 },
+  sanmiguelsurigao: { lat: 8.87, lon: 126.05 },
+  manakara: { lat: -22.15, lon: 48.02 },
+  farafangana: { lat: -22.82, lon: 47.83 },
+  ihosy: { lat: -22.4, lon: 46.13 },
+  ambatondrazaka: { lat: -17.83, lon: 48.42 },
 });
 
 function cartographicOf(position) {
