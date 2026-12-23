@@ -9670,6 +9670,24 @@ export const WINDY_REGIONS = Object.freeze({
   songea: Object.freeze({ lat: -10.68, lon: 35.65, radius: 50 }),
   mtwara: Object.freeze({ lat: -10.27, lon: 40.18, radius: 50 }),
   kilwa: Object.freeze({ lat: -8.96, lon: 39.51, radius: 50 }),
+  // Worldwide batch 534 (2026-12-23, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  yozgat: Object.freeze({ lat: 39.82, lon: 34.81, radius: 50 }),
+  kirsehir: Object.freeze({ lat: 39.14, lon: 34.16, radius: 50 }),
+  nevsehir: Object.freeze({ lat: 38.62, lon: 34.71, radius: 50 }),
+  aksaray: Object.freeze({ lat: 38.37, lon: 34.03, radius: 50 }),
+  lorain: Object.freeze({ lat: 41.45, lon: -82.18, radius: 50 }),
+  newarkohio: Object.freeze({ lat: 40.06, lon: -82.4, radius: 50 }),
+  zanesville: Object.freeze({ lat: 39.94, lon: -82.01, radius: 50 }),
+  athensohio: Object.freeze({ lat: 39.33, lon: -82.1, radius: 50 }),
+  lacarlota: Object.freeze({ lat: 10.43, lon: 122.92, radius: 50 }),
+  bagonegros: Object.freeze({ lat: 10.54, lon: 122.84, radius: 50 }),
+  himamaylan: Object.freeze({ lat: 10.1, lon: 122.87, radius: 50 }),
+  roxascapiz: Object.freeze({ lat: 11.58, lon: 122.75, radius: 50 }),
+  zanzibar: Object.freeze({ lat: -6.16, lon: 39.2, radius: 50 }),
+  moshi: Object.freeze({ lat: -3.35, lon: 37.34, radius: 50 }),
+  bukoba: Object.freeze({ lat: -1.33, lon: 31.81, radius: 50 }),
+  musoma: Object.freeze({ lat: -1.5, lon: 33.8, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
