@@ -8456,6 +8456,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ambanja: { lat: -13.68, lon: 48.45 },
   hellville: { lat: -13.4, lon: 48.27 },
   boriziny: { lat: -15.58, lon: 47.62 },
+  egil: { lat: 38.27, lon: 40.08 },
+  dicle: { lat: 38.36, lon: 40.07 },
+  mazidagi: { lat: 37.46, lon: 40.49 },
+  midyat: { lat: 37.42, lon: 41.35 },
+  belair: { lat: 39.54, lon: -76.35 },
+  aberdeenmaryland: { lat: 39.51, lon: -76.16 },
+  havredegrace: { lat: 39.55, lon: -76.09 },
+  edgewoodmaryland: { lat: 39.4, lon: -76.3 },
+  biliran: { lat: 11.47, lon: 124.47 },
+  maripipi: { lat: 11.78, lon: 124.33 },
+  leyteleyte: { lat: 11.37, lon: 124.48 },
+  basey: { lat: 11.28, lon: 125.07 },
+  antsohihy: { lat: -14.88, lon: 47.99 },
+  befandriananord: { lat: -15.28, lon: 48.53 },
+  mandritsara: { lat: -15.85, lon: 48.82 },
+  bealanana: { lat: -14.55, lon: 48.72 },
 });
 
 function cartographicOf(position) {
