@@ -9976,6 +9976,24 @@ export const WINDY_REGIONS = Object.freeze({
   rwamagana: Object.freeze({ lat: -1.95, lon: 30.43, radius: 50 }),
   gitega: Object.freeze({ lat: -3.43, lon: 29.92, radius: 50 }),
   ngozi: Object.freeze({ lat: -2.91, lon: 29.83, radius: 50 }),
+  // Worldwide batch 551 (2026-12-23, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  larnaca: Object.freeze({ lat: 34.92, lon: 33.64, radius: 50 }),
+  paphos: Object.freeze({ lat: 34.77, lon: 32.42, radius: 50 }),
+  famagusta: Object.freeze({ lat: 35.12, lon: 33.94, radius: 50 }),
+  rhodes: Object.freeze({ lat: 36.43, lon: 28.22, radius: 50 }),
+  stjoseph: Object.freeze({ lat: 39.77, lon: -94.85, radius: 50 }),
+  stcharles: Object.freeze({ lat: 38.79, lon: -90.5, radius: 50 }),
+  bluesprings: Object.freeze({ lat: 39.02, lon: -94.28, radius: 50 }),
+  florissant: Object.freeze({ lat: 38.79, lon: -90.32, radius: 50 }),
+  thainguyen: Object.freeze({ lat: 21.59, lon: 105.85, radius: 50 }),
+  thanhhoa: Object.freeze({ lat: 19.81, lon: 105.78, radius: 50 }),
+  pattaya: Object.freeze({ lat: 12.92, lon: 100.88, radius: 50 }),
+  suratthani: Object.freeze({ lat: 9.14, lon: 99.33, radius: 50 }),
+  rumonge: Object.freeze({ lat: -3.97, lon: 29.44, radius: 50 }),
+  kayanza: Object.freeze({ lat: -2.92, lon: 29.63, radius: 50 }),
+  muyinga: Object.freeze({ lat: -2.85, lon: 30.34, radius: 50 }),
+  ruyigi: Object.freeze({ lat: -3.48, lon: 30.25, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
