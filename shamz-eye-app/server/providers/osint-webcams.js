@@ -9562,6 +9562,24 @@ export const WINDY_REGIONS = Object.freeze({
   befandriananord: Object.freeze({ lat: -15.28, lon: 48.53, radius: 50 }),
   mandritsara: Object.freeze({ lat: -15.85, lon: 48.82, radius: 50 }),
   bealanana: Object.freeze({ lat: -14.55, lon: 48.72, radius: 50 }),
+  // Worldwide batch 528 (2026-12-23, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  dargecit: Object.freeze({ lat: 37.53, lon: 41.7, radius: 50 }),
+  gercus: Object.freeze({ lat: 37.55, lon: 41.36, radius: 50 }),
+  hasankeyf: Object.freeze({ lat: 37.71, lon: 41.41, radius: 50 }),
+  besiri: Object.freeze({ lat: 37.92, lon: 41.29, radius: 50 }),
+  joppatowne: Object.freeze({ lat: 39.42, lon: -76.36, radius: 50 }),
+  fallston: Object.freeze({ lat: 39.51, lon: -76.41, radius: 50 }),
+  churchville: Object.freeze({ lat: 39.56, lon: -76.25, radius: 50 }),
+  foresthillmaryland: Object.freeze({ lat: 39.59, lon: -76.37, radius: 50 }),
+  marabut: Object.freeze({ lat: 11.1, lon: 125.21, radius: 50 }),
+  santaritasamar: Object.freeze({ lat: 11.42, lon: 125.03, radius: 50 }),
+  villarealsamar: Object.freeze({ lat: 11.57, lon: 124.92, radius: 50 }),
+  pinabacdao: Object.freeze({ lat: 11.62, lon: 125.01, radius: 50 }),
+  soanieranaivongo: Object.freeze({ lat: -16.92, lon: 49.58, radius: 50 }),
+  fenoarivoatsinanana: Object.freeze({ lat: -17.39, lon: 49.41, radius: 50 }),
+  vohibinany: Object.freeze({ lat: -18.03, lon: 49.36, radius: 50 }),
+  brickaville: Object.freeze({ lat: -18.82, lon: 49.07, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
