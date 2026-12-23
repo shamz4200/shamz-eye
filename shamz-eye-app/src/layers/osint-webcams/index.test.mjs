@@ -8552,6 +8552,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bagamoyo: { lat: -6.44, lon: 38.91 },
   morogoro: { lat: -6.82, lon: 37.66 },
   iringa: { lat: -7.77, lon: 35.69 },
+  amasya: { lat: 40.65, lon: 35.83 },
+  tokat: { lat: 40.32, lon: 36.55 },
+  sivas: { lat: 39.75, lon: 37.02 },
+  corum: { lat: 40.55, lon: 34.95 },
+  warrenohio: { lat: 41.24, lon: -80.82 },
+  ashtabula: { lat: 41.87, lon: -80.79 },
+  kentohio: { lat: 41.15, lon: -81.36 },
+  cantonohio: { lat: 40.8, lon: -81.38 },
+  sipalay: { lat: 9.75, lon: 122.4 },
+  hinobaan: { lat: 9.6, lon: 122.47 },
+  guihulngan: { lat: 10.12, lon: 123.27 },
+  canlaon: { lat: 10.38, lon: 123.2 },
+  mbeya: { lat: -8.9, lon: 33.45 },
+  songea: { lat: -10.68, lon: 35.65 },
+  mtwara: { lat: -10.27, lon: 40.18 },
+  kilwa: { lat: -8.96, lon: 39.51 },
 });
 
 function cartographicOf(position) {
