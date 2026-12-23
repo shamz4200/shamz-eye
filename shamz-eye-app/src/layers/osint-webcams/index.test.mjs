@@ -8936,6 +8936,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   francistown: { lat: -21.17, lon: 27.51 },
   molepolole: { lat: -24.41, lon: 25.49 },
   serowe: { lat: -22.39, lon: 26.72 },
+  bekescsaba: { lat: 46.68, lon: 21.09 },
+  zalaegerszeg: { lat: 46.84, lon: 16.84 },
+  eger: { lat: 47.9, lon: 20.37 },
+  novezamky: { lat: 47.99, lon: 18.16 },
+  jeffersontown: { lat: 38.19, lon: -85.56 },
+  paducah: { lat: 37.08, lon: -88.6 },
+  ashlandkentucky: { lat: 38.48, lon: -82.64 },
+  hendersonkentucky: { lat: 37.84, lon: -87.59 },
+  kratie: { lat: 12.49, lon: 106.02 },
+  luangprabang: { lat: 19.88, lon: 102.13 },
+  savannakhet: { lat: 16.56, lon: 104.75 },
+  pakse: { lat: 15.12, lon: 105.8 },
+  selibephikwe: { lat: -21.98, lon: 27.85 },
+  kanye: { lat: -24.98, lon: 25.35 },
+  mahalapye: { lat: -23.1, lon: 26.81 },
+  mogoditshane: { lat: -24.63, lon: 25.87 },
 });
 
 function cartographicOf(position) {
