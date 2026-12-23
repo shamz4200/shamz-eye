@@ -8584,6 +8584,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   moshi: { lat: -3.35, lon: 37.34 },
   bukoba: { lat: -1.33, lon: 31.81 },
   musoma: { lat: -1.5, lon: 33.8 },
+  antalya: { lat: 36.88, lon: 30.7 },
+  mersin: { lat: 36.81, lon: 34.64 },
+  adana: { lat: 37.0, lon: 35.32 },
+  gaziantep: { lat: 37.07, lon: 37.38 },
+  flint: { lat: 43.01, lon: -83.69 },
+  annarbor: { lat: 42.28, lon: -83.74 },
+  kalamazoo: { lat: 42.29, lon: -85.59 },
+  jacksonmichigan: { lat: 42.25, lon: -84.4 },
+  butuan: { lat: 8.95, lon: 125.54 },
+  generalsantos: { lat: 6.12, lon: 125.17 },
+  panabo: { lat: 7.31, lon: 125.68 },
+  surigaocity: { lat: 9.79, lon: 125.49 },
+  entebbe: { lat: 0.05, lon: 32.46 },
+  mbarara: { lat: -0.61, lon: 30.65 },
+  arua: { lat: 3.02, lon: 30.91 },
+  fortportal: { lat: 0.67, lon: 30.27 },
 });
 
 function cartographicOf(position) {
