@@ -8888,6 +8888,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bishoftu: { lat: 8.75, lon: 38.98 },
   arbaminch: { lat: 6.04, lon: 37.55 },
   hosaina: { lat: 7.55, lon: 37.85 },
+  sliven: { lat: 42.68, lon: 26.32 },
+  dobrich: { lat: 43.57, lon: 27.83 },
+  shumen: { lat: 43.27, lon: 26.92 },
+  miskolc: { lat: 48.1, lon: 20.78 },
+  cicero: { lat: 41.85, lon: -87.76 },
+  bloomingtonillinois: { lat: 40.48, lon: -88.99 },
+  arlingtonheights: { lat: 42.09, lon: -87.98 },
+  schaumburg: { lat: 42.03, lon: -88.08 },
+  sihanoukville: { lat: 10.63, lon: 103.5 },
+  kampongcham: { lat: 11.99, lon: 105.46 },
+  kampongspeu: { lat: 11.45, lon: 104.52 },
+  takeo: { lat: 10.99, lon: 104.78 },
+  dilla: { lat: 6.41, lon: 38.31 },
+  nekemte: { lat: 9.09, lon: 36.55 },
+  chingola: { lat: -12.53, lon: 27.85 },
+  mufulira: { lat: -12.55, lon: 28.24 },
 });
 
 function cartographicOf(position) {
