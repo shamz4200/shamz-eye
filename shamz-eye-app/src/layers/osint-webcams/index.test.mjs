@@ -8536,6 +8536,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mbeni: { lat: -11.42, lon: 43.96 },
   domoni: { lat: -12.26, lon: 44.53 },
   mutsamudu: { lat: -12.17, lon: 44.4 },
+  giresun: { lat: 40.91, lon: 38.39 },
+  samsun: { lat: 41.29, lon: 36.33 },
+  sinop: { lat: 42.03, lon: 35.15 },
+  kastamonu: { lat: 41.39, lon: 33.78 },
+  eriepennsylvania: { lat: 42.13, lon: -80.09 },
+  franklinpennsylvania: { lat: 41.4, lon: -79.83 },
+  sharonpennsylvania: { lat: 41.23, lon: -80.49 },
+  youngstown: { lat: 41.1, lon: -80.65 },
+  talisaynegros: { lat: 10.74, lon: 122.97 },
+  cadiznegros: { lat: 10.96, lon: 123.31 },
+  sancarlosnegros: { lat: 10.48, lon: 123.41 },
+  kabankalan: { lat: 9.99, lon: 122.82 },
+  pangani: { lat: -5.43, lon: 38.98 },
+  bagamoyo: { lat: -6.44, lon: 38.91 },
+  morogoro: { lat: -6.82, lon: 37.66 },
+  iringa: { lat: -7.77, lon: 35.69 },
 });
 
 function cartographicOf(position) {
