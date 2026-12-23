@@ -8424,6 +8424,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   amboasary: { lat: -25.03, lon: 46.38 },
   tsihombe: { lat: -25.3, lon: 45.48 },
   betioky: { lat: -23.72, lon: 44.38 },
+  silopi: { lat: 37.26, lon: 42.47 },
+  cizre: { lat: 37.33, lon: 42.19 },
+  nusaybin: { lat: 37.07, lon: 41.21 },
+  kiziltepe: { lat: 37.19, lon: 40.59 },
+  perryhall: { lat: 39.41, lon: -76.47 },
+  whitemarsh: { lat: 39.37, lon: -76.43 },
+  middleriver: { lat: 39.34, lon: -76.44 },
+  rosedale: { lat: 39.32, lon: -76.51 },
+  hilongos: { lat: 10.38, lon: 124.75 },
+  batoleyte: { lat: 10.33, lon: 124.8 },
+  navalbiliran: { lat: 11.56, lon: 124.4 },
+  almeria: { lat: 11.63, lon: 124.39 },
+  antalaha: { lat: -14.9, lon: 50.28 },
+  vohemar: { lat: -13.36, lon: 50.0 },
+  andapa: { lat: -14.65, lon: 49.65 },
+  maroantsetra: { lat: -15.43, lon: 49.74 },
 });
 
 function cartographicOf(position) {
