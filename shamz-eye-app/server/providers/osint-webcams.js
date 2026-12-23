@@ -9994,6 +9994,24 @@ export const WINDY_REGIONS = Object.freeze({
   kayanza: Object.freeze({ lat: -2.92, lon: 29.63, radius: 50 }),
   muyinga: Object.freeze({ lat: -2.85, lon: 30.34, radius: 50 }),
   ruyigi: Object.freeze({ lat: -3.48, lon: 30.25, radius: 50 }),
+  // Worldwide batch 552 (2026-12-23, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  corfu: Object.freeze({ lat: 39.62, lon: 19.92, radius: 50 }),
+  zakynthos: Object.freeze({ lat: 37.79, lon: 20.9, radius: 50 }),
+  mytilene: Object.freeze({ lat: 39.11, lon: 26.56, radius: 50 }),
+  chios: Object.freeze({ lat: 38.37, lon: 26.14, radius: 50 }),
+  chesterfield: Object.freeze({ lat: 38.66, lon: -90.58, radius: 50 }),
+  jeffersoncity: Object.freeze({ lat: 38.58, lon: -92.17, radius: 50 }),
+  capegirardeau: Object.freeze({ lat: 37.31, lon: -89.52, radius: 50 }),
+  wentzville: Object.freeze({ lat: 38.81, lon: -90.85, radius: 50 }),
+  rayong: Object.freeze({ lat: 12.68, lon: 101.28, radius: 50 }),
+  huahin: Object.freeze({ lat: 12.57, lon: 99.96, radius: 50 }),
+  krabi: Object.freeze({ lat: 8.09, lon: 98.91, radius: 50 }),
+  lampang: Object.freeze({ lat: 18.29, lon: 99.51, radius: 50 }),
+  bururi: Object.freeze({ lat: -3.95, lon: 29.62, radius: 50 }),
+  muramvya: Object.freeze({ lat: -3.27, lon: 29.61, radius: 50 }),
+  dessie: Object.freeze({ lat: 11.13, lon: 39.63, radius: 50 }),
+  jijiga: Object.freeze({ lat: 9.35, lon: 42.8, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
