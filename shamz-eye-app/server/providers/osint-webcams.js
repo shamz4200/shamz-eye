@@ -10030,6 +10030,24 @@ export const WINDY_REGIONS = Object.freeze({
   bishoftu: Object.freeze({ lat: 8.75, lon: 38.98, radius: 50 }),
   arbaminch: Object.freeze({ lat: 6.04, lon: 37.55, radius: 50 }),
   hosaina: Object.freeze({ lat: 7.55, lon: 37.85, radius: 50 }),
+  // Worldwide batch 554 (2026-12-23, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  sliven: Object.freeze({ lat: 42.68, lon: 26.32, radius: 50 }),
+  dobrich: Object.freeze({ lat: 43.57, lon: 27.83, radius: 50 }),
+  shumen: Object.freeze({ lat: 43.27, lon: 26.92, radius: 50 }),
+  miskolc: Object.freeze({ lat: 48.1, lon: 20.78, radius: 50 }),
+  cicero: Object.freeze({ lat: 41.85, lon: -87.76, radius: 50 }),
+  bloomingtonillinois: Object.freeze({ lat: 40.48, lon: -88.99, radius: 50 }),
+  arlingtonheights: Object.freeze({ lat: 42.09, lon: -87.98, radius: 50 }),
+  schaumburg: Object.freeze({ lat: 42.03, lon: -88.08, radius: 50 }),
+  sihanoukville: Object.freeze({ lat: 10.63, lon: 103.5, radius: 50 }),
+  kampongcham: Object.freeze({ lat: 11.99, lon: 105.46, radius: 50 }),
+  kampongspeu: Object.freeze({ lat: 11.45, lon: 104.52, radius: 50 }),
+  takeo: Object.freeze({ lat: 10.99, lon: 104.78, radius: 50 }),
+  dilla: Object.freeze({ lat: 6.41, lon: 38.31, radius: 50 }),
+  nekemte: Object.freeze({ lat: 9.09, lon: 36.55, radius: 50 }),
+  chingola: Object.freeze({ lat: -12.53, lon: 27.85, radius: 50 }),
+  mufulira: Object.freeze({ lat: -12.55, lon: 28.24, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
