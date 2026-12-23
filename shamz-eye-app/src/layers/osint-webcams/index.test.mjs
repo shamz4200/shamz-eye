@@ -8296,6 +8296,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mafambisse: { lat: -19.43, lon: 34.07 },
   pandamozambique: { lat: -24.07, lon: 34.72 },
   matutuine: { lat: -26.52, lon: 32.72 },
+  cildir: { lat: 41.13, lon: 43.14 },
+  selim: { lat: 40.47, lon: 42.78 },
+  sarikamis: { lat: 40.33, lon: 42.58 },
+  kagizman: { lat: 40.14, lon: 43.12 },
+  lawrencecumberland: { lat: 39.38, lon: -75.22 },
+  smyrnadelaware: { lat: 39.3, lon: -75.61 },
+  doverdelaware: { lat: 39.16, lon: -75.52 },
+  milforddelaware: { lat: 38.91, lon: -75.43 },
+  sanfranciscosurigao: { lat: 9.65, lon: 125.45 },
+  libjodinagat: { lat: 10.23, lon: 125.55 },
+  dapa: { lat: 9.76, lon: 126.05 },
+  generalluna: { lat: 9.79, lon: 126.16 },
+  morondava: { lat: -20.28, lon: 44.28 },
+  toliara: { lat: -23.35, lon: 43.67 },
+  antsirabe: { lat: -19.87, lon: 47.03 },
+  fianarantsoa: { lat: -21.45, lon: 47.09 },
 });
 
 function cartographicOf(position) {
