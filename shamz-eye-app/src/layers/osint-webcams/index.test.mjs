@@ -8600,6 +8600,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mbarara: { lat: -0.61, lon: 30.65 },
   arua: { lat: 3.02, lon: 30.91 },
   fortportal: { lat: 0.67, lon: 30.27 },
+  sanliurfa: { lat: 37.16, lon: 38.79 },
+  diyarbakir: { lat: 37.91, lon: 40.21 },
+  izmir: { lat: 38.42, lon: 27.14 },
+  nigde: { lat: 37.97, lon: 34.68 },
+  saginaw: { lat: 43.42, lon: -83.95 },
+  baycity: { lat: 43.59, lon: -83.89 },
+  muskegon: { lat: 43.23, lon: -86.25 },
+  hollandmichigan: { lat: 42.79, lon: -86.11 },
+  pototan: { lat: 10.96, lon: 122.63 },
+  barotacnuevo: { lat: 10.9, lon: 122.7 },
+  dumangas: { lat: 10.83, lon: 122.72 },
+  oton: { lat: 10.69, lon: 122.48 },
+  soroti: { lat: 1.71, lon: 33.61 },
+  hoima: { lat: 1.43, lon: 31.35 },
+  kasese: { lat: 0.18, lon: 30.09 },
+  tororo: { lat: 0.69, lon: 34.18 },
 });
 
 function cartographicOf(position) {
