@@ -8920,6 +8920,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kafue: { lat: -15.77, lon: 28.18 },
   rusape: { lat: -18.53, lon: 32.12 },
   zvishavane: { lat: -20.33, lon: 30.03 },
+  szombathely: { lat: 47.23, lon: 16.62 },
+  szolnok: { lat: 47.18, lon: 20.18 },
+  tatabanya: { lat: 47.57, lon: 18.4 },
+  kaposvar: { lat: 46.36, lon: 17.78 },
+  florencekentucky: { lat: 38.99, lon: -84.63 },
+  hopkinsville: { lat: 36.87, lon: -87.49 },
+  elizabethtown: { lat: 37.69, lon: -85.86 },
+  nicholasville: { lat: 37.88, lon: -84.57 },
+  poipet: { lat: 13.66, lon: 102.56 },
+  kampongchhnang: { lat: 12.25, lon: 104.67 },
+  svayrieng: { lat: 11.09, lon: 105.8 },
+  preyveng: { lat: 11.49, lon: 105.32 },
+  beitbridge: { lat: -22.22, lon: 30.0 },
+  francistown: { lat: -21.17, lon: 27.51 },
+  molepolole: { lat: -24.41, lon: 25.49 },
+  serowe: { lat: -22.39, lon: 26.72 },
 });
 
 function cartographicOf(position) {
