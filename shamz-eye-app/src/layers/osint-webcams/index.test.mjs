@@ -8344,6 +8344,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   farafangana: { lat: -22.82, lon: 47.83 },
   ihosy: { lat: -22.4, lon: 46.13 },
   ambatondrazaka: { lat: -17.83, lon: 48.42 },
+  taslicay: { lat: 39.63, lon: 43.37 },
+  diyadin: { lat: 39.54, lon: 43.67 },
+  eleskirt: { lat: 39.36, lon: 42.82 },
+  tutak: { lat: 39.54, lon: 42.77 },
+  camdendelaware: { lat: 39.11, lon: -75.54 },
+  middletowndelaware: { lat: 39.45, lon: -75.72 },
+  newarkdelaware: { lat: 39.68, lon: -75.75 },
+  wilmingtondelaware: { lat: 39.74, lon: -75.55 },
+  hinundayan: { lat: 10.4, lon: 125.08 },
+  silago: { lat: 10.58, lon: 125.18 },
+  saintbernard: { lat: 10.32, lon: 125.13 },
+  anahawan: { lat: 10.35, lon: 125.07 },
+  moramanga: { lat: -18.95, lon: 48.23 },
+  maevatanana: { lat: -16.95, lon: 46.83 },
+  maintirano: { lat: -18.07, lon: 44.03 },
+  vohipeno: { lat: -22.35, lon: 47.85 },
 });
 
 function cartographicOf(position) {
