@@ -8776,6 +8776,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   moraranochrome: { lat: -17.68, lon: 48.23 },
   amparafaravola: { lat: -17.58, lon: 48.22 },
   andilamena: { lat: -17.25, lon: 48.57 },
+  bitlis: { lat: 38.4, lon: 42.11 },
+  tatvan: { lat: 38.5, lon: 42.28 },
+  ahlat: { lat: 38.75, lon: 42.49 },
+  adilcevaz: { lat: 38.8, lon: 42.73 },
+  madison: { lat: 43.07, lon: -89.4 },
+  kenosha: { lat: 42.58, lon: -87.82 },
+  appleton: { lat: 44.26, lon: -88.42 },
+  waukesha: { lat: 43.01, lon: -88.23 },
+  sandakan: { lat: 5.84, lon: 118.12 },
+  tawau: { lat: 4.24, lon: 117.89 },
+  seremban: { lat: 2.73, lon: 101.94 },
+  balikpapan: { lat: -1.24, lon: 116.83 },
+  anjozorobe: { lat: -18.41, lon: 47.88 },
+  ankazobe: { lat: -18.32, lon: 47.12 },
+  ambositra: { lat: -20.53, lon: 47.25 },
+  ambatofinandrahana: { lat: -20.55, lon: 46.8 },
 });
 
 function cartographicOf(position) {
