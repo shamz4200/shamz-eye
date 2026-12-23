@@ -9706,6 +9706,24 @@ export const WINDY_REGIONS = Object.freeze({
   mbarara: Object.freeze({ lat: -0.61, lon: 30.65, radius: 50 }),
   arua: Object.freeze({ lat: 3.02, lon: 30.91, radius: 50 }),
   fortportal: Object.freeze({ lat: 0.67, lon: 30.27, radius: 50 }),
+  // Worldwide batch 536 (2026-12-23, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  sanliurfa: Object.freeze({ lat: 37.16, lon: 38.79, radius: 50 }),
+  diyarbakir: Object.freeze({ lat: 37.91, lon: 40.21, radius: 50 }),
+  izmir: Object.freeze({ lat: 38.42, lon: 27.14, radius: 50 }),
+  nigde: Object.freeze({ lat: 37.97, lon: 34.68, radius: 50 }),
+  saginaw: Object.freeze({ lat: 43.42, lon: -83.95, radius: 50 }),
+  baycity: Object.freeze({ lat: 43.59, lon: -83.89, radius: 50 }),
+  muskegon: Object.freeze({ lat: 43.23, lon: -86.25, radius: 50 }),
+  hollandmichigan: Object.freeze({ lat: 42.79, lon: -86.11, radius: 50 }),
+  pototan: Object.freeze({ lat: 10.96, lon: 122.63, radius: 50 }),
+  barotacnuevo: Object.freeze({ lat: 10.9, lon: 122.7, radius: 50 }),
+  dumangas: Object.freeze({ lat: 10.83, lon: 122.72, radius: 50 }),
+  oton: Object.freeze({ lat: 10.69, lon: 122.48, radius: 50 }),
+  soroti: Object.freeze({ lat: 1.71, lon: 33.61, radius: 50 }),
+  hoima: Object.freeze({ lat: 1.43, lon: 31.35, radius: 50 }),
+  kasese: Object.freeze({ lat: 0.18, lon: 30.09, radius: 50 }),
+  tororo: Object.freeze({ lat: 0.69, lon: 34.18, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
