@@ -8696,6 +8696,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   machakos: { lat: -1.52, lon: 37.26 },
   kericho: { lat: -0.37, lon: 35.28 },
   bungoma: { lat: 0.57, lon: 34.56 },
+  baykan: { lat: 38.17, lon: 41.78 },
+  tillo: { lat: 37.95, lon: 42.03 },
+  hazro: { lat: 38.25, lon: 40.78 },
+  genc: { lat: 38.75, lon: 40.55 },
+  damascusmaryland: { lat: 39.29, lon: -77.2 },
+  germantownmaryland: { lat: 39.18, lon: -77.27 },
+  gaithersburg: { lat: 39.14, lon: -77.2 },
+  rockvillemaryland: { lat: 39.08, lon: -77.15 },
+  mercedessamar: { lat: 11.26, lon: 125.63 },
+  quinapondan: { lat: 11.27, lon: 125.55 },
+  giporlos: { lat: 11.33, lon: 125.48 },
+  balangiga: { lat: 11.11, lon: 125.39 },
+  busiakenya: { lat: 0.46, lon: 34.11 },
+  narok: { lat: -1.08, lon: 35.87 },
+  fomboni: { lat: -12.28, lon: 43.74 },
+  mamoudzou: { lat: -12.78, lon: 45.23 },
 });
 
 function cartographicOf(position) {
