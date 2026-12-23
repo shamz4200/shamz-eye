@@ -8408,6 +8408,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bekily: { lat: -24.23, lon: 45.3 },
   vangaindrano: { lat: -23.35, lon: 47.6 },
   midongy: { lat: -23.6, lon: 47.03 },
+  cukurca: { lat: 37.25, lon: 43.61 },
+  hakkari: { lat: 37.57, lon: 43.74 },
+  beytussebap: { lat: 37.57, lon: 43.16 },
+  uludere: { lat: 37.45, lon: 42.85 },
+  towson: { lat: 39.4, lon: -76.6 },
+  dundalk: { lat: 39.25, lon: -76.52 },
+  essexmaryland: { lat: 39.31, lon: -76.47 },
+  parkville: { lat: 39.38, lon: -76.54 },
+  matalom: { lat: 10.33, lon: 124.73 },
+  padreburgosleyte: { lat: 10.03, lon: 125.02 },
+  malitbogleyte: { lat: 10.15, lon: 125.0 },
+  bontocleyte: { lat: 10.35, lon: 124.98 },
+  befotaka: { lat: -23.82, lon: 46.98 },
+  amboasary: { lat: -25.03, lon: 46.38 },
+  tsihombe: { lat: -25.3, lon: 45.48 },
+  betioky: { lat: -23.72, lon: 44.38 },
 });
 
 function cartographicOf(position) {
