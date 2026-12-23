@@ -8664,6 +8664,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   handeni: { lat: -5.43, lon: 38.02 },
   kibaha: { lat: -6.77, lon: 38.93 },
   kisarawe: { lat: -6.89, lon: 39.07 },
+  kizilcahamam: { lat: 40.47, lon: 32.65 },
+  sereflikochisar: { lat: 38.94, lon: 33.54 },
+  balaankara: { lat: 39.55, lon: 33.12 },
+  golbasiankara: { lat: 39.79, lon: 32.81 },
+  elkhart: { lat: 41.68, lon: -85.98 },
+  mishawaka: { lat: 41.66, lon: -86.16 },
+  gary: { lat: 41.6, lon: -87.34 },
+  hammond: { lat: 41.58, lon: -87.5 },
+  siquijor: { lat: 9.21, lon: 123.51 },
+  larena: { lat: 9.25, lon: 123.58 },
+  gandara: { lat: 11.95, lon: 124.8 },
+  tarangnan: { lat: 11.87, lon: 124.74 },
+  rufiji: { lat: -7.8, lon: 38.9 },
+  kilosa: { lat: -6.83, lon: 36.99 },
+  nyeri: { lat: -0.42, lon: 36.95 },
+  meru: { lat: 0.05, lon: 37.65 },
 });
 
 function cartographicOf(position) {
