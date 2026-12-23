@@ -8760,6 +8760,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ambatolampy: { lat: -19.38, lon: 47.43 },
   betafo: { lat: -19.83, lon: 46.85 },
   faratsiho: { lat: -19.4, lon: 46.93 },
+  varto: { lat: 39.18, lon: 41.47 },
+  bulanik: { lat: 39.09, lon: 42.27 },
+  malazgirt: { lat: 39.15, lon: 42.54 },
+  haskoymus: { lat: 38.85, lon: 41.72 },
+  shippensburg: { lat: 40.05, lon: -77.52 },
+  mechanicsburg: { lat: 40.21, lon: -77.01 },
+  lebanonpennsylvania: { lat: 40.34, lon: -76.41 },
+  bethlehempennsylvania: { lat: 40.63, lon: -75.37 },
+  petalingjaya: { lat: 3.11, lon: 101.64 },
+  subangjaya: { lat: 3.05, lon: 101.59 },
+  klang: { lat: 3.03, lon: 101.45 },
+  alorsetar: { lat: 6.12, lon: 100.37 },
+  soavinandriana: { lat: -19.17, lon: 46.73 },
+  moraranochrome: { lat: -17.68, lon: 48.23 },
+  amparafaravola: { lat: -17.58, lon: 48.22 },
+  andilamena: { lat: -17.25, lon: 48.57 },
 });
 
 function cartographicOf(position) {
