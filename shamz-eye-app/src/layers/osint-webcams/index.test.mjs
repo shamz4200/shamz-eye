@@ -8808,6 +8808,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ikalamavony: { lat: -21.15, lon: 46.58 },
   betroka: { lat: -23.27, lon: 46.1 },
   ambalavao: { lat: -21.83, lon: 46.93 },
+  rustavi: { lat: 41.55, lon: 44.99 },
+  zugdidi: { lat: 42.51, lon: 41.87 },
+  gyumri: { lat: 40.79, lon: 43.85 },
+  vanadzor: { lat: 40.81, lon: 44.49 },
+  bloomingtonminnesota: { lat: 44.84, lon: -93.3 },
+  plymouthminnesota: { lat: 45.01, lon: -93.45 },
+  woodbury: { lat: 44.92, lon: -92.96 },
+  ankeny: { lat: 41.73, lon: -93.61 },
+  bienhoa: { lat: 10.96, lon: 106.84 },
+  nhatrang: { lat: 12.24, lon: 109.2 },
+  buonmathuot: { lat: 12.67, lon: 108.04 },
+  quynhon: { lat: 13.78, lon: 109.22 },
+  musanze: { lat: -1.5, lon: 29.63 },
+  rubavu: { lat: -1.68, lon: 29.26 },
+  byumba: { lat: -1.58, lon: 30.07 },
+  cyangugu: { lat: -2.48, lon: 28.9 },
 });
 
 function cartographicOf(position) {
