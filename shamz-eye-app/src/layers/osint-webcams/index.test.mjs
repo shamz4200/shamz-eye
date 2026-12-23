@@ -8312,6 +8312,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   toliara: { lat: -23.35, lon: 43.67 },
   antsirabe: { lat: -19.87, lon: 47.03 },
   fianarantsoa: { lat: -21.45, lon: 47.09 },
+  akyaka: { lat: 40.74, lon: 43.62 },
+  susuz: { lat: 40.78, lon: 43.16 },
+  arpacay: { lat: 40.86, lon: 43.32 },
+  tuzluca: { lat: 40.04, lon: 43.66 },
+  georgetowndelaware: { lat: 38.69, lon: -75.39 },
+  seaford: { lat: 38.64, lon: -75.61 },
+  lewes: { lat: 38.77, lon: -75.14 },
+  rehobothbeach: { lat: 38.72, lon: -75.08 },
+  delcarmen: { lat: 9.87, lon: 126.03 },
+  pilarsurigao: { lat: 9.85, lon: 126.09 },
+  sanbenito: { lat: 9.97, lon: 126.08 },
+  santamonicasurigao: { lat: 10.02, lon: 126.08 },
+  mahajanga: { lat: -15.72, lon: 46.32 },
+  antsiranana: { lat: -12.28, lon: 49.29 },
+  ambovombe: { lat: -25.18, lon: 46.08 },
+  taolagnaro: { lat: -25.03, lon: 46.98 },
 });
 
 function cartographicOf(position) {
