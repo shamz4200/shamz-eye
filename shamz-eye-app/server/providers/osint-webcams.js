@@ -9400,6 +9400,24 @@ export const WINDY_REGIONS = Object.freeze({
   antsiranana: Object.freeze({ lat: -12.28, lon: 49.29, radius: 50 }),
   ambovombe: Object.freeze({ lat: -25.18, lon: 46.08, radius: 50 }),
   taolagnaro: Object.freeze({ lat: -25.03, lon: 46.98, radius: 50 }),
+  // Worldwide batch 519 (2026-12-23, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  igdir: Object.freeze({ lat: 39.92, lon: 44.04, radius: 50 }),
+  karakoyunlu: Object.freeze({ lat: 39.97, lon: 44.22, radius: 50 }),
+  aralik: Object.freeze({ lat: 39.87, lon: 44.52, radius: 50 }),
+  dogubayazit: Object.freeze({ lat: 39.55, lon: 44.08, radius: 50 }),
+  bethanybeach: Object.freeze({ lat: 38.54, lon: -75.06, radius: 50 }),
+  selbyville: Object.freeze({ lat: 38.46, lon: -75.22, radius: 50 }),
+  laureldelaware: Object.freeze({ lat: 38.56, lon: -75.57, radius: 50 }),
+  bridgeville: Object.freeze({ lat: 38.74, lon: -75.6, radius: 50 }),
+  hinunangan: Object.freeze({ lat: 10.4, lon: 125.2, radius: 50 }),
+  socorrosurigao: Object.freeze({ lat: 9.62, lon: 125.95, radius: 50 }),
+  sanisidrosurigao: Object.freeze({ lat: 10.08, lon: 126.05, radius: 50 }),
+  sanmiguelsurigao: Object.freeze({ lat: 8.87, lon: 126.05, radius: 50 }),
+  manakara: Object.freeze({ lat: -22.15, lon: 48.02, radius: 50 }),
+  farafangana: Object.freeze({ lat: -22.82, lon: 47.83, radius: 50 }),
+  ihosy: Object.freeze({ lat: -22.4, lon: 46.13, radius: 50 }),
+  ambatondrazaka: Object.freeze({ lat: -17.83, lon: 48.42, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
