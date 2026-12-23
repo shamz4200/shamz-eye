@@ -8728,6 +8728,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   koungou: { lat: -12.73, lon: 45.2 },
   chirongui: { lat: -12.92, lon: 45.18 },
   sadamayotte: { lat: -12.85, lon: 45.1 },
+  yayladere: { lat: 39.21, lon: 40.05 },
+  bingol: { lat: 38.88, lon: 40.5 },
+  kovancilar: { lat: 38.72, lon: 39.85 },
+  karakocan: { lat: 38.94, lon: 40.05 },
+  millersville: { lat: 39.06, lon: -76.64 },
+  severn: { lat: 39.13, lon: -76.68 },
+  hanovermaryland: { lat: 39.19, lon: -76.72 },
+  woodlawnmaryland: { lat: 39.32, lon: -76.74 },
+  taftsamar: { lat: 11.9, lon: 125.42 },
+  canavid: { lat: 12.03, lon: 125.44 },
+  orassamar: { lat: 12.14, lon: 125.43 },
+  arteche: { lat: 12.24, lon: 125.31 },
+  boueni: { lat: -12.91, lon: 45.13 },
+  tsingoni: { lat: -12.79, lon: 45.1 },
+  ouangani: { lat: -12.83, lon: 45.14 },
+  ifanadiana: { lat: -21.3, lon: 47.63 },
 });
 
 function cartographicOf(position) {
