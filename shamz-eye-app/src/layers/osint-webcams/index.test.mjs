@@ -8680,6 +8680,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kilosa: { lat: -6.83, lon: 36.99 },
   nyeri: { lat: -0.42, lon: 36.95 },
   meru: { lat: 0.05, lon: 37.65 },
+  etimesgut: { lat: 39.95, lon: 32.66 },
+  sincan: { lat: 39.97, lon: 32.58 },
+  yenimahalle: { lat: 39.97, lon: 32.81 },
+  pervari: { lat: 37.93, lon: 42.48 },
+  columbusindiana: { lat: 39.2, lon: -85.92 },
+  eldersburg: { lat: 39.41, lon: -76.95 },
+  sykesville: { lat: 39.36, lon: -76.97 },
+  mountairymaryland: { lat: 39.38, lon: -77.15 },
+  sanjorgesamar: { lat: 11.93, lon: 124.83 },
+  santamargaritasamar: { lat: 12.02, lon: 124.65 },
+  borongan: { lat: 11.61, lon: 125.43 },
+  guiuan: { lat: 11.03, lon: 125.72 },
+  embu: { lat: -0.54, lon: 37.45 },
+  machakos: { lat: -1.52, lon: 37.26 },
+  kericho: { lat: -0.37, lon: 35.28 },
+  bungoma: { lat: 0.57, lon: 34.56 },
 });
 
 function cartographicOf(position) {
