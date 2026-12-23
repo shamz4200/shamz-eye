@@ -9778,6 +9778,24 @@ export const WINDY_REGIONS = Object.freeze({
   handeni: Object.freeze({ lat: -5.43, lon: 38.02, radius: 50 }),
   kibaha: Object.freeze({ lat: -6.77, lon: 38.93, radius: 50 }),
   kisarawe: Object.freeze({ lat: -6.89, lon: 39.07, radius: 50 }),
+  // Worldwide batch 540 (2026-12-23, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  kizilcahamam: Object.freeze({ lat: 40.47, lon: 32.65, radius: 50 }),
+  sereflikochisar: Object.freeze({ lat: 38.94, lon: 33.54, radius: 50 }),
+  balaankara: Object.freeze({ lat: 39.55, lon: 33.12, radius: 50 }),
+  golbasiankara: Object.freeze({ lat: 39.79, lon: 32.81, radius: 50 }),
+  elkhart: Object.freeze({ lat: 41.68, lon: -85.98, radius: 50 }),
+  mishawaka: Object.freeze({ lat: 41.66, lon: -86.16, radius: 50 }),
+  gary: Object.freeze({ lat: 41.6, lon: -87.34, radius: 50 }),
+  hammond: Object.freeze({ lat: 41.58, lon: -87.5, radius: 50 }),
+  siquijor: Object.freeze({ lat: 9.21, lon: 123.51, radius: 50 }),
+  larena: Object.freeze({ lat: 9.25, lon: 123.58, radius: 50 }),
+  gandara: Object.freeze({ lat: 11.95, lon: 124.8, radius: 50 }),
+  tarangnan: Object.freeze({ lat: 11.87, lon: 124.74, radius: 50 }),
+  rufiji: Object.freeze({ lat: -7.8, lon: 38.9, radius: 50 }),
+  kilosa: Object.freeze({ lat: -6.83, lon: 36.99, radius: 50 }),
+  nyeri: Object.freeze({ lat: -0.42, lon: 36.95, radius: 50 }),
+  meru: Object.freeze({ lat: 0.05, lon: 37.65, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
