@@ -8472,6 +8472,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   befandriananord: { lat: -15.28, lon: 48.53 },
   mandritsara: { lat: -15.85, lon: 48.82 },
   bealanana: { lat: -14.55, lon: 48.72 },
+  dargecit: { lat: 37.53, lon: 41.7 },
+  gercus: { lat: 37.55, lon: 41.36 },
+  hasankeyf: { lat: 37.71, lon: 41.41 },
+  besiri: { lat: 37.92, lon: 41.29 },
+  joppatowne: { lat: 39.42, lon: -76.36 },
+  fallston: { lat: 39.51, lon: -76.41 },
+  churchville: { lat: 39.56, lon: -76.25 },
+  foresthillmaryland: { lat: 39.59, lon: -76.37 },
+  marabut: { lat: 11.1, lon: 125.21 },
+  santaritasamar: { lat: 11.42, lon: 125.03 },
+  villarealsamar: { lat: 11.57, lon: 124.92 },
+  pinabacdao: { lat: 11.62, lon: 125.01 },
+  soanieranaivongo: { lat: -16.92, lon: 49.58 },
+  fenoarivoatsinanana: { lat: -17.39, lon: 49.41 },
+  vohibinany: { lat: -18.03, lon: 49.36 },
+  brickaville: { lat: -18.82, lon: 49.07 },
 });
 
 function cartographicOf(position) {
