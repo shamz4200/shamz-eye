@@ -8376,6 +8376,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   tsaratanana: { lat: -16.8, lon: 47.65 },
   ankazoabo: { lat: -22.3, lon: 44.52 },
   sakaraha: { lat: -22.92, lon: 44.53 },
+  baskale: { lat: 38.05, lon: 44.02 },
+  van: { lat: 38.49, lon: 43.38 },
+  gevas: { lat: 38.3, lon: 43.11 },
+  edremitvan: { lat: 38.42, lon: 43.26 },
+  annapolis: { lat: 38.98, lon: -76.49 },
+  glenburnie: { lat: 39.16, lon: -76.62 },
+  severnapark: { lat: 39.07, lon: -76.55 },
+  odenton: { lat: 39.08, lon: -76.7 },
+  inopacan: { lat: 10.5, lon: 124.75 },
+  hindang: { lat: 10.45, lon: 124.75 },
+  meridaleyte: { lat: 10.92, lon: 124.42 },
+  palompon: { lat: 11.05, lon: 124.38 },
+  beroroha: { lat: -21.68, lon: 45.15 },
+  beloha: { lat: -25.17, lon: 45.05 },
+  manja: { lat: -21.43, lon: 44.33 },
+  morombe: { lat: -21.75, lon: 43.35 },
 });
 
 function cartographicOf(position) {
