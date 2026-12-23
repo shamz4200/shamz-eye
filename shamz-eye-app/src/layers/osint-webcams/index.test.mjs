@@ -8744,6 +8744,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   tsingoni: { lat: -12.79, lon: 45.1 },
   ouangani: { lat: -12.83, lon: 45.14 },
   ifanadiana: { lat: -21.3, lon: 47.63 },
+  aricak: { lat: 38.56, lon: 40.14 },
+  alacakaya: { lat: 38.41, lon: 39.81 },
+  sivrice: { lat: 38.45, lon: 39.31 },
+  mus: { lat: 38.75, lon: 41.49 },
+  milfordmill: { lat: 39.35, lon: -76.77 },
+  chambersburg: { lat: 39.94, lon: -77.66 },
+  waynesboropennsylvania: { lat: 39.76, lon: -77.58 },
+  greencastlepennsylvania: { lat: 39.79, lon: -77.73 },
+  jipapad: { lat: 12.34, lon: 125.21 },
+  georgetownpenang: { lat: 5.41, lon: 100.33 },
+  johorbahru: { lat: 1.49, lon: 103.74 },
+  shahalam: { lat: 3.07, lon: 101.52 },
+  ikongo: { lat: -21.88, lon: 47.43 },
+  ambatolampy: { lat: -19.38, lon: 47.43 },
+  betafo: { lat: -19.83, lon: 46.85 },
+  faratsiho: { lat: -19.4, lon: 46.93 },
 });
 
 function cartographicOf(position) {
