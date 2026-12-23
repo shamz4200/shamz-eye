@@ -8872,6 +8872,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   muramvya: { lat: -3.27, lon: 29.61 },
   dessie: { lat: 11.13, lon: 39.63 },
   jijiga: { lat: 9.35, lon: 42.8 },
+  samos: { lat: 37.75, lon: 26.98 },
+  ruse: { lat: 43.84, lon: 25.95 },
+  starazagora: { lat: 42.43, lon: 25.63 },
+  pleven: { lat: 43.42, lon: 24.62 },
+  auroraillinois: { lat: 41.76, lon: -88.32 },
+  joliet: { lat: 41.53, lon: -88.15 },
+  naperville: { lat: 41.75, lon: -88.15 },
+  waukegan: { lat: 42.36, lon: -87.84 },
+  phitsanulok: { lat: 16.82, lon: 100.26 },
+  nakhonsithammarat: { lat: 8.43, lon: 99.96 },
+  phnompenh: { lat: 11.54, lon: 104.92 },
+  battambang: { lat: 13.1, lon: 103.2 },
+  shashamane: { lat: 7.2, lon: 38.6 },
+  bishoftu: { lat: 8.75, lon: 38.98 },
+  arbaminch: { lat: 6.04, lon: 37.55 },
+  hosaina: { lat: 7.55, lon: 37.85 },
 });
 
 function cartographicOf(position) {
