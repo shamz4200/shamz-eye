@@ -8904,6 +8904,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   nekemte: { lat: 9.09, lon: 36.55 },
   chingola: { lat: -12.53, lon: 27.85 },
   mufulira: { lat: -12.55, lon: 28.24 },
+  gyor: { lat: 47.68, lon: 17.63 },
+  nyiregyhaza: { lat: 47.95, lon: 21.72 },
+  kecskemet: { lat: 46.9, lon: 19.69 },
+  szekesfehervar: { lat: 47.19, lon: 18.41 },
+  bowlinggreen: { lat: 36.99, lon: -86.44 },
+  owensboro: { lat: 37.77, lon: -87.11 },
+  richmondkentucky: { lat: 37.75, lon: -84.29 },
+  georgetownkentucky: { lat: 38.21, lon: -84.56 },
+  kampot: { lat: 10.61, lon: 104.18 },
+  pursat: { lat: 12.54, lon: 103.92 },
+  kampongthom: { lat: 12.71, lon: 104.89 },
+  sisophon: { lat: 13.59, lon: 102.97 },
+  luanshya: { lat: -13.14, lon: 28.4 },
+  kafue: { lat: -15.77, lon: 28.18 },
+  rusape: { lat: -18.53, lon: 32.12 },
+  zvishavane: { lat: -20.33, lon: 30.03 },
 });
 
 function cartographicOf(position) {
