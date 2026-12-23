@@ -8504,6 +8504,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mahanoro: { lat: -19.9, lon: 48.8 },
   mananjary: { lat: -21.23, lon: 48.34 },
   nosyvarika: { lat: -20.58, lon: 48.54 },
+  erzurum: { lat: 39.9, lon: 41.27 },
+  pasinler: { lat: 39.98, lon: 41.67 },
+  horasan: { lat: 40.04, lon: 42.17 },
+  tortum: { lat: 40.3, lon: 41.54 },
+  gettysburg: { lat: 39.83, lon: -77.23 },
+  hanoverpennsylvania: { lat: 39.8, lon: -76.98 },
+  yorkpennsylvania: { lat: 39.96, lon: -76.73 },
+  carlislepennsylvania: { lat: 40.2, lon: -77.19 },
+  tagbilaran: { lat: 9.65, lon: 123.85 },
+  panglao: { lat: 9.58, lon: 123.75 },
+  dauis: { lat: 9.62, lon: 123.79 },
+  baclayon: { lat: 9.62, lon: 123.91 },
+  miandrivazo: { lat: -19.52, lon: 45.46 },
+  belotsiribihina: { lat: -19.7, lon: 44.54 },
+  besalampy: { lat: -16.75, lon: 44.48 },
+  mitsinjo: { lat: -16.02, lon: 45.87 },
 });
 
 function cartographicOf(position) {
