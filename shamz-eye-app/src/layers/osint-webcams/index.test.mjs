@@ -8568,6 +8568,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   songea: { lat: -10.68, lon: 35.65 },
   mtwara: { lat: -10.27, lon: 40.18 },
   kilwa: { lat: -8.96, lon: 39.51 },
+  yozgat: { lat: 39.82, lon: 34.81 },
+  kirsehir: { lat: 39.14, lon: 34.16 },
+  nevsehir: { lat: 38.62, lon: 34.71 },
+  aksaray: { lat: 38.37, lon: 34.03 },
+  lorain: { lat: 41.45, lon: -82.18 },
+  newarkohio: { lat: 40.06, lon: -82.4 },
+  zanesville: { lat: 39.94, lon: -82.01 },
+  athensohio: { lat: 39.33, lon: -82.1 },
+  lacarlota: { lat: 10.43, lon: 122.92 },
+  bagonegros: { lat: 10.54, lon: 122.84 },
+  himamaylan: { lat: 10.1, lon: 122.87 },
+  roxascapiz: { lat: 11.58, lon: 122.75 },
+  zanzibar: { lat: -6.16, lon: 39.2 },
+  moshi: { lat: -3.35, lon: 37.34 },
+  bukoba: { lat: -1.33, lon: 31.81 },
+  musoma: { lat: -1.5, lon: 33.8 },
 });
 
 function cartographicOf(position) {
