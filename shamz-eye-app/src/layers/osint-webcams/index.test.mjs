@@ -8712,6 +8712,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   narok: { lat: -1.08, lon: 35.87 },
   fomboni: { lat: -12.28, lon: 43.74 },
   mamoudzou: { lat: -12.78, lon: 45.23 },
+  solhan: { lat: 38.97, lon: 41.05 },
+  karliova: { lat: 39.27, lon: 41.02 },
+  yedisu: { lat: 39.43, lon: 40.55 },
+  kigi: { lat: 39.31, lon: 40.35 },
+  cockeysville: { lat: 39.48, lon: -76.64 },
+  halethorpe: { lat: 39.24, lon: -76.69 },
+  brooklynpark: { lat: 39.23, lon: -76.63 },
+  pasadenamaryland: { lat: 39.11, lon: -76.57 },
+  lawaan: { lat: 11.14, lon: 125.29 },
+  balangkayan: { lat: 11.48, lon: 125.55 },
+  maydolong: { lat: 11.51, lon: 125.46 },
+  hernani: { lat: 11.32, lon: 125.62 },
+  bandraboua: { lat: -12.7, lon: 45.11 },
+  koungou: { lat: -12.73, lon: 45.2 },
+  chirongui: { lat: -12.92, lon: 45.18 },
+  sadamayotte: { lat: -12.85, lon: 45.1 },
 });
 
 function cartographicOf(position) {
