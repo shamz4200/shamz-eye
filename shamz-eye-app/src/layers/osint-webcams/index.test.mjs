@@ -8648,6 +8648,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mafinga: { lat: -8.28, lon: 35.29 },
   babati: { lat: -4.22, lon: 35.75 },
   singida: { lat: -4.82, lon: 34.75 },
+  bursa: { lat: 40.19, lon: 29.06 },
+  eskisehir: { lat: 39.78, lon: 30.52 },
+  kirikkale: { lat: 39.85, lon: 33.51 },
+  haymana: { lat: 39.43, lon: 32.5 },
+  mariettaohio: { lat: 39.42, lon: -81.45 },
+  cambridgeohio: { lat: 40.03, lon: -81.59 },
+  lafayetteindiana: { lat: 40.42, lon: -86.88 },
+  bloomingtonindiana: { lat: 39.17, lon: -86.53 },
+  siaton: { lat: 9.05, lon: 123.03 },
+  bayawan: { lat: 9.36, lon: 122.8 },
+  tanjay: { lat: 9.51, lon: 123.16 },
+  sanjosenegros: { lat: 9.27, lon: 123.2 },
+  korogwe: { lat: -5.15, lon: 38.47 },
+  handeni: { lat: -5.43, lon: 38.02 },
+  kibaha: { lat: -6.77, lon: 38.93 },
+  kisarawe: { lat: -6.89, lon: 39.07 },
 });
 
 function cartographicOf(position) {
