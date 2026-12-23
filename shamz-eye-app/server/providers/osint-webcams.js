@@ -9922,6 +9922,24 @@ export const WINDY_REGIONS = Object.freeze({
   ankazobe: Object.freeze({ lat: -18.32, lon: 47.12, radius: 50 }),
   ambositra: Object.freeze({ lat: -20.53, lon: 47.25, radius: 50 }),
   ambatofinandrahana: Object.freeze({ lat: -20.55, lon: 46.8, radius: 50 }),
+  // Worldwide batch 548 (2026-12-23, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  guroymak: Object.freeze({ lat: 38.57, lon: 42.02, radius: 50 }),
+  hizan: Object.freeze({ lat: 38.22, lon: 42.42, radius: 50 }),
+  batumi: Object.freeze({ lat: 41.65, lon: 41.64, radius: 50 }),
+  kutaisi: Object.freeze({ lat: 42.27, lon: 42.7, radius: 50 }),
+  eauclaire: Object.freeze({ lat: 44.81, lon: -91.5, radius: 50 }),
+  saintpaul: Object.freeze({ lat: 44.95, lon: -93.09, radius: 50 }),
+  rochesterminnesota: Object.freeze({ lat: 44.02, lon: -92.48, radius: 50 }),
+  duluth: Object.freeze({ lat: 46.79, lon: -92.1, radius: 50 }),
+  pontianak: Object.freeze({ lat: -0.02, lon: 109.34, radius: 50 }),
+  padang: Object.freeze({ lat: -0.95, lon: 100.35, radius: 50 }),
+  haiphong: Object.freeze({ lat: 20.86, lon: 106.68, radius: 50 }),
+  cantho: Object.freeze({ lat: 10.03, lon: 105.79, radius: 50 }),
+  ambohimahasoa: Object.freeze({ lat: -21.09, lon: 47.22, radius: 50 }),
+  ikalamavony: Object.freeze({ lat: -21.15, lon: 46.58, radius: 50 }),
+  betroka: Object.freeze({ lat: -23.27, lon: 46.1, radius: 50 }),
+  ambalavao: Object.freeze({ lat: -21.83, lon: 46.93, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
