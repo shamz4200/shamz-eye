@@ -9724,6 +9724,24 @@ export const WINDY_REGIONS = Object.freeze({
   hoima: Object.freeze({ lat: 1.43, lon: 31.35, radius: 50 }),
   kasese: Object.freeze({ lat: 0.18, lon: 30.09, radius: 50 }),
   tororo: Object.freeze({ lat: 0.69, lon: 34.18, radius: 50 }),
+  // Worldwide batch 537 (2026-12-23, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  kayseri: Object.freeze({ lat: 38.72, lon: 35.48, radius: 50 }),
+  malatya: Object.freeze({ lat: 38.31, lon: 38.31, radius: 50 }),
+  cankiri: Object.freeze({ lat: 40.6, lon: 33.62, radius: 50 }),
+  karabuk: Object.freeze({ lat: 41.2, lon: 32.63, radius: 50 }),
+  traversecity: Object.freeze({ lat: 44.76, lon: -85.62, radius: 50 }),
+  marquette: Object.freeze({ lat: 46.55, lon: -87.4, radius: 50 }),
+  porthuron: Object.freeze({ lat: 42.97, lon: -82.42, radius: 50 }),
+  monroemichigan: Object.freeze({ lat: 41.92, lon: -83.4, radius: 50 }),
+  miagao: Object.freeze({ lat: 10.64, lon: 122.23, radius: 50 }),
+  tigbauan: Object.freeze({ lat: 10.69, lon: 122.37, radius: 50 }),
+  guimbal: Object.freeze({ lat: 10.66, lon: 122.32, radius: 50 }),
+  janiuay: Object.freeze({ lat: 10.95, lon: 122.5, radius: 50 }),
+  shinyanga: Object.freeze({ lat: -3.66, lon: 33.42, radius: 50 }),
+  tabora: Object.freeze({ lat: -5.02, lon: 32.8, radius: 50 }),
+  kigoma: Object.freeze({ lat: -4.88, lon: 29.63, radius: 50 }),
+  sumbawanga: Object.freeze({ lat: -7.97, lon: 31.62, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
