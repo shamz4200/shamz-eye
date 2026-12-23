@@ -8968,6 +8968,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   palapye: { lat: -22.55, lon: 27.12 },
   ramotswa: { lat: -25.87, lon: 25.87 },
   lobatse: { lat: -25.22, lon: 25.67 },
+  velikagorica: { lat: 45.71, lon: 16.08 },
+  koprivnica: { lat: 46.16, lon: 16.83 },
+  ptuj: { lat: 46.42, lon: 15.87 },
+  trbovlje: { lat: 46.15, lon: 15.05 },
+  conwayarkansas: { lat: 35.09, lon: -92.44 },
+  rogersarkansas: { lat: 36.33, lon: -94.12 },
+  pinebluff: { lat: 34.23, lon: -92.0 },
+  hotsprings: { lat: 34.5, lon: -93.06 },
+  oudomxay: { lat: 20.69, lon: 101.98 },
+  houayxay: { lat: 20.26, lon: 100.43 },
+  attapeu: { lat: 14.8, lon: 106.85 },
+  salavan: { lat: 15.72, lon: 106.42 },
+  jwaneng: { lat: -24.6, lon: 24.73 },
+  orapa: { lat: -21.32, lon: 25.37 },
+  kasane: { lat: -17.8, lon: 25.15 },
+  kati: { lat: 12.74, lon: -8.07 },
 });
 
 function cartographicOf(position) {
