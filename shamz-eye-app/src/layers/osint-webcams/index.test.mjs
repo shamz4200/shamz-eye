@@ -8856,6 +8856,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kayanza: { lat: -2.92, lon: 29.63 },
   muyinga: { lat: -2.85, lon: 30.34 },
   ruyigi: { lat: -3.48, lon: 30.25 },
+  corfu: { lat: 39.62, lon: 19.92 },
+  zakynthos: { lat: 37.79, lon: 20.9 },
+  mytilene: { lat: 39.11, lon: 26.56 },
+  chios: { lat: 38.37, lon: 26.14 },
+  chesterfield: { lat: 38.66, lon: -90.58 },
+  jeffersoncity: { lat: 38.58, lon: -92.17 },
+  capegirardeau: { lat: 37.31, lon: -89.52 },
+  wentzville: { lat: 38.81, lon: -90.85 },
+  rayong: { lat: 12.68, lon: 101.28 },
+  huahin: { lat: 12.57, lon: 99.96 },
+  krabi: { lat: 8.09, lon: 98.91 },
+  lampang: { lat: 18.29, lon: 99.51 },
+  bururi: { lat: -3.95, lon: 29.62 },
+  muramvya: { lat: -3.27, lon: 29.61 },
+  dessie: { lat: 11.13, lon: 39.63 },
+  jijiga: { lat: 9.35, lon: 42.8 },
 });
 
 function cartographicOf(position) {
