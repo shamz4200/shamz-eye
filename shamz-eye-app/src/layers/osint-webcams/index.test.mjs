@@ -8616,6 +8616,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   hoima: { lat: 1.43, lon: 31.35 },
   kasese: { lat: 0.18, lon: 30.09 },
   tororo: { lat: 0.69, lon: 34.18 },
+  kayseri: { lat: 38.72, lon: 35.48 },
+  malatya: { lat: 38.31, lon: 38.31 },
+  cankiri: { lat: 40.6, lon: 33.62 },
+  karabuk: { lat: 41.2, lon: 32.63 },
+  traversecity: { lat: 44.76, lon: -85.62 },
+  marquette: { lat: 46.55, lon: -87.4 },
+  porthuron: { lat: 42.97, lon: -82.42 },
+  monroemichigan: { lat: 41.92, lon: -83.4 },
+  miagao: { lat: 10.64, lon: 122.23 },
+  tigbauan: { lat: 10.69, lon: 122.37 },
+  guimbal: { lat: 10.66, lon: 122.32 },
+  janiuay: { lat: 10.95, lon: 122.5 },
+  shinyanga: { lat: -3.66, lon: 33.42 },
+  tabora: { lat: -5.02, lon: 32.8 },
+  kigoma: { lat: -4.88, lon: 29.63 },
+  sumbawanga: { lat: -7.97, lon: 31.62 },
 });
 
 function cartographicOf(position) {
