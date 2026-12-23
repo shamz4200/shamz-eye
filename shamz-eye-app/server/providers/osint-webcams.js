@@ -10048,6 +10048,24 @@ export const WINDY_REGIONS = Object.freeze({
   nekemte: Object.freeze({ lat: 9.09, lon: 36.55, radius: 50 }),
   chingola: Object.freeze({ lat: -12.53, lon: 27.85, radius: 50 }),
   mufulira: Object.freeze({ lat: -12.55, lon: 28.24, radius: 50 }),
+  // Worldwide batch 555 (2026-12-23, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  gyor: Object.freeze({ lat: 47.68, lon: 17.63, radius: 50 }),
+  nyiregyhaza: Object.freeze({ lat: 47.95, lon: 21.72, radius: 50 }),
+  kecskemet: Object.freeze({ lat: 46.9, lon: 19.69, radius: 50 }),
+  szekesfehervar: Object.freeze({ lat: 47.19, lon: 18.41, radius: 50 }),
+  bowlinggreen: Object.freeze({ lat: 36.99, lon: -86.44, radius: 50 }),
+  owensboro: Object.freeze({ lat: 37.77, lon: -87.11, radius: 50 }),
+  richmondkentucky: Object.freeze({ lat: 37.75, lon: -84.29, radius: 50 }),
+  georgetownkentucky: Object.freeze({ lat: 38.21, lon: -84.56, radius: 50 }),
+  kampot: Object.freeze({ lat: 10.61, lon: 104.18, radius: 50 }),
+  pursat: Object.freeze({ lat: 12.54, lon: 103.92, radius: 50 }),
+  kampongthom: Object.freeze({ lat: 12.71, lon: 104.89, radius: 50 }),
+  sisophon: Object.freeze({ lat: 13.59, lon: 102.97, radius: 50 }),
+  luanshya: Object.freeze({ lat: -13.14, lon: 28.4, radius: 50 }),
+  kafue: Object.freeze({ lat: -15.77, lon: 28.18, radius: 50 }),
+  rusape: Object.freeze({ lat: -18.53, lon: 32.12, radius: 50 }),
+  zvishavane: Object.freeze({ lat: -20.33, lon: 30.03, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
