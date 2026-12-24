@@ -9560,6 +9560,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kebili: { lat: 33.7, lon: 8.97 },
   douz: { lat: 33.47, lon: 9.02 },
   nouadhibou: { lat: 20.93, lon: -17.03 },
+  torquay: { lat: 50.46, lon: -3.52 },
+  barnstaple: { lat: 51.08, lon: -4.06 },
+  taunton: { lat: 51.02, lon: -3.1 },
+  yeovil: { lat: 50.94, lon: -2.63 },
+  cuencaecuador: { lat: -2.9, lon: -79.0 },
+  ambato: { lat: -1.25, lon: -78.62 },
+  portoviejo: { lat: -1.05, lon: -80.45 },
+  machala: { lat: -3.26, lon: -79.96 },
+  daegu: { lat: 35.87, lon: 128.6 },
+  incheon: { lat: 37.46, lon: 126.71 },
+  gwangju: { lat: 35.16, lon: 126.85 },
+  daejeon: { lat: 36.35, lon: 127.38 },
+  kaedi: { lat: 16.15, lon: -13.5 },
+  atar: { lat: 20.52, lon: -13.05 },
+  zouerate: { lat: 22.73, lon: -12.47 },
+  damanhur: { lat: 31.04, lon: 30.47 },
 });
 
 function cartographicOf(position) {
