@@ -9192,6 +9192,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   saintpaulreunion: { lat: -21.01, lon: 55.27 },
   saintpierrereunion: { lat: -21.34, lon: 55.48 },
   letampon: { lat: -21.28, lon: 55.52 },
+  klaksvik: { lat: 62.23, lon: -6.59 },
+  runavik: { lat: 62.11, lon: -6.72 },
+  fuglafjordur: { lat: 62.24, lon: -6.81 },
+  vestmanna: { lat: 62.16, lon: -7.17 },
+  hamiltonbermuda: { lat: 32.29, lon: -64.78 },
+  stgeorgesbermuda: { lat: 32.38, lon: -64.68 },
+  somersetvillage: { lat: 32.28, lon: -64.87 },
+  flattsvillage: { lat: 32.33, lon: -64.74 },
+  palikir: { lat: 6.92, lon: 158.19 },
+  tofol: { lat: 5.33, lon: 162.98 },
+  coloniayap: { lat: 9.51, lon: 138.13 },
+  ngerulmud: { lat: 7.5, lon: 134.62 },
+  curepipe: { lat: -20.32, lon: 57.52 },
+  quatrebornes: { lat: -20.27, lon: 57.48 },
+  vacoas: { lat: -20.3, lon: 57.49 },
+  rosehillmauritius: { lat: -20.24, lon: 57.47 },
 });
 
 function cartographicOf(position) {
