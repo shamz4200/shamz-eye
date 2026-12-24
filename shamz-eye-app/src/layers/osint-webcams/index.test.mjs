@@ -9032,6 +9032,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   madaoua: { lat: 14.07, lon: 5.96 },
   magaria: { lat: 12.99, lon: 8.92 },
   mirriah: { lat: 13.71, lon: 9.16 },
+  soroca: { lat: 48.16, lon: 28.3 },
+  orhei: { lat: 47.38, lon: 28.82 },
+  comrat: { lat: 46.3, lon: 28.66 },
+  edinet: { lat: 48.17, lon: 27.3 },
+  bartlett: { lat: 35.2, lon: -89.87 },
+  hendersonville: { lat: 36.3, lon: -86.62 },
+  kingsport: { lat: 36.55, lon: -82.56 },
+  collierville: { lat: 35.04, lon: -89.66 },
+  hpaan: { lat: 16.89, lon: 97.63 },
+  taunggyi: { lat: 20.79, lon: 97.04 },
+  pyay: { lat: 18.82, lon: 95.22 },
+  magway: { lat: 20.15, lon: 94.92 },
+  dogondoutchi: { lat: 13.64, lon: 4.03 },
+  dakoro: { lat: 14.51, lon: 6.76 },
+  moundou: { lat: 8.57, lon: 16.08 },
+  sarh: { lat: 9.15, lon: 18.39 },
 });
 
 function cartographicOf(position) {
