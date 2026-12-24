@@ -9240,6 +9240,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mahebourg: { lat: -20.41, lon: 57.7 },
   flacq: { lat: -20.19, lon: 57.71 },
   bambous: { lat: -20.25, lon: 57.42 },
+  kirkwall: { lat: 58.98, lon: -2.96 },
+  stromness: { lat: 58.96, lon: -3.3 },
+  stornoway: { lat: 58.21, lon: -6.39 },
+  tobermory: { lat: 56.62, lon: -6.07 },
+  lelamentin: { lat: 14.61, lon: -61.0 },
+  schoelcher: { lat: 14.62, lon: -61.1 },
+  pointeapitre: { lat: 16.24, lon: -61.54 },
+  lesabymes: { lat: 16.27, lon: -61.51 },
+  nadi: { lat: -17.78, lon: 177.44 },
+  lautoka: { lat: -17.62, lon: 177.45 },
+  labasa: { lat: -16.43, lon: 179.37 },
+  savusavu: { lat: -16.78, lon: 179.34 },
+  iconi: { lat: -11.74, lon: 43.24 },
+  itsandra: { lat: -11.63, lon: 43.25 },
+  hahaya: { lat: -11.54, lon: 43.27 },
+  ouani: { lat: -12.22, lon: 44.42 },
 });
 
 function cartographicOf(position) {
