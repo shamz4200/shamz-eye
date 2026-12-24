@@ -9352,6 +9352,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   galkayo: { lat: 6.77, lon: 47.43 },
   dhusamareb: { lat: 5.54, lon: 46.39 },
   beledweyne: { lat: 4.74, lon: 45.2 },
+  loughborough: { lat: 52.77, lon: -1.21 },
+  meltonmowbray: { lat: 52.77, lon: -0.89 },
+  marketharborough: { lat: 52.48, lon: -0.92 },
+  oakham: { lat: 52.67, lon: -0.73 },
+  caphaitien: { lat: 19.76, lon: -72.2 },
+  gonaives: { lat: 19.45, lon: -72.68 },
+  lescayes: { lat: 18.2, lon: -73.75 },
+  jacmel: { lat: 18.23, lon: -72.53 },
+  abaiang: { lat: 1.83, lon: 172.97 },
+  marakei: { lat: 2.0, lon: 173.28 },
+  butaritari: { lat: 3.07, lon: 172.79 },
+  makin: { lat: 3.38, lon: 173.0 },
+  alisabieh: { lat: 11.16, lon: 42.71 },
+  dikhil: { lat: 11.1, lon: 42.37 },
+  tadjoura: { lat: 11.79, lon: 42.88 },
+  obock: { lat: 11.97, lon: 43.29 },
 });
 
 function cartographicOf(position) {
