@@ -10390,6 +10390,24 @@ export const WINDY_REGIONS = Object.freeze({
   quatrebornes: Object.freeze({ lat: -20.27, lon: 57.48, radius: 50 }),
   vacoas: Object.freeze({ lat: -20.3, lon: 57.49, radius: 50 }),
   rosehillmauritius: Object.freeze({ lat: -20.24, lon: 57.47, radius: 50 }),
+  // Worldwide batch 574 (2026-12-24, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  santacruzdetenerife: Object.freeze({ lat: 28.47, lon: -16.25, radius: 50 }),
+  lalaguna: Object.freeze({ lat: 28.49, lon: -16.32, radius: 50 }),
+  telde: Object.freeze({ lat: 28.0, lon: -15.42, radius: 50 }),
+  adeje: Object.freeze({ lat: 28.12, lon: -16.72, radius: 50 }),
+  georgetowncayman: Object.freeze({ lat: 19.3, lon: -81.38, radius: 50 }),
+  westbaycayman: Object.freeze({ lat: 19.37, lon: -81.42, radius: 50 }),
+  boddentown: Object.freeze({ lat: 19.28, lon: -81.26, radius: 50 }),
+  eastendcayman: Object.freeze({ lat: 19.3, lon: -81.1, radius: 50 }),
+  punaauia: Object.freeze({ lat: -17.62, lon: -149.61, radius: 50 }),
+  taravao: Object.freeze({ lat: -17.73, lon: -149.28, radius: 50 }),
+  raiatea: Object.freeze({ lat: -16.83, lon: -151.44, radius: 50 }),
+  borabora: Object.freeze({ lat: -16.5, lon: -151.74, radius: 50 }),
+  hurghada: Object.freeze({ lat: 27.26, lon: 33.81, radius: 50 }),
+  sharmelsheikh: Object.freeze({ lat: 27.92, lon: 34.33, radius: 50 }),
+  beaubassin: Object.freeze({ lat: -20.29, lon: 57.46, radius: 50 }),
+  triolet: Object.freeze({ lat: -20.06, lon: 57.55, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
