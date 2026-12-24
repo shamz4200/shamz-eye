@@ -10498,6 +10498,24 @@ export const WINDY_REGIONS = Object.freeze({
   dianibeach: Object.freeze({ lat: -4.28, lon: 39.59, radius: 50 }),
   kilifi: Object.freeze({ lat: -3.63, lon: 39.85, radius: 50 }),
   voi: Object.freeze({ lat: -3.4, lon: 38.57, radius: 50 }),
+  // Worldwide batch 580 (2026-12-24, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  beaumaris: Object.freeze({ lat: 53.26, lon: -4.09, radius: 50 }),
+  caernarfon: Object.freeze({ lat: 53.14, lon: -4.27, radius: 50 }),
+  conwy: Object.freeze({ lat: 53.28, lon: -3.83, radius: 50 }),
+  llandudno: Object.freeze({ lat: 53.32, lon: -3.83, radius: 50 }),
+  sandypointsaintkitts: Object.freeze({ lat: 17.36, lon: -62.82, radius: 50 }),
+  charlestownnevis: Object.freeze({ lat: 17.14, lon: -62.62, radius: 50 }),
+  gingerland: Object.freeze({ lat: 17.16, lon: -62.57, radius: 50 }),
+  plymouthmontserrat: Object.freeze({ lat: 16.71, lon: -62.22, radius: 50 }),
+  kimbe: Object.freeze({ lat: -5.55, lon: 150.15, radius: 50 }),
+  alotau: Object.freeze({ lat: -10.31, lon: 150.46, radius: 50 }),
+  popondetta: Object.freeze({ lat: -8.77, lon: 148.23, radius: 50 }),
+  honiara: Object.freeze({ lat: -9.43, lon: 159.95, radius: 50 }),
+  kwale: Object.freeze({ lat: -4.18, lon: 39.45, radius: 50 }),
+  mariakani: Object.freeze({ lat: -3.87, lon: 39.47, radius: 50 }),
+  wundanyi: Object.freeze({ lat: -3.4, lon: 38.36, radius: 50 }),
+  garsen: Object.freeze({ lat: -2.27, lon: 40.12, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
