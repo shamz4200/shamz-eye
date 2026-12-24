@@ -9256,6 +9256,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   itsandra: { lat: -11.63, lon: 43.25 },
   hahaya: { lat: -11.54, lon: 43.27 },
   ouani: { lat: -12.22, lon: 44.42 },
+  holyhead: { lat: 53.31, lon: -4.63 },
+  llangefni: { lat: 53.26, lon: -4.31 },
+  amlwch: { lat: 53.41, lon: -4.34 },
+  menaibridge: { lat: 53.22, lon: -4.16 },
+  castries: { lat: 14.01, lon: -60.99 },
+  grosislet: { lat: 14.07, lon: -60.95 },
+  vieuxfort: { lat: 13.72, lon: -60.95 },
+  soufrieresaintlucia: { lat: 13.86, lon: -61.06 },
+  avarua: { lat: -21.21, lon: -159.78 },
+  arorangi: { lat: -21.25, lon: -159.82 },
+  alofi: { lat: -19.06, lon: -169.92 },
+  hakupu: { lat: -19.1, lon: -169.78 },
+  portoalegresaotome: { lat: 0.03, lon: 6.53 },
+  ribeiraafonso: { lat: 0.22, lon: 6.73 },
+  santacatarinasaotome: { lat: 0.25, lon: 6.45 },
+  guadalupesaotome: { lat: 0.38, lon: 6.64 },
 });
 
 function cartographicOf(position) {
