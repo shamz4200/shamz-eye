@@ -10408,6 +10408,24 @@ export const WINDY_REGIONS = Object.freeze({
   sharmelsheikh: Object.freeze({ lat: 27.92, lon: 34.33, radius: 50 }),
   beaubassin: Object.freeze({ lat: -20.29, lon: 57.46, radius: 50 }),
   triolet: Object.freeze({ lat: -20.06, lon: 57.55, radius: 50 }),
+  // Worldwide batch 575 (2026-12-24, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  arrecife: Object.freeze({ lat: 28.96, lon: -13.55, radius: 50 }),
+  puertodelrosario: Object.freeze({ lat: 28.5, lon: -13.86, radius: 50 }),
+  santacruzdelapalma: Object.freeze({ lat: 28.68, lon: -17.76, radius: 50 }),
+  losllanos: Object.freeze({ lat: 28.66, lon: -17.92, radius: 50 }),
+  caymanbrac: Object.freeze({ lat: 19.75, lon: -79.88, radius: 50 }),
+  littlecayman: Object.freeze({ lat: 19.7, lon: -80.05, radius: 50 }),
+  providenciales: Object.freeze({ lat: 21.78, lon: -72.27, radius: 50 }),
+  cockburntown: Object.freeze({ lat: 21.47, lon: -71.14, radius: 50 }),
+  nukuhiva: Object.freeze({ lat: -8.91, lon: -140.1, radius: 50 }),
+  rangiroa: Object.freeze({ lat: -14.96, lon: -147.63, radius: 50 }),
+  dumbea: Object.freeze({ lat: -22.15, lon: 166.45, radius: 50 }),
+  montdore: Object.freeze({ lat: -22.28, lon: 166.58, radius: 50 }),
+  goodlands: Object.freeze({ lat: -20.03, lon: 57.66, radius: 50 }),
+  mahebourg: Object.freeze({ lat: -20.41, lon: 57.7, radius: 50 }),
+  flacq: Object.freeze({ lat: -20.19, lon: 57.71, radius: 50 }),
+  bambous: Object.freeze({ lat: -20.25, lon: 57.42, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
