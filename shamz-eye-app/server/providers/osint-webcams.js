@@ -10624,6 +10624,24 @@ export const WINDY_REGIONS = Object.freeze({
   ambo: Object.freeze({ lat: 8.98, lon: 37.85, radius: 50 }),
   woliso: Object.freeze({ lat: 8.54, lon: 37.98, radius: 50 }),
   butajira: Object.freeze({ lat: 8.12, lon: 38.38, radius: 50 }),
+  // Worldwide batch 587 (2026-12-24, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  preston: Object.freeze({ lat: 53.76, lon: -2.7, radius: 50 }),
+  blackpool: Object.freeze({ lat: 53.81, lon: -3.05, radius: 50 }),
+  blackburn: Object.freeze({ lat: 53.75, lon: -2.48, radius: 50 }),
+  burnley: Object.freeze({ lat: 53.79, lon: -2.24, radius: 50 }),
+  alajuela: Object.freeze({ lat: 10.02, lon: -84.21, radius: 50 }),
+  cartago: Object.freeze({ lat: 9.86, lon: -83.92, radius: 50 }),
+  heredia: Object.freeze({ lat: 9.99, lon: -84.12, radius: 50 }),
+  liberiacostarica: Object.freeze({ lat: 10.63, lon: -85.44, radius: 50 }),
+  whangarei: Object.freeze({ lat: -35.73, lon: 174.32, radius: 50 }),
+  kerikeri: Object.freeze({ lat: -35.23, lon: 173.95, radius: 50 }),
+  kaitaia: Object.freeze({ lat: -35.11, lon: 173.26, radius: 50 }),
+  dargaville: Object.freeze({ lat: -35.94, lon: 173.87, radius: 50 }),
+  yambio: Object.freeze({ lat: 4.57, lon: 28.4, radius: 50 }),
+  aweil: Object.freeze({ lat: 8.77, lon: 27.4, radius: 50 }),
+  rumbek: Object.freeze({ lat: 6.81, lon: 29.68, radius: 50 }),
+  bentiu: Object.freeze({ lat: 9.23, lon: 29.8, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
