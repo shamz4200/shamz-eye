@@ -9384,6 +9384,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   assab: { lat: 13.01, lon: 42.74 },
   mendefera: { lat: 14.89, lon: 38.82 },
   adiquala: { lat: 14.63, lon: 38.83 },
+  harrogate: { lat: 53.99, lon: -1.54 },
+  scarborough: { lat: 54.28, lon: -0.4 },
+  whitby: { lat: 54.49, lon: -0.62 },
+  skipton: { lat: 53.96, lon: -2.02 },
+  santiagodecuba: { lat: 20.02, lon: -75.83 },
+  holguin: { lat: 20.89, lon: -76.26 },
+  camaguey: { lat: 21.38, lon: -77.92 },
+  guantanamo: { lat: 20.14, lon: -75.21 },
+  kadavu: { lat: -19.03, lon: 178.32 },
+  ovalau: { lat: -17.77, lon: 178.8 },
+  taveuni: { lat: -16.85, lon: -179.87 },
+  vanuabalavu: { lat: -17.25, lon: -178.95 },
+  mizanteferi: { lat: 7.0, lon: 35.58 },
+  gambela: { lat: 8.25, lon: 34.59 },
+  assosa: { lat: 10.07, lon: 34.53 },
+  goreethiopia: { lat: 8.15, lon: 35.53 },
 });
 
 function cartographicOf(position) {
