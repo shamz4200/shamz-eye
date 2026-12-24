@@ -9576,6 +9576,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   atar: { lat: 20.52, lon: -13.05 },
   zouerate: { lat: 22.73, lon: -12.47 },
   damanhur: { lat: 31.04, lon: 30.47 },
+  swindon: { lat: 51.56, lon: -1.78 },
+  slough: { lat: 51.51, lon: -0.59 },
+  maidenhead: { lat: 51.52, lon: -0.72 },
+  newbury: { lat: 51.4, lon: -1.32 },
+  chiclayo: { lat: -6.77, lon: -79.84 },
+  piura: { lat: -5.19, lon: -80.63 },
+  iquitos: { lat: -3.75, lon: -73.25 },
+  huancayo: { lat: -12.07, lon: -75.2 },
+  taichung: { lat: 24.14, lon: 120.68 },
+  hsinchu: { lat: 24.8, lon: 120.97 },
+  keelung: { lat: 25.13, lon: 121.74 },
+  chiayi: { lat: 23.48, lon: 120.45 },
+  xaixai: { lat: -25.05, lon: 33.64 },
+  inhambane: { lat: -23.86, lon: 35.38 },
+  chimoio: { lat: -19.12, lon: 33.48 },
+  lichinga: { lat: -13.31, lon: 35.24 },
 });
 
 function cartographicOf(position) {
