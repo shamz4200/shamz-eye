@@ -10336,6 +10336,24 @@ export const WINDY_REGIONS = Object.freeze({
   santoantonio: Object.freeze({ lat: 1.64, lon: 7.42, radius: 50 }),
   neves: Object.freeze({ lat: 0.36, lon: 6.55, radius: 50 }),
   santana: Object.freeze({ lat: 0.27, lon: 6.74, radius: 50 }),
+  // Worldwide batch 571 (2026-12-24, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  ghajnsielem: Object.freeze({ lat: 36.03, lon: 14.29, radius: 50 }),
+  castletown: Object.freeze({ lat: 54.07, lon: -4.65, radius: 50 }),
+  porterin: Object.freeze({ lat: 54.08, lon: -4.76, radius: 50 }),
+  ramsey: Object.freeze({ lat: 54.32, lon: -4.38, radius: 50 }),
+  lethem: Object.freeze({ lat: 3.38, lon: -59.8, radius: 50 }),
+  mahdia: Object.freeze({ lat: 5.28, lon: -59.15, radius: 50 }),
+  mabaruma: Object.freeze({ lat: 8.2, lon: -59.78, radius: 50 }),
+  paramaribo: Object.freeze({ lat: 5.85, lon: -55.17, radius: 50 }),
+  nukualofa: Object.freeze({ lat: -21.14, lon: -175.2, radius: 50 }),
+  neiafu: Object.freeze({ lat: -18.65, lon: -173.98, radius: 50 }),
+  ohonua: Object.freeze({ lat: -21.35, lon: -174.93, radius: 50 }),
+  portvila: Object.freeze({ lat: -17.74, lon: 168.31, radius: 50 }),
+  trindade: Object.freeze({ lat: 0.31, lon: 6.67, radius: 50 }),
+  torit: Object.freeze({ lat: 4.41, lon: 32.57, radius: 50 }),
+  aguagrande: Object.freeze({ lat: 0.34, lon: 6.73, radius: 50 }),
+  malakal: Object.freeze({ lat: 9.53, lon: 31.66, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
