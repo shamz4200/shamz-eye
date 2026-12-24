@@ -9208,6 +9208,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   quatrebornes: { lat: -20.27, lon: 57.48 },
   vacoas: { lat: -20.3, lon: 57.49 },
   rosehillmauritius: { lat: -20.24, lon: 57.47 },
+  santacruzdetenerife: { lat: 28.47, lon: -16.25 },
+  lalaguna: { lat: 28.49, lon: -16.32 },
+  telde: { lat: 28.0, lon: -15.42 },
+  adeje: { lat: 28.12, lon: -16.72 },
+  georgetowncayman: { lat: 19.3, lon: -81.38 },
+  westbaycayman: { lat: 19.37, lon: -81.42 },
+  boddentown: { lat: 19.28, lon: -81.26 },
+  eastendcayman: { lat: 19.3, lon: -81.1 },
+  punaauia: { lat: -17.62, lon: -149.61 },
+  taravao: { lat: -17.73, lon: -149.28 },
+  raiatea: { lat: -16.83, lon: -151.44 },
+  borabora: { lat: -16.5, lon: -151.74 },
+  hurghada: { lat: 27.26, lon: 33.81 },
+  sharmelsheikh: { lat: 27.92, lon: 34.33 },
+  beaubassin: { lat: -20.29, lon: 57.46 },
+  triolet: { lat: -20.06, lon: 57.55 },
 });
 
 function cartographicOf(position) {
