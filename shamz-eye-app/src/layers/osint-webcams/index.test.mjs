@@ -9224,6 +9224,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   sharmelsheikh: { lat: 27.92, lon: 34.33 },
   beaubassin: { lat: -20.29, lon: 57.46 },
   triolet: { lat: -20.06, lon: 57.55 },
+  arrecife: { lat: 28.96, lon: -13.55 },
+  puertodelrosario: { lat: 28.5, lon: -13.86 },
+  santacruzdelapalma: { lat: 28.68, lon: -17.76 },
+  losllanos: { lat: 28.66, lon: -17.92 },
+  caymanbrac: { lat: 19.75, lon: -79.88 },
+  littlecayman: { lat: 19.7, lon: -80.05 },
+  providenciales: { lat: 21.78, lon: -72.27 },
+  cockburntown: { lat: 21.47, lon: -71.14 },
+  nukuhiva: { lat: -8.91, lon: -140.1 },
+  rangiroa: { lat: -14.96, lon: -147.63 },
+  dumbea: { lat: -22.15, lon: 166.45 },
+  montdore: { lat: -22.28, lon: 166.58 },
+  goodlands: { lat: -20.03, lon: 57.66 },
+  mahebourg: { lat: -20.41, lon: 57.7 },
+  flacq: { lat: -20.19, lon: 57.71 },
+  bambous: { lat: -20.25, lon: 57.42 },
 });
 
 function cartographicOf(position) {
