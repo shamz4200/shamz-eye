@@ -9112,6 +9112,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   batangafo: { lat: 7.3, lon: 18.3 },
   dekoa: { lat: 6.32, lon: 19.07 },
   grimari: { lat: 5.99, lon: 20.07 },
+  salaspils: { lat: 56.86, lon: 24.35 },
+  cesis: { lat: 57.31, lon: 25.27 },
+  kuldiga: { lat: 56.97, lon: 21.97 },
+  olaine: { lat: 56.79, lon: 23.94 },
+  mariettageorgia: { lat: 33.95, lon: -84.55 },
+  valdosta: { lat: 30.83, lon: -83.28 },
+  smyrnageorgia: { lat: 33.88, lon: -84.51 },
+  dunwoody: { lat: 33.95, lon: -84.33 },
+  mongar: { lat: 27.27, lon: 91.24 },
+  trongsa: { lat: 27.5, lon: 90.51 },
+  haa: { lat: 27.39, lon: 89.28 },
+  tsirang: { lat: 27.02, lon: 90.13 },
+  kouango: { lat: 5.0, lon: 19.99 },
+  mobaye: { lat: 4.32, lon: 21.18 },
+  aconibe: { lat: 1.3, lon: 10.99 },
+  anisoc: { lat: 1.85, lon: 10.76 },
 });
 
 function cartographicOf(position) {
