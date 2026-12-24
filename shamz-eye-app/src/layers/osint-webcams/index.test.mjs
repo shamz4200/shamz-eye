@@ -9176,6 +9176,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   torit: { lat: 4.41, lon: 32.57 },
   aguagrande: { lat: 0.34, lon: 6.73 },
   malakal: { lat: 9.53, lon: 31.66 },
+  gibraltar: { lat: 36.14, lon: -5.35 },
+  stpeterport: { lat: 49.46, lon: -2.54 },
+  alderney: { lat: 49.71, lon: -2.2 },
+  herm: { lat: 49.47, lon: -2.45 },
+  stanleyfalkland: { lat: -51.7, lon: -57.85 },
+  goosegreen: { lat: -51.83, lon: -58.97 },
+  porthoward: { lat: -51.62, lon: -59.52 },
+  foxbay: { lat: -51.95, lon: -60.05 },
+  betio: { lat: 1.36, lon: 172.93 },
+  bairiki: { lat: 1.33, lon: 173.01 },
+  kiritimati: { lat: 1.87, lon: -157.4 },
+  majuro: { lat: 7.12, lon: 171.27 },
+  saintdenisreunion: { lat: -20.88, lon: 55.45 },
+  saintpaulreunion: { lat: -21.01, lon: 55.27 },
+  saintpierrereunion: { lat: -21.34, lon: 55.48 },
+  letampon: { lat: -21.28, lon: 55.52 },
 });
 
 function cartographicOf(position) {
