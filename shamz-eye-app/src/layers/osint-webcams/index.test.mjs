@@ -9128,6 +9128,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mobaye: { lat: 4.32, lon: 21.18 },
   aconibe: { lat: 1.3, lon: 10.99 },
   anisoc: { lat: 1.85, lon: 10.76 },
+  tukums: { lat: 56.97, lon: 23.15 },
+  talsi: { lat: 57.25, lon: 22.59 },
+  birkirkara: { lat: 35.9, lon: 14.47 },
+  zejtun: { lat: 35.86, lon: 14.53 },
+  hinesville: { lat: 31.85, lon: -81.6 },
+  cartersville: { lat: 34.17, lon: -84.8 },
+  carrollton: { lat: 33.58, lon: -85.08 },
+  newnan: { lat: 33.38, lon: -84.8 },
+  samtse: { lat: 26.9, lon: 89.1 },
+  zhemgang: { lat: 27.22, lon: 90.66 },
+  bandarseribegawan: { lat: 4.89, lon: 114.94 },
+  kualabelait: { lat: 4.58, lon: 114.19 },
+  mongomo: { lat: 1.63, lon: 11.32 },
+  evinayong: { lat: 1.45, lon: 10.57 },
+  riaba: { lat: 3.4, lon: 8.77 },
+  nsork: { lat: 1.42, lon: 11.03 },
 });
 
 function cartographicOf(position) {
