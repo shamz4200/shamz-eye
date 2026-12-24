@@ -10822,6 +10822,24 @@ export const WINDY_REGIONS = Object.freeze({
   inhambane: Object.freeze({ lat: -23.86, lon: 35.38, radius: 50 }),
   chimoio: Object.freeze({ lat: -19.12, lon: 33.48, radius: 50 }),
   lichinga: Object.freeze({ lat: -13.31, lon: 35.24, radius: 50 }),
+  // Worldwide batch 598 (2026-12-24, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  aylesbury: Object.freeze({ lat: 51.82, lon: -0.81, radius: 50 }),
+  highwycombe: Object.freeze({ lat: 51.63, lon: -0.75, radius: 50 }),
+  miltonkeynes: Object.freeze({ lat: 52.04, lon: -0.76, radius: 50 }),
+  watford: Object.freeze({ lat: 51.66, lon: -0.4, radius: 50 }),
+  cochabamba: Object.freeze({ lat: -17.39, lon: -66.16, radius: 50 }),
+  sucre: Object.freeze({ lat: -19.02, lon: -65.26, radius: 50 }),
+  oruro: Object.freeze({ lat: -17.97, lon: -67.11, radius: 50 }),
+  potosi: Object.freeze({ lat: -19.59, lon: -65.75, radius: 50 }),
+  dongguan: Object.freeze({ lat: 23.02, lon: 113.75, radius: 50 }),
+  foshan: Object.freeze({ lat: 23.02, lon: 113.12, radius: 50 }),
+  zhuhai: Object.freeze({ lat: 22.27, lon: 113.58, radius: 50 }),
+  zhongshan: Object.freeze({ lat: 22.52, lon: 113.39, radius: 50 }),
+  mbabane: Object.freeze({ lat: -26.31, lon: 31.13, radius: 50 }),
+  manzini: Object.freeze({ lat: -26.48, lon: 31.37, radius: 50 }),
+  lobamba: Object.freeze({ lat: -26.42, lon: 31.2, radius: 50 }),
+  siteki: Object.freeze({ lat: -26.45, lon: 31.95, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
