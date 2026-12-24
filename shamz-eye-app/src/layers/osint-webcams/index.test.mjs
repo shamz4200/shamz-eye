@@ -9016,6 +9016,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   diffa: { lat: 13.31, lon: 12.62 },
   tillaberi: { lat: 14.21, lon: 1.45 },
   birninkonni: { lat: 13.8, lon: 5.25 },
+  tiraspol: { lat: 46.84, lon: 29.64 },
+  bender: { lat: 46.82, lon: 29.48 },
+  cahul: { lat: 45.91, lon: 28.19 },
+  ungheni: { lat: 47.21, lon: 27.8 },
+  murfreesboro: { lat: 35.85, lon: -86.39 },
+  franklintennessee: { lat: 35.93, lon: -86.87 },
+  jacksontennessee: { lat: 35.61, lon: -88.81 },
+  johnsoncity: { lat: 36.31, lon: -82.35 },
+  monywa: { lat: 22.11, lon: 95.14 },
+  sittwe: { lat: 20.15, lon: 92.9 },
+  meiktila: { lat: 20.88, lon: 95.86 },
+  myitkyina: { lat: 25.39, lon: 97.4 },
+  tessaoua: { lat: 13.5, lon: 7.99 },
+  madaoua: { lat: 14.07, lon: 5.96 },
+  magaria: { lat: 12.99, lon: 8.92 },
+  mirriah: { lat: 13.71, lon: 9.16 },
 });
 
 function cartographicOf(position) {
