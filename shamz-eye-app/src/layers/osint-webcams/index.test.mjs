@@ -9160,6 +9160,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   santoantonio: { lat: 1.64, lon: 7.42 },
   neves: { lat: 0.36, lon: 6.55 },
   santana: { lat: 0.27, lon: 6.74 },
+  ghajnsielem: { lat: 36.03, lon: 14.29 },
+  castletown: { lat: 54.07, lon: -4.65 },
+  porterin: { lat: 54.08, lon: -4.76 },
+  ramsey: { lat: 54.32, lon: -4.38 },
+  lethem: { lat: 3.38, lon: -59.8 },
+  mahdia: { lat: 5.28, lon: -59.15 },
+  mabaruma: { lat: 8.2, lon: -59.78 },
+  paramaribo: { lat: 5.85, lon: -55.17 },
+  nukualofa: { lat: -21.14, lon: -175.2 },
+  neiafu: { lat: -18.65, lon: -173.98 },
+  ohonua: { lat: -21.35, lon: -174.93 },
+  portvila: { lat: -17.74, lon: 168.31 },
+  trindade: { lat: 0.31, lon: 6.67 },
+  torit: { lat: 4.41, lon: 32.57 },
+  aguagrande: { lat: 0.34, lon: 6.73 },
+  malakal: { lat: 9.53, lon: 31.66 },
 });
 
 function cartographicOf(position) {
