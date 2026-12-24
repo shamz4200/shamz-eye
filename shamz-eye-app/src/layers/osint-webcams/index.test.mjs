@@ -9464,6 +9464,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   sousse: { lat: 35.83, lon: 10.64 },
   bizerte: { lat: 37.27, lon: 9.87 },
   kairouan: { lat: 35.68, lon: 10.1 },
+  buxton: { lat: 53.26, lon: -1.91 },
+  matlock: { lat: 53.14, lon: -1.55 },
+  ilkeston: { lat: 52.97, lon: -1.31 },
+  longeaton: { lat: 52.9, lon: -1.27 },
+  tegucigalpa: { lat: 14.08, lon: -87.21 },
+  sanpedrosula: { lat: 15.5, lon: -88.03 },
+  laceiba: { lat: 15.78, lon: -86.79 },
+  choloma: { lat: 15.61, lon: -87.95 },
+  lowerhutt: { lat: -41.21, lon: 174.91 },
+  upperhutt: { lat: -41.12, lon: 175.07 },
+  porirua: { lat: -41.13, lon: 174.84 },
+  blenheim: { lat: -41.51, lon: 173.96 },
+  constantine: { lat: 36.36, lon: 6.61 },
+  sidibelabbes: { lat: 35.19, lon: -0.63 },
+  gafsa: { lat: 34.43, lon: 8.78 },
+  monastir: { lat: 35.78, lon: 10.83 },
 });
 
 function cartographicOf(position) {
