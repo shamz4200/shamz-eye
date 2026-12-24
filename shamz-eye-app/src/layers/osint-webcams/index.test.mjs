@@ -9064,6 +9064,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kelo: { lat: 9.31, lon: 15.81 },
   koumra: { lat: 8.91, lon: 17.55 },
   amtiman: { lat: 11.04, lon: 20.28 },
+  falesti: { lat: 47.57, lon: 27.71 },
+  causeni: { lat: 46.64, lon: 29.41 },
+  ialoveni: { lat: 46.94, lon: 28.78 },
+  daugavpils: { lat: 55.87, lon: 26.52 },
+  tuscaloosa: { lat: 33.21, lon: -87.57 },
+  hooveralabama: { lat: 33.41, lon: -86.81 },
+  decaturalabama: { lat: 34.61, lon: -86.98 },
+  madisonalabama: { lat: 34.7, lon: -86.75 },
+  birtamod: { lat: 26.64, lon: 87.99 },
+  damak: { lat: 26.66, lon: 87.7 },
+  janakpur: { lat: 26.73, lon: 85.93 },
+  tulsipur: { lat: 28.13, lon: 82.3 },
+  massakory: { lat: 13.0, lon: 15.73 },
+  biltine: { lat: 14.53, lon: 20.92 },
+  carnot: { lat: 4.94, lon: 15.87 },
+  mbaiki: { lat: 3.87, lon: 18.01 },
 });
 
 function cartographicOf(position) {
