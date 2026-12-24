@@ -9368,6 +9368,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   dikhil: { lat: 11.1, lon: 42.37 },
   tadjoura: { lat: 11.79, lon: 42.88 },
   obock: { lat: 11.97, lon: 43.29 },
+  mansfield: { lat: 53.14, lon: -1.2 },
+  worksop: { lat: 53.3, lon: -1.12 },
+  newarkontrent: { lat: 53.08, lon: -0.81 },
+  retford: { lat: 53.32, lon: -0.94 },
+  portdepaix: { lat: 19.94, lon: -72.83 },
+  hinche: { lat: 19.15, lon: -72.02 },
+  mirebalais: { lat: 18.83, lon: -72.11 },
+  saintmarchaiti: { lat: 19.11, lon: -72.7 },
+  abemama: { lat: 0.42, lon: 173.85 },
+  nonouti: { lat: -0.63, lon: 174.4 },
+  tabiteuea: { lat: -1.35, lon: 174.85 },
+  nikunau: { lat: -1.35, lon: 176.45 },
+  keren: { lat: 15.78, lon: 38.45 },
+  assab: { lat: 13.01, lon: 42.74 },
+  mendefera: { lat: 14.89, lon: 38.82 },
+  adiquala: { lat: 14.63, lon: 38.83 },
 });
 
 function cartographicOf(position) {
