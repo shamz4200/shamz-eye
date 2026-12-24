@@ -9528,6 +9528,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   manouba: { lat: 36.81, lon: 10.1 },
   zaghouan: { lat: 36.4, lon: 10.14 },
   siliana: { lat: 36.08, lon: 9.37 },
+  peterborough: { lat: 52.57, lon: -0.24 },
+  greatyarmouth: { lat: 52.61, lon: 1.73 },
+  lowestoft: { lat: 52.48, lon: 1.75 },
+  kingslynn: { lat: 52.75, lon: 0.4 },
+  mexicali: { lat: 32.63, lon: -115.24 },
+  ensenada: { lat: 31.87, lon: -116.6 },
+  lapazmexico: { lat: 24.14, lon: -110.31 },
+  loscabos: { lat: 22.89, lon: -109.92 },
+  fremantle: { lat: -32.05, lon: 115.75 },
+  mandurah: { lat: -32.53, lon: 115.72 },
+  geraldton: { lat: -28.78, lon: 114.6 },
+  albanywa: { lat: -35.03, lon: 117.88 },
+  elkef: { lat: 36.18, lon: 8.71 },
+  ksarhellal: { lat: 35.65, lon: 10.89 },
+  zarzis: { lat: 33.5, lon: 11.11 },
+  houmtsouk: { lat: 33.88, lon: 10.86 },
 });
 
 function cartographicOf(position) {
