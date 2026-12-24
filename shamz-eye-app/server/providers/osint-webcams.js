@@ -10714,6 +10714,24 @@ export const WINDY_REGIONS = Object.freeze({
   hammamet: Object.freeze({ lat: 36.4, lon: 10.61, radius: 50 }),
   jendouba: Object.freeze({ lat: 36.5, lon: 8.78, radius: 50 }),
   kasserine: Object.freeze({ lat: 35.17, lon: 8.84, radius: 50 }),
+  // Worldwide batch 592 (2026-12-24, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  warwick: Object.freeze({ lat: 52.28, lon: -1.58, radius: 50 }),
+  nuneaton: Object.freeze({ lat: 52.52, lon: -1.47, radius: 50 }),
+  stratforduponavon: Object.freeze({ lat: 52.19, lon: -1.71, radius: 50 }),
+  solihull: Object.freeze({ lat: 52.41, lon: -1.78, radius: 50 }),
+  tuxtlagutierrez: Object.freeze({ lat: 16.75, lon: -93.12, radius: 50 }),
+  oaxaca: Object.freeze({ lat: 17.07, lon: -96.72, radius: 50 }),
+  veracruz: Object.freeze({ lat: 19.19, lon: -96.13, radius: 50 }),
+  xalapa: Object.freeze({ lat: 19.54, lon: -96.93, radius: 50 }),
+  newcastlensw: Object.freeze({ lat: -32.93, lon: 151.78, radius: 50 }),
+  geelong: Object.freeze({ lat: -38.15, lon: 144.36, radius: 50 }),
+  ballarat: Object.freeze({ lat: -37.56, lon: 143.85, radius: 50 }),
+  bendigo: Object.freeze({ lat: -36.76, lon: 144.28, radius: 50 }),
+  sidibouzid: Object.freeze({ lat: 35.04, lon: 9.49, radius: 50 }),
+  medenine: Object.freeze({ lat: 33.35, lon: 10.51, radius: 50 }),
+  tataouine: Object.freeze({ lat: 32.93, lon: 10.45, radius: 50 }),
+  ariana: Object.freeze({ lat: 36.86, lon: 10.19, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
