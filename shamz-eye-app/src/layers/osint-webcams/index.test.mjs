@@ -9096,6 +9096,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   sibut: { lat: 5.74, lon: 19.09 },
   bozoum: { lat: 6.32, lon: 16.38 },
   ebebiyin: { lat: 2.15, lon: 11.33 },
+  rezekne: { lat: 56.51, lon: 27.33 },
+  valmiera: { lat: 57.54, lon: 25.42 },
+  jekabpils: { lat: 56.5, lon: 25.87 },
+  ogre: { lat: 56.82, lon: 24.6 },
+  johnscreek: { lat: 34.03, lon: -84.2 },
+  albanygeorgia: { lat: 31.58, lon: -84.16 },
+  warnerrobins: { lat: 32.61, lon: -83.62 },
+  alpharetta: { lat: 34.08, lon: -84.29 },
+  wangduephodrang: { lat: 27.49, lon: 89.89 },
+  gelephu: { lat: 26.86, lon: 90.48 },
+  samdrupjongkhar: { lat: 26.8, lon: 91.5 },
+  trashigang: { lat: 27.33, lon: 91.55 },
+  ndele: { lat: 8.41, lon: 20.65 },
+  batangafo: { lat: 7.3, lon: 18.3 },
+  dekoa: { lat: 6.32, lon: 19.07 },
+  grimari: { lat: 5.99, lon: 20.07 },
 });
 
 function cartographicOf(position) {
