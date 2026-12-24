@@ -10660,6 +10660,24 @@ export const WINDY_REGIONS = Object.freeze({
   misrata: Object.freeze({ lat: 32.38, lon: 15.09, radius: 50 }),
   tobruk: Object.freeze({ lat: 32.08, lon: 23.96, radius: 50 }),
   sabha: Object.freeze({ lat: 27.04, lon: 14.43, radius: 50 }),
+  // Worldwide batch 589 (2026-12-24, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  shrewsbury: Object.freeze({ lat: 52.71, lon: -2.75, radius: 50 }),
+  telford: Object.freeze({ lat: 52.68, lon: -2.45, radius: 50 }),
+  stokeontrent: Object.freeze({ lat: 53.0, lon: -2.18, radius: 50 }),
+  newcastleunderlyme: Object.freeze({ lat: 53.01, lon: -2.23, radius: 50 }),
+  santaanaelsalvador: Object.freeze({ lat: 13.99, lon: -89.56, radius: 50 }),
+  soyapango: Object.freeze({ lat: 13.71, lon: -89.14, radius: 50 }),
+  santatecla: Object.freeze({ lat: 13.68, lon: -89.28, radius: 50 }),
+  apopa: Object.freeze({ lat: 13.8, lon: -89.18, radius: 50 }),
+  hamiltonnz: Object.freeze({ lat: -37.79, lon: 175.28, radius: 50 }),
+  newplymouth: Object.freeze({ lat: -39.06, lon: 174.08, radius: 50 }),
+  palmerstonnorth: Object.freeze({ lat: -40.36, lon: 175.61, radius: 50 }),
+  hastingsnz: Object.freeze({ lat: -39.64, lon: 176.84, radius: 50 }),
+  sfax: Object.freeze({ lat: 34.74, lon: 10.76, radius: 50 }),
+  sousse: Object.freeze({ lat: 35.83, lon: 10.64, radius: 50 }),
+  bizerte: Object.freeze({ lat: 37.27, lon: 9.87, radius: 50 }),
+  kairouan: Object.freeze({ lat: 35.68, lon: 10.1, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
