@@ -10786,6 +10786,24 @@ export const WINDY_REGIONS = Object.freeze({
   kebili: Object.freeze({ lat: 33.7, lon: 8.97, radius: 50 }),
   douz: Object.freeze({ lat: 33.47, lon: 9.02, radius: 50 }),
   nouadhibou: Object.freeze({ lat: 20.93, lon: -17.03, radius: 50 }),
+  // Worldwide batch 596 (2026-12-24, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  torquay: Object.freeze({ lat: 50.46, lon: -3.52, radius: 50 }),
+  barnstaple: Object.freeze({ lat: 51.08, lon: -4.06, radius: 50 }),
+  taunton: Object.freeze({ lat: 51.02, lon: -3.1, radius: 50 }),
+  yeovil: Object.freeze({ lat: 50.94, lon: -2.63, radius: 50 }),
+  cuencaecuador: Object.freeze({ lat: -2.9, lon: -79.0, radius: 50 }),
+  ambato: Object.freeze({ lat: -1.25, lon: -78.62, radius: 50 }),
+  portoviejo: Object.freeze({ lat: -1.05, lon: -80.45, radius: 50 }),
+  machala: Object.freeze({ lat: -3.26, lon: -79.96, radius: 50 }),
+  daegu: Object.freeze({ lat: 35.87, lon: 128.6, radius: 50 }),
+  incheon: Object.freeze({ lat: 37.46, lon: 126.71, radius: 50 }),
+  gwangju: Object.freeze({ lat: 35.16, lon: 126.85, radius: 50 }),
+  daejeon: Object.freeze({ lat: 36.35, lon: 127.38, radius: 50 }),
+  kaedi: Object.freeze({ lat: 16.15, lon: -13.5, radius: 50 }),
+  atar: Object.freeze({ lat: 20.52, lon: -13.05, radius: 50 }),
+  zouerate: Object.freeze({ lat: 22.73, lon: -12.47, radius: 50 }),
+  damanhur: Object.freeze({ lat: 31.04, lon: 30.47, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
