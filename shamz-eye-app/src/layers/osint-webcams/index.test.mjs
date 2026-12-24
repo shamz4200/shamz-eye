@@ -9496,6 +9496,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   hammamet: { lat: 36.4, lon: 10.61 },
   jendouba: { lat: 36.5, lon: 8.78 },
   kasserine: { lat: 35.17, lon: 8.84 },
+  warwick: { lat: 52.28, lon: -1.58 },
+  nuneaton: { lat: 52.52, lon: -1.47 },
+  stratforduponavon: { lat: 52.19, lon: -1.71 },
+  solihull: { lat: 52.41, lon: -1.78 },
+  tuxtlagutierrez: { lat: 16.75, lon: -93.12 },
+  oaxaca: { lat: 17.07, lon: -96.72 },
+  veracruz: { lat: 19.19, lon: -96.13 },
+  xalapa: { lat: 19.54, lon: -96.93 },
+  newcastlensw: { lat: -32.93, lon: 151.78 },
+  geelong: { lat: -38.15, lon: 144.36 },
+  ballarat: { lat: -37.56, lon: 143.85 },
+  bendigo: { lat: -36.76, lon: 144.28 },
+  sidibouzid: { lat: 35.04, lon: 9.49 },
+  medenine: { lat: 33.35, lon: 10.51 },
+  tataouine: { lat: 32.93, lon: 10.45 },
+  ariana: { lat: 36.86, lon: 10.19 },
 });
 
 function cartographicOf(position) {
