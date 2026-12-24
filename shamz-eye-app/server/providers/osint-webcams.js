@@ -10138,6 +10138,24 @@ export const WINDY_REGIONS = Object.freeze({
   orapa: Object.freeze({ lat: -21.32, lon: 25.37, radius: 50 }),
   kasane: Object.freeze({ lat: -17.8, lon: 25.15, radius: 50 }),
   kati: Object.freeze({ lat: 12.74, lon: -8.07, radius: 50 }),
+  // Worldwide batch 560 (2026-12-23, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  kamnik: Object.freeze({ lat: 46.23, lon: 14.61, radius: 50 }),
+  novagorica: Object.freeze({ lat: 45.96, lon: 13.65, radius: 50 }),
+  domzale: Object.freeze({ lat: 46.14, lon: 14.6, radius: 50 }),
+  skofjaloka: Object.freeze({ lat: 46.17, lon: 14.31, radius: 50 }),
+  texarkana: Object.freeze({ lat: 33.43, lon: -94.04, radius: 50 }),
+  russellvillearansas: Object.freeze({ lat: 35.28, lon: -93.13, radius: 50 }),
+  blytheville: Object.freeze({ lat: 35.93, lon: -89.92, radius: 50 }),
+  eldoradoarkansas: Object.freeze({ lat: 33.21, lon: -92.66, radius: 50 }),
+  sekong: Object.freeze({ lat: 15.34, lon: 106.72, radius: 50 }),
+  paksan: Object.freeze({ lat: 18.38, lon: 103.66, radius: 50 }),
+  vangvieng: Object.freeze({ lat: 18.92, lon: 102.45, radius: 50 }),
+  sayaboury: Object.freeze({ lat: 19.25, lon: 101.75, radius: 50 }),
+  sanmali: Object.freeze({ lat: 13.3, lon: -4.9, radius: 50 }),
+  kolokani: Object.freeze({ lat: 13.58, lon: -8.03, radius: 50 }),
+  hounde: Object.freeze({ lat: 11.49, lon: -3.52, radius: 50 }),
+  boromo: Object.freeze({ lat: 11.75, lon: -2.93, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
