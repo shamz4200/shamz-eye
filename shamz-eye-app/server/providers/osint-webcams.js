@@ -10516,6 +10516,24 @@ export const WINDY_REGIONS = Object.freeze({
   mariakani: Object.freeze({ lat: -3.87, lon: 39.47, radius: 50 }),
   wundanyi: Object.freeze({ lat: -3.4, lon: 38.36, radius: 50 }),
   garsen: Object.freeze({ lat: -2.27, lon: 40.12, radius: 50 }),
+  // Worldwide batch 581 (2026-12-24, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  colwynbay: Object.freeze({ lat: 53.29, lon: -3.72, radius: 50 }),
+  rhyl: Object.freeze({ lat: 53.32, lon: -3.49, radius: 50 }),
+  prestatyn: Object.freeze({ lat: 53.33, lon: -3.4, radius: 50 }),
+  carmarthen: Object.freeze({ lat: 51.86, lon: -4.31, radius: 50 }),
+  brades: Object.freeze({ lat: 16.79, lon: -62.21, radius: 50 }),
+  thevalleyanguilla: Object.freeze({ lat: 18.22, lon: -63.06, radius: 50 }),
+  blowingpoint: Object.freeze({ lat: 18.18, lon: -63.09, radius: 50 }),
+  marigotsaintmartin: Object.freeze({ lat: 18.07, lon: -63.08, radius: 50 }),
+  auki: Object.freeze({ lat: -8.77, lon: 160.7, radius: 50 }),
+  kirakira: Object.freeze({ lat: -10.45, lon: 161.92, radius: 50 }),
+  lata: Object.freeze({ lat: -10.72, lon: 165.8, radius: 50 }),
+  luganville: Object.freeze({ lat: -15.51, lon: 167.18, radius: 50 }),
+  kitui: Object.freeze({ lat: -1.37, lon: 38.01, radius: 50 }),
+  isiolo: Object.freeze({ lat: 0.35, lon: 37.58, radius: 50 }),
+  nanyuki: Object.freeze({ lat: 0.01, lon: 37.07, radius: 50 }),
+  kajiado: Object.freeze({ lat: -1.85, lon: 36.78, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
