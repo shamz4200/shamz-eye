@@ -9592,6 +9592,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   inhambane: { lat: -23.86, lon: 35.38 },
   chimoio: { lat: -19.12, lon: 33.48 },
   lichinga: { lat: -13.31, lon: 35.24 },
+  aylesbury: { lat: 51.82, lon: -0.81 },
+  highwycombe: { lat: 51.63, lon: -0.75 },
+  miltonkeynes: { lat: 52.04, lon: -0.76 },
+  watford: { lat: 51.66, lon: -0.4 },
+  cochabamba: { lat: -17.39, lon: -66.16 },
+  sucre: { lat: -19.02, lon: -65.26 },
+  oruro: { lat: -17.97, lon: -67.11 },
+  potosi: { lat: -19.59, lon: -65.75 },
+  dongguan: { lat: 23.02, lon: 113.75 },
+  foshan: { lat: 23.02, lon: 113.12 },
+  zhuhai: { lat: 22.27, lon: 113.58 },
+  zhongshan: { lat: 22.52, lon: 113.39 },
+  mbabane: { lat: -26.31, lon: 31.13 },
+  manzini: { lat: -26.48, lon: 31.37 },
+  lobamba: { lat: -26.42, lon: 31.2 },
+  siteki: { lat: -26.45, lon: 31.95 },
 });
 
 function cartographicOf(position) {
