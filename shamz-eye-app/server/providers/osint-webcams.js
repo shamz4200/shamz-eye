@@ -10354,6 +10354,24 @@ export const WINDY_REGIONS = Object.freeze({
   torit: Object.freeze({ lat: 4.41, lon: 32.57, radius: 50 }),
   aguagrande: Object.freeze({ lat: 0.34, lon: 6.73, radius: 50 }),
   malakal: Object.freeze({ lat: 9.53, lon: 31.66, radius: 50 }),
+  // Worldwide batch 572 (2026-12-24, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  gibraltar: Object.freeze({ lat: 36.14, lon: -5.35, radius: 50 }),
+  stpeterport: Object.freeze({ lat: 49.46, lon: -2.54, radius: 50 }),
+  alderney: Object.freeze({ lat: 49.71, lon: -2.2, radius: 50 }),
+  herm: Object.freeze({ lat: 49.47, lon: -2.45, radius: 50 }),
+  stanleyfalkland: Object.freeze({ lat: -51.7, lon: -57.85, radius: 50 }),
+  goosegreen: Object.freeze({ lat: -51.83, lon: -58.97, radius: 50 }),
+  porthoward: Object.freeze({ lat: -51.62, lon: -59.52, radius: 50 }),
+  foxbay: Object.freeze({ lat: -51.95, lon: -60.05, radius: 50 }),
+  betio: Object.freeze({ lat: 1.36, lon: 172.93, radius: 50 }),
+  bairiki: Object.freeze({ lat: 1.33, lon: 173.01, radius: 50 }),
+  kiritimati: Object.freeze({ lat: 1.87, lon: -157.4, radius: 50 }),
+  majuro: Object.freeze({ lat: 7.12, lon: 171.27, radius: 50 }),
+  saintdenisreunion: Object.freeze({ lat: -20.88, lon: 55.45, radius: 50 }),
+  saintpaulreunion: Object.freeze({ lat: -21.01, lon: 55.27, radius: 50 }),
+  saintpierrereunion: Object.freeze({ lat: -21.34, lon: 55.48, radius: 50 }),
+  letampon: Object.freeze({ lat: -21.28, lon: 55.52, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
