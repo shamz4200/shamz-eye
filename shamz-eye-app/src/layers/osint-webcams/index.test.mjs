@@ -9144,6 +9144,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   evinayong: { lat: 1.45, lon: 10.57 },
   riaba: { lat: 3.4, lon: 8.77 },
   nsork: { lat: 1.42, lon: 11.03 },
+  rabatmalta: { lat: 35.88, lon: 14.4 },
+  marsaskala: { lat: 35.86, lon: 14.57 },
+  mellieha: { lat: 35.96, lon: 14.36 },
+  stpaulsbay: { lat: 35.95, lon: 14.4 },
+  sanignacio: { lat: 17.16, lon: -89.07 },
+  puntagorda: { lat: 16.1, lon: -88.81 },
+  benqueviejo: { lat: 17.08, lon: -89.14 },
+  newamsterdam: { lat: 6.25, lon: -57.52 },
+  siumu: { lat: -14.01, lon: -171.8 },
+  lalomanu: { lat: -14.04, lon: -171.45 },
+  nasinu: { lat: -18.08, lon: 178.53 },
+  bafiji: { lat: -17.53, lon: 177.68 },
+  santamariacapeverde: { lat: 16.6, lon: -22.9 },
+  santoantonio: { lat: 1.64, lon: 7.42 },
+  neves: { lat: 0.36, lon: 6.55 },
+  santana: { lat: 0.27, lon: 6.74 },
 });
 
 function cartographicOf(position) {
