@@ -10696,6 +10696,24 @@ export const WINDY_REGIONS = Object.freeze({
   sidibelabbes: Object.freeze({ lat: 35.19, lon: -0.63, radius: 50 }),
   gafsa: Object.freeze({ lat: 34.43, lon: 8.78, radius: 50 }),
   monastir: Object.freeze({ lat: 35.78, lon: 10.83, radius: 50 }),
+  // Worldwide batch 591 (2026-12-24, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  cheltenham: Object.freeze({ lat: 51.9, lon: -2.08, radius: 50 }),
+  stroud: Object.freeze({ lat: 51.75, lon: -2.22, radius: 50 }),
+  tewkesbury: Object.freeze({ lat: 51.99, lon: -2.16, radius: 50 }),
+  cirencester: Object.freeze({ lat: 51.72, lon: -1.97, radius: 50 }),
+  playadelcarmen: Object.freeze({ lat: 20.63, lon: -87.07, radius: 50 }),
+  tulum: Object.freeze({ lat: 20.21, lon: -87.43, radius: 50 }),
+  campeche: Object.freeze({ lat: 19.85, lon: -90.53, radius: 50 }),
+  villahermosa: Object.freeze({ lat: 17.99, lon: -92.93, radius: 50 }),
+  launceston: Object.freeze({ lat: -41.44, lon: 147.14, radius: 50 }),
+  devonport: Object.freeze({ lat: -41.18, lon: 146.36, radius: 50 }),
+  burnie: Object.freeze({ lat: -41.05, lon: 145.91, radius: 50 }),
+  wollongong: Object.freeze({ lat: -34.43, lon: 150.88, radius: 50 }),
+  nabeul: Object.freeze({ lat: 36.45, lon: 10.74, radius: 50 }),
+  hammamet: Object.freeze({ lat: 36.4, lon: 10.61, radius: 50 }),
+  jendouba: Object.freeze({ lat: 36.5, lon: 8.78, radius: 50 }),
+  kasserine: Object.freeze({ lat: 35.17, lon: 8.84, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
