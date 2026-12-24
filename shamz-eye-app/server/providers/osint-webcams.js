@@ -10534,6 +10534,24 @@ export const WINDY_REGIONS = Object.freeze({
   isiolo: Object.freeze({ lat: 0.35, lon: 37.58, radius: 50 }),
   nanyuki: Object.freeze({ lat: 0.01, lon: 37.07, radius: 50 }),
   kajiado: Object.freeze({ lat: -1.85, lon: 36.78, radius: 50 }),
+  // Worldwide batch 582 (2026-12-24, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  lichfield: Object.freeze({ lat: 52.68, lon: -1.83, radius: 50 }),
+  burtonupontrent: Object.freeze({ lat: 52.81, lon: -1.63, radius: 50 }),
+  tamworth: Object.freeze({ lat: 52.63, lon: -1.69, radius: 50 }),
+  cannock: Object.freeze({ lat: 52.69, lon: -2.03, radius: 50 }),
+  montegobay: Object.freeze({ lat: 18.47, lon: -77.92, radius: 50 }),
+  spanishtownjamaica: Object.freeze({ lat: 18.0, lon: -76.95, radius: 50 }),
+  portmore: Object.freeze({ lat: 17.95, lon: -76.88, radius: 50 }),
+  mandevillejamaica: Object.freeze({ lat: 18.04, lon: -77.51, radius: 50 }),
+  kolonia: Object.freeze({ lat: 6.96, lon: 158.21, radius: 50 }),
+  ebeye: Object.freeze({ lat: 8.78, lon: 167.74, radius: 50 }),
+  jaluit: Object.freeze({ lat: 5.92, lon: 169.64, radius: 50 }),
+  wotje: Object.freeze({ lat: 9.46, lon: 170.24, radius: 50 }),
+  garowe: Object.freeze({ lat: 8.4, lon: 48.48, radius: 50 }),
+  galkayo: Object.freeze({ lat: 6.77, lon: 47.43, radius: 50 }),
+  dhusamareb: Object.freeze({ lat: 5.54, lon: 46.39, radius: 50 }),
+  beledweyne: Object.freeze({ lat: 4.74, lon: 45.2, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
