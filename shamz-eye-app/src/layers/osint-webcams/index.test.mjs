@@ -8984,6 +8984,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   orapa: { lat: -21.32, lon: 25.37 },
   kasane: { lat: -17.8, lon: 25.15 },
   kati: { lat: 12.74, lon: -8.07 },
+  kamnik: { lat: 46.23, lon: 14.61 },
+  novagorica: { lat: 45.96, lon: 13.65 },
+  domzale: { lat: 46.14, lon: 14.6 },
+  skofjaloka: { lat: 46.17, lon: 14.31 },
+  texarkana: { lat: 33.43, lon: -94.04 },
+  russellvillearansas: { lat: 35.28, lon: -93.13 },
+  blytheville: { lat: 35.93, lon: -89.92 },
+  eldoradoarkansas: { lat: 33.21, lon: -92.66 },
+  sekong: { lat: 15.34, lon: 106.72 },
+  paksan: { lat: 18.38, lon: 103.66 },
+  vangvieng: { lat: 18.92, lon: 102.45 },
+  sayaboury: { lat: 19.25, lon: 101.75 },
+  sanmali: { lat: 13.3, lon: -4.9 },
+  kolokani: { lat: 13.58, lon: -8.03 },
+  hounde: { lat: 11.49, lon: -3.52 },
+  boromo: { lat: 11.75, lon: -2.93 },
 });
 
 function cartographicOf(position) {
