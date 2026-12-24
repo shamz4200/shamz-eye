@@ -9080,6 +9080,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   biltine: { lat: 14.53, lon: 20.92 },
   carnot: { lat: 4.94, lon: 15.87 },
   mbaiki: { lat: 3.87, lon: 18.01 },
+  liepaja: { lat: 56.51, lon: 21.01 },
+  jelgava: { lat: 56.65, lon: 23.71 },
+  jurmala: { lat: 56.97, lon: 23.77 },
+  ventspils: { lat: 57.39, lon: 21.56 },
+  savannah: { lat: 32.08, lon: -81.09 },
+  macon: { lat: 32.84, lon: -83.63 },
+  athensgeorgia: { lat: 33.95, lon: -83.36 },
+  sandysprings: { lat: 33.93, lon: -84.37 },
+  thimphu: { lat: 27.47, lon: 89.59 },
+  phuentsholing: { lat: 26.86, lon: 89.39 },
+  paro: { lat: 27.43, lon: 89.42 },
+  punakha: { lat: 27.58, lon: 89.88 },
+  kagabandoro: { lat: 7.0, lon: 19.18 },
+  sibut: { lat: 5.74, lon: 19.09 },
+  bozoum: { lat: 6.32, lon: 16.38 },
+  ebebiyin: { lat: 2.15, lon: 11.33 },
 });
 
 function cartographicOf(position) {
