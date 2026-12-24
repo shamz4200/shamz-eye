@@ -9432,6 +9432,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   aweil: { lat: 8.77, lon: 27.4 },
   rumbek: { lat: 6.81, lon: 29.68 },
   bentiu: { lat: 9.23, lon: 29.8 },
+  chester: { lat: 53.19, lon: -2.89 },
+  crewe: { lat: 53.1, lon: -2.44 },
+  macclesfield: { lat: 53.26, lon: -2.13 },
+  warrington: { lat: 53.39, lon: -2.6 },
+  colonpanama: { lat: 9.35, lon: -79.9 },
+  davidpanama: { lat: 8.43, lon: -82.43 },
+  santiagopanama: { lat: 8.1, lon: -80.97 },
+  penonome: { lat: 8.52, lon: -80.36 },
+  tauranga: { lat: -37.69, lon: 176.17 },
+  rotorua: { lat: -38.14, lon: 176.25 },
+  taupo: { lat: -38.69, lon: 176.07 },
+  whakatane: { lat: -37.95, lon: 176.91 },
+  benghazi: { lat: 32.12, lon: 20.07 },
+  misrata: { lat: 32.38, lon: 15.09 },
+  tobruk: { lat: 32.08, lon: 23.96 },
+  sabha: { lat: 27.04, lon: 14.43 },
 });
 
 function cartographicOf(position) {
