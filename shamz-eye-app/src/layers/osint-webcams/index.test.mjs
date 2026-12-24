@@ -9000,6 +9000,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kolokani: { lat: 13.58, lon: -8.03 },
   hounde: { lat: 11.49, lon: -3.52 },
   boromo: { lat: 11.75, lon: -2.93 },
+  izola: { lat: 45.54, lon: 13.66 },
+  murskasobota: { lat: 46.66, lon: 16.17 },
+  postojna: { lat: 45.77, lon: 14.21 },
+  balti: { lat: 47.76, lon: 27.93 },
+  westmemphis: { lat: 35.15, lon: -90.18 },
+  paragould: { lat: 36.06, lon: -90.49 },
+  greenvillemississippi: { lat: 33.41, lon: -91.06 },
+  clarksville: { lat: 36.53, lon: -87.36 },
+  naypyidaw: { lat: 19.76, lon: 96.17 },
+  mawlamyine: { lat: 16.49, lon: 97.63 },
+  bagomyanmar: { lat: 17.34, lon: 96.48 },
+  pathein: { lat: 16.78, lon: 94.73 },
+  dosso: { lat: 13.05, lon: 3.19 },
+  diffa: { lat: 13.31, lon: 12.62 },
+  tillaberi: { lat: 14.21, lon: 1.45 },
+  birninkonni: { lat: 13.8, lon: 5.25 },
 });
 
 function cartographicOf(position) {
