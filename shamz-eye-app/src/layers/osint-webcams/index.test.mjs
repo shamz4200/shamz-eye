@@ -9544,6 +9544,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ksarhellal: { lat: 35.65, lon: 10.89 },
   zarzis: { lat: 33.5, lon: 11.11 },
   houmtsouk: { lat: 33.88, lon: 10.86 },
+  portsmouth: { lat: 50.8, lon: -1.09 },
+  bournemouth: { lat: 50.72, lon: -1.88 },
+  poole: { lat: 50.72, lon: -1.99 },
+  winchester: { lat: 51.06, lon: -1.31 },
+  bucaramanga: { lat: 7.12, lon: -73.13 },
+  cucuta: { lat: 7.89, lon: -72.5 },
+  pereira: { lat: 4.81, lon: -75.7 },
+  manizales: { lat: 5.07, lon: -75.52 },
+  asahikawa: { lat: 43.77, lon: 142.36 },
+  hakodate: { lat: 41.77, lon: 140.73 },
+  aomori: { lat: 40.82, lon: 140.74 },
+  morioka: { lat: 39.7, lon: 141.15 },
+  tozeur: { lat: 33.92, lon: 8.13 },
+  kebili: { lat: 33.7, lon: 8.97 },
+  douz: { lat: 33.47, lon: 9.02 },
+  nouadhibou: { lat: 20.93, lon: -17.03 },
 });
 
 function cartographicOf(position) {
