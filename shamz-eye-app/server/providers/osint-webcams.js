@@ -10750,6 +10750,24 @@ export const WINDY_REGIONS = Object.freeze({
   manouba: Object.freeze({ lat: 36.81, lon: 10.1, radius: 50 }),
   zaghouan: Object.freeze({ lat: 36.4, lon: 10.14, radius: 50 }),
   siliana: Object.freeze({ lat: 36.08, lon: 9.37, radius: 50 }),
+  // Worldwide batch 594 (2026-12-24, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  peterborough: Object.freeze({ lat: 52.57, lon: -0.24, radius: 50 }),
+  greatyarmouth: Object.freeze({ lat: 52.61, lon: 1.73, radius: 50 }),
+  lowestoft: Object.freeze({ lat: 52.48, lon: 1.75, radius: 50 }),
+  kingslynn: Object.freeze({ lat: 52.75, lon: 0.4, radius: 50 }),
+  mexicali: Object.freeze({ lat: 32.63, lon: -115.24, radius: 50 }),
+  ensenada: Object.freeze({ lat: 31.87, lon: -116.6, radius: 50 }),
+  lapazmexico: Object.freeze({ lat: 24.14, lon: -110.31, radius: 50 }),
+  loscabos: Object.freeze({ lat: 22.89, lon: -109.92, radius: 50 }),
+  fremantle: Object.freeze({ lat: -32.05, lon: 115.75, radius: 50 }),
+  mandurah: Object.freeze({ lat: -32.53, lon: 115.72, radius: 50 }),
+  geraldton: Object.freeze({ lat: -28.78, lon: 114.6, radius: 50 }),
+  albanywa: Object.freeze({ lat: -35.03, lon: 117.88, radius: 50 }),
+  elkef: Object.freeze({ lat: 36.18, lon: 8.71, radius: 50 }),
+  ksarhellal: Object.freeze({ lat: 35.65, lon: 10.89, radius: 50 }),
+  zarzis: Object.freeze({ lat: 33.5, lon: 11.11, radius: 50 }),
+  houmtsouk: Object.freeze({ lat: 33.88, lon: 10.86, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
