@@ -10570,6 +10570,24 @@ export const WINDY_REGIONS = Object.freeze({
   dikhil: Object.freeze({ lat: 11.1, lon: 42.37, radius: 50 }),
   tadjoura: Object.freeze({ lat: 11.79, lon: 42.88, radius: 50 }),
   obock: Object.freeze({ lat: 11.97, lon: 43.29, radius: 50 }),
+  // Worldwide batch 584 (2026-12-24, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  mansfield: Object.freeze({ lat: 53.14, lon: -1.2, radius: 50 }),
+  worksop: Object.freeze({ lat: 53.3, lon: -1.12, radius: 50 }),
+  newarkontrent: Object.freeze({ lat: 53.08, lon: -0.81, radius: 50 }),
+  retford: Object.freeze({ lat: 53.32, lon: -0.94, radius: 50 }),
+  portdepaix: Object.freeze({ lat: 19.94, lon: -72.83, radius: 50 }),
+  hinche: Object.freeze({ lat: 19.15, lon: -72.02, radius: 50 }),
+  mirebalais: Object.freeze({ lat: 18.83, lon: -72.11, radius: 50 }),
+  saintmarchaiti: Object.freeze({ lat: 19.11, lon: -72.7, radius: 50 }),
+  abemama: Object.freeze({ lat: 0.42, lon: 173.85, radius: 50 }),
+  nonouti: Object.freeze({ lat: -0.63, lon: 174.4, radius: 50 }),
+  tabiteuea: Object.freeze({ lat: -1.35, lon: 174.85, radius: 50 }),
+  nikunau: Object.freeze({ lat: -1.35, lon: 176.45, radius: 50 }),
+  keren: Object.freeze({ lat: 15.78, lon: 38.45, radius: 50 }),
+  assab: Object.freeze({ lat: 13.01, lon: 42.74, radius: 50 }),
+  mendefera: Object.freeze({ lat: 14.89, lon: 38.82, radius: 50 }),
+  adiquala: Object.freeze({ lat: 14.63, lon: 38.83, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
