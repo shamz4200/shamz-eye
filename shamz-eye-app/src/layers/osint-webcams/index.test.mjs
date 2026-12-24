@@ -9288,6 +9288,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mkoani: { lat: -5.37, lon: 39.65 },
   micheweni: { lat: -4.95, lon: 39.82 },
   tumbe: { lat: -4.99, lon: 39.79 },
+  aberystwyth: { lat: 52.41, lon: -4.08 },
+  cardigan: { lat: 52.08, lon: -4.66 },
+  fishguard: { lat: 52.01, lon: -4.98 },
+  tenby: { lat: 51.67, lon: -4.7 },
+  stjohnsantigua: { lat: 17.12, lon: -61.85 },
+  allsaintsantigua: { lat: 17.06, lon: -61.79 },
+  falmouthantigua: { lat: 17.02, lon: -61.77 },
+  basseterre: { lat: 17.3, lon: -62.72 },
+  portmoresby: { lat: -9.44, lon: 147.18 },
+  wewak: { lat: -3.58, lon: 143.63 },
+  goroka: { lat: -6.08, lon: 145.39 },
+  mounthagen: { lat: -5.86, lon: 144.23 },
+  watamu: { lat: -3.36, lon: 40.02 },
+  dianibeach: { lat: -4.28, lon: 39.59 },
+  kilifi: { lat: -3.63, lon: 39.85 },
+  voi: { lat: -3.4, lon: 38.57 },
 });
 
 function cartographicOf(position) {
