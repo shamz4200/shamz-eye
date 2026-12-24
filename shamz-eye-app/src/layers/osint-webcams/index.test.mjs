@@ -9400,6 +9400,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   gambela: { lat: 8.25, lon: 34.59 },
   assosa: { lat: 10.07, lon: 34.53 },
   goreethiopia: { lat: 8.15, lon: 35.53 },
+  ripon: { lat: 54.14, lon: -1.52 },
+  northallerton: { lat: 54.34, lon: -1.43 },
+  thirsk: { lat: 54.23, lon: -1.34 },
+  pickering: { lat: 54.25, lon: -0.78 },
+  bayamo: { lat: 20.38, lon: -76.64 },
+  lastunas: { lat: 20.96, lon: -76.95 },
+  cienfuegos: { lat: 22.15, lon: -80.45 },
+  pinardelrio: { lat: 22.42, lon: -83.7 },
+  lakeba: { lat: -18.22, lon: -178.78 },
+  rotuma: { lat: -12.5, lon: 177.08 },
+  yasawa: { lat: -16.78, lon: 177.48 },
+  beqa: { lat: -18.4, lon: 178.13 },
+  bedelle: { lat: 8.45, lon: 36.35 },
+  ambo: { lat: 8.98, lon: 37.85 },
+  woliso: { lat: 8.54, lon: 37.98 },
+  butajira: { lat: 8.12, lon: 38.38 },
 });
 
 function cartographicOf(position) {
