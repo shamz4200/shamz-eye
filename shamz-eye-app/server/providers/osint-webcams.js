@@ -10444,6 +10444,24 @@ export const WINDY_REGIONS = Object.freeze({
   itsandra: Object.freeze({ lat: -11.63, lon: 43.25, radius: 50 }),
   hahaya: Object.freeze({ lat: -11.54, lon: 43.27, radius: 50 }),
   ouani: Object.freeze({ lat: -12.22, lon: 44.42, radius: 50 }),
+  // Worldwide batch 577 (2026-12-24, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  holyhead: Object.freeze({ lat: 53.31, lon: -4.63, radius: 50 }),
+  llangefni: Object.freeze({ lat: 53.26, lon: -4.31, radius: 50 }),
+  amlwch: Object.freeze({ lat: 53.41, lon: -4.34, radius: 50 }),
+  menaibridge: Object.freeze({ lat: 53.22, lon: -4.16, radius: 50 }),
+  castries: Object.freeze({ lat: 14.01, lon: -60.99, radius: 50 }),
+  grosislet: Object.freeze({ lat: 14.07, lon: -60.95, radius: 50 }),
+  vieuxfort: Object.freeze({ lat: 13.72, lon: -60.95, radius: 50 }),
+  soufrieresaintlucia: Object.freeze({ lat: 13.86, lon: -61.06, radius: 50 }),
+  avarua: Object.freeze({ lat: -21.21, lon: -159.78, radius: 50 }),
+  arorangi: Object.freeze({ lat: -21.25, lon: -159.82, radius: 50 }),
+  alofi: Object.freeze({ lat: -19.06, lon: -169.92, radius: 50 }),
+  hakupu: Object.freeze({ lat: -19.1, lon: -169.78, radius: 50 }),
+  portoalegresaotome: Object.freeze({ lat: 0.03, lon: 6.53, radius: 50 }),
+  ribeiraafonso: Object.freeze({ lat: 0.22, lon: 6.73, radius: 50 }),
+  santacatarinasaotome: Object.freeze({ lat: 0.25, lon: 6.45, radius: 50 }),
+  guadalupesaotome: Object.freeze({ lat: 0.38, lon: 6.64, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
