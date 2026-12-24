@@ -9336,6 +9336,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   isiolo: { lat: 0.35, lon: 37.58 },
   nanyuki: { lat: 0.01, lon: 37.07 },
   kajiado: { lat: -1.85, lon: 36.78 },
+  lichfield: { lat: 52.68, lon: -1.83 },
+  burtonupontrent: { lat: 52.81, lon: -1.63 },
+  tamworth: { lat: 52.63, lon: -1.69 },
+  cannock: { lat: 52.69, lon: -2.03 },
+  montegobay: { lat: 18.47, lon: -77.92 },
+  spanishtownjamaica: { lat: 18.0, lon: -76.95 },
+  portmore: { lat: 17.95, lon: -76.88 },
+  mandevillejamaica: { lat: 18.04, lon: -77.51 },
+  kolonia: { lat: 6.96, lon: 158.21 },
+  ebeye: { lat: 8.78, lon: 167.74 },
+  jaluit: { lat: 5.92, lon: 169.64 },
+  wotje: { lat: 9.46, lon: 170.24 },
+  garowe: { lat: 8.4, lon: 48.48 },
+  galkayo: { lat: 6.77, lon: 47.43 },
+  dhusamareb: { lat: 5.54, lon: 46.39 },
+  beledweyne: { lat: 4.74, lon: 45.2 },
 });
 
 function cartographicOf(position) {
