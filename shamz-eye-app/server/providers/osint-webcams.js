@@ -10372,6 +10372,24 @@ export const WINDY_REGIONS = Object.freeze({
   saintpaulreunion: Object.freeze({ lat: -21.01, lon: 55.27, radius: 50 }),
   saintpierrereunion: Object.freeze({ lat: -21.34, lon: 55.48, radius: 50 }),
   letampon: Object.freeze({ lat: -21.28, lon: 55.52, radius: 50 }),
+  // Worldwide batch 573 (2026-12-24, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  klaksvik: Object.freeze({ lat: 62.23, lon: -6.59, radius: 50 }),
+  runavik: Object.freeze({ lat: 62.11, lon: -6.72, radius: 50 }),
+  fuglafjordur: Object.freeze({ lat: 62.24, lon: -6.81, radius: 50 }),
+  vestmanna: Object.freeze({ lat: 62.16, lon: -7.17, radius: 50 }),
+  hamiltonbermuda: Object.freeze({ lat: 32.29, lon: -64.78, radius: 50 }),
+  stgeorgesbermuda: Object.freeze({ lat: 32.38, lon: -64.68, radius: 50 }),
+  somersetvillage: Object.freeze({ lat: 32.28, lon: -64.87, radius: 50 }),
+  flattsvillage: Object.freeze({ lat: 32.33, lon: -64.74, radius: 50 }),
+  palikir: Object.freeze({ lat: 6.92, lon: 158.19, radius: 50 }),
+  tofol: Object.freeze({ lat: 5.33, lon: 162.98, radius: 50 }),
+  coloniayap: Object.freeze({ lat: 9.51, lon: 138.13, radius: 50 }),
+  ngerulmud: Object.freeze({ lat: 7.5, lon: 134.62, radius: 50 }),
+  curepipe: Object.freeze({ lat: -20.32, lon: 57.52, radius: 50 }),
+  quatrebornes: Object.freeze({ lat: -20.27, lon: 57.48, radius: 50 }),
+  vacoas: Object.freeze({ lat: -20.3, lon: 57.49, radius: 50 }),
+  rosehillmauritius: Object.freeze({ lat: -20.24, lon: 57.47, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
