@@ -9272,6 +9272,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ribeiraafonso: { lat: 0.22, lon: 6.73 },
   santacatarinasaotome: { lat: 0.25, lon: 6.45 },
   guadalupesaotome: { lat: 0.38, lon: 6.64 },
+  pwllheli: { lat: 52.89, lon: -4.42 },
+  barmouth: { lat: 52.72, lon: -4.05 },
+  harlech: { lat: 52.86, lon: -4.11 },
+  porthmadog: { lat: 52.93, lon: -4.13 },
+  charlotteamalie: { lat: 18.34, lon: -64.93 },
+  christiansted: { lat: 17.75, lon: -64.7 },
+  frederiksted: { lat: 17.71, lon: -64.88 },
+  cruzbay: { lat: 18.33, lon: -64.8 },
+  funafuti: { lat: -8.52, lon: 179.2 },
+  yaren: { lat: -0.55, lon: 166.92 },
+  matautu: { lat: -13.28, lon: -176.17 },
+  nanumea: { lat: -5.68, lon: 176.12 },
+  chakechake: { lat: -5.25, lon: 39.77 },
+  mkoani: { lat: -5.37, lon: 39.65 },
+  micheweni: { lat: -4.95, lon: 39.82 },
+  tumbe: { lat: -4.99, lon: 39.79 },
 });
 
 function cartographicOf(position) {
