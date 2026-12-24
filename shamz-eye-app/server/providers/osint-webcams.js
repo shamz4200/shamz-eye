@@ -10480,6 +10480,24 @@ export const WINDY_REGIONS = Object.freeze({
   mkoani: Object.freeze({ lat: -5.37, lon: 39.65, radius: 50 }),
   micheweni: Object.freeze({ lat: -4.95, lon: 39.82, radius: 50 }),
   tumbe: Object.freeze({ lat: -4.99, lon: 39.79, radius: 50 }),
+  // Worldwide batch 579 (2026-12-24, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  aberystwyth: Object.freeze({ lat: 52.41, lon: -4.08, radius: 50 }),
+  cardigan: Object.freeze({ lat: 52.08, lon: -4.66, radius: 50 }),
+  fishguard: Object.freeze({ lat: 52.01, lon: -4.98, radius: 50 }),
+  tenby: Object.freeze({ lat: 51.67, lon: -4.7, radius: 50 }),
+  stjohnsantigua: Object.freeze({ lat: 17.12, lon: -61.85, radius: 50 }),
+  allsaintsantigua: Object.freeze({ lat: 17.06, lon: -61.79, radius: 50 }),
+  falmouthantigua: Object.freeze({ lat: 17.02, lon: -61.77, radius: 50 }),
+  basseterre: Object.freeze({ lat: 17.3, lon: -62.72, radius: 50 }),
+  portmoresby: Object.freeze({ lat: -9.44, lon: 147.18, radius: 50 }),
+  wewak: Object.freeze({ lat: -3.58, lon: 143.63, radius: 50 }),
+  goroka: Object.freeze({ lat: -6.08, lon: 145.39, radius: 50 }),
+  mounthagen: Object.freeze({ lat: -5.86, lon: 144.23, radius: 50 }),
+  watamu: Object.freeze({ lat: -3.36, lon: 40.02, radius: 50 }),
+  dianibeach: Object.freeze({ lat: -4.28, lon: 39.59, radius: 50 }),
+  kilifi: Object.freeze({ lat: -3.63, lon: 39.85, radius: 50 }),
+  voi: Object.freeze({ lat: -3.4, lon: 38.57, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
