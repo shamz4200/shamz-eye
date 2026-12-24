@@ -9416,6 +9416,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ambo: { lat: 8.98, lon: 37.85 },
   woliso: { lat: 8.54, lon: 37.98 },
   butajira: { lat: 8.12, lon: 38.38 },
+  preston: { lat: 53.76, lon: -2.7 },
+  blackpool: { lat: 53.81, lon: -3.05 },
+  blackburn: { lat: 53.75, lon: -2.48 },
+  burnley: { lat: 53.79, lon: -2.24 },
+  alajuela: { lat: 10.02, lon: -84.21 },
+  cartago: { lat: 9.86, lon: -83.92 },
+  heredia: { lat: 9.99, lon: -84.12 },
+  liberiacostarica: { lat: 10.63, lon: -85.44 },
+  whangarei: { lat: -35.73, lon: 174.32 },
+  kerikeri: { lat: -35.23, lon: 173.95 },
+  kaitaia: { lat: -35.11, lon: 173.26 },
+  dargaville: { lat: -35.94, lon: 173.87 },
+  yambio: { lat: 4.57, lon: 28.4 },
+  aweil: { lat: 8.77, lon: 27.4 },
+  rumbek: { lat: 6.81, lon: 29.68 },
+  bentiu: { lat: 9.23, lon: 29.8 },
 });
 
 function cartographicOf(position) {
