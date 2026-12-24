@@ -9608,6 +9608,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   manzini: { lat: -26.48, lon: 31.37 },
   lobamba: { lat: -26.42, lon: 31.2 },
   siteki: { lat: -26.45, lon: 31.95 },
+  chelmsford: { lat: 51.73, lon: 0.48 },
+  colchester: { lat: 51.89, lon: 0.9 },
+  southendonsea: { lat: 51.54, lon: 0.71 },
+  basildon: { lat: 51.58, lon: 0.49 },
+  ciudaddeleste: { lat: -25.51, lon: -54.61 },
+  encarnacion: { lat: -27.33, lon: -55.87 },
+  luque: { lat: -25.27, lon: -57.49 },
+  sanlorenzopy: { lat: -25.34, lon: -57.51 },
+  jiangmen: { lat: 22.58, lon: 113.08 },
+  zhaoqing: { lat: 23.05, lon: 112.47 },
+  jieyang: { lat: 23.55, lon: 116.37 },
+  shanwei: { lat: 22.79, lon: 115.38 },
+  nhlangano: { lat: -27.12, lon: 31.2 },
+  piggspeak: { lat: -25.96, lon: 31.25 },
+  bigbend: { lat: -26.82, lon: 31.93 },
+  lavumisa: { lat: -27.31, lon: 31.89 },
 });
 
 function cartographicOf(position) {
