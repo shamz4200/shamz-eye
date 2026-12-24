@@ -9480,6 +9480,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   sidibelabbes: { lat: 35.19, lon: -0.63 },
   gafsa: { lat: 34.43, lon: 8.78 },
   monastir: { lat: 35.78, lon: 10.83 },
+  cheltenham: { lat: 51.9, lon: -2.08 },
+  stroud: { lat: 51.75, lon: -2.22 },
+  tewkesbury: { lat: 51.99, lon: -2.16 },
+  cirencester: { lat: 51.72, lon: -1.97 },
+  playadelcarmen: { lat: 20.63, lon: -87.07 },
+  tulum: { lat: 20.21, lon: -87.43 },
+  campeche: { lat: 19.85, lon: -90.53 },
+  villahermosa: { lat: 17.99, lon: -92.93 },
+  launceston: { lat: -41.44, lon: 147.14 },
+  devonport: { lat: -41.18, lon: 146.36 },
+  burnie: { lat: -41.05, lon: 145.91 },
+  wollongong: { lat: -34.43, lon: 150.88 },
+  nabeul: { lat: 36.45, lon: 10.74 },
+  hammamet: { lat: 36.4, lon: 10.61 },
+  jendouba: { lat: 36.5, lon: 8.78 },
+  kasserine: { lat: 35.17, lon: 8.84 },
 });
 
 function cartographicOf(position) {
