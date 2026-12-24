@@ -9512,6 +9512,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   medenine: { lat: 33.35, lon: 10.51 },
   tataouine: { lat: 32.93, lon: 10.45 },
   ariana: { lat: 36.86, lon: 10.19 },
+  banbury: { lat: 52.06, lon: -1.34 },
+  bicester: { lat: 51.9, lon: -1.15 },
+  witney: { lat: 51.78, lon: -1.48 },
+  abingdon: { lat: 51.67, lon: -1.28 },
+  leonmexico: { lat: 21.12, lon: -101.68 },
+  guanajuato: { lat: 21.02, lon: -101.26 },
+  irapuato: { lat: 20.67, lon: -101.35 },
+  celaya: { lat: 20.52, lon: -100.81 },
+  toowoomba: { lat: -27.56, lon: 151.95 },
+  cairns: { lat: -16.92, lon: 145.77 },
+  townsville: { lat: -19.26, lon: 146.77 },
+  alicesprings: { lat: -23.7, lon: 133.88 },
+  benarous: { lat: 36.75, lon: 10.22 },
+  manouba: { lat: 36.81, lon: 10.1 },
+  zaghouan: { lat: 36.4, lon: 10.14 },
+  siliana: { lat: 36.08, lon: 9.37 },
 });
 
 function cartographicOf(position) {
