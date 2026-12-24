@@ -9448,6 +9448,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   misrata: { lat: 32.38, lon: 15.09 },
   tobruk: { lat: 32.08, lon: 23.96 },
   sabha: { lat: 27.04, lon: 14.43 },
+  shrewsbury: { lat: 52.71, lon: -2.75 },
+  telford: { lat: 52.68, lon: -2.45 },
+  stokeontrent: { lat: 53.0, lon: -2.18 },
+  newcastleunderlyme: { lat: 53.01, lon: -2.23 },
+  santaanaelsalvador: { lat: 13.99, lon: -89.56 },
+  soyapango: { lat: 13.71, lon: -89.14 },
+  santatecla: { lat: 13.68, lon: -89.28 },
+  apopa: { lat: 13.8, lon: -89.18 },
+  hamiltonnz: { lat: -37.79, lon: 175.28 },
+  newplymouth: { lat: -39.06, lon: 174.08 },
+  palmerstonnorth: { lat: -40.36, lon: 175.61 },
+  hastingsnz: { lat: -39.64, lon: 176.84 },
+  sfax: { lat: 34.74, lon: 10.76 },
+  sousse: { lat: 35.83, lon: 10.64 },
+  bizerte: { lat: 37.27, lon: 9.87 },
+  kairouan: { lat: 35.68, lon: 10.1 },
 });
 
 function cartographicOf(position) {
