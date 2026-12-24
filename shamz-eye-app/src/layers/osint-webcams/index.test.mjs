@@ -9048,6 +9048,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   dakoro: { lat: 14.51, lon: 6.76 },
   moundou: { lat: 8.57, lon: 16.08 },
   sarh: { lat: 9.15, lon: 18.39 },
+  hincesti: { lat: 46.83, lon: 28.59 },
+  ceadirlunga: { lat: 46.05, lon: 28.83 },
+  straseni: { lat: 47.14, lon: 28.61 },
+  drochia: { lat: 48.03, lon: 27.8 },
+  smyrnatennessee: { lat: 35.98, lon: -86.52 },
+  clevelandtennessee: { lat: 35.16, lon: -84.87 },
+  brentwood: { lat: 36.03, lon: -86.78 },
+  birminghamalabama: { lat: 33.52, lon: -86.81 },
+  lashio: { lat: 22.97, lon: 97.75 },
+  dhangadhi: { lat: 28.7, lon: 80.58 },
+  itahari: { lat: 26.66, lon: 87.27 },
+  nepalgunj: { lat: 28.05, lon: 81.62 },
+  abeche: { lat: 13.83, lon: 20.83 },
+  kelo: { lat: 9.31, lon: 15.81 },
+  koumra: { lat: 8.91, lon: 17.55 },
+  amtiman: { lat: 11.04, lon: 20.28 },
 });
 
 function cartographicOf(position) {
