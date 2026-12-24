@@ -10642,6 +10642,24 @@ export const WINDY_REGIONS = Object.freeze({
   aweil: Object.freeze({ lat: 8.77, lon: 27.4, radius: 50 }),
   rumbek: Object.freeze({ lat: 6.81, lon: 29.68, radius: 50 }),
   bentiu: Object.freeze({ lat: 9.23, lon: 29.8, radius: 50 }),
+  // Worldwide batch 588 (2026-12-24, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  chester: Object.freeze({ lat: 53.19, lon: -2.89, radius: 50 }),
+  crewe: Object.freeze({ lat: 53.1, lon: -2.44, radius: 50 }),
+  macclesfield: Object.freeze({ lat: 53.26, lon: -2.13, radius: 50 }),
+  warrington: Object.freeze({ lat: 53.39, lon: -2.6, radius: 50 }),
+  colonpanama: Object.freeze({ lat: 9.35, lon: -79.9, radius: 50 }),
+  davidpanama: Object.freeze({ lat: 8.43, lon: -82.43, radius: 50 }),
+  santiagopanama: Object.freeze({ lat: 8.1, lon: -80.97, radius: 50 }),
+  penonome: Object.freeze({ lat: 8.52, lon: -80.36, radius: 50 }),
+  tauranga: Object.freeze({ lat: -37.69, lon: 176.17, radius: 50 }),
+  rotorua: Object.freeze({ lat: -38.14, lon: 176.25, radius: 50 }),
+  taupo: Object.freeze({ lat: -38.69, lon: 176.07, radius: 50 }),
+  whakatane: Object.freeze({ lat: -37.95, lon: 176.91, radius: 50 }),
+  benghazi: Object.freeze({ lat: 32.12, lon: 20.07, radius: 50 }),
+  misrata: Object.freeze({ lat: 32.38, lon: 15.09, radius: 50 }),
+  tobruk: Object.freeze({ lat: 32.08, lon: 23.96, radius: 50 }),
+  sabha: Object.freeze({ lat: 27.04, lon: 14.43, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
