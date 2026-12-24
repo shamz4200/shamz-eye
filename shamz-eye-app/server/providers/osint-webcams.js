@@ -10174,6 +10174,24 @@ export const WINDY_REGIONS = Object.freeze({
   diffa: Object.freeze({ lat: 13.31, lon: 12.62, radius: 50 }),
   tillaberi: Object.freeze({ lat: 14.21, lon: 1.45, radius: 50 }),
   birninkonni: Object.freeze({ lat: 13.8, lon: 5.25, radius: 50 }),
+  // Worldwide batch 562 (2026-12-24, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  tiraspol: Object.freeze({ lat: 46.84, lon: 29.64, radius: 50 }),
+  bender: Object.freeze({ lat: 46.82, lon: 29.48, radius: 50 }),
+  cahul: Object.freeze({ lat: 45.91, lon: 28.19, radius: 50 }),
+  ungheni: Object.freeze({ lat: 47.21, lon: 27.8, radius: 50 }),
+  murfreesboro: Object.freeze({ lat: 35.85, lon: -86.39, radius: 50 }),
+  franklintennessee: Object.freeze({ lat: 35.93, lon: -86.87, radius: 50 }),
+  jacksontennessee: Object.freeze({ lat: 35.61, lon: -88.81, radius: 50 }),
+  johnsoncity: Object.freeze({ lat: 36.31, lon: -82.35, radius: 50 }),
+  monywa: Object.freeze({ lat: 22.11, lon: 95.14, radius: 50 }),
+  sittwe: Object.freeze({ lat: 20.15, lon: 92.9, radius: 50 }),
+  meiktila: Object.freeze({ lat: 20.88, lon: 95.86, radius: 50 }),
+  myitkyina: Object.freeze({ lat: 25.39, lon: 97.4, radius: 50 }),
+  tessaoua: Object.freeze({ lat: 13.5, lon: 7.99, radius: 50 }),
+  madaoua: Object.freeze({ lat: 14.07, lon: 5.96, radius: 50 }),
+  magaria: Object.freeze({ lat: 12.99, lon: 8.92, radius: 50 }),
+  mirriah: Object.freeze({ lat: 13.71, lon: 9.16, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
