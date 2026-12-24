@@ -9320,6 +9320,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mariakani: { lat: -3.87, lon: 39.47 },
   wundanyi: { lat: -3.4, lon: 38.36 },
   garsen: { lat: -2.27, lon: 40.12 },
+  colwynbay: { lat: 53.29, lon: -3.72 },
+  rhyl: { lat: 53.32, lon: -3.49 },
+  prestatyn: { lat: 53.33, lon: -3.4 },
+  carmarthen: { lat: 51.86, lon: -4.31 },
+  brades: { lat: 16.79, lon: -62.21 },
+  thevalleyanguilla: { lat: 18.22, lon: -63.06 },
+  blowingpoint: { lat: 18.18, lon: -63.09 },
+  marigotsaintmartin: { lat: 18.07, lon: -63.08 },
+  auki: { lat: -8.77, lon: 160.7 },
+  kirakira: { lat: -10.45, lon: 161.92 },
+  lata: { lat: -10.72, lon: 165.8 },
+  luganville: { lat: -15.51, lon: 167.18 },
+  kitui: { lat: -1.37, lon: 38.01 },
+  isiolo: { lat: 0.35, lon: 37.58 },
+  nanyuki: { lat: 0.01, lon: 37.07 },
+  kajiado: { lat: -1.85, lon: 36.78 },
 });
 
 function cartographicOf(position) {
