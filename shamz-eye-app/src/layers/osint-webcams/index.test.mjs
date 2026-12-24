@@ -9304,6 +9304,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   dianibeach: { lat: -4.28, lon: 39.59 },
   kilifi: { lat: -3.63, lon: 39.85 },
   voi: { lat: -3.4, lon: 38.57 },
+  beaumaris: { lat: 53.26, lon: -4.09 },
+  caernarfon: { lat: 53.14, lon: -4.27 },
+  conwy: { lat: 53.28, lon: -3.83 },
+  llandudno: { lat: 53.32, lon: -3.83 },
+  sandypointsaintkitts: { lat: 17.36, lon: -62.82 },
+  charlestownnevis: { lat: 17.14, lon: -62.62 },
+  gingerland: { lat: 17.16, lon: -62.57 },
+  plymouthmontserrat: { lat: 16.71, lon: -62.22 },
+  kimbe: { lat: -5.55, lon: 150.15 },
+  alotau: { lat: -10.31, lon: 150.46 },
+  popondetta: { lat: -8.77, lon: 148.23 },
+  honiara: { lat: -9.43, lon: 159.95 },
+  kwale: { lat: -4.18, lon: 39.45 },
+  mariakani: { lat: -3.87, lon: 39.47 },
+  wundanyi: { lat: -3.4, lon: 38.36 },
+  garsen: { lat: -2.27, lon: 40.12 },
 });
 
 function cartographicOf(position) {
