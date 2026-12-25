@@ -9752,6 +9752,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   isiro: { lat: 2.77, lon: 27.62 },
   bandundu: { lat: -3.31, lon: 17.37 },
   boende: { lat: -0.22, lon: 20.87 },
+  towerhamlets: { lat: 51.52, lon: -0.05 },
+  redbridge: { lat: 51.57, lon: 0.07 },
+  havering: { lat: 51.58, lon: 0.22 },
+  harrow: { lat: 51.58, lon: -0.34 },
+  vitoriadaconquista: { lat: -14.86, lon: -40.84 },
+  juizdefora: { lat: -21.76, lon: -43.35 },
+  londrina: { lat: -23.3, lon: -51.16 },
+  sorocaba: { lat: -23.5, lon: -47.53 },
+  longyan: { lat: 25.08, lon: 117.02 },
+  sanming: { lat: 26.26, lon: 117.64 },
+  jishou: { lat: 28.31, lon: 109.74 },
+  yiyang: { lat: 28.55, lon: 112.36 },
+  kabinda: { lat: -6.13, lon: 24.48 },
+  ilebo: { lat: -4.32, lon: 20.59 },
+  aketi: { lat: 2.74, lon: 23.78 },
+  lisala: { lat: 2.15, lon: 21.52 },
 });
 
 function cartographicOf(position) {
