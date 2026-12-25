@@ -9688,6 +9688,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   dolisie: { lat: -4.2, lon: 12.67 },
   nkayi: { lat: -4.18, lon: 13.29 },
   owando: { lat: -0.48, lon: 15.9 },
+  weymouth: { lat: 50.61, lon: -2.45 },
+  fareham: { lat: 50.85, lon: -1.18 },
+  eastleigh: { lat: 50.97, lon: -1.35 },
+  newportisleofwight: { lat: 50.7, lon: -1.29 },
+  formosa: { lat: -26.18, lon: -58.18 },
+  sanjuanargentina: { lat: -31.54, lon: -68.54 },
+  sanluisargentina: { lat: -33.3, lon: -66.34 },
+  lariojaargentina: { lat: -29.41, lon: -66.86 },
+  yichunjiangxi: { lat: 27.8, lon: 114.42 },
+  fuzhoujiangxi: { lat: 27.95, lon: 116.36 },
+  hefei: { lat: 31.86, lon: 117.28 },
+  wuhu: { lat: 31.35, lon: 118.43 },
+  ouesso: { lat: 1.61, lon: 16.05 },
+  impfondo: { lat: 1.62, lon: 18.06 },
+  mossendjo: { lat: -2.95, lon: 12.71 },
+  likasi: { lat: -10.98, lon: 26.73 },
 });
 
 function cartographicOf(position) {
