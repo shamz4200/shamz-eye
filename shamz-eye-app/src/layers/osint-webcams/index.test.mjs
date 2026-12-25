@@ -10280,6 +10280,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   petauke: { lat: -14.25, lon: 31.33 },
   nyanghwale: { lat: -3.02, lon: 32.3 },
   mbogwe: { lat: -3.2, lon: 32.05 },
+  widecombe: { lat: 50.58, lon: -3.81 },
+  lustleigh: { lat: 50.62, lon: -3.71 },
+  manaton: { lat: 50.6, lon: -3.76 },
+  postbridge: { lat: 50.6, lon: -3.9 },
+  taiobeiras: { lat: -15.8, lon: -42.22 },
+  riopardodeminas: { lat: -15.62, lon: -42.54 },
+  porteirinha: { lat: -15.74, lon: -43.03 },
+  espinosa: { lat: -15.92, lon: -42.81 },
+  tongzi: { lat: 28.13, lon: 106.82 },
+  renhuai: { lat: 27.8, lon: 106.4 },
+  chishui: { lat: 28.59, lon: 105.7 },
+  xundian: { lat: 25.56, lon: 103.25 },
+  chibombo: { lat: -14.66, lon: 28.08 },
+  ushetu: { lat: -3.75, lon: 32.05 },
+  mabuki: { lat: -2.85, lon: 33.05 },
+  mkalama: { lat: -4.37, lon: 34.55 },
 });
 
 function cartographicOf(position) {
