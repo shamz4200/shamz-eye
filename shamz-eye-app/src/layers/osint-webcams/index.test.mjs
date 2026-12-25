@@ -9960,6 +9960,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   gihanga: { lat: -3.22, lon: 29.26 },
   kabezi: { lat: -3.53, lon: 29.35 },
   mutaho: { lat: -3.15, lon: 29.87 },
+  devizes: { lat: 51.35, lon: -1.99 },
+  trowbridge: { lat: 51.32, lon: -2.21 },
+  chippenham: { lat: 51.46, lon: -2.12 },
+  melksham: { lat: 51.38, lon: -2.14 },
+  varginha: { lat: -21.55, lon: -45.43 },
+  pocosdecaldas: { lat: -21.79, lon: -46.56 },
+  passos: { lat: -20.72, lon: -46.61 },
+  itauna: { lat: -20.07, lon: -44.58 },
+  shuozhou: { lat: 39.33, lon: 112.43 },
+  jinzhong: { lat: 37.69, lon: 112.74 },
+  xinzhou: { lat: 38.42, lon: 112.73 },
+  linfen: { lat: 36.09, lon: 111.52 },
+  cankuzo: { lat: -3.22, lon: 30.55 },
+  kirundo: { lat: -2.58, lon: 30.1 },
+  tukuyu: { lat: -9.25, lon: 33.64 },
+  kyela: { lat: -9.58, lon: 33.88 },
 });
 
 function cartographicOf(position) {
