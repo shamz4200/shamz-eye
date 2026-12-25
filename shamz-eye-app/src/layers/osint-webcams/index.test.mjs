@@ -9880,6 +9880,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   pamandzi: { lat: -12.81, lon: 45.29 },
   nyagatare: { lat: -1.3, lon: 30.33 },
   makamba: { lat: -4.14, lon: 29.8 },
+  faversham: { lat: 51.31, lon: 0.89 },
+  hernebay: { lat: 51.37, lon: 1.13 },
+  haslemere: { lat: 51.09, lon: -0.71 },
+  godalming: { lat: 51.19, lon: -0.61 },
+  criciuma: { lat: -28.68, lon: -49.37 },
+  riodosul: { lat: -27.21, lon: -49.64 },
+  itajai: { lat: -26.91, lon: -48.67 },
+  jaraguadosul: { lat: -26.49, lon: -49.07 },
+  jiyuan: { lat: 35.07, lon: 112.6 },
+  dengfeng: { lat: 34.46, lon: 113.03 },
+  gongyi: { lat: 34.75, lon: 112.98 },
+  xinmi: { lat: 34.53, lon: 113.38 },
+  nyanzalac: { lat: -4.34, lon: 29.6 },
+  mabanda: { lat: -4.22, lon: 29.97 },
+  matana: { lat: -3.76, lon: 29.7 },
+  nyamasheke: { lat: -2.35, lon: 29.14 },
 });
 
 function cartographicOf(position) {
