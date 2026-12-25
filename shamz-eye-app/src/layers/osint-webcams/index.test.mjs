@@ -10200,6 +10200,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mufindi: { lat: -8.6, lon: 35.28 },
   makete: { lat: -9.18, lon: 34.2 },
   ludewa: { lat: -9.68, lon: 34.68 },
+  budleighsalterton: { lat: 50.63, lon: -3.32 },
+  exmouth: { lat: 50.62, lon: -3.41 },
+  topsham: { lat: 50.68, lon: -3.47 },
+  otterystmary: { lat: 50.75, lon: -3.28 },
+  novaera: { lat: -19.77, lon: -43.04 },
+  antoniodias: { lat: -19.65, lon: -42.87 },
+  timoteo: { lat: -19.58, lon: -42.64 },
+  coronelfabriciano: { lat: -19.52, lon: -42.63 },
+  yanshan: { lat: 23.62, lon: 104.33 },
+  malipo: { lat: 23.13, lon: 104.71 },
+  maguan: { lat: 23.01, lon: 104.4 },
+  xichou: { lat: 23.44, lon: 104.69 },
+  wangingombe: { lat: -9.08, lon: 34.8 },
+  makambako: { lat: -8.85, lon: 34.83 },
+  tosamaganga: { lat: -7.83, lon: 35.62 },
+  mugumu: { lat: -1.45, lon: 34.65 },
 });
 
 function cartographicOf(position) {
