@@ -10088,6 +10088,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kakonko: { lat: -3.28, lon: 30.45 },
   kaliua: { lat: -5.1, lon: 32.55 },
   mpimbwe: { lat: -6.75, lon: 31.05 },
+  newquay: { lat: 50.42, lon: -5.08 },
+  staustell: { lat: 50.34, lon: -4.79 },
+  camborne: { lat: 50.21, lon: -5.3 },
+  helston: { lat: 50.1, lon: -5.27 },
+  boaesperanca: { lat: -21.09, lon: -45.56 },
+  camposgerais: { lat: -21.24, lon: -45.75 },
+  eloimendes: { lat: -21.6, lon: -45.57 },
+  trescoracoes: { lat: -21.69, lon: -45.25 },
+  gejiu: { lat: 23.36, lon: 103.15 },
+  xuanwei: { lat: 26.22, lon: 104.1 },
+  chengjiang: { lat: 24.67, lon: 102.91 },
+  wuding: { lat: 25.54, lon: 102.42 },
+  buhigwe: { lat: -4.4, lon: 30.32 },
+  kyerwa: { lat: -1.25, lon: 30.85 },
+  missenyi: { lat: -1.05, lon: 31.35 },
+  lamadi: { lat: -2.25, lon: 33.85 },
 });
 
 function cartographicOf(position) {
