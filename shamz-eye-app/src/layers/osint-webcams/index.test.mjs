@@ -9672,6 +9672,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   koulamoutou: { lat: -1.13, lon: 12.47 },
   bitam: { lat: 2.08, lon: 11.49 },
   ndjole: { lat: -0.18, lon: 10.75 },
+  basingstoke: { lat: 51.27, lon: -1.09 },
+  andover: { lat: 51.21, lon: -1.48 },
+  salisbury: { lat: 51.07, lon: -1.79 },
+  dorchester: { lat: 50.71, lon: -2.44 },
+  bahiablanca: { lat: -38.72, lon: -62.27 },
+  neuquen: { lat: -38.95, lon: -68.06 },
+  parana: { lat: -31.74, lon: -60.51 },
+  corrientes: { lat: -27.47, lon: -58.83 },
+  jiujiang: { lat: 29.71, lon: 116.0 },
+  ganzhou: { lat: 25.83, lon: 114.93 },
+  jingdezhen: { lat: 29.27, lon: 117.18 },
+  shangrao: { lat: 28.45, lon: 117.94 },
+  pointenoire: { lat: -4.77, lon: 11.86 },
+  dolisie: { lat: -4.2, lon: 12.67 },
+  nkayi: { lat: -4.18, lon: 13.29 },
+  owando: { lat: -0.48, lon: 15.9 },
 });
 
 function cartographicOf(position) {
