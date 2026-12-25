@@ -9864,6 +9864,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kalehe: { lat: -2.1, lon: 28.92 },
   mwenga: { lat: -3.03, lon: 28.43 },
   minova: { lat: -1.72, lon: 29.02 },
+  ashfordkent: { lat: 51.15, lon: 0.87 },
+  rochesterkent: { lat: 51.39, lon: 0.5 },
+  sittingbourne: { lat: 51.34, lon: 0.73 },
+  whitstable: { lat: 51.36, lon: 1.02 },
+  aracatuba: { lat: -21.21, lon: -50.44 },
+  limeira: { lat: -22.56, lon: -47.4 },
+  americana: { lat: -22.74, lon: -47.33 },
+  chapeco: { lat: -27.1, lon: -52.62 },
+  jiangyin: { lat: 31.91, lon: 120.26 },
+  yixing: { lat: 31.36, lon: 119.82 },
+  taicang: { lat: 31.45, lon: 121.13 },
+  zhangjiagang: { lat: 31.88, lon: 120.56 },
+  dzaoudzi: { lat: -12.78, lon: 45.26 },
+  pamandzi: { lat: -12.81, lon: 45.29 },
+  nyagatare: { lat: -1.3, lon: 30.33 },
+  makamba: { lat: -4.14, lon: 29.8 },
 });
 
 function cartographicOf(position) {
