@@ -11290,6 +11290,24 @@ export const WINDY_REGIONS = Object.freeze({
   nzega: Object.freeze({ lat: -4.21, lon: 33.18, radius: 50 }),
   kahama: Object.freeze({ lat: -3.83, lon: 32.6, radius: 50 }),
   geita: Object.freeze({ lat: -2.87, lon: 32.23, radius: 50 }),
+  // Worldwide batch 624 (2026-12-25, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  clevedon: Object.freeze({ lat: 51.44, lon: -2.86, radius: 50 }),
+  portishead: Object.freeze({ lat: 51.48, lon: -2.77, radius: 50 }),
+  yatton: Object.freeze({ lat: 51.39, lon: -2.83, radius: 50 }),
+  nailsea: Object.freeze({ lat: 51.43, lon: -2.76, radius: 50 }),
+  campobelo: Object.freeze({ lat: -20.9, lon: -45.27, radius: 50 }),
+  santoantoniodomonte: Object.freeze({ lat: -20.09, lon: -45.29, radius: 50 }),
+  abaete: Object.freeze({ lat: -19.16, lon: -45.44, radius: 50 }),
+  itapecerica: Object.freeze({ lat: -20.47, lon: -45.12, radius: 50 }),
+  bazhong: Object.freeze({ lat: 31.87, lon: 106.75, radius: 50 }),
+  guangan: Object.freeze({ lat: 30.46, lon: 106.63, radius: 50 }),
+  neijiang: Object.freeze({ lat: 29.58, lon: 105.06, radius: 50 }),
+  zigong: Object.freeze({ lat: 29.34, lon: 104.78, radius: 50 }),
+  tarime: Object.freeze({ lat: -1.25, lon: 34.47, radius: 50 }),
+  magu: Object.freeze({ lat: -2.58, lon: 33.45, radius: 50 }),
+  misungwi: Object.freeze({ lat: -2.85, lon: 33.08, radius: 50 }),
+  ngudu: Object.freeze({ lat: -2.72, lon: 33.42, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
