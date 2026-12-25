@@ -9736,6 +9736,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mweneditu: { lat: -7.0, lon: 23.45 },
   tshikapa: { lat: -6.42, lon: 20.8 },
   kikwit: { lat: -5.04, lon: 18.82 },
+  barnet: { lat: 51.65, lon: -0.2 },
+  camden: { lat: 51.54, lon: -0.15 },
+  southwark: { lat: 51.5, lon: -0.08 },
+  newham: { lat: 51.53, lon: 0.04 },
+  saoluis: { lat: -2.53, lon: -44.3 },
+  palmas: { lat: -10.25, lon: -48.32 },
+  portovelho: { lat: -8.76, lon: -63.9 },
+  riobranco: { lat: -9.97, lon: -67.81 },
+  wenzhou: { lat: 28.0, lon: 120.7 },
+  lishui: { lat: 28.47, lon: 119.92 },
+  quanzhou: { lat: 24.87, lon: 118.68 },
+  putian: { lat: 25.43, lon: 119.01 },
+  gemena: { lat: 3.25, lon: 19.77 },
+  isiro: { lat: 2.77, lon: 27.62 },
+  bandundu: { lat: -3.31, lon: 17.37 },
+  boende: { lat: -0.22, lon: 20.87 },
 });
 
 function cartographicOf(position) {
