@@ -9896,6 +9896,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mabanda: { lat: -4.22, lon: 29.97 },
   matana: { lat: -3.76, lon: 29.7 },
   nyamasheke: { lat: -2.35, lon: 29.14 },
+  sandwich: { lat: 51.27, lon: 1.34 },
+  tenterden: { lat: 51.07, lon: 0.69 },
+  cranbrook: { lat: 51.1, lon: 0.54 },
+  hawkhurst: { lat: 51.04, lon: 0.5 },
+  saojosebrazil: { lat: -27.61, lon: -48.63 },
+  palhoca: { lat: -27.65, lon: -48.67 },
+  brusque: { lat: -27.1, lon: -48.92 },
+  balneariocamboriu: { lat: -26.99, lon: -48.63 },
+  wugang: { lat: 33.3, lon: 113.52 },
+  lingbao: { lat: 34.51, lon: 110.89 },
+  xinzheng: { lat: 34.39, lon: 113.74 },
+  changyuan: { lat: 35.2, lon: 114.67 },
+  gisagara: { lat: -2.63, lon: 29.84 },
+  mwaro: { lat: -3.51, lon: 29.7 },
+  karuzi: { lat: -3.1, lon: 30.1 },
+  bubanza: { lat: -3.08, lon: 29.39 },
 });
 
 function cartographicOf(position) {
