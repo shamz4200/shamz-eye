@@ -10894,6 +10894,24 @@ export const WINDY_REGIONS = Object.freeze({
   franceville: Object.freeze({ lat: -1.63, lon: 13.58, radius: 50 }),
   lambarene: Object.freeze({ lat: -0.7, lon: 10.24, radius: 50 }),
   moanda: Object.freeze({ lat: -1.57, lon: 13.2, radius: 50 }),
+  // Worldwide batch 602 (2026-12-25, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  guildford: Object.freeze({ lat: 51.24, lon: -0.57, radius: 50 }),
+  woking: Object.freeze({ lat: 51.32, lon: -0.56, radius: 50 }),
+  epsom: Object.freeze({ lat: 51.33, lon: -0.27, radius: 50 }),
+  redhill: Object.freeze({ lat: 51.24, lon: -0.17, radius: 50 }),
+  valparaiso: Object.freeze({ lat: -33.05, lon: -71.62, radius: 50 }),
+  concepcion: Object.freeze({ lat: -36.83, lon: -73.05, radius: 50 }),
+  antofagasta: Object.freeze({ lat: -23.65, lon: -70.4, radius: 50 }),
+  temuco: Object.freeze({ lat: -38.74, lon: -72.59, radius: 50 }),
+  yichang: Object.freeze({ lat: 30.69, lon: 111.29, radius: 50 }),
+  xiangyang: Object.freeze({ lat: 32.01, lon: 112.12, radius: 50 }),
+  jingzhou: Object.freeze({ lat: 30.33, lon: 112.24, radius: 50 }),
+  shiyan: Object.freeze({ lat: 32.63, lon: 110.8, radius: 50 }),
+  makokou: Object.freeze({ lat: 0.57, lon: 12.86, radius: 50 }),
+  koulamoutou: Object.freeze({ lat: -1.13, lon: 12.47, radius: 50 }),
+  bitam: Object.freeze({ lat: 2.08, lon: 11.49, radius: 50 }),
+  ndjole: Object.freeze({ lat: -0.18, lon: 10.75, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
