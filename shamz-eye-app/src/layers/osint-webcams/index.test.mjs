@@ -10008,6 +10008,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   nzega: { lat: -4.21, lon: 33.18 },
   kahama: { lat: -3.83, lon: 32.6 },
   geita: { lat: -2.87, lon: 32.23 },
+  clevedon: { lat: 51.44, lon: -2.86 },
+  portishead: { lat: 51.48, lon: -2.77 },
+  yatton: { lat: 51.39, lon: -2.83 },
+  nailsea: { lat: 51.43, lon: -2.76 },
+  campobelo: { lat: -20.9, lon: -45.27 },
+  santoantoniodomonte: { lat: -20.09, lon: -45.29 },
+  abaete: { lat: -19.16, lon: -45.44 },
+  itapecerica: { lat: -20.47, lon: -45.12 },
+  bazhong: { lat: 31.87, lon: 106.75 },
+  guangan: { lat: 30.46, lon: 106.63 },
+  neijiang: { lat: 29.58, lon: 105.06 },
+  zigong: { lat: 29.34, lon: 104.78 },
+  tarime: { lat: -1.25, lon: 34.47 },
+  magu: { lat: -2.58, lon: 33.45 },
+  misungwi: { lat: -2.85, lon: 33.08 },
+  ngudu: { lat: -2.72, lon: 33.42 },
 });
 
 function cartographicOf(position) {
