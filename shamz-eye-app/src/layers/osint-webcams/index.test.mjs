@@ -10152,6 +10152,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   monduli: { lat: -3.3, lon: 36.45 },
   longido: { lat: -2.73, lon: 36.7 },
   simanjiro: { lat: -4.1, lon: 36.85 },
+  swanage: { lat: 50.61, lon: -1.96 },
+  gillinghamdorset: { lat: 51.04, lon: -2.28 },
+  sturminsternewton: { lat: 50.92, lon: -2.3 },
+  beaminster: { lat: 50.81, lon: -2.74 },
+  ourobranco: { lat: -20.52, lon: -43.69 },
+  itaverava: { lat: -20.68, lon: -43.61 },
+  caranaiba: { lat: -20.9, lon: -43.74 },
+  cristianootoni: { lat: -20.82, lon: -43.66 },
+  jiangcheng: { lat: 22.59, lon: 101.85 },
+  ninger: { lat: 23.07, lon: 101.04 },
+  jinggu: { lat: 23.5, lon: 100.7 },
+  menglian: { lat: 22.33, lon: 99.58 },
+  mbulu: { lat: -3.85, lon: 35.55 },
+  katesh: { lat: -4.5, lon: 35.4 },
+  itigi: { lat: -5.7, lon: 34.48 },
+  turiani: { lat: -6.15, lon: 37.6 },
 });
 
 function cartographicOf(position) {
