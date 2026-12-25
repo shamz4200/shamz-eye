@@ -9928,6 +9928,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kamonyi: { lat: -2.02, lon: 29.9 },
   bugesera: { lat: -2.2, lon: 30.15 },
   gatsibo: { lat: -1.6, lon: 30.42 },
+  hythehampshire: { lat: 50.87, lon: -1.4 },
+  lymington: { lat: 50.76, lon: -1.54 },
+  ringwood: { lat: 50.85, lon: -1.79 },
+  newmilton: { lat: 50.75, lon: -1.66 },
+  itumbiara: { lat: -18.42, lon: -49.22 },
+  rioverdegoias: { lat: -17.79, lon: -50.93 },
+  jatai: { lat: -17.88, lon: -51.71 },
+  caldasnovas: { lat: -17.74, lon: -48.62 },
+  xingtai: { lat: 37.07, lon: 114.5 },
+  hengshui: { lat: 37.74, lon: 115.67 },
+  baoding: { lat: 38.87, lon: 115.46 },
+  langfang: { lat: 39.54, lon: 116.68 },
+  isale: { lat: -3.42, lon: 29.45 },
+  nyabihanga: { lat: -3.45, lon: 30.02 },
+  gisozi: { lat: -3.6, lon: 29.85 },
+  rutana: { lat: -3.93, lon: 30.0 },
 });
 
 function cartographicOf(position) {
