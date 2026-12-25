@@ -10120,6 +10120,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   sengerema: { lat: -2.65, lon: 32.63 },
   busega: { lat: -2.25, lon: 33.75 },
   bariadi: { lat: -2.8, lon: 33.98 },
+  padstow: { lat: 50.54, lon: -4.94 },
+  bude: { lat: 50.83, lon: -4.55 },
+  camelford: { lat: 50.62, lon: -4.68 },
+  launcestoncornwall: { lat: 50.64, lon: -4.36 },
+  vicosa: { lat: -20.75, lon: -42.88 },
+  ubaminasgerais: { lat: -21.12, lon: -42.94 },
+  pontenova: { lat: -20.42, lon: -42.91 },
+  pousoalegre: { lat: -22.23, lon: -45.94 },
+  shizong: { lat: 24.6, lon: 104.0 },
+  yimen: { lat: 24.67, lon: 102.16 },
+  jinning: { lat: 24.67, lon: 102.59 },
+  yiliang: { lat: 24.92, lon: 103.15 },
+  rorya: { lat: -1.23, lon: 33.98 },
+  butiama: { lat: -1.77, lon: 33.97 },
+  serengeti: { lat: -2.33, lon: 34.83 },
+  ngorongoro: { lat: -3.23, lon: 35.5 },
 });
 
 function cartographicOf(position) {
