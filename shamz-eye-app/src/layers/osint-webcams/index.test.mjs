@@ -10056,6 +10056,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   urambo: { lat: -5.07, lon: 32.05 },
   sikonge: { lat: -5.63, lon: 32.77 },
   uvinza: { lat: -5.1, lon: 30.4 },
+  greattorrington: { lat: 50.96, lon: -4.14 },
+  holsworthy: { lat: 50.81, lon: -4.35 },
+  bodmin: { lat: 50.47, lon: -4.72 },
+  liskeard: { lat: 50.45, lon: -4.47 },
+  itajuba: { lat: -22.43, lon: -45.45 },
+  machado: { lat: -21.68, lon: -45.92 },
+  campanha: { lat: -21.84, lon: -45.4 },
+  saogoncalodosapucai: { lat: -21.9, lon: -45.59 },
+  chuxiong: { lat: 25.04, lon: 101.55 },
+  wenshan: { lat: 23.37, lon: 104.22 },
+  mengzi: { lat: 23.36, lon: 103.39 },
+  mangshi: { lat: 24.43, lon: 97.58 },
+  chato: { lat: -2.63, lon: 31.77 },
+  biharamulo: { lat: -2.63, lon: 31.32 },
+  ngara: { lat: -2.5, lon: 30.65 },
+  karagwe: { lat: -1.5, lon: 31.0 },
 });
 
 function cartographicOf(position) {
