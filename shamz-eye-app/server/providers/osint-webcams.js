@@ -11110,6 +11110,24 @@ export const WINDY_REGIONS = Object.freeze({
   libenge: Object.freeze({ lat: 3.65, lon: 18.63, radius: 50 }),
   dekese: Object.freeze({ lat: -3.5, lon: 21.37, radius: 50 }),
   fizi: Object.freeze({ lat: -4.3, lon: 28.93, radius: 50 }),
+  // Worldwide batch 614 (2026-12-25, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  wokingham: Object.freeze({ lat: 51.41, lon: -0.83, radius: 50 }),
+  camberley: Object.freeze({ lat: 51.34, lon: -0.74, radius: 50 }),
+  farnborough: Object.freeze({ lat: 51.29, lon: -0.75, radius: 50 }),
+  aldershot: Object.freeze({ lat: 51.25, lon: -0.76, radius: 50 }),
+  franca: Object.freeze({ lat: -20.54, lon: -47.4, radius: 50 }),
+  araraquara: Object.freeze({ lat: -21.79, lon: -48.18, radius: 50 }),
+  presidenteprudente: Object.freeze({ lat: -22.12, lon: -51.39, radius: 50 }),
+  marilia: Object.freeze({ lat: -22.22, lon: -49.95, radius: 50 }),
+  chuzhouanhui: Object.freeze({ lat: 32.3, lon: 118.32, radius: 50 }),
+  xuancheng: Object.freeze({ lat: 30.94, lon: 118.76, radius: 50 }),
+  chizhou: Object.freeze({ lat: 30.66, lon: 117.49, radius: 50 }),
+  kunshan: Object.freeze({ lat: 31.39, lon: 120.98, radius: 50 }),
+  shabunda: Object.freeze({ lat: -2.7, lon: 27.33, radius: 50 }),
+  kalehe: Object.freeze({ lat: -2.1, lon: 28.92, radius: 50 }),
+  mwenga: Object.freeze({ lat: -3.03, lon: 28.43, radius: 50 }),
+  minova: Object.freeze({ lat: -1.72, lon: 29.02, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
