@@ -10232,6 +10232,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   sirari: { lat: -1.25, lon: 34.42 },
   tunduru: { lat: -11.16, lon: 37.35 },
   namtumbo: { lat: -10.47, lon: 36.13 },
+  dawlish: { lat: 50.58, lon: -3.47 },
+  teignmouth: { lat: 50.55, lon: -3.5 },
+  newtonabbot: { lat: 50.53, lon: -3.61 },
+  porlock: { lat: 51.21, lon: -3.6 },
+  resplendor: { lat: -19.33, lon: -41.25 },
+  conselheiropena: { lat: -19.17, lon: -41.47 },
+  mantena: { lat: -18.78, lon: -41.28 },
+  teofilootoni: { lat: -17.86, lon: -41.51 },
+  jianshui: { lat: 23.62, lon: 102.83 },
+  yuanyang: { lat: 23.22, lon: 102.84 },
+  fuyuan: { lat: 25.67, lon: 104.25 },
+  zhanyi: { lat: 25.6, lon: 103.82 },
+  mbozi: { lat: -9.08, lon: 32.96 },
+  ileje: { lat: -9.37, lon: 33.37 },
+  rungwe: { lat: -9.15, lon: 33.65 },
+  vwawa: { lat: -9.13, lon: 32.35 },
 });
 
 function cartographicOf(position) {
