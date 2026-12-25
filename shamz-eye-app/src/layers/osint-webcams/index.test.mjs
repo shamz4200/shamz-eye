@@ -9992,6 +9992,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kibondo: { lat: -3.58, lon: 30.72 },
   mpwapwa: { lat: -6.35, lon: 36.48 },
   kondoa: { lat: -4.9, lon: 35.78 },
+  glastonbury: { lat: 51.15, lon: -2.71 },
+  sheptonmallet: { lat: 51.19, lon: -2.55 },
+  midsomernorton: { lat: 51.29, lon: -2.48 },
+  keynsham: { lat: 51.41, lon: -2.5 },
+  formiga: { lat: -20.46, lon: -45.43 },
+  oliveira: { lat: -20.7, lon: -44.83 },
+  bomdespacho: { lat: -19.74, lon: -45.25 },
+  lagoadaprata: { lat: -20.02, lon: -45.54 },
+  mianyang: { lat: 31.47, lon: 104.68 },
+  deyang: { lat: 31.13, lon: 104.4 },
+  leshan: { lat: 29.55, lon: 103.77 },
+  dazhou: { lat: 31.21, lon: 107.47 },
+  manyoni: { lat: -5.75, lon: 34.83 },
+  nzega: { lat: -4.21, lon: 33.18 },
+  kahama: { lat: -3.83, lon: 32.6 },
+  geita: { lat: -2.87, lon: 32.23 },
 });
 
 function cartographicOf(position) {
