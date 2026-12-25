@@ -9656,6 +9656,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   franceville: { lat: -1.63, lon: 13.58 },
   lambarene: { lat: -0.7, lon: 10.24 },
   moanda: { lat: -1.57, lon: 13.2 },
+  guildford: { lat: 51.24, lon: -0.57 },
+  woking: { lat: 51.32, lon: -0.56 },
+  epsom: { lat: 51.33, lon: -0.27 },
+  redhill: { lat: 51.24, lon: -0.17 },
+  valparaiso: { lat: -33.05, lon: -71.62 },
+  concepcion: { lat: -36.83, lon: -73.05 },
+  antofagasta: { lat: -23.65, lon: -70.4 },
+  temuco: { lat: -38.74, lon: -72.59 },
+  yichang: { lat: 30.69, lon: 111.29 },
+  xiangyang: { lat: 32.01, lon: 112.12 },
+  jingzhou: { lat: 30.33, lon: 112.24 },
+  shiyan: { lat: 32.63, lon: 110.8 },
+  makokou: { lat: 0.57, lon: 12.86 },
+  koulamoutou: { lat: -1.13, lon: 12.47 },
+  bitam: { lat: 2.08, lon: 11.49 },
+  ndjole: { lat: -0.18, lon: 10.75 },
 });
 
 function cartographicOf(position) {
