@@ -9640,6 +9640,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mafeteng: { lat: -29.82, lon: 27.24 },
   mohalehoek: { lat: -30.14, lon: 27.47 },
   quthing: { lat: -30.4, lon: 27.7 },
+  eastbourne: { lat: 50.77, lon: 0.29 },
+  worthing: { lat: 50.81, lon: -0.37 },
+  crawley: { lat: 51.11, lon: -0.19 },
+  chichester: { lat: 50.84, lon: -0.78 },
+  mardelplata: { lat: -38.01, lon: -57.56 },
+  resistencia: { lat: -27.45, lon: -58.99 },
+  posadas: { lat: -27.37, lon: -55.9 },
+  tucuman: { lat: -26.83, lon: -65.22 },
+  zhuzhou: { lat: 27.83, lon: 113.13 },
+  xiangtan: { lat: 27.83, lon: 112.94 },
+  hengyang: { lat: 26.9, lon: 112.57 },
+  yueyang: { lat: 29.37, lon: 113.13 },
+  portgentil: { lat: -0.72, lon: 8.78 },
+  franceville: { lat: -1.63, lon: 13.58 },
+  lambarene: { lat: -0.7, lon: 10.24 },
+  moanda: { lat: -1.57, lon: 13.2 },
 });
 
 function cartographicOf(position) {
