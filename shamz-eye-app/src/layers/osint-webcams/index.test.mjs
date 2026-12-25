@@ -9816,6 +9816,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   walungu: { lat: -2.62, lon: 28.67 },
   kabare: { lat: -2.5, lon: 28.8 },
   idjwi: { lat: -2.15, lon: 29.05 },
+  hoddesdon: { lat: 51.76, lon: -0.01 },
+  enfield: { lat: 51.65, lon: -0.08 },
+  cheshunt: { lat: 51.7, lon: -0.03 },
+  pottersbar: { lat: 51.69, lon: -0.18 },
+  jundiai: { lat: -23.19, lon: -46.88 },
+  piracicaba: { lat: -22.73, lon: -47.65 },
+  fozdoiguacu: { lat: -25.55, lon: -54.59 },
+  blumenau: { lat: -26.92, lon: -49.07 },
+  yancheng: { lat: 33.35, lon: 120.16 },
+  lianyungang: { lat: 34.6, lon: 119.22 },
+  suqian: { lat: 33.96, lon: 118.28 },
+  bengbu: { lat: 32.92, lon: 117.36 },
+  rutshuru: { lat: -1.18, lon: 29.45 },
+  masisi: { lat: -1.4, lon: 28.82 },
+  oicha: { lat: 0.7, lon: 29.52 },
+  mahagi: { lat: 2.3, lon: 31.0 },
 });
 
 function cartographicOf(position) {
