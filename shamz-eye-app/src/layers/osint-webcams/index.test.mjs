@@ -9976,6 +9976,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kirundo: { lat: -2.58, lon: 30.1 },
   tukuyu: { lat: -9.25, lon: 33.64 },
   kyela: { lat: -9.58, lon: 33.88 },
+  westbury: { lat: 51.26, lon: -2.19 },
+  bradfordonavon: { lat: 51.35, lon: -2.25 },
+  malmesbury: { lat: 51.58, lon: -2.1 },
+  marlborough: { lat: 51.42, lon: -1.73 },
+  araxa: { lat: -19.59, lon: -46.94 },
+  patosdeminas: { lat: -18.58, lon: -46.52 },
+  itabira: { lat: -19.62, lon: -43.23 },
+  conselheirolafaiete: { lat: -20.66, lon: -43.79 },
+  baoji: { lat: 34.36, lon: 107.24 },
+  weinan: { lat: 34.5, lon: 109.51 },
+  hanzhong: { lat: 33.07, lon: 107.02 },
+  ankang: { lat: 32.68, lon: 109.03 },
+  kasulu: { lat: -4.58, lon: 30.1 },
+  kibondo: { lat: -3.58, lon: 30.72 },
+  mpwapwa: { lat: -6.35, lon: 36.48 },
+  kondoa: { lat: -4.9, lon: 35.78 },
 });
 
 function cartographicOf(position) {
