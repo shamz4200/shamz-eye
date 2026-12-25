@@ -9944,6 +9944,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   nyabihanga: { lat: -3.45, lon: 30.02 },
   gisozi: { lat: -3.6, lon: 29.85 },
   rutana: { lat: -3.93, lon: 30.0 },
+  blandfordforum: { lat: 50.86, lon: -2.16 },
+  shaftesbury: { lat: 51.01, lon: -2.2 },
+  sherborne: { lat: 50.95, lon: -2.52 },
+  wimborne: { lat: 50.8, lon: -1.99 },
+  divinopolis: { lat: -20.14, lon: -44.88 },
+  setelagoas: { lat: -19.47, lon: -44.25 },
+  ipatinga: { lat: -19.47, lon: -42.54 },
+  governadorvaladares: { lat: -18.85, lon: -41.95 },
+  datong: { lat: 40.08, lon: 113.3 },
+  yangquan: { lat: 37.86, lon: 113.58 },
+  changzhi: { lat: 36.2, lon: 113.12 },
+  jincheng: { lat: 35.49, lon: 112.85 },
+  cibitoke: { lat: -2.89, lon: 29.12 },
+  gihanga: { lat: -3.22, lon: 29.26 },
+  kabezi: { lat: -3.53, lon: 29.35 },
+  mutaho: { lat: -3.15, lon: 29.87 },
 });
 
 function cartographicOf(position) {
