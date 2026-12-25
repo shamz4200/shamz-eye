@@ -9832,6 +9832,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   masisi: { lat: -1.4, lon: 28.82 },
   oicha: { lat: 0.7, lon: 29.52 },
   mahagi: { lat: 2.3, lon: 31.0 },
+  dartford: { lat: 51.44, lon: 0.22 },
+  gravesend: { lat: 51.44, lon: 0.37 },
+  sevenoaks: { lat: 51.27, lon: 0.19 },
+  tonbridge: { lat: 51.19, lon: 0.27 },
+  joinville: { lat: -26.3, lon: -48.85 },
+  pontagrossa: { lat: -25.09, lon: -50.16 },
+  saojosedoriopreto: { lat: -20.81, lon: -49.38 },
+  montesclaros: { lat: -16.73, lon: -43.86 },
+  suzhouanhui: { lat: 33.65, lon: 116.96 },
+  huaibei: { lat: 33.96, lon: 116.8 },
+  bozhou: { lat: 33.84, lon: 115.78 },
+  fuyang: { lat: 32.89, lon: 115.81 },
+  yakoma: { lat: 4.1, lon: 22.45 },
+  libenge: { lat: 3.65, lon: 18.63 },
+  dekese: { lat: -3.5, lon: 21.37 },
+  fizi: { lat: -4.3, lon: 28.93 },
 });
 
 function cartographicOf(position) {
