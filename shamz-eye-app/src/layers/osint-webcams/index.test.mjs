@@ -10184,6 +10184,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   matombo: { lat: -7.15, lon: 37.72 },
   mkuyuni: { lat: -6.85, lon: 37.45 },
   ikungi: { lat: -5.13, lon: 34.77 },
+  bridport: { lat: 50.73, lon: -2.76 },
+  lymeregis: { lat: 50.71, lon: -2.94 },
+  crewkerne: { lat: 50.88, lon: -2.8 },
+  sidmouth: { lat: 50.68, lon: -3.24 },
+  catasaltas: { lat: -20.08, lon: -43.41 },
+  saogoncalodorioabaixo: { lat: -19.83, lon: -43.35 },
+  queluzito: { lat: -20.74, lon: -43.89 },
+  catasaltasdanoruega: { lat: -20.69, lon: -43.5 },
+  xinping: { lat: 23.93, lon: 101.98 },
+  yuanjiang: { lat: 23.6, lon: 102.0 },
+  ximeng: { lat: 22.63, lon: 99.6 },
+  hongta: { lat: 24.35, lon: 102.55 },
+  kilolo: { lat: -8.15, lon: 35.25 },
+  mufindi: { lat: -8.6, lon: 35.28 },
+  makete: { lat: -9.18, lon: 34.2 },
+  ludewa: { lat: -9.68, lon: 34.68 },
 });
 
 function cartographicOf(position) {
