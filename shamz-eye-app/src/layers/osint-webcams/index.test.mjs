@@ -10072,6 +10072,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   biharamulo: { lat: -2.63, lon: 31.32 },
   ngara: { lat: -2.5, lon: 30.65 },
   karagwe: { lat: -1.5, lon: 31.0 },
+  saltash: { lat: 50.41, lon: -4.22 },
+  falmouth: { lat: 50.15, lon: -5.07 },
+  penzance: { lat: 50.12, lon: -5.54 },
+  stivescornwall: { lat: 50.21, lon: -5.48 },
+  paraguacu: { lat: -21.55, lon: -45.74 },
+  tresmarias: { lat: -18.21, lon: -45.23 },
+  lavras: { lat: -21.25, lon: -45.0 },
+  alfenas: { lat: -21.43, lon: -45.95 },
+  liuku: { lat: 25.85, lon: 98.85 },
+  shangrila: { lat: 27.83, lon: 99.71 },
+  puer: { lat: 22.78, lon: 100.97 },
+  lincang: { lat: 23.88, lon: 100.09 },
+  muleba: { lat: -1.85, lon: 31.65 },
+  kakonko: { lat: -3.28, lon: 30.45 },
+  kaliua: { lat: -5.1, lon: 32.55 },
+  mpimbwe: { lat: -6.75, lon: 31.05 },
 });
 
 function cartographicOf(position) {
