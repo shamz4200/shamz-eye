@@ -10136,6 +10136,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   butiama: { lat: -1.77, lon: 33.97 },
   serengeti: { lat: -2.33, lon: 34.83 },
   ngorongoro: { lat: -3.23, lon: 35.5 },
+  tavistock: { lat: 50.55, lon: -4.14 },
+  kingsbridge: { lat: 50.28, lon: -3.78 },
+  dartmouth: { lat: 50.35, lon: -3.58 },
+  totnes: { lat: 50.43, lon: -3.68 },
+  congonhas: { lat: -20.5, lon: -43.86 },
+  tiradentes: { lat: -21.11, lon: -44.18 },
+  carmodamata: { lat: -20.56, lon: -44.87 },
+  passatempo: { lat: -20.65, lon: -44.49 },
+  huaning: { lat: 24.19, lon: 102.93 },
+  tonghai: { lat: 24.11, lon: 102.75 },
+  jiangchuan: { lat: 24.29, lon: 102.75 },
+  chengong: { lat: 24.89, lon: 102.79 },
+  karatu: { lat: -3.34, lon: 35.67 },
+  monduli: { lat: -3.3, lon: 36.45 },
+  longido: { lat: -2.73, lon: 36.7 },
+  simanjiro: { lat: -4.1, lon: 36.85 },
 });
 
 function cartographicOf(position) {
