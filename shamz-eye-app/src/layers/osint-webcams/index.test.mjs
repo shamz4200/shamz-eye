@@ -10168,6 +10168,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   katesh: { lat: -4.5, lon: 35.4 },
   itigi: { lat: -5.7, lon: 34.48 },
   turiani: { lat: -6.15, lon: 37.6 },
+  ferndown: { lat: 50.81, lon: -1.9 },
+  verwood: { lat: 50.88, lon: -1.88 },
+  christchurchdorset: { lat: 50.73, lon: -1.78 },
+  corfecastle: { lat: 50.64, lon: -2.06 },
+  belovale: { lat: -20.41, lon: -44.02 },
+  piedadedosgerais: { lat: -20.47, lon: -44.22 },
+  desterrodeentrerios: { lat: -20.5, lon: -44.34 },
+  baraodecocais: { lat: -19.94, lon: -43.49 },
+  lufeng: { lat: 25.15, lon: 102.07 },
+  nanhua: { lat: 25.19, lon: 101.27 },
+  mouding: { lat: 25.32, lon: 101.55 },
+  shuangbai: { lat: 24.68, lon: 101.64 },
+  mgeta: { lat: -7.02, lon: 37.58 },
+  matombo: { lat: -7.15, lon: 37.72 },
+  mkuyuni: { lat: -6.85, lon: 37.45 },
+  ikungi: { lat: -5.13, lon: 34.77 },
 });
 
 function cartographicOf(position) {
