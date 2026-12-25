@@ -11362,6 +11362,24 @@ export const WINDY_REGIONS = Object.freeze({
   biharamulo: Object.freeze({ lat: -2.63, lon: 31.32, radius: 50 }),
   ngara: Object.freeze({ lat: -2.5, lon: 30.65, radius: 50 }),
   karagwe: Object.freeze({ lat: -1.5, lon: 31.0, radius: 50 }),
+  // Worldwide batch 628 (2026-12-25, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  saltash: Object.freeze({ lat: 50.41, lon: -4.22, radius: 50 }),
+  falmouth: Object.freeze({ lat: 50.15, lon: -5.07, radius: 50 }),
+  penzance: Object.freeze({ lat: 50.12, lon: -5.54, radius: 50 }),
+  stivescornwall: Object.freeze({ lat: 50.21, lon: -5.48, radius: 50 }),
+  paraguacu: Object.freeze({ lat: -21.55, lon: -45.74, radius: 50 }),
+  tresmarias: Object.freeze({ lat: -18.21, lon: -45.23, radius: 50 }),
+  lavras: Object.freeze({ lat: -21.25, lon: -45.0, radius: 50 }),
+  alfenas: Object.freeze({ lat: -21.43, lon: -45.95, radius: 50 }),
+  liuku: Object.freeze({ lat: 25.85, lon: 98.85, radius: 50 }),
+  shangrila: Object.freeze({ lat: 27.83, lon: 99.71, radius: 50 }),
+  puer: Object.freeze({ lat: 22.78, lon: 100.97, radius: 50 }),
+  lincang: Object.freeze({ lat: 23.88, lon: 100.09, radius: 50 }),
+  muleba: Object.freeze({ lat: -1.85, lon: 31.65, radius: 50 }),
+  kakonko: Object.freeze({ lat: -3.28, lon: 30.45, radius: 50 }),
+  kaliua: Object.freeze({ lat: -5.1, lon: 32.55, radius: 50 }),
+  mpimbwe: Object.freeze({ lat: -6.75, lon: 31.05, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
