@@ -9784,6 +9784,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kongolo: { lat: -5.38, lon: 27.0 },
   pweto: { lat: -8.47, lon: 28.9 },
   uvira: { lat: -3.4, lon: 29.14 },
+  uxbridge: { lat: 51.55, lon: -0.48 },
+  richmondlondon: { lat: 51.46, lon: -0.3 },
+  hemelhempstead: { lat: 51.75, lon: -0.47 },
+  stevenage: { lat: 51.9, lon: -0.2 },
+  guarulhos: { lat: -23.45, lon: -46.53 },
+  saobernardo: { lat: -23.69, lon: -46.55 },
+  santoandre: { lat: -23.66, lon: -46.53 },
+  osasco: { lat: -23.53, lon: -46.79 },
+  huangshi: { lat: 30.2, lon: 115.04 },
+  xiaogan: { lat: 30.92, lon: 113.92 },
+  huanggang: { lat: 30.45, lon: 114.87 },
+  xianning: { lat: 29.84, lon: 114.32 },
+  kamituga: { lat: -3.05, lon: 28.18 },
+  lusambo: { lat: -4.97, lon: 23.43 },
+  mushie: { lat: -3.03, lon: 16.92 },
+  yumbi: { lat: -1.9, lon: 16.57 },
 });
 
 function cartographicOf(position) {
