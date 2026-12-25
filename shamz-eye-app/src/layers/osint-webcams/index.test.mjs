@@ -10104,6 +10104,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kyerwa: { lat: -1.25, lon: 30.85 },
   missenyi: { lat: -1.05, lon: 31.35 },
   lamadi: { lat: -2.25, lon: 33.85 },
+  redruth: { lat: 50.23, lon: -5.23 },
+  hayle: { lat: 50.19, lon: -5.42 },
+  wadebridge: { lat: 50.52, lon: -4.83 },
+  callington: { lat: 50.5, lon: -4.31 },
+  saojoaodelrei: { lat: -21.14, lon: -44.26 },
+  barbacena: { lat: -21.23, lon: -43.77 },
+  ouropreto: { lat: -20.39, lon: -43.51 },
+  itabirito: { lat: -20.25, lon: -43.8 },
+  fumin: { lat: 25.23, lon: 102.49 },
+  songming: { lat: 25.34, lon: 103.19 },
+  shilin: { lat: 24.76, lon: 103.27 },
+  luoping: { lat: 24.89, lon: 104.32 },
+  kisesa: { lat: -2.62, lon: 33.08 },
+  sengerema: { lat: -2.65, lon: 32.63 },
+  busega: { lat: -2.25, lon: 33.75 },
+  bariadi: { lat: -2.8, lon: 33.98 },
 });
 
 function cartographicOf(position) {
