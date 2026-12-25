@@ -10876,6 +10876,24 @@ export const WINDY_REGIONS = Object.freeze({
   mafeteng: Object.freeze({ lat: -29.82, lon: 27.24, radius: 50 }),
   mohalehoek: Object.freeze({ lat: -30.14, lon: 27.47, radius: 50 }),
   quthing: Object.freeze({ lat: -30.4, lon: 27.7, radius: 50 }),
+  // Worldwide batch 601 (2026-12-25, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  eastbourne: Object.freeze({ lat: 50.77, lon: 0.29, radius: 50 }),
+  worthing: Object.freeze({ lat: 50.81, lon: -0.37, radius: 50 }),
+  crawley: Object.freeze({ lat: 51.11, lon: -0.19, radius: 50 }),
+  chichester: Object.freeze({ lat: 50.84, lon: -0.78, radius: 50 }),
+  mardelplata: Object.freeze({ lat: -38.01, lon: -57.56, radius: 50 }),
+  resistencia: Object.freeze({ lat: -27.45, lon: -58.99, radius: 50 }),
+  posadas: Object.freeze({ lat: -27.37, lon: -55.9, radius: 50 }),
+  tucuman: Object.freeze({ lat: -26.83, lon: -65.22, radius: 50 }),
+  zhuzhou: Object.freeze({ lat: 27.83, lon: 113.13, radius: 50 }),
+  xiangtan: Object.freeze({ lat: 27.83, lon: 112.94, radius: 50 }),
+  hengyang: Object.freeze({ lat: 26.9, lon: 112.57, radius: 50 }),
+  yueyang: Object.freeze({ lat: 29.37, lon: 113.13, radius: 50 }),
+  portgentil: Object.freeze({ lat: -0.72, lon: 8.78, radius: 50 }),
+  franceville: Object.freeze({ lat: -1.63, lon: 13.58, radius: 50 }),
+  lambarene: Object.freeze({ lat: -0.7, lon: 10.24, radius: 50 }),
+  moanda: Object.freeze({ lat: -1.57, lon: 13.2, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
