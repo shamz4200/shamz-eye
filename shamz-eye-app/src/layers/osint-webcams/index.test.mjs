@@ -9720,6 +9720,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bunia: { lat: 1.57, lon: 30.25 },
   butembo: { lat: 0.13, lon: 29.29 },
   mbandaka: { lat: 0.05, lon: 18.26 },
+  lewisham: { lat: 51.46, lon: -0.01 },
+  hammersmith: { lat: 51.49, lon: -0.22 },
+  haringey: { lat: 51.59, lon: -0.11 },
+  walthamstow: { lat: 51.59, lon: -0.02 },
+  joaopessoa: { lat: -7.12, lon: -34.86 },
+  maceio: { lat: -9.67, lon: -35.74 },
+  aracaju: { lat: -10.95, lon: -37.07 },
+  teresina: { lat: -5.09, lon: -42.8 },
+  jiaxing: { lat: 30.75, lon: 120.76 },
+  shaoxing: { lat: 30.03, lon: 120.58 },
+  jinhua: { lat: 29.08, lon: 119.65 },
+  taizhouzhejiang: { lat: 28.66, lon: 121.42 },
+  kalemie: { lat: -5.93, lon: 29.19 },
+  mweneditu: { lat: -7.0, lon: 23.45 },
+  tshikapa: { lat: -6.42, lon: 20.8 },
+  kikwit: { lat: -5.04, lon: 18.82 },
 });
 
 function cartographicOf(position) {
