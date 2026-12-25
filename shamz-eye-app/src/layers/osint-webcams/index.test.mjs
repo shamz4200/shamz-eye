@@ -10216,6 +10216,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   makambako: { lat: -8.85, lon: 34.83 },
   tosamaganga: { lat: -7.83, lon: 35.62 },
   mugumu: { lat: -1.45, lon: 34.65 },
+  colyton: { lat: 50.74, lon: -3.07 },
+  honiton: { lat: 50.8, lon: -3.19 },
+  axminster: { lat: 50.78, lon: -3.0 },
+  cullompton: { lat: 50.86, lon: -3.39 },
+  joaomonlevade: { lat: -19.81, lon: -43.18 },
+  caratinga: { lat: -19.79, lon: -42.14 },
+  manhuacu: { lat: -20.26, lon: -42.03 },
+  aimores: { lat: -19.49, lon: -41.06 },
+  qiubei: { lat: 24.05, lon: 104.19 },
+  pingbian: { lat: 22.98, lon: 103.68 },
+  hekou: { lat: 22.51, lon: 103.94 },
+  shiping: { lat: 23.71, lon: 102.49 },
+  shirati: { lat: -1.14, lon: 33.97 },
+  sirari: { lat: -1.25, lon: 34.42 },
+  tunduru: { lat: -11.16, lon: 37.35 },
+  namtumbo: { lat: -10.47, lon: 36.13 },
 });
 
 function cartographicOf(position) {
