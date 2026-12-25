@@ -9704,6 +9704,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   impfondo: { lat: 1.62, lon: 18.06 },
   mossendjo: { lat: -2.95, lon: 12.71 },
   likasi: { lat: -10.98, lon: 26.73 },
+  cowes: { lat: 50.76, lon: -1.3 },
+  sandown: { lat: 50.65, lon: -1.16 },
+  freshwater: { lat: 50.68, lon: -1.51 },
+  bromley: { lat: 51.41, lon: 0.01 },
+  florianopolis: { lat: -27.6, lon: -48.55 },
+  goiania: { lat: -16.69, lon: -49.26 },
+  campogrande: { lat: -20.47, lon: -54.62 },
+  cuiaba: { lat: -15.6, lon: -56.1 },
+  anqing: { lat: 30.53, lon: 117.06 },
+  huainan: { lat: 32.63, lon: 117.02 },
+  maanshan: { lat: 31.67, lon: 118.51 },
+  tongling: { lat: 30.95, lon: 117.81 },
+  goma: { lat: -1.68, lon: 29.22 },
+  bunia: { lat: 1.57, lon: 30.25 },
+  butembo: { lat: 0.13, lon: 29.29 },
+  mbandaka: { lat: 0.05, lon: 18.26 },
 });
 
 function cartographicOf(position) {
