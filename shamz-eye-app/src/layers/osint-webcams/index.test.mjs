@@ -9912,6 +9912,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mwaro: { lat: -3.51, lon: 29.7 },
   karuzi: { lat: -3.1, lon: 30.1 },
   bubanza: { lat: -3.08, lon: 29.39 },
+  arundel: { lat: 50.86, lon: -0.55 },
+  midhurst: { lat: 50.99, lon: -0.74 },
+  petworth: { lat: 50.99, lon: -0.61 },
+  steyning: { lat: 50.89, lon: -0.33 },
+  campomourao: { lat: -24.05, lon: -52.38 },
+  umuarama: { lat: -23.77, lon: -53.32 },
+  paranavai: { lat: -23.08, lon: -52.46 },
+  cianorte: { lat: -23.66, lon: -52.61 },
+  mengzhou: { lat: 34.91, lon: 112.79 },
+  qinyang: { lat: 35.09, lon: 112.94 },
+  wuzhi: { lat: 35.09, lon: 113.4 },
+  xiuwu: { lat: 35.23, lon: 113.45 },
+  muhanga: { lat: -2.08, lon: 29.75 },
+  kamonyi: { lat: -2.02, lon: 29.9 },
+  bugesera: { lat: -2.2, lon: 30.15 },
+  gatsibo: { lat: -1.6, lon: 30.42 },
 });
 
 function cartographicOf(position) {
