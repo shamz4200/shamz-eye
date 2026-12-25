@@ -9800,6 +9800,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   lusambo: { lat: -4.97, lon: 23.43 },
   mushie: { lat: -3.03, lon: 16.92 },
   yumbi: { lat: -1.9, lon: 16.57 },
+  welwyngardencity: { lat: 51.8, lon: -0.21 },
+  hatfield: { lat: 51.76, lon: -0.23 },
+  bishopsstortford: { lat: 51.87, lon: 0.16 },
+  ware: { lat: 51.81, lon: -0.03 },
+  ribeiraopreto: { lat: -21.17, lon: -47.81 },
+  uberaba: { lat: -19.75, lon: -47.93 },
+  saojosedoscampos: { lat: -23.22, lon: -45.89 },
+  santos: { lat: -23.96, lon: -46.33 },
+  nantong: { lat: 31.98, lon: 120.86 },
+  wuxi: { lat: 31.57, lon: 120.3 },
+  zhenjiang: { lat: 32.2, lon: 119.43 },
+  taizhoujiangsu: { lat: 32.46, lon: 119.93 },
+  gandajika: { lat: -6.75, lon: 23.95 },
+  walungu: { lat: -2.62, lon: 28.67 },
+  kabare: { lat: -2.5, lon: 28.8 },
+  idjwi: { lat: -2.15, lon: 29.05 },
 });
 
 function cartographicOf(position) {
