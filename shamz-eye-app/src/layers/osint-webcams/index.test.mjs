@@ -9768,6 +9768,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ilebo: { lat: -4.32, lon: 20.59 },
   aketi: { lat: 2.74, lon: 23.78 },
   lisala: { lat: 2.15, lon: 21.52 },
+  bracknell: { lat: 51.41, lon: -0.75 },
+  leatherhead: { lat: 51.29, lon: -0.33 },
+  stalbans: { lat: 51.75, lon: -0.34 },
+  kingstonuponthames: { lat: 51.41, lon: -0.3 },
+  uberlandia: { lat: -18.91, lon: -48.28 },
+  contagem: { lat: -19.93, lon: -44.05 },
+  feiradesantana: { lat: -12.27, lon: -38.97 },
+  aparecidadegoiania: { lat: -16.82, lon: -49.25 },
+  changde: { lat: 29.03, lon: 111.7 },
+  shaoyang: { lat: 27.24, lon: 111.47 },
+  loudi: { lat: 27.7, lon: 112.0 },
+  chenzhou: { lat: 25.77, lon: 113.02 },
+  kasongo: { lat: -4.45, lon: 26.65 },
+  kongolo: { lat: -5.38, lon: 27.0 },
+  pweto: { lat: -8.47, lon: 28.9 },
+  uvira: { lat: -3.4, lon: 29.14 },
 });
 
 function cartographicOf(position) {
