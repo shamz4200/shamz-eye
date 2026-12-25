@@ -10024,6 +10024,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   magu: { lat: -2.58, lon: 33.45 },
   misungwi: { lat: -2.85, lon: 33.08 },
   ngudu: { lat: -2.72, lon: 33.42 },
+  minehead: { lat: 51.2, lon: -3.47 },
+  watchet: { lat: 51.18, lon: -3.33 },
+  dulverton: { lat: 51.04, lon: -3.55 },
+  wiveliscombe: { lat: 51.04, lon: -3.31 },
+  novaserrana: { lat: -19.87, lon: -44.99 },
+  pitangui: { lat: -19.68, lon: -44.9 },
+  bomsucesso: { lat: -21.03, lon: -44.77 },
+  santoantoniodoamparo: { lat: -20.94, lon: -44.92 },
+  yaan: { lat: 29.98, lon: 103.01 },
+  panzhihua: { lat: 26.58, lon: 101.72 },
+  dujiangyan: { lat: 31.0, lon: 103.62 },
+  jianyangsichuan: { lat: 30.42, lon: 104.55 },
+  kishapu: { lat: -3.58, lon: 33.83 },
+  itilima: { lat: -2.83, lon: 33.85 },
+  ukerewe: { lat: -2.05, lon: 33.02 },
+  buchosa: { lat: -2.6, lon: 32.45 },
 });
 
 function cartographicOf(position) {
