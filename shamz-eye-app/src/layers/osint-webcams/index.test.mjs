@@ -10040,6 +10040,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   itilima: { lat: -2.83, lon: 33.85 },
   ukerewe: { lat: -2.05, lon: 33.02 },
   buchosa: { lat: -2.6, lon: 32.45 },
+  crediton: { lat: 50.79, lon: -3.65 },
+  okehampton: { lat: 50.74, lon: -4.0 },
+  bideford: { lat: 51.02, lon: -4.21 },
+  ilfracombe: { lat: 51.21, lon: -4.12 },
+  muzambinho: { lat: -21.37, lon: -46.52 },
+  guaranesia: { lat: -21.3, lon: -46.8 },
+  alpinopolis: { lat: -20.86, lon: -46.39 },
+  carmodorioclaro: { lat: -20.97, lon: -46.11 },
+  qujing: { lat: 25.49, lon: 103.8 },
+  baoshan: { lat: 25.11, lon: 99.16 },
+  zhaotong: { lat: 27.34, lon: 103.72 },
+  lijiang: { lat: 26.88, lon: 100.23 },
+  igunga: { lat: -4.28, lon: 33.85 },
+  urambo: { lat: -5.07, lon: 32.05 },
+  sikonge: { lat: -5.63, lon: 32.77 },
+  uvinza: { lat: -5.1, lon: 30.4 },
 });
 
 function cartographicOf(position) {
