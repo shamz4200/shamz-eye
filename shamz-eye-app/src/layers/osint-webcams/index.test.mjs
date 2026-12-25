@@ -10264,6 +10264,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kasumulu: { lat: -9.57, lon: 33.85 },
   chunya: { lat: -8.53, lon: 33.02 },
   mbarali: { lat: -8.89, lon: 34.0 },
+  westwardho: { lat: 51.04, lon: -4.24 },
+  appledore: { lat: 51.06, lon: -4.19 },
+  croyde: { lat: 51.13, lon: -4.24 },
+  paignton: { lat: 50.43, lon: -3.56 },
+  diamantina: { lat: -18.24, lon: -43.6 },
+  itamarandiba: { lat: -17.86, lon: -42.86 },
+  capelinha: { lat: -17.69, lon: -42.51 },
+  janauba: { lat: -15.8, lon: -43.31 },
+  zunyi: { lat: 27.73, lon: 106.93 },
+  kaili: { lat: 26.58, lon: 107.98 },
+  duyun: { lat: 26.26, lon: 107.52 },
+  xingyi: { lat: 25.09, lon: 104.9 },
+  chinsali: { lat: -10.55, lon: 32.07 },
+  petauke: { lat: -14.25, lon: 31.33 },
+  nyanghwale: { lat: -3.02, lon: 32.3 },
+  mbogwe: { lat: -3.2, lon: 32.05 },
 });
 
 function cartographicOf(position) {
