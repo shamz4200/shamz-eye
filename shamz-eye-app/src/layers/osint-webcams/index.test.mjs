@@ -9624,6 +9624,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   piggspeak: { lat: -25.96, lon: 31.25 },
   bigbend: { lat: -26.82, lon: 31.93 },
   lavumisa: { lat: -27.31, lon: 31.89 },
+  maidstone: { lat: 51.27, lon: 0.52 },
+  canterbury: { lat: 51.28, lon: 1.08 },
+  dover: { lat: 51.13, lon: 1.31 },
+  folkestone: { lat: 51.08, lon: 1.17 },
+  salto: { lat: -31.39, lon: -57.96 },
+  paysandu: { lat: -32.32, lon: -58.08 },
+  maldonado: { lat: -34.91, lon: -54.96 },
+  riverauruguay: { lat: -30.9, lon: -55.55 },
+  guilin: { lat: 25.27, lon: 110.29 },
+  liuzhou: { lat: 24.33, lon: 109.43 },
+  beihai: { lat: 21.48, lon: 109.12 },
+  yulinguangxi: { lat: 22.65, lon: 110.18 },
+  maseru: { lat: -29.31, lon: 27.48 },
+  mafeteng: { lat: -29.82, lon: 27.24 },
+  mohalehoek: { lat: -30.14, lon: 27.47 },
+  quthing: { lat: -30.4, lon: 27.7 },
 });
 
 function cartographicOf(position) {
