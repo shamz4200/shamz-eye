@@ -10248,6 +10248,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ileje: { lat: -9.37, lon: 33.37 },
   rungwe: { lat: -9.15, lon: 33.65 },
   vwawa: { lat: -9.13, lon: 32.35 },
+  lynmouth: { lat: 51.23, lon: -3.83 },
+  combemartin: { lat: 51.21, lon: -3.79 },
+  braunton: { lat: 51.11, lon: -4.16 },
+  woolacombe: { lat: 51.17, lon: -4.21 },
+  nanuque: { lat: -17.84, lon: -40.35 },
+  almenara: { lat: -16.18, lon: -40.69 },
+  pedraazul: { lat: -16.0, lon: -41.28 },
+  aracuai: { lat: -16.85, lon: -42.06 },
+  liupanshui: { lat: 26.59, lon: 104.83 },
+  anshun: { lat: 26.25, lon: 105.95 },
+  bijie: { lat: 27.3, lon: 105.29 },
+  tongren: { lat: 27.72, lon: 109.19 },
+  tunduma: { lat: -9.3, lon: 32.77 },
+  kasumulu: { lat: -9.57, lon: 33.85 },
+  chunya: { lat: -8.53, lon: 33.02 },
+  mbarali: { lat: -8.89, lon: 34.0 },
 });
 
 function cartographicOf(position) {
