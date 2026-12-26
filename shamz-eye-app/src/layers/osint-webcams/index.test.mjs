@@ -10776,6 +10776,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mayozimbabwe: { lat: -18.72, lon: 32.82 },
   middlesabi: { lat: -20.32, lon: 32.35 },
   devuli: { lat: -19.68, lon: 32.28 },
+  ashbrittle: { lat: 50.98, lon: -3.35 },
+  nortonfitzwarren: { lat: 51.03, lon: -3.16 },
+  westonzoyland: { lat: 51.11, lon: -2.93 },
+  northpetherton: { lat: 51.09, lon: -3.01 },
+  saosebastiaodorioverde: { lat: -22.22, lon: -45.03 },
+  soledadedeminas: { lat: -22.06, lon: -45.04 },
+  alagoamg: { lat: -22.17, lon: -44.63 },
+  itamonte: { lat: -22.29, lon: -44.88 },
+  hengdong: { lat: 27.08, lon: 113.08 },
+  leiyang: { lat: 26.41, lon: 112.86 },
+  yongzhou: { lat: 26.42, lon: 111.61 },
+  jianghua: { lat: 25.18, lon: 111.57 },
+  staplefordzimbabwe: { lat: -18.77, lon: 32.72 },
+  nyika: { lat: -19.83, lon: 32.32 },
+  rusitu: { lat: -20.03, lon: 32.65 },
+  chibuwe: { lat: -20.35, lon: 32.55 },
 });
 
 function cartographicOf(position) {
