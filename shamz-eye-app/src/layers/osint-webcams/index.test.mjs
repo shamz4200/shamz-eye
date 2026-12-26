@@ -10616,6 +10616,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mutoko: { lat: -17.4, lon: 32.23 },
   goromonzi: { lat: -17.85, lon: 31.38 },
   chisumbanje: { lat: -20.85, lon: 32.28 },
+  petersmarland: { lat: 50.91, lon: -4.15 },
+  burringtondevon: { lat: 50.93, lon: -3.93 },
+  roboroughdevon: { lat: 50.93, lon: -4.04 },
+  atherington: { lat: 51.0, lon: -4.0 },
+  crucilandia: { lat: -20.39, lon: -44.33 },
+  piracema: { lat: -20.51, lon: -44.47 },
+  mariocampos: { lat: -20.05, lon: -44.19 },
+  bonfimmg: { lat: -20.32, lon: -44.24 },
+  tongdao: { lat: 26.16, lon: 109.79 },
+  longhui: { lat: 27.12, lon: 111.03 },
+  dongkou: { lat: 27.07, lon: 110.58 },
+  linli: { lat: 29.45, lon: 111.65 },
+  domboshawa: { lat: -17.62, lon: 31.15 },
+  raffingora: { lat: -17.02, lon: 30.35 },
+  mutorashanga: { lat: -17.15, lon: 30.65 },
+  darwendale: { lat: -17.75, lon: 30.7 },
 });
 
 function cartographicOf(position) {
