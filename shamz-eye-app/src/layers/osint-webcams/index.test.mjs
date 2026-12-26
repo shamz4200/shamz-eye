@@ -10328,6 +10328,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   meatu: { lat: -3.98, lon: 34.07 },
   chirundu: { lat: -16.03, lon: 28.85 },
   zambezi: { lat: -13.55, lon: 23.1 },
+  modbury: { lat: 50.35, lon: -3.89 },
+  yealmpton: { lat: 50.34, lon: -3.99 },
+  loddiswell: { lat: 50.3, lon: -3.82 },
+  avetongifford: { lat: 50.3, lon: -3.89 },
+  jaiba: { lat: -15.34, lon: -43.67 },
+  varzelandia: { lat: -15.7, lon: -44.03 },
+  saojoaodaponte: { lat: -15.93, lon: -44.01 },
+  entreriosdeminas: { lat: -20.67, lon: -44.07 },
+  yinjiang: { lat: 27.99, lon: 108.4 },
+  jiangkou: { lat: 27.69, lon: 108.85 },
+  shiqian: { lat: 27.52, lon: 108.22 },
+  suiyang: { lat: 28.23, lon: 107.19 },
+  mwinilunga: { lat: -11.73, lon: 24.43 },
+  kabompo: { lat: -13.6, lon: 24.2 },
+  kasempa: { lat: -13.45, lon: 25.83 },
+  mufumbwe: { lat: -13.68, lon: 25.25 },
 });
 
 function cartographicOf(position) {
