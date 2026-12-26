@@ -10360,6 +10360,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   chavuma: { lat: -13.1, lon: 22.7 },
   manyinga: { lat: -13.13, lon: 24.41 },
   mulobezi: { lat: -16.78, lon: 25.17 },
+  cornwood: { lat: 50.43, lon: -3.98 },
+  shaughprior: { lat: 50.45, lon: -4.02 },
+  yelverton: { lat: 50.49, lon: -4.08 },
+  ivybridge: { lat: 50.39, lon: -3.92 },
+  monteazul: { lat: -15.15, lon: -42.87 },
+  matoverde: { lat: -15.39, lon: -42.87 },
+  carandai: { lat: -20.95, lon: -43.81 },
+  santanadosmontes: { lat: -20.78, lon: -43.7 },
+  daozhen: { lat: 28.88, lon: 107.6 },
+  yuqing: { lat: 27.23, lon: 107.9 },
+  jingdong: { lat: 24.45, lon: 100.83 },
+  zhenyuan: { lat: 24.05, lon: 100.87 },
+  mitete: { lat: -14.65, lon: 22.47 },
+  luangwa: { lat: -15.62, lon: 30.22 },
+  nyimba: { lat: -14.55, lon: 30.8 },
+  rufunsa: { lat: -15.07, lon: 29.63 },
 });
 
 function cartographicOf(position) {
