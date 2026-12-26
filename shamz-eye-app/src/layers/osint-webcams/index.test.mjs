@@ -10904,6 +10904,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   crossdete: { lat: -18.62, lon: 27.08 },
   buchwa: { lat: -20.42, lon: 30.03 },
   zhombe: { lat: -18.52, lon: 29.42 },
+  moretondorset: { lat: 50.7, lon: -2.28 },
+  portesham: { lat: 50.66, lon: -2.55 },
+  sydlingstnicholas: { lat: 50.78, lon: -2.53 },
+  broadmayne: { lat: 50.69, lon: -2.35 },
+  tapiraimg: { lat: -20.07, lon: -46.25 },
+  conquistamg: { lat: -19.94, lon: -47.54 },
+  deltamg: { lat: -19.97, lon: -47.78 },
+  painsmg: { lat: -20.37, lon: -45.66 },
+  yiyangjiangxi: { lat: 28.37, lon: 117.41 },
+  fuliang: { lat: 29.35, lon: 117.22 },
+  guangfeng: { lat: 28.43, lon: 118.18 },
+  dongxiangjiangxi: { lat: 28.23, lon: 116.6 },
+  mashava: { lat: -20.03, lon: 30.47 },
+  silobela: { lat: -18.97, lon: 29.42 },
+  hurungwe: { lat: -16.62, lon: 29.57 },
+  kanyemba: { lat: -15.62, lon: 30.42 },
 });
 
 function cartographicOf(position) {
