@@ -10744,6 +10744,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   sakubva: { lat: -18.98, lon: 32.63 },
   hotspringszimbabwe: { lat: -19.62, lon: 32.83 },
   nyamaropa: { lat: -18.62, lon: 32.9 },
+  elworthy: { lat: 51.09, lon: -3.32 },
+  chipstable: { lat: 51.03, lon: -3.42 },
+  oldcleeve: { lat: 51.17, lon: -3.37 },
+  kingstonstmary: { lat: 51.05, lon: -3.13 },
+  caxambu: { lat: -21.98, lon: -44.93 },
+  itanhandu: { lat: -22.3, lon: -44.93 },
+  passaquatro: { lat: -22.39, lon: -44.97 },
+  carmodeminas: { lat: -22.12, lon: -45.13 },
+  lengshuitan: { lat: 26.5, lon: 111.6 },
+  hengnan: { lat: 26.77, lon: 112.68 },
+  yongxing: { lat: 26.13, lon: 113.11 },
+  rucheng: { lat: 25.55, lon: 113.69 },
+  fernvalley: { lat: -19.05, lon: 32.65 },
+  tanganda: { lat: -20.05, lon: 32.4 },
+  chikore: { lat: -20.42, lon: 32.62 },
+  chatsworthzimbabwe: { lat: -19.6, lon: 31.0 },
 });
 
 function cartographicOf(position) {
