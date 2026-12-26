@@ -10296,6 +10296,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ushetu: { lat: -3.75, lon: 32.05 },
   mabuki: { lat: -2.85, lon: 33.05 },
   mkalama: { lat: -4.37, lon: 34.55 },
+  brixham: { lat: 50.4, lon: -3.51 },
+  stokegabriel: { lat: 50.42, lon: -3.62 },
+  horrabridge: { lat: 50.51, lon: -4.11 },
+  ashburton: { lat: 50.51, lon: -3.75 },
+  januaria: { lat: -15.49, lon: -44.36 },
+  pirapora: { lat: -17.35, lon: -44.94 },
+  curvelo: { lat: -18.76, lon: -44.43 },
+  bocaiuva: { lat: -17.11, lon: -43.81 },
+  dejiang: { lat: 28.27, lon: 108.12 },
+  yanhe: { lat: 28.55, lon: 108.5 },
+  songtao: { lat: 28.17, lon: 109.2 },
+  luquan: { lat: 25.56, lon: 102.46 },
+  iramba: { lat: -4.28, lon: 34.65 },
+  chamwino: { lat: -6.17, lon: 35.8 },
+  mvomero: { lat: -6.26, lon: 37.54 },
+  kwimba: { lat: -2.85, lon: 33.32 },
 });
 
 function cartographicOf(position) {
