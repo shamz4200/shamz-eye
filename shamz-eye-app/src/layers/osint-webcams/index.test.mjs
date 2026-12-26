@@ -10568,6 +10568,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   triangle: { lat: -21.03, lon: 31.45 },
   bikita: { lat: -20.09, lon: 31.62 },
   zaka: { lat: -20.34, lon: 31.44 },
+  halwilljunction: { lat: 50.78, lon: -4.2 },
+  blacktorrington: { lat: 50.84, lon: -4.19 },
+  mertondevon: { lat: 50.89, lon: -4.08 },
+  brentor: { lat: 50.62, lon: -4.17 },
+  confins: { lat: -19.63, lon: -43.97 },
+  ribeiraodasneves: { lat: -19.77, lon: -44.09 },
+  esmeraldas: { lat: -19.76, lon: -44.31 },
+  mateusleme: { lat: -19.99, lon: -44.43 },
+  anxiang: { lat: 29.42, lon: 112.17 },
+  lixianhunan: { lat: 29.63, lon: 111.76 },
+  sangzhi: { lat: 29.4, lon: 110.17 },
+  longshan: { lat: 29.45, lon: 109.44 },
+  chivi: { lat: -20.52, lon: 30.65 },
+  mvuma: { lat: -19.28, lon: 30.54 },
+  banket: { lat: -17.39, lon: 30.39 },
+  mountdarwin: { lat: -16.78, lon: 31.58 },
 });
 
 function cartographicOf(position) {
