@@ -2433,7 +2433,15 @@ export function createOsintWebcamsSource({
      * lingling, linxiang,
      * miluo, pingjiang,
      * gandanzara, mountselinda,
-     * dotito, rushinga).
+     * dotito, rushinga,
+     * ilchester, montacute,
+     * wincanton, glastonbury,
+     * natercia, jesuania,
+     * turvolandia, silvianopolis,
+     * shaoshan, liuyang,
+     * ruijin, yudu,
+     * mudzi, inyathi,
+     * kamativi, maphisa).
      * Every call re-hits the Windy API server-side — free-tier image
      * URLs expire after 10 minutes, so nothing here is cached.
      * `offset` pages through the region 50 at a time (default 0);
