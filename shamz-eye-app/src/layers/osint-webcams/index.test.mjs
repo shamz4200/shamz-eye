@@ -10520,6 +10520,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kezi: { lat: -20.99, lon: 28.41 },
   filabusi: { lat: -20.55, lon: 29.28 },
   esigodini: { lat: -20.3, lon: 28.94 },
+  christow: { lat: 50.65, lon: -3.65 },
+  bradninch: { lat: 50.82, lon: -3.4 },
+  cheritonbishop: { lat: 50.72, lon: -3.7 },
+  throwleigh: { lat: 50.72, lon: -3.83 },
+  trespontas: { lat: -21.37, lon: -45.51 },
+  carmodacachoeira: { lat: -21.46, lon: -45.23 },
+  parademinas: { lat: -19.86, lon: -44.61 },
+  coqueiral: { lat: -21.19, lon: -45.44 },
+  hechuan: { lat: 29.97, lon: 106.28 },
+  enshi: { lat: 30.27, lon: 109.49 },
+  lichuan: { lat: 30.29, lon: 108.94 },
+  zigui: { lat: 30.83, lon: 110.98 },
+  westnicholson: { lat: -21.07, lon: 29.37 },
+  colleenbawn: { lat: -21.02, lon: 29.19 },
+  shurugwi: { lat: -19.67, lon: 30.0 },
+  karoi: { lat: -16.82, lon: 29.69 },
 });
 
 function cartographicOf(position) {
