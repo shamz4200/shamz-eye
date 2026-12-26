@@ -10536,6 +10536,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   colleenbawn: { lat: -21.02, lon: 29.19 },
   shurugwi: { lat: -19.67, lon: 30.0 },
   karoi: { lat: -16.82, lon: 29.69 },
+  newtonpoppleford: { lat: 50.7, lon: -3.3 },
+  southtawton: { lat: 50.75, lon: -3.83 },
+  sticklepath: { lat: 50.73, lon: -3.93 },
+  marytavy: { lat: 50.59, lon: -4.1 },
+  bambui: { lat: -20.01, lon: -45.98 },
+  capitolio: { lat: -20.62, lon: -46.05 },
+  novalima: { lat: -19.99, lon: -43.85 },
+  santaluzia: { lat: -19.77, lon: -43.85 },
+  dangyang: { lat: 30.82, lon: 111.79 },
+  shishou: { lat: 29.72, lon: 112.41 },
+  rongchang: { lat: 29.41, lon: 105.59 },
+  zhijiang: { lat: 30.42, lon: 111.74 },
+  mberengwa: { lat: -20.49, lon: 29.91 },
+  chiredzi: { lat: -21.05, lon: 31.67 },
+  rutenga: { lat: -21.25, lon: 30.87 },
+  insiza: { lat: -20.72, lon: 29.18 },
 });
 
 function cartographicOf(position) {
