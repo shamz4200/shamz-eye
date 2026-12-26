@@ -10440,6 +10440,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   chifunabuli: { lat: -11.62, lon: 29.03 },
   lunte: { lat: -9.38, lon: 31.08 },
   chiengi: { lat: -8.62, lon: 29.17 },
+  chulmleigh: { lat: 50.91, lon: -3.87 },
+  winkleigh: { lat: 50.85, lon: -3.96 },
+  hatherleigh: { lat: 50.81, lon: -4.07 },
+  dolton: { lat: 50.9, lon: -4.02 },
+  piumhi: { lat: -20.47, lon: -45.95 },
+  saosebastiaodoparaiso: { lat: -20.92, lon: -46.99 },
+  guaxupe: { lat: -21.3, lon: -46.71 },
+  alterosa: { lat: -21.24, lon: -46.14 },
+  pingchang: { lat: 31.56, lon: 107.1 },
+  tongjiang: { lat: 32.08, lon: 107.24 },
+  yingshan: { lat: 31.07, lon: 106.57 },
+  quxian: { lat: 30.84, lon: 107.29 },
+  chilubi: { lat: -11.02, lon: 29.42 },
+  siavonga: { lat: -16.53, lon: 28.72 },
+  kalumbila: { lat: -12.23, lon: 25.85 },
+  mushindamo: { lat: -12.65, lon: 26.15 },
 });
 
 function cartographicOf(position) {
