@@ -12172,6 +12172,24 @@ export const WINDY_REGIONS = Object.freeze({
   nyika: Object.freeze({ lat: -19.83, lon: 32.32, radius: 50 }),
   rusitu: Object.freeze({ lat: -20.03, lon: 32.65, radius: 50 }),
   chibuwe: Object.freeze({ lat: -20.35, lon: 32.55, radius: 50 }),
+  // Worldwide batch 673 (2026-12-26, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  creechstmichael: Object.freeze({ lat: 51.02, lon: -3.05, radius: 50 }),
+  hatchbeauchamp: Object.freeze({ lat: 50.98, lon: -3.02, radius: 50 }),
+  curryrivel: Object.freeze({ lat: 51.03, lon: -2.87, radius: 50 }),
+  kingsburyepiscopi: Object.freeze({ lat: 50.99, lon: -2.8, radius: 50 }),
+  saojosedoalegre: Object.freeze({ lat: -22.32, lon: -45.53, radius: 50 }),
+  piranguinho: Object.freeze({ lat: -22.4, lon: -45.53, radius: 50 }),
+  brasopolis: Object.freeze({ lat: -22.48, lon: -45.62, radius: 50 }),
+  conceicaodaspedras: Object.freeze({ lat: -22.15, lon: -45.43, radius: 50 }),
+  lingling: Object.freeze({ lat: 26.22, lon: 111.61, radius: 50 }),
+  linxiang: Object.freeze({ lat: 29.48, lon: 113.45, radius: 50 }),
+  miluo: Object.freeze({ lat: 28.8, lon: 113.08, radius: 50 }),
+  pingjiang: Object.freeze({ lat: 28.7, lon: 113.58, radius: 50 }),
+  gandanzara: Object.freeze({ lat: -18.85, lon: 32.35, radius: 50 }),
+  mountselinda: Object.freeze({ lat: -20.42, lon: 32.72, radius: 50 }),
+  dotito: Object.freeze({ lat: -16.85, lon: 31.73, radius: 50 }),
+  rushinga: Object.freeze({ lat: -16.63, lon: 31.35, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
