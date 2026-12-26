@@ -10888,6 +10888,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   felixburg: { lat: -19.45, lon: 30.55 },
   chikombedzi: { lat: -22.03, lon: 31.68 },
   bolizimbabwe: { lat: -21.62, lon: 31.15 },
+  eastcoker: { lat: 50.92, lon: -2.68 },
+  abbotsbury: { lat: 50.66, lon: -2.6 },
+  powerstock: { lat: 50.72, lon: -2.68 },
+  framptondorset: { lat: 50.72, lon: -2.57 },
+  medeirosmg: { lat: -20.0, lon: -46.22 },
+  sacramentomg: { lat: -19.87, lon: -47.44 },
+  camposaltos: { lat: -19.7, lon: -46.17 },
+  luzmg: { lat: -19.8, lon: -45.68 },
+  poyang: { lat: 28.99, lon: 116.68 },
+  wuyuanjiangxi: { lat: 29.25, lon: 117.86 },
+  guixi: { lat: 28.3, lon: 117.22 },
+  nanfeng: { lat: 27.21, lon: 116.53 },
+  malipati: { lat: -22.05, lon: 31.42 },
+  crossdete: { lat: -18.62, lon: 27.08 },
+  buchwa: { lat: -20.42, lon: 30.03 },
+  zhombe: { lat: -18.52, lon: 29.42 },
 });
 
 function cartographicOf(position) {
