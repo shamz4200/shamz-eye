@@ -10504,6 +10504,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   lupane: { lat: -18.93, lon: 27.81 },
   plumtree: { lat: -20.48, lon: 27.81 },
   tsholotsho: { lat: -19.77, lon: 27.76 },
+  rockbeare: { lat: 50.74, lon: -3.38 },
+  whimple: { lat: 50.76, lon: -3.32 },
+  broadclyst: { lat: 50.77, lon: -3.46 },
+  payhembury: { lat: 50.82, lon: -3.28 },
+  heliodora: { lat: -22.06, lon: -45.55 },
+  cordislandia: { lat: -21.79, lon: -45.69 },
+  monsenhorpaulo: { lat: -21.77, lon: -45.54 },
+  careacu: { lat: -22.04, lon: -45.69 },
+  kaizhou: { lat: 31.17, lon: 108.41 },
+  chengkou: { lat: 31.95, lon: 108.66 },
+  nanchuan: { lat: 29.16, lon: 107.1 },
+  changshou: { lat: 29.85, lon: 107.08 },
+  gwanda: { lat: -20.94, lon: 29.01 },
+  kezi: { lat: -20.99, lon: 28.41 },
+  filabusi: { lat: -20.55, lon: 29.28 },
+  esigodini: { lat: -20.3, lon: 28.94 },
 });
 
 function cartographicOf(position) {
