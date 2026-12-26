@@ -10456,6 +10456,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   siavonga: { lat: -16.53, lon: 28.72 },
   kalumbila: { lat: -12.23, lon: 25.85 },
   mushindamo: { lat: -12.65, lon: 26.15 },
+  northtawton: { lat: 50.79, lon: -3.88 },
+  sampfordcourtenay: { lat: 50.78, lon: -3.94 },
+  morchardbishop: { lat: 50.87, lon: -3.73 },
+  zealmonachorum: { lat: 50.83, lon: -3.74 },
+  areado: { lat: -21.36, lon: -46.15 },
+  montebelo: { lat: -21.33, lon: -46.37 },
+  novaresende: { lat: -21.12, lon: -46.42 },
+  juruaia: { lat: -21.25, lon: -46.58 },
+  yuechi: { lat: 30.53, lon: 106.44 },
+  wusheng: { lat: 30.35, lon: 106.28 },
+  wanyuan: { lat: 32.08, lon: 108.03 },
+  liangping: { lat: 30.67, lon: 107.8 },
+  sinazongwe: { lat: -17.25, lon: 27.47 },
+  chisamba: { lat: -14.98, lon: 28.38 },
+  chitokoloki: { lat: -13.03, lon: 22.85 },
+  ngabwe: { lat: -14.92, lon: 27.55 },
 });
 
 function cartographicOf(position) {
