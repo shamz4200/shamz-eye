@@ -10424,6 +10424,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   lavushimanda: { lat: -12.17, lon: 30.83 },
   kanchibiya: { lat: -11.68, lon: 31.85 },
   mungwi: { lat: -9.82, lon: 31.55 },
+  southmolton: { lat: 51.02, lon: -3.83 },
+  simonsbath: { lat: 51.14, lon: -3.75 },
+  winsford: { lat: 51.1, lon: -3.57 },
+  bampton: { lat: 50.99, lon: -3.49 },
+  perdoes: { lat: -21.1, lon: -45.09 },
+  nepomuceno: { lat: -21.23, lon: -45.23 },
+  claudio: { lat: -20.45, lon: -44.76 },
+  arcos: { lat: -20.29, lon: -45.54 },
+  yilong: { lat: 31.27, lon: 106.41 },
+  nanbu: { lat: 31.36, lon: 106.06 },
+  yanting: { lat: 31.22, lon: 105.39 },
+  jiange: { lat: 32.29, lon: 105.53 },
+  samfya: { lat: -11.35, lon: 29.55 },
+  chifunabuli: { lat: -11.62, lon: 29.03 },
+  lunte: { lat: -9.38, lon: 31.08 },
+  chiengi: { lat: -8.62, lon: 29.17 },
 });
 
 function cartographicOf(position) {
