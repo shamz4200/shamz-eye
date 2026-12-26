@@ -10840,6 +10840,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   gwayi: { lat: -18.58, lon: 27.75 },
   redcliff: { lat: -19.03, lon: 29.78 },
   sengwa: { lat: -18.05, lon: 28.2 },
+  maidennewton: { lat: 50.78, lon: -2.58 },
+  cerneabbas: { lat: 50.81, lon: -2.48 },
+  bereregis: { lat: 50.76, lon: -2.21 },
+  westlulworth: { lat: 50.62, lon: -2.25 },
+  conceicaodaaparecida: { lat: -21.1, lon: -46.2 },
+  famamg: { lat: -21.41, lon: -45.82 },
+  jacui: { lat: -21.02, lon: -46.74 },
+  cassiamg: { lat: -20.59, lon: -46.92 },
+  xinfengjiangxi: { lat: 25.38, lon: 114.93 },
+  dingnan: { lat: 24.78, lon: 115.03 },
+  xunwu: { lat: 24.95, lon: 115.65 },
+  huichang: { lat: 25.6, lon: 115.78 },
+  glendalezim: { lat: -17.37, lon: 31.07 },
+  figtree: { lat: -20.52, lon: 28.08 },
+  nyamandlovu: { lat: -19.87, lon: 28.27 },
+  lowergweru: { lat: -19.3, lon: 29.65 },
 });
 
 function cartographicOf(position) {
