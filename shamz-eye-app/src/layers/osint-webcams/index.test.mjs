@@ -10632,6 +10632,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   raffingora: { lat: -17.02, lon: 30.35 },
   mutorashanga: { lat: -17.15, lon: 30.65 },
   darwendale: { lat: -17.75, lon: 30.7 },
+  fremington: { lat: 51.07, lon: -4.13 },
+  swimbridge: { lat: 51.06, lon: -3.99 },
+  uffculme: { lat: 50.91, lon: -3.33 },
+  hemyock: { lat: 50.92, lon: -3.23 },
+  riomanso: { lat: -20.27, lon: -44.31 },
+  coronelxavierchaves: { lat: -21.01, lon: -44.22 },
+  ritapolis: { lat: -21.05, lon: -44.32 },
+  doresdecampos: { lat: -21.12, lon: -44.02 },
+  jinshi: { lat: 29.63, lon: 111.87 },
+  taoyuanhunan: { lat: 28.9, lon: 111.49 },
+  luxihunan: { lat: 28.32, lon: 110.22 },
+  xinhuang: { lat: 27.35, lon: 109.17 },
+  nortonzimbabwe: { lat: -17.88, lon: 30.7 },
+  nyanga: { lat: -18.22, lon: 32.75 },
+  juliasdale: { lat: -18.28, lon: 32.69 },
+  nyazura: { lat: -18.72, lon: 32.17 },
 });
 
 function cartographicOf(position) {
