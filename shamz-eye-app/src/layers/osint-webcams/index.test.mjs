@@ -10488,6 +10488,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   chasefu: { lat: -11.35, lon: 32.95 },
   sengahill: { lat: -9.3, lon: 31.25 },
   mwense: { lat: -10.37, lon: 28.7 },
+  thorverton: { lat: 50.8, lon: -3.51 },
+  silverton: { lat: 50.82, lon: -3.48 },
+  newtonstcyres: { lat: 50.78, lon: -3.56 },
+  drewsteignton: { lat: 50.7, lon: -3.64 },
+  santaritadecaldas: { lat: -22.03, lon: -46.34 },
+  ipuiuna: { lat: -22.1, lon: -46.19 },
+  divisanova: { lat: -21.51, lon: -46.19 },
+  serrania: { lat: -21.55, lon: -46.03 },
+  wulong: { lat: 29.33, lon: 107.76 },
+  youyang: { lat: 28.84, lon: 108.77 },
+  xiushan: { lat: 28.45, lon: 109.01 },
+  fengjie: { lat: 31.02, lon: 109.46 },
+  mwansabombwe: { lat: -9.82, lon: 28.75 },
+  lupane: { lat: -18.93, lon: 27.81 },
+  plumtree: { lat: -20.48, lon: 27.81 },
+  tsholotsho: { lat: -19.77, lon: 27.76 },
 });
 
 function cartographicOf(position) {
