@@ -10648,6 +10648,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   nyanga: { lat: -18.22, lon: 32.75 },
   juliasdale: { lat: -18.28, lon: 32.69 },
   nyazura: { lat: -18.72, lon: 32.17 },
+  newtontracey: { lat: 51.05, lon: -4.08 },
+  kentisbeare: { lat: 50.87, lon: -3.3 },
+  chittlehampton: { lat: 50.99, lon: -3.94 },
+  sampfordpeverell: { lat: 50.91, lon: -3.39 },
+  madrededeusdeminas: { lat: -21.48, lon: -44.33 },
+  piedadedoriogrande: { lat: -21.47, lon: -44.19 },
+  ibertioga: { lat: -21.42, lon: -43.96 },
+  andrelandia: { lat: -21.74, lon: -44.31 },
+  hanshou: { lat: 28.92, lon: 112.0 },
+  taojiang: { lat: 28.52, lon: 112.17 },
+  lengshuijiang: { lat: 27.7, lon: 111.43 },
+  zhijianghunan: { lat: 27.45, lon: 109.68 },
+  headlands: { lat: -18.29, lon: 32.08 },
+  lionsden: { lat: -16.8, lon: 30.1 },
+  sanyati: { lat: -18.03, lon: 29.36 },
+  beatrice: { lat: -18.27, lon: 30.78 },
 });
 
 function cartographicOf(position) {
