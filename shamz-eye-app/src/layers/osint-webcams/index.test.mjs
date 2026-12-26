@@ -10376,6 +10376,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   luangwa: { lat: -15.62, lon: 30.22 },
   nyimba: { lat: -14.55, lon: 30.8 },
   rufunsa: { lat: -15.07, lon: 29.63 },
+  salcombe: { lat: 50.23, lon: -3.77 },
+  torpoint: { lat: 50.38, lon: -4.2 },
+  lostwithiel: { lat: 50.41, lon: -4.67 },
+  penryn: { lat: 50.17, lon: -5.1 },
+  santaritadosapucai: { lat: -22.25, lon: -45.7 },
+  ourofino: { lat: -22.28, lon: -46.37 },
+  jacutinga: { lat: -22.28, lon: -46.62 },
+  montesiao: { lat: -22.43, lon: -46.57 },
+  nanjian: { lat: 25.05, lon: 100.52 },
+  midu: { lat: 25.35, lon: 100.5 },
+  meishan: { lat: 30.08, lon: 103.85 },
+  guangyuan: { lat: 32.44, lon: 105.84 },
+  mambwe: { lat: -13.25, lon: 31.93 },
+  chadiza: { lat: -14.07, lon: 32.47 },
+  vubwi: { lat: -14.87, lon: 32.9 },
+  katete: { lat: -14.05, lon: 32.02 },
 });
 
 function cartographicOf(position) {
