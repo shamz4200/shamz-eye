@@ -10408,6 +10408,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kasenengwa: { lat: -13.72, lon: 32.53 },
   kaputa: { lat: -8.47, lon: 29.57 },
   shiwangandu: { lat: -11.33, lon: 31.75 },
+  chard: { lat: 50.87, lon: -2.96 },
+  ilminster: { lat: 50.93, lon: -2.91 },
+  burnhamonsea: { lat: 51.24, lon: -3.0 },
+  bridgwater: { lat: 51.13, lon: -3.0 },
+  leopoldina: { lat: -21.53, lon: -42.64 },
+  alemparaiba: { lat: -21.88, lon: -42.7 },
+  santosdumont: { lat: -21.46, lon: -43.55 },
+  saojoaonepomuceno: { lat: -21.54, lon: -43.01 },
+  cangxi: { lat: 31.73, lon: 105.93 },
+  pengxi: { lat: 30.77, lon: 105.71 },
+  xuanhan: { lat: 31.36, lon: 107.72 },
+  kaijiang: { lat: 31.09, lon: 107.87 },
+  kalulushi: { lat: -12.84, lon: 28.09 },
+  lavushimanda: { lat: -12.17, lon: 30.83 },
+  kanchibiya: { lat: -11.68, lon: 31.85 },
+  mungwi: { lat: -9.82, lon: 31.55 },
 });
 
 function cartographicOf(position) {
