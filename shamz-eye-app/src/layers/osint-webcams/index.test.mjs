@@ -10472,6 +10472,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   chisamba: { lat: -14.98, lon: 28.38 },
   chitokoloki: { lat: -13.03, lon: 22.85 },
   ngabwe: { lat: -14.92, lon: 27.55 },
+  copplestone: { lat: 50.8, lon: -3.75 },
+  lapford: { lat: 50.86, lon: -3.8 },
+  witheridge: { lat: 50.91, lon: -3.7 },
+  cheritonfitzpaine: { lat: 50.85, lon: -3.62 },
+  saopedrodauniao: { lat: -21.13, lon: -46.62 },
+  botelhos: { lat: -21.65, lon: -46.39 },
+  caldas: { lat: -21.92, lon: -46.39 },
+  campestre: { lat: -21.71, lon: -46.38 },
+  dianjiang: { lat: 30.33, lon: 107.35 },
+  fengdu: { lat: 29.86, lon: 107.73 },
+  zhongxian: { lat: 30.3, lon: 108.03 },
+  shizhu: { lat: 29.99, lon: 108.11 },
+  lumezi: { lat: -12.53, lon: 32.95 },
+  chasefu: { lat: -11.35, lon: 32.95 },
+  sengahill: { lat: -9.3, lon: 31.25 },
+  mwense: { lat: -10.37, lon: 28.7 },
 });
 
 function cartographicOf(position) {
