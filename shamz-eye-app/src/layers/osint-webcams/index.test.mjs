@@ -10696,6 +10696,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   dorowa: { lat: -19.12, lon: 31.77 },
   featherstone: { lat: -18.77, lon: 31.08 },
   cashel: { lat: -19.55, lon: 32.82 },
+  romansleigh: { lat: 51.01, lon: -3.87 },
+  bromptonregis: { lat: 51.08, lon: -3.49 },
+  withypool: { lat: 51.11, lon: -3.65 },
+  hawkridge: { lat: 51.07, lon: -3.61 },
+  ijaci: { lat: -21.17, lon: -44.92 },
+  itutinga: { lat: -21.3, lon: -44.65 },
+  nazareno: { lat: -21.22, lon: -44.6 },
+  arantina: { lat: -21.91, lon: -44.25 },
+  wangcheng: { lat: 28.35, lon: 112.82 },
+  liling: { lat: 27.65, lon: 113.5 },
+  youxian: { lat: 27.0, lon: 113.35 },
+  chaling: { lat: 26.78, lon: 113.55 },
+  nyanyadzi: { lat: -20.03, lon: 32.35 },
+  odzi: { lat: -18.97, lon: 32.38 },
+  penhalonga: { lat: -18.89, lon: 32.68 },
+  checheche: { lat: -20.02, lon: 32.28 },
 });
 
 function cartographicOf(position) {
