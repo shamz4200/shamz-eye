@@ -10760,6 +10760,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   tanganda: { lat: -20.05, lon: 32.4 },
   chikore: { lat: -20.42, lon: 32.62 },
   chatsworthzimbabwe: { lat: -19.6, lon: 31.0 },
+  roadwater: { lat: 51.13, lon: -3.4 },
+  enmore: { lat: 51.11, lon: -3.16 },
+  bathealton: { lat: 51.0, lon: -3.32 },
+  bradfordontone: { lat: 51.0, lon: -3.18 },
+  conceicaodorioverde: { lat: -21.88, lon: -45.08 },
+  pousoalto: { lat: -22.19, lon: -44.97 },
+  mariadafe: { lat: -22.3, lon: -45.37 },
+  delfimmoreira: { lat: -22.5, lon: -45.28 },
+  qidonghunan: { lat: 26.78, lon: 112.12 },
+  hengshanhunan: { lat: 27.23, lon: 112.86 },
+  changninghunan: { lat: 26.4, lon: 112.38 },
+  guidong: { lat: 26.08, lon: 113.77 },
+  zimunya: { lat: -19.08, lon: 32.6 },
+  mayozimbabwe: { lat: -18.72, lon: 32.82 },
+  middlesabi: { lat: -20.32, lon: 32.35 },
+  devuli: { lat: -19.68, lon: 32.28 },
 });
 
 function cartographicOf(position) {
