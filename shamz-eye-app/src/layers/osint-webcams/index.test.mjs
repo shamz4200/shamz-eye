@@ -10584,6 +10584,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mvuma: { lat: -19.28, lon: 30.54 },
   banket: { lat: -17.39, lon: 30.39 },
   mountdarwin: { lat: -16.78, lon: 31.58 },
+  sheepwash: { lat: 50.86, lon: -4.22 },
+  bucklandfilleigh: { lat: 50.86, lon: -4.15 },
+  lydford: { lat: 50.64, lon: -4.11 },
+  sourton: { lat: 50.69, lon: -4.08 },
+  igarape: { lat: -20.07, lon: -44.3 },
+  brumadinho: { lat: -20.14, lon: -44.2 },
+  sarzedo: { lat: -20.03, lon: -44.14 },
+  ibirite: { lat: -20.02, lon: -44.06 },
+  yongshun: { lat: 29.0, lon: 109.85 },
+  huayuan: { lat: 28.57, lon: 109.48 },
+  fenghuang: { lat: 27.95, lon: 109.6 },
+  guzhang: { lat: 28.62, lon: 109.95 },
+  centenary: { lat: -16.73, lon: 31.12 },
+  muzarabani: { lat: -16.35, lon: 31.0 },
+  guruve: { lat: -16.67, lon: 30.7 },
+  concession: { lat: -17.38, lon: 30.93 },
 });
 
 function cartographicOf(position) {
