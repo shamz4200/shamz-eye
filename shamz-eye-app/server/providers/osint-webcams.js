@@ -12154,6 +12154,24 @@ export const WINDY_REGIONS = Object.freeze({
   mayozimbabwe: Object.freeze({ lat: -18.72, lon: 32.82, radius: 50 }),
   middlesabi: Object.freeze({ lat: -20.32, lon: 32.35, radius: 50 }),
   devuli: Object.freeze({ lat: -19.68, lon: 32.28, radius: 50 }),
+  // Worldwide batch 672 (2026-12-26, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  ashbrittle: Object.freeze({ lat: 50.98, lon: -3.35, radius: 50 }),
+  nortonfitzwarren: Object.freeze({ lat: 51.03, lon: -3.16, radius: 50 }),
+  westonzoyland: Object.freeze({ lat: 51.11, lon: -2.93, radius: 50 }),
+  northpetherton: Object.freeze({ lat: 51.09, lon: -3.01, radius: 50 }),
+  saosebastiaodorioverde: Object.freeze({ lat: -22.22, lon: -45.03, radius: 50 }),
+  soledadedeminas: Object.freeze({ lat: -22.06, lon: -45.04, radius: 50 }),
+  alagoamg: Object.freeze({ lat: -22.17, lon: -44.63, radius: 50 }),
+  itamonte: Object.freeze({ lat: -22.29, lon: -44.88, radius: 50 }),
+  hengdong: Object.freeze({ lat: 27.08, lon: 113.08, radius: 50 }),
+  leiyang: Object.freeze({ lat: 26.41, lon: 112.86, radius: 50 }),
+  yongzhou: Object.freeze({ lat: 26.42, lon: 111.61, radius: 50 }),
+  jianghua: Object.freeze({ lat: 25.18, lon: 111.57, radius: 50 }),
+  staplefordzimbabwe: Object.freeze({ lat: -18.77, lon: 32.72, radius: 50 }),
+  nyika: Object.freeze({ lat: -19.83, lon: 32.32, radius: 50 }),
+  rusitu: Object.freeze({ lat: -20.03, lon: 32.65, radius: 50 }),
+  chibuwe: Object.freeze({ lat: -20.35, lon: 32.55, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
