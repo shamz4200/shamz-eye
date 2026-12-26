@@ -12064,6 +12064,24 @@ export const WINDY_REGIONS = Object.freeze({
   dorowa: Object.freeze({ lat: -19.12, lon: 31.77, radius: 50 }),
   featherstone: Object.freeze({ lat: -18.77, lon: 31.08, radius: 50 }),
   cashel: Object.freeze({ lat: -19.55, lon: 32.82, radius: 50 }),
+  // Worldwide batch 667 (2026-12-26, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  romansleigh: Object.freeze({ lat: 51.01, lon: -3.87, radius: 50 }),
+  bromptonregis: Object.freeze({ lat: 51.08, lon: -3.49, radius: 50 }),
+  withypool: Object.freeze({ lat: 51.11, lon: -3.65, radius: 50 }),
+  hawkridge: Object.freeze({ lat: 51.07, lon: -3.61, radius: 50 }),
+  ijaci: Object.freeze({ lat: -21.17, lon: -44.92, radius: 50 }),
+  itutinga: Object.freeze({ lat: -21.3, lon: -44.65, radius: 50 }),
+  nazareno: Object.freeze({ lat: -21.22, lon: -44.6, radius: 50 }),
+  arantina: Object.freeze({ lat: -21.91, lon: -44.25, radius: 50 }),
+  wangcheng: Object.freeze({ lat: 28.35, lon: 112.82, radius: 50 }),
+  liling: Object.freeze({ lat: 27.65, lon: 113.5, radius: 50 }),
+  youxian: Object.freeze({ lat: 27.0, lon: 113.35, radius: 50 }),
+  chaling: Object.freeze({ lat: 26.78, lon: 113.55, radius: 50 }),
+  nyanyadzi: Object.freeze({ lat: -20.03, lon: 32.35, radius: 50 }),
+  odzi: Object.freeze({ lat: -18.97, lon: 32.38, radius: 50 }),
+  penhalonga: Object.freeze({ lat: -18.89, lon: 32.68, radius: 50 }),
+  checheche: Object.freeze({ lat: -20.02, lon: 32.28, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
