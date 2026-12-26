@@ -10728,6 +10728,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   hondevalley: { lat: -18.42, lon: 32.85 },
   watsomba: { lat: -18.65, lon: 32.68 },
   burmavalley: { lat: -19.25, lon: 32.65 },
+  crowcombe: { lat: 51.12, lon: -3.23 },
+  monksilver: { lat: 51.13, lon: -3.34 },
+  huishchampflower: { lat: 51.06, lon: -3.39 },
+  fitzhead: { lat: 51.03, lon: -3.23 },
+  bomjardimdeminas: { lat: -22.06, lon: -44.19 },
+  carvalhos: { lat: -21.98, lon: -44.47 },
+  baependi: { lat: -21.95, lon: -44.88 },
+  saolourencomg: { lat: -22.12, lon: -45.05 },
+  ningyuan: { lat: 25.58, lon: 112.07 },
+  daoxian: { lat: 25.53, lon: 111.6 },
+  jiangyong: { lat: 25.27, lon: 111.34 },
+  donganhunan: { lat: 26.4, lon: 111.32 },
+  dangamvura: { lat: -18.99, lon: 32.72 },
+  sakubva: { lat: -18.98, lon: 32.63 },
+  hotspringszimbabwe: { lat: -19.62, lon: 32.83 },
+  nyamaropa: { lat: -18.62, lon: 32.9 },
 });
 
 function cartographicOf(position) {
