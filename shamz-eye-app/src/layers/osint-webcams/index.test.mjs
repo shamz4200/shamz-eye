@@ -10712,6 +10712,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   odzi: { lat: -18.97, lon: 32.38 },
   penhalonga: { lat: -18.89, lon: 32.68 },
   checheche: { lat: -20.02, lon: 32.28 },
+  skilgate: { lat: 51.05, lon: -3.47 },
+  stogumber: { lat: 51.13, lon: -3.29 },
+  bishopslydeard: { lat: 51.05, lon: -3.19 },
+  langfordbudville: { lat: 50.99, lon: -3.27 },
+  liberdade: { lat: -22.03, lon: -44.32 },
+  aiuruoca: { lat: -21.98, lon: -44.6 },
+  bocainademinas: { lat: -22.17, lon: -44.4 },
+  seritinga: { lat: -21.92, lon: -44.52 },
+  guiyanghunan: { lat: 25.75, lon: 112.73 },
+  linwu: { lat: 25.28, lon: 112.57 },
+  jiahe: { lat: 25.58, lon: 112.37 },
+  xintian: { lat: 25.91, lon: 112.21 },
+  lalapanzi: { lat: -19.16, lon: 29.96 },
+  hondevalley: { lat: -18.42, lon: 32.85 },
+  watsomba: { lat: -18.65, lon: 32.68 },
+  burmavalley: { lat: -19.25, lon: 32.65 },
 });
 
 function cartographicOf(position) {
