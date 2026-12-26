@@ -10600,6 +10600,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   muzarabani: { lat: -16.35, lon: 31.0 },
   guruve: { lat: -16.67, lon: 30.7 },
   concession: { lat: -17.38, lon: 30.93 },
+  bridestowe: { lat: 50.69, lon: -4.18 },
+  shebbear: { lat: 50.87, lon: -4.26 },
+  highampton: { lat: 50.82, lon: -4.12 },
+  langtree: { lat: 50.92, lon: -4.21 },
+  saojoaquimdebicas: { lat: -20.05, lon: -44.27 },
+  florestal: { lat: -19.89, lon: -44.43 },
+  juatuba: { lat: -19.95, lon: -44.34 },
+  itatiaiucu: { lat: -20.2, lon: -44.42 },
+  yuanling: { lat: 28.46, lon: 110.4 },
+  chenxi: { lat: 28.0, lon: 110.18 },
+  xupu: { lat: 27.91, lon: 110.59 },
+  huitong: { lat: 26.88, lon: 109.73 },
+  murehwa: { lat: -17.65, lon: 31.78 },
+  mutoko: { lat: -17.4, lon: 32.23 },
+  goromonzi: { lat: -17.85, lon: 31.38 },
+  chisumbanje: { lat: -20.85, lon: 32.28 },
 });
 
 function cartographicOf(position) {
