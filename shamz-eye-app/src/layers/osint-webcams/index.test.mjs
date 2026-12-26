@@ -10872,6 +10872,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   solusi: { lat: -20.32, lon: 28.05 },
   siabuwa: { lat: -17.55, lon: 28.35 },
   mlibizi: { lat: -17.95, lon: 27.05 },
+  charminster: { lat: 50.74, lon: -2.47 },
+  puddletown: { lat: 50.75, lon: -2.35 },
+  osmington: { lat: 50.64, lon: -2.39 },
+  burtonbradstock: { lat: 50.7, lon: -2.73 },
+  itaudeminas: { lat: -20.87, lon: -46.75 },
+  caboverdemg: { lat: -21.47, lon: -46.4 },
+  saojosedabarra: { lat: -20.72, lon: -46.31 },
+  doresopolis: { lat: -20.29, lon: -45.9 },
+  xinyu: { lat: 27.82, lon: 114.92 },
+  jianjiangxi: { lat: 27.11, lon: 114.99 },
+  yugan: { lat: 28.7, lon: 116.68 },
+  leping: { lat: 28.97, lon: 117.12 },
+  domazimbabwe: { lat: -16.75, lon: 30.35 },
+  felixburg: { lat: -19.45, lon: 30.55 },
+  chikombedzi: { lat: -22.03, lon: 31.68 },
+  bolizimbabwe: { lat: -21.62, lon: 31.15 },
 });
 
 function cartographicOf(position) {
