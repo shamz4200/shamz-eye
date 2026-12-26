@@ -10344,6 +10344,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kabompo: { lat: -13.6, lon: 24.2 },
   kasempa: { lat: -13.45, lon: 25.83 },
   mufumbwe: { lat: -13.68, lon: 25.25 },
+  harberton: { lat: 50.4, lon: -3.7 },
+  southbrent: { lat: 50.43, lon: -3.83 },
+  staverton: { lat: 50.45, lon: -3.72 },
+  princetown: { lat: 50.55, lon: -3.99 },
+  matiascardoso: { lat: -14.85, lon: -43.92 },
+  resendecosta: { lat: -20.91, lon: -44.23 },
+  prados: { lat: -21.06, lon: -44.08 },
+  lagoadourada: { lat: -20.91, lon: -44.08 },
+  wuchuan: { lat: 28.55, lon: 107.9 },
+  zhengan: { lat: 28.6, lon: 107.45 },
+  fenggang: { lat: 27.97, lon: 107.72 },
+  meitan: { lat: 27.77, lon: 107.47 },
+  ikelenge: { lat: -11.23, lon: 24.27 },
+  chavuma: { lat: -13.1, lon: 22.7 },
+  manyinga: { lat: -13.13, lon: 24.41 },
+  mulobezi: { lat: -16.78, lon: 25.17 },
 });
 
 function cartographicOf(position) {
