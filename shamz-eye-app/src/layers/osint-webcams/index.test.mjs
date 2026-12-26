@@ -10792,6 +10792,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   nyika: { lat: -19.83, lon: 32.32 },
   rusitu: { lat: -20.03, lon: 32.65 },
   chibuwe: { lat: -20.35, lon: 32.55 },
+  creechstmichael: { lat: 51.02, lon: -3.05 },
+  hatchbeauchamp: { lat: 50.98, lon: -3.02 },
+  curryrivel: { lat: 51.03, lon: -2.87 },
+  kingsburyepiscopi: { lat: 50.99, lon: -2.8 },
+  saojosedoalegre: { lat: -22.32, lon: -45.53 },
+  piranguinho: { lat: -22.4, lon: -45.53 },
+  brasopolis: { lat: -22.48, lon: -45.62 },
+  conceicaodaspedras: { lat: -22.15, lon: -45.43 },
+  lingling: { lat: 26.22, lon: 111.61 },
+  linxiang: { lat: 29.48, lon: 113.45 },
+  miluo: { lat: 28.8, lon: 113.08 },
+  pingjiang: { lat: 28.7, lon: 113.58 },
+  gandanzara: { lat: -18.85, lon: 32.35 },
+  mountselinda: { lat: -20.42, lon: 32.72 },
+  dotito: { lat: -16.85, lon: 31.73 },
+  rushinga: { lat: -16.63, lon: 31.35 },
 });
 
 function cartographicOf(position) {
