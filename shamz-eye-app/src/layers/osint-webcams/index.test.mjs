@@ -10392,6 +10392,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   chadiza: { lat: -14.07, lon: 32.47 },
   vubwi: { lat: -14.87, lon: 32.9 },
   katete: { lat: -14.05, lon: 32.02 },
+  perranporth: { lat: 50.34, lon: -5.15 },
+  stagnes: { lat: 50.31, lon: -5.2 },
+  marazion: { lat: 50.13, lon: -5.47 },
+  wellingtonsomerset: { lat: 50.98, lon: -3.23 },
+  andradas: { lat: -22.07, lon: -46.57 },
+  saojosedoriopardo: { lat: -21.59, lon: -46.89 },
+  muriae: { lat: -21.13, lon: -42.37 },
+  cataguases: { lat: -21.39, lon: -42.69 },
+  suining: { lat: 30.53, lon: 105.59 },
+  shehong: { lat: 30.77, lon: 105.38 },
+  langzhong: { lat: 31.58, lon: 105.97 },
+  santai: { lat: 31.1, lon: 105.09 },
+  chipangali: { lat: -13.52, lon: 32.72 },
+  kasenengwa: { lat: -13.72, lon: 32.53 },
+  kaputa: { lat: -8.47, lon: 29.57 },
+  shiwangandu: { lat: -11.33, lon: 31.75 },
 });
 
 function cartographicOf(position) {
