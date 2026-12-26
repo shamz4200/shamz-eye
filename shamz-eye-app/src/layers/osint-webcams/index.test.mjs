@@ -10856,6 +10856,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   figtree: { lat: -20.52, lon: 28.08 },
   nyamandlovu: { lat: -19.87, lon: 28.27 },
   lowergweru: { lat: -19.3, lon: 29.65 },
+  piddletrenthide: { lat: 50.8, lon: -2.42 },
+  wooldorset: { lat: 50.68, lon: -2.22 },
+  yetminster: { lat: 50.89, lon: -2.58 },
+  southpetherton: { lat: 50.95, lon: -2.81 },
+  pratapolis: { lat: -20.74, lon: -46.86 },
+  delfinopolis: { lat: -20.35, lon: -46.85 },
+  arceburgo: { lat: -21.36, lon: -46.94 },
+  montesantodeminas: { lat: -21.19, lon: -46.98 },
+  shicheng: { lat: 26.33, lon: 116.33 },
+  ningdu: { lat: 26.47, lon: 116.02 },
+  xingguo: { lat: 26.33, lon: 115.35 },
+  pingxiangjiangxi: { lat: 27.62, lon: 113.85 },
+  nembudziya: { lat: -18.22, lon: 28.42 },
+  solusi: { lat: -20.32, lon: 28.05 },
+  siabuwa: { lat: -17.55, lon: 28.35 },
+  mlibizi: { lat: -17.95, lon: 27.05 },
 });
 
 function cartographicOf(position) {
