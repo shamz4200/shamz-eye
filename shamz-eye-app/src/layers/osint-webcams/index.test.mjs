@@ -10312,6 +10312,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   chamwino: { lat: -6.17, lon: 35.8 },
   mvomero: { lat: -6.26, lon: 37.54 },
   kwimba: { lat: -2.85, lon: 33.32 },
+  buckfastleigh: { lat: 50.48, lon: -3.78 },
+  moretonhampstead: { lat: 50.66, lon: -3.76 },
+  chagford: { lat: 50.67, lon: -3.85 },
+  boveytracey: { lat: 50.59, lon: -3.67 },
+  graomogol: { lat: -16.56, lon: -42.89 },
+  franciscosa: { lat: -16.48, lon: -43.49 },
+  brasiliademinas: { lat: -16.2, lon: -44.43 },
+  saofranciscomg: { lat: -15.95, lon: -44.87 },
+  dongchuan: { lat: 26.09, lon: 103.18 },
+  huize: { lat: 26.42, lon: 103.3 },
+  qiaojia: { lat: 26.91, lon: 103.39 },
+  mojiang: { lat: 23.43, lon: 101.7 },
+  maswa: { lat: -3.17, lon: 33.82 },
+  meatu: { lat: -3.98, lon: 34.07 },
+  chirundu: { lat: -16.03, lon: 28.85 },
+  zambezi: { lat: -13.55, lon: 23.1 },
 });
 
 function cartographicOf(position) {
