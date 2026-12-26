@@ -10808,6 +10808,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mountselinda: { lat: -20.42, lon: 32.72 },
   dotito: { lat: -16.85, lon: 31.73 },
   rushinga: { lat: -16.63, lon: 31.35 },
+  ilchester: { lat: 51.0, lon: -2.68 },
+  montacute: { lat: 50.95, lon: -2.72 },
+  wincanton: { lat: 51.06, lon: -2.41 },
+  castlecary: { lat: 51.09, lon: -2.51 },
+  natercia: { lat: -22.12, lon: -45.48 },
+  jesuania: { lat: -21.9, lon: -45.3 },
+  turvolandia: { lat: -21.88, lon: -45.78 },
+  silvianopolis: { lat: -22.03, lon: -45.83 },
+  shaoshan: { lat: 27.91, lon: 112.53 },
+  liuyang: { lat: 28.16, lon: 113.63 },
+  ruijin: { lat: 25.88, lon: 116.03 },
+  yudu: { lat: 25.95, lon: 115.42 },
+  mudzi: { lat: -17.0, lon: 32.42 },
+  inyathi: { lat: -19.58, lon: 28.88 },
+  kamativi: { lat: -18.32, lon: 27.05 },
+  maphisa: { lat: -21.02, lon: 28.82 },
 });
 
 function cartographicOf(position) {
