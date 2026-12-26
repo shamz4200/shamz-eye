@@ -10680,6 +10680,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   murambinda: { lat: -19.37, lon: 32.02 },
   birchenoughbridge: { lat: -19.97, lon: 32.35 },
   buhera: { lat: -19.32, lon: 31.44 },
+  knowstone: { lat: 51.03, lon: -3.65 },
+  woottoncourtenay: { lat: 51.18, lon: -3.57 },
+  cutcombe: { lat: 51.14, lon: -3.53 },
+  luxborough: { lat: 51.13, lon: -3.47 },
+  ingai: { lat: -21.41, lon: -44.92 },
+  itumirim: { lat: -21.32, lon: -44.87 },
+  cruzilia: { lat: -21.84, lon: -44.8 },
+  saotomeletras: { lat: -21.72, lon: -44.98 },
+  shaodong: { lat: 27.25, lon: 111.75 },
+  xiangxiang: { lat: 27.73, lon: 112.53 },
+  shuangfeng: { lat: 27.45, lon: 112.19 },
+  ningxiang: { lat: 28.25, lon: 112.55 },
+  chimanimani: { lat: -19.8, lon: 32.86 },
+  dorowa: { lat: -19.12, lon: 31.77 },
+  featherstone: { lat: -18.77, lon: 31.08 },
+  cashel: { lat: -19.55, lon: 32.82 },
 });
 
 function cartographicOf(position) {
