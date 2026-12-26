@@ -10552,6 +10552,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   chiredzi: { lat: -21.05, lon: 31.67 },
   rutenga: { lat: -21.25, lon: 30.87 },
   insiza: { lat: -20.72, lon: 29.18 },
+  lewdown: { lat: 50.65, lon: -4.24 },
+  brattonclovelly: { lat: 50.69, lon: -4.23 },
+  germansweek: { lat: 50.72, lon: -4.26 },
+  ashwater: { lat: 50.78, lon: -4.28 },
+  pedroleopoldo: { lat: -19.62, lon: -44.04 },
+  vespasiano: { lat: -19.69, lon: -43.92 },
+  matozinhos: { lat: -19.56, lon: -44.08 },
+  lagoasanta: { lat: -19.63, lon: -43.89 },
+  gongan: { lat: 29.94, lon: 112.23 },
+  jianli: { lat: 29.83, lon: 112.91 },
+  honghu: { lat: 29.83, lon: 113.46 },
+  huarong: { lat: 29.54, lon: 112.54 },
+  mwenezi: { lat: -21.0, lon: 30.77 },
+  triangle: { lat: -21.03, lon: 31.45 },
+  bikita: { lat: -20.09, lon: 31.62 },
+  zaka: { lat: -20.34, lon: 31.44 },
 });
 
 function cartographicOf(position) {
