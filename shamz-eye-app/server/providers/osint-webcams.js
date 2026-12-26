@@ -11992,6 +11992,24 @@ export const WINDY_REGIONS = Object.freeze({
   raffingora: Object.freeze({ lat: -17.02, lon: 30.35, radius: 50 }),
   mutorashanga: Object.freeze({ lat: -17.15, lon: 30.65, radius: 50 }),
   darwendale: Object.freeze({ lat: -17.75, lon: 30.7, radius: 50 }),
+  // Worldwide batch 663 (2026-12-26, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  fremington: Object.freeze({ lat: 51.07, lon: -4.13, radius: 50 }),
+  swimbridge: Object.freeze({ lat: 51.06, lon: -3.99, radius: 50 }),
+  uffculme: Object.freeze({ lat: 50.91, lon: -3.33, radius: 50 }),
+  hemyock: Object.freeze({ lat: 50.92, lon: -3.23, radius: 50 }),
+  riomanso: Object.freeze({ lat: -20.27, lon: -44.31, radius: 50 }),
+  coronelxavierchaves: Object.freeze({ lat: -21.01, lon: -44.22, radius: 50 }),
+  ritapolis: Object.freeze({ lat: -21.05, lon: -44.32, radius: 50 }),
+  doresdecampos: Object.freeze({ lat: -21.12, lon: -44.02, radius: 50 }),
+  jinshi: Object.freeze({ lat: 29.63, lon: 111.87, radius: 50 }),
+  taoyuanhunan: Object.freeze({ lat: 28.9, lon: 111.49, radius: 50 }),
+  luxihunan: Object.freeze({ lat: 28.32, lon: 110.22, radius: 50 }),
+  xinhuang: Object.freeze({ lat: 27.35, lon: 109.17, radius: 50 }),
+  nortonzimbabwe: Object.freeze({ lat: -17.88, lon: 30.7, radius: 50 }),
+  nyanga: Object.freeze({ lat: -18.22, lon: 32.75, radius: 50 }),
+  juliasdale: Object.freeze({ lat: -18.28, lon: 32.69, radius: 50 }),
+  nyazura: Object.freeze({ lat: -18.72, lon: 32.17, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
