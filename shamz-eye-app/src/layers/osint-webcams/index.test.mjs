@@ -10664,6 +10664,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   lionsden: { lat: -16.8, lon: 30.1 },
   sanyati: { lat: -18.03, lon: 29.36 },
   beatrice: { lat: -18.27, lon: 30.78 },
+  filleigh: { lat: 51.03, lon: -3.9 },
+  bishopsnympton: { lat: 51.0, lon: -3.8 },
+  bondleigh: { lat: 50.82, lon: -3.9 },
+  coldridge: { lat: 50.86, lon: -3.91 },
+  santanadogarambeu: { lat: -21.61, lon: -44.11 },
+  saovicentedeminas: { lat: -21.7, lon: -44.44 },
+  carrancas: { lat: -21.49, lon: -44.64 },
+  luminarias: { lat: -21.51, lon: -44.91 },
+  jiayu: { lat: 29.97, lon: 113.93 },
+  chongyang: { lat: 29.54, lon: 114.05 },
+  tongcheng: { lat: 29.25, lon: 113.82 },
+  lianyuan: { lat: 27.7, lon: 111.67 },
+  sadza: { lat: -18.63, lon: 31.39 },
+  murambinda: { lat: -19.37, lon: 32.02 },
+  birchenoughbridge: { lat: -19.97, lon: 32.35 },
+  buhera: { lat: -19.32, lon: 31.44 },
 });
 
 function cartographicOf(position) {
