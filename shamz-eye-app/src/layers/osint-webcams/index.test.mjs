@@ -10824,6 +10824,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   inyathi: { lat: -19.58, lon: 28.88 },
   kamativi: { lat: -18.32, lon: 27.05 },
   maphisa: { lat: -21.02, lon: 28.82 },
+  martock: { lat: 50.97, lon: -2.77 },
+  langport: { lat: 51.04, lon: -2.83 },
+  bruton: { lat: 51.11, lon: -2.45 },
+  stalbridge: { lat: 50.96, lon: -2.38 },
+  cambuquira: { lat: -21.85, lon: -45.29 },
+  ilicinea: { lat: -20.94, lon: -45.82 },
+  guape: { lat: -20.76, lon: -45.8 },
+  campodomeio: { lat: -21.11, lon: -45.83 },
+  ganxian: { lat: 25.86, lon: 114.95 },
+  shangyou: { lat: 25.8, lon: 114.55 },
+  chongyi: { lat: 25.68, lon: 114.31 },
+  quannan: { lat: 24.74, lon: 114.53 },
+  shangani: { lat: -19.78, lon: 29.38 },
+  gwayi: { lat: -18.58, lon: 27.75 },
+  redcliff: { lat: -19.03, lon: 29.78 },
+  sengwa: { lat: -18.05, lon: 28.2 },
 });
 
 function cartographicOf(position) {
