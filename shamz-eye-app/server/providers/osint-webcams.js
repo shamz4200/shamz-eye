@@ -12748,6 +12748,24 @@ export const WINDY_REGIONS = Object.freeze({
   zahedan: Object.freeze({ lat: 29.5, lon: 60.86, radius: 50 }),
   hamadan: Object.freeze({ lat: 34.8, lon: 48.51, radius: 50 }),
   yazd: Object.freeze({ lat: 31.9, lon: 54.36, radius: 50 }),
+  // Worldwide batch 705 (2026-12-27, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  lappeenranta: Object.freeze({ lat: 61.06, lon: 28.19, radius: 50 }),
+  hameenlinna: Object.freeze({ lat: 61.0, lon: 24.46, radius: 50 }),
+  rovaniemi: Object.freeze({ lat: 66.5, lon: 25.73, radius: 50 }),
+  seinajoki: Object.freeze({ lat: 62.79, lon: 22.84, radius: 50 }),
+  quetzaltenango: Object.freeze({ lat: 14.83, lon: -91.52, radius: 50 }),
+  escuintla: Object.freeze({ lat: 14.3, lon: -90.79, radius: 50 }),
+  managua: Object.freeze({ lat: 12.11, lon: -86.24, radius: 50 }),
+  leonnicaragua: Object.freeze({ lat: 12.44, lon: -86.88, radius: 50 }),
+  chittagong: Object.freeze({ lat: 22.36, lon: 91.78, radius: 50 }),
+  khulna: Object.freeze({ lat: 22.85, lon: 89.54, radius: 50 }),
+  rajshahi: Object.freeze({ lat: 24.37, lon: 88.6, radius: 50 }),
+  sylhet: Object.freeze({ lat: 24.9, lon: 91.87, radius: 50 }),
+  ardabil: Object.freeze({ lat: 38.25, lon: 48.3, radius: 50 }),
+  bandarabbas: Object.freeze({ lat: 27.18, lon: 56.27, radius: 50 }),
+  zanjan: Object.freeze({ lat: 36.68, lon: 48.48, radius: 50 }),
+  sanandaj: Object.freeze({ lat: 35.31, lon: 47.0, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
