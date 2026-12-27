@@ -11304,6 +11304,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   zahedan: { lat: 29.5, lon: 60.86 },
   hamadan: { lat: 34.8, lon: 48.51 },
   yazd: { lat: 31.9, lon: 54.36 },
+  lappeenranta: { lat: 61.06, lon: 28.19 },
+  hameenlinna: { lat: 61.0, lon: 24.46 },
+  rovaniemi: { lat: 66.5, lon: 25.73 },
+  seinajoki: { lat: 62.79, lon: 22.84 },
+  quetzaltenango: { lat: 14.83, lon: -91.52 },
+  escuintla: { lat: 14.3, lon: -90.79 },
+  managua: { lat: 12.11, lon: -86.24 },
+  leonnicaragua: { lat: 12.44, lon: -86.88 },
+  chittagong: { lat: 22.36, lon: 91.78 },
+  khulna: { lat: 22.85, lon: 89.54 },
+  rajshahi: { lat: 24.37, lon: 88.6 },
+  sylhet: { lat: 24.9, lon: 91.87 },
+  ardabil: { lat: 38.25, lon: 48.3 },
+  bandarabbas: { lat: 27.18, lon: 56.27 },
+  zanjan: { lat: 36.68, lon: 48.48 },
+  sanandaj: { lat: 35.31, lon: 47.0 },
 });
 
 function cartographicOf(position) {
