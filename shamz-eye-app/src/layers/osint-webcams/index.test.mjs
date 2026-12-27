@@ -11224,6 +11224,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   hodeidah: { lat: 14.8, lon: 42.95 },
   ibb: { lat: 13.97, lon: 44.18 },
   dhamar: { lat: 14.54, lon: 44.41 },
+  alesund: { lat: 62.47, lon: 6.15 },
+  tonsberg: { lat: 59.27, lon: 10.41 },
+  haugesund: { lat: 59.41, lon: 5.27 },
+  arendal: { lat: 58.46, lon: 8.77 },
+  saojosedospinhais: { lat: -25.53, lon: -49.21 },
+  guarapuava: { lat: -25.39, lon: -51.46 },
+  paranagua: { lat: -25.52, lon: -48.51 },
+  apucarana: { lat: -23.55, lon: -51.46 },
+  yakutsk: { lat: 62.03, lon: 129.73 },
+  vladivostok: { lat: 43.12, lon: 131.89 },
+  khabarovsk: { lat: 48.48, lon: 135.07 },
+  irkutsk: { lat: 52.29, lon: 104.3 },
+  ibri: { lat: 23.22, lon: 56.52 },
+  rustaq: { lat: 23.39, lon: 57.42 },
+  damascus: { lat: 33.51, lon: 36.29 },
+  aleppo: { lat: 36.2, lon: 37.13 },
 });
 
 function cartographicOf(position) {
