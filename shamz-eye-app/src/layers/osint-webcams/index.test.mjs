@@ -11064,6 +11064,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   charleshill: { lat: -22.27, lon: 20.99 },
   sekoma: { lat: -24.39, lon: 23.4 },
   maunatlala: { lat: -22.97, lon: 27.64 },
+  bridgnorth: { lat: 52.54, lon: -2.42 },
+  ludlow: { lat: 52.37, lon: -2.72 },
+  oswestry: { lat: 52.86, lon: -3.05 },
+  marketdrayton: { lat: 52.91, lon: -2.49 },
+  arapiraca: { lat: -9.75, lon: -36.66 },
+  palmeiradosindios: { lat: -9.41, lon: -36.63 },
+  penedo: { lat: -10.29, lon: -36.58 },
+  santanadoipanema: { lat: -9.37, lon: -37.25 },
+  dongying: { lat: 37.43, lon: 118.67 },
+  liaocheng: { lat: 36.46, lon: 115.99 },
+  rizhao: { lat: 35.42, lon: 119.53 },
+  zaozhuang: { lat: 34.81, lon: 117.32 },
+  kangbotswana: { lat: -23.68, lon: 22.79 },
+  hukuntsi: { lat: -23.99, lon: 21.77 },
+  goodhope: { lat: -25.47, lon: 25.47 },
+  sefhare: { lat: -22.98, lon: 27.73 },
 });
 
 function cartographicOf(position) {
