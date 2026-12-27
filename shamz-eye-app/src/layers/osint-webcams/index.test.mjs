@@ -11048,6 +11048,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   tsabong: { lat: -26.02, lon: 22.4 },
   lerala: { lat: -22.76, lon: 27.75 },
   kamanjab: { lat: -19.63, lon: 14.85 },
+  droitwich: { lat: 52.27, lon: -2.15 },
+  evesham: { lat: 52.09, lon: -1.95 },
+  ledbury: { lat: 52.04, lon: -2.42 },
+  leominster: { lat: 52.23, lon: -2.74 },
+  itabaiana: { lat: -10.69, lon: -37.43 },
+  propria: { lat: -10.21, lon: -36.84 },
+  tobiasbarreto: { lat: -11.19, lon: -37.99 },
+  portodafolha: { lat: -9.92, lon: -37.27 },
+  jintan: { lat: 31.74, lon: 119.57 },
+  dongtai: { lat: 32.85, lon: 120.31 },
+  ganyu: { lat: 34.84, lon: 119.12 },
+  peixian: { lat: 34.73, lon: 116.94 },
+  zimbazambia: { lat: -17.55, lon: 26.2 },
+  charleshill: { lat: -22.27, lon: 20.99 },
+  sekoma: { lat: -24.39, lon: 23.4 },
+  maunatlala: { lat: -22.97, lon: 27.64 },
 });
 
 function cartographicOf(position) {
