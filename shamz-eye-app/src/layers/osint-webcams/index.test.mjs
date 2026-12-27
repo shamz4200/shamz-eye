@@ -11368,6 +11368,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   khobar: { lat: 26.22, lon: 50.2 },
   tabuk: { lat: 28.4, lon: 36.57 },
   buraidah: { lat: 26.33, lon: 43.98 },
+  braga: { lat: 41.55, lon: -8.43 },
+  coimbra: { lat: 40.2, lon: -8.41 },
+  ghent: { lat: 51.05, lon: 3.72 },
+  bruges: { lat: 51.21, lon: 3.22 },
+  matanzas: { lat: 23.04, lon: -81.58 },
+  sanfernandotrinidad: { lat: 10.28, lon: -61.47 },
+  chaguanas: { lat: 10.52, lon: -61.41 },
+  arima: { lat: 10.63, lon: -61.28 },
+  jessore: { lat: 23.17, lon: 89.21 },
+  dinajpur: { lat: 25.63, lon: 88.63 },
+  tangail: { lat: 24.25, lon: 89.92 },
+  sirajganj: { lat: 24.45, lon: 89.71 },
+  matola: { lat: -25.96, lon: 32.46 },
+  dohuk: { lat: 36.86, lon: 42.99 },
+  diwaniyah: { lat: 31.99, lon: 44.92 },
+  samarra: { lat: 34.2, lon: 43.87 },
 });
 
 function cartographicOf(position) {
