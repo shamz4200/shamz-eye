@@ -12838,6 +12838,24 @@ export const WINDY_REGIONS = Object.freeze({
   dohuk: Object.freeze({ lat: 36.86, lon: 42.99, radius: 50 }),
   diwaniyah: Object.freeze({ lat: 31.99, lon: 44.92, radius: 50 }),
   samarra: Object.freeze({ lat: 34.2, lon: 43.87, radius: 50 }),
+  // Worldwide batch 710 (2026-12-27, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  valladolid: Object.freeze({ lat: 41.65, lon: -4.72, radius: 50 }),
+  lille: Object.freeze({ lat: 50.63, lon: 3.06, radius: 50 }),
+  girona: Object.freeze({ lat: 41.98, lon: 2.82, radius: 50 }),
+  brescia: Object.freeze({ lat: 45.54, lon: 10.21, radius: 50 }),
+  philadelphia: Object.freeze({ lat: 39.95, lon: -75.17, radius: 50 }),
+  bridgetown: Object.freeze({ lat: 13.1, lon: -59.6, radius: 50 }),
+  annaregina: Object.freeze({ lat: 7.27, lon: -58.52, radius: 50 }),
+  lelydorp: Object.freeze({ lat: 5.7, lon: -55.23, radius: 50 }),
+  kushtia: Object.freeze({ lat: 23.91, lon: 89.12, radius: 50 }),
+  pekanbaru: Object.freeze({ lat: 0.51, lon: 101.45, radius: 50 }),
+  banjarmasin: Object.freeze({ lat: -3.32, lon: 114.59, radius: 50 }),
+  samarinda: Object.freeze({ lat: -0.5, lon: 117.15, radius: 50 }),
+  tikrit: Object.freeze({ lat: 34.6, lon: 43.68, radius: 50 }),
+  khamismushait: Object.freeze({ lat: 18.3, lon: 42.73, radius: 50 }),
+  jubail: Object.freeze({ lat: 27.0, lon: 49.65, radius: 50 }),
+  alhofuf: Object.freeze({ lat: 25.43, lon: 49.59, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
