@@ -11096,6 +11096,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ndalatando: { lat: -9.3, lon: 14.91 },
   uige: { lat: -7.61, lon: 15.06 },
   soyo: { lat: -6.13, lon: 12.37 },
+  congleton: { lat: 53.16, lon: -2.22 },
+  northwich: { lat: 53.26, lon: -2.52 },
+  ellesmereport: { lat: 53.28, lon: -2.88 },
+  stockport: { lat: 53.41, lon: -2.16 },
+  campinagrande: { lat: -7.23, lon: -35.88 },
+  sousa: { lat: -6.76, lon: -38.23 },
+  cajazeiras: { lat: -6.89, lon: -38.56 },
+  monteiro: { lat: -7.89, lon: -37.12 },
+  xiaoyi: { lat: 37.14, lon: 111.77 },
+  gaoping: { lat: 35.8, lon: 112.93 },
+  hejin: { lat: 35.6, lon: 110.71 },
+  jurong: { lat: 31.95, lon: 119.17 },
+  madingou: { lat: -4.16, lon: 13.55 },
+  sibiti: { lat: -3.69, lon: 13.35 },
+  djambala: { lat: -2.54, lon: 14.75 },
+  ewo: { lat: -0.87, lon: 14.82 },
 });
 
 function cartographicOf(position) {
