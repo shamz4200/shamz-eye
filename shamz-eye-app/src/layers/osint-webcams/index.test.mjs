@@ -11160,6 +11160,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bossembele: { lat: 5.27, lon: 17.63 },
   yaloke: { lat: 5.32, lon: 17.05 },
   markounda: { lat: 7.35, lon: 17.2 },
+  limerick: { lat: 52.66, lon: -8.63 },
+  galway: { lat: 53.27, lon: -9.05 },
+  waterford: { lat: 52.26, lon: -7.11 },
+  kilkenny: { lat: 52.65, lon: -7.24 },
+  santarem: { lat: -2.44, lon: -54.71 },
+  maraba: { lat: -5.37, lon: -49.12 },
+  parauapebas: { lat: -6.07, lon: -49.9 },
+  castanhal: { lat: -1.3, lon: -47.93 },
+  urumqi: { lat: 43.83, lon: 87.62 },
+  karamay: { lat: 45.58, lon: 84.87 },
+  aksu: { lat: 41.17, lon: 80.26 },
+  hotan: { lat: 37.11, lon: 79.92 },
+  kuajok: { lat: 8.31, lon: 27.99 },
+  pibor: { lat: 6.8, lon: 33.13 },
+  kapoeta: { lat: 4.77, lon: 33.59 },
+  raja: { lat: 8.47, lon: 25.68 },
 });
 
 function cartographicOf(position) {
