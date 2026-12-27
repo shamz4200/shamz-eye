@@ -11352,6 +11352,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   amarah: { lat: 31.84, lon: 47.14 },
   baqubah: { lat: 33.74, lon: 44.64 },
   sulaymaniyah: { lat: 35.56, lon: 45.43 },
+  luxembourgcity: { lat: 49.61, lon: 6.13 },
+  andorralavella: { lat: 42.51, lon: 1.52 },
+  eindhoven: { lat: 51.44, lon: 5.47 },
+  antwerp: { lat: 51.22, lon: 4.4 },
+  belizecity: { lat: 17.5, lon: -88.3 },
+  orangewalk: { lat: 18.08, lon: -88.56 },
+  dangriga: { lat: 16.97, lon: -88.23 },
+  portofspain: { lat: 10.65, lon: -61.52 },
+  trincomalee: { lat: 8.59, lon: 81.22 },
+  narayanganj: { lat: 23.62, lon: 90.5 },
+  gazipur: { lat: 23.99, lon: 90.42 },
+  cumilla: { lat: 23.46, lon: 91.18 },
+  dammam: { lat: 26.42, lon: 50.09 },
+  khobar: { lat: 26.22, lon: 50.2 },
+  tabuk: { lat: 28.4, lon: 36.57 },
+  buraidah: { lat: 26.33, lon: 43.98 },
 });
 
 function cartographicOf(position) {
