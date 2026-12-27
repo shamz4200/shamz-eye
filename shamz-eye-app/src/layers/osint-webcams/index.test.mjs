@@ -11080,6 +11080,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   hukuntsi: { lat: -23.99, lon: 21.77 },
   goodhope: { lat: -25.47, lon: 25.47 },
   sefhare: { lat: -22.98, lon: 27.73 },
+  rugeley: { lat: 52.76, lon: -1.94 },
+  uttoxeter: { lat: 52.9, lon: -1.86 },
+  leek: { lat: 53.11, lon: -2.02 },
+  cheadlestaffordshire: { lat: 52.98, lon: -1.99 },
+  caruaru: { lat: -8.28, lon: -35.98 },
+  petrolina: { lat: -9.39, lon: -40.5 },
+  garanhuns: { lat: -8.89, lon: -36.49 },
+  arcoverde: { lat: -8.42, lon: -37.05 },
+  tangshan: { lat: 39.63, lon: 118.18 },
+  qinhuangdao: { lat: 39.94, lon: 119.59 },
+  zhangjiakou: { lat: 40.82, lon: 114.89 },
+  jinzhouhebei: { lat: 38.03, lon: 115.06 },
+  ondjiva: { lat: -17.07, lon: 15.73 },
+  ndalatando: { lat: -9.3, lon: 14.91 },
+  uige: { lat: -7.61, lon: 15.06 },
+  soyo: { lat: -6.13, lon: 12.37 },
 });
 
 function cartographicOf(position) {
