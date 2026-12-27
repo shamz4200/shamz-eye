@@ -10920,6 +10920,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   silobela: { lat: -18.97, lon: 29.42 },
   hurungwe: { lat: -16.62, lon: 29.57 },
   kanyemba: { lat: -15.62, lon: 30.42 },
+  cranborne: { lat: 50.92, lon: -1.93 },
+  netherbury: { lat: 50.78, lon: -2.75 },
+  bucklandnewton: { lat: 50.87, lon: -2.42 },
+  hiltondorset: { lat: 50.82, lon: -2.32 },
+  iguatama: { lat: -20.17, lon: -45.71 },
+  pimentamg: { lat: -20.48, lon: -45.8 },
+  carmodocajuru: { lat: -20.19, lon: -44.77 },
+  martinhocampos: { lat: -19.33, lon: -45.23 },
+  jinxi: { lat: 27.74, lon: 116.74 },
+  guangchang: { lat: 26.84, lon: 116.33 },
+  wannian: { lat: 28.69, lon: 117.07 },
+  pengze: { lat: 29.9, lon: 116.55 },
+  ntabazinduna: { lat: -19.9, lon: 28.42 },
+  mhondoro: { lat: -18.25, lon: 30.72 },
+  selouszimbabwe: { lat: -18.1, lon: 30.45 },
+  brunapeg: { lat: -21.25, lon: 27.85 },
 });
 
 function cartographicOf(position) {
