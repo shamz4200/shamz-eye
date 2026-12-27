@@ -11144,6 +11144,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ebolowa: { lat: 2.9, lon: 11.15 },
   foumban: { lat: 5.73, lon: 10.9 },
   batouri: { lat: 4.43, lon: 14.37 },
+  perthscotland: { lat: 56.4, lon: -3.43 },
+  dumfries: { lat: 55.07, lon: -3.61 },
+  ayr: { lat: 55.46, lon: -4.63 },
+  kilmarnock: { lat: 55.61, lon: -4.5 },
+  parnaiba: { lat: -2.91, lon: -41.78 },
+  piripiri: { lat: -4.27, lon: -41.78 },
+  floriano: { lat: -6.77, lon: -43.02 },
+  campomaior: { lat: -4.83, lon: -42.17 },
+  haidong: { lat: 36.5, lon: 102.1 },
+  golmud: { lat: 36.41, lon: 94.9 },
+  delingha: { lat: 37.38, lon: 97.37 },
+  yushu: { lat: 33.01, lon: 97.01 },
+  boali: { lat: 4.96, lon: 18.05 },
+  bossembele: { lat: 5.27, lon: 17.63 },
+  yaloke: { lat: 5.32, lon: 17.05 },
+  markounda: { lat: 7.35, lon: 17.2 },
 });
 
 function cartographicOf(position) {
