@@ -12568,6 +12568,24 @@ export const WINDY_REGIONS = Object.freeze({
   ebolowa: Object.freeze({ lat: 2.9, lon: 11.15, radius: 50 }),
   foumban: Object.freeze({ lat: 5.73, lon: 10.9, radius: 50 }),
   batouri: Object.freeze({ lat: 4.43, lon: 14.37, radius: 50 }),
+  // Worldwide batch 695 (2026-12-27, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  perthscotland: Object.freeze({ lat: 56.4, lon: -3.43, radius: 50 }),
+  dumfries: Object.freeze({ lat: 55.07, lon: -3.61, radius: 50 }),
+  ayr: Object.freeze({ lat: 55.46, lon: -4.63, radius: 50 }),
+  kilmarnock: Object.freeze({ lat: 55.61, lon: -4.5, radius: 50 }),
+  parnaiba: Object.freeze({ lat: -2.91, lon: -41.78, radius: 50 }),
+  piripiri: Object.freeze({ lat: -4.27, lon: -41.78, radius: 50 }),
+  floriano: Object.freeze({ lat: -6.77, lon: -43.02, radius: 50 }),
+  campomaior: Object.freeze({ lat: -4.83, lon: -42.17, radius: 50 }),
+  haidong: Object.freeze({ lat: 36.5, lon: 102.1, radius: 50 }),
+  golmud: Object.freeze({ lat: 36.41, lon: 94.9, radius: 50 }),
+  delingha: Object.freeze({ lat: 37.38, lon: 97.37, radius: 50 }),
+  yushu: Object.freeze({ lat: 33.01, lon: 97.01, radius: 50 }),
+  boali: Object.freeze({ lat: 4.96, lon: 18.05, radius: 50 }),
+  bossembele: Object.freeze({ lat: 5.27, lon: 17.63, radius: 50 }),
+  yaloke: Object.freeze({ lat: 5.32, lon: 17.05, radius: 50 }),
+  markounda: Object.freeze({ lat: 7.35, lon: 17.2, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
