@@ -10952,6 +10952,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   tongogara: { lat: -19.85, lon: 30.35 },
   zvimba: { lat: -17.58, lon: 30.35 },
   nuanetsi: { lat: -21.42, lon: 30.55 },
+  winterbornestickland: { lat: 50.83, lon: -2.22 },
+  childokeford: { lat: 50.91, lon: -2.25 },
+  chideock: { lat: 50.73, lon: -2.82 },
+  evershot: { lat: 50.84, lon: -2.61 },
+  pedradoindaia: { lat: -20.25, lon: -45.2 },
+  pompeu: { lat: -19.22, lon: -45.01 },
+  moradanovademinas: { lat: -18.6, lon: -45.35 },
+  santanadavargem: { lat: -21.25, lon: -45.5 },
+  gaoan: { lat: 28.42, lon: 115.38 },
+  taihejiangxi: { lat: 26.8, lon: 114.9 },
+  yushan: { lat: 28.68, lon: 118.25 },
+  jinggangshan: { lat: 26.57, lon: 114.17 },
+  christonbank: { lat: -17.63, lon: 31.03 },
+  morgenster: { lat: -20.18, lon: 30.83 },
+  mangwe: { lat: -20.75, lon: 27.9 },
+  mahuwe: { lat: -16.55, lon: 30.92 },
 });
 
 function cartographicOf(position) {
