@@ -12802,6 +12802,24 @@ export const WINDY_REGIONS = Object.freeze({
   amarah: Object.freeze({ lat: 31.84, lon: 47.14, radius: 50 }),
   baqubah: Object.freeze({ lat: 33.74, lon: 44.64, radius: 50 }),
   sulaymaniyah: Object.freeze({ lat: 35.56, lon: 45.43, radius: 50 }),
+  // Worldwide batch 708 (2026-12-27, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  luxembourgcity: Object.freeze({ lat: 49.61, lon: 6.13, radius: 50 }),
+  andorralavella: Object.freeze({ lat: 42.51, lon: 1.52, radius: 50 }),
+  eindhoven: Object.freeze({ lat: 51.44, lon: 5.47, radius: 50 }),
+  antwerp: Object.freeze({ lat: 51.22, lon: 4.4, radius: 50 }),
+  belizecity: Object.freeze({ lat: 17.5, lon: -88.3, radius: 50 }),
+  orangewalk: Object.freeze({ lat: 18.08, lon: -88.56, radius: 50 }),
+  dangriga: Object.freeze({ lat: 16.97, lon: -88.23, radius: 50 }),
+  portofspain: Object.freeze({ lat: 10.65, lon: -61.52, radius: 50 }),
+  trincomalee: Object.freeze({ lat: 8.59, lon: 81.22, radius: 50 }),
+  narayanganj: Object.freeze({ lat: 23.62, lon: 90.5, radius: 50 }),
+  gazipur: Object.freeze({ lat: 23.99, lon: 90.42, radius: 50 }),
+  cumilla: Object.freeze({ lat: 23.46, lon: 91.18, radius: 50 }),
+  dammam: Object.freeze({ lat: 26.42, lon: 50.09, radius: 50 }),
+  khobar: Object.freeze({ lat: 26.22, lon: 50.2, radius: 50 }),
+  tabuk: Object.freeze({ lat: 28.4, lon: 36.57, radius: 50 }),
+  buraidah: Object.freeze({ lat: 26.33, lon: 43.98, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
