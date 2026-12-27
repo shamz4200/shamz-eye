@@ -11192,6 +11192,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   gedaref: { lat: 14.04, lon: 35.38 },
   kosti: { lat: 13.16, lon: 32.67 },
   atbara: { lat: 17.7, lon: 33.98 },
+  lisburn: { lat: 54.51, lon: -6.04 },
+  newry: { lat: 54.18, lon: -6.34 },
+  ballymena: { lat: 54.86, lon: -6.28 },
+  coleraine: { lat: 55.13, lon: -6.67 },
+  dourados: { lat: -22.22, lon: -54.81 },
+  treslagoas: { lat: -20.79, lon: -51.7 },
+  corumba: { lat: -19.01, lon: -57.65 },
+  pontapora: { lat: -22.54, lon: -55.73 },
+  ulaanbaatar: { lat: 47.92, lon: 106.92 },
+  erdenet: { lat: 49.03, lon: 104.04 },
+  darkhan: { lat: 49.49, lon: 105.92 },
+  choibalsan: { lat: 48.07, lon: 114.53 },
+  barentu: { lat: 15.11, lon: 37.59 },
+  teseney: { lat: 15.11, lon: 36.66 },
+  adikeyh: { lat: 14.84, lon: 39.37 },
+  dekemhare: { lat: 15.07, lon: 39.04 },
 });
 
 function cartographicOf(position) {
