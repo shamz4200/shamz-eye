@@ -2625,7 +2625,15 @@ export function createOsintWebcamsSource({
      * lhasa, shigatse,
      * qamdo, nyingchi,
      * elfashir, gedaref,
-     * kosti, atbara).
+     * kosti, atbara,
+     * lisburn, newry,
+     * ballymena, coleraine,
+     * dourados, treslagoas,
+     * corumba, pontapora,
+     * ulaanbaatar, erdenet,
+     * darkhan, choibalsan,
+     * barentu, teseney,
+     * adikeyh, dekemhare).
      * Every call re-hits the Windy API server-side — free-tier image
      * URLs expire after 10 minutes, so nothing here is cached.
      * `offset` pages through the region 50 at a time (default 0);
