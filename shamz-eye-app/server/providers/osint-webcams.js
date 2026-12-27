@@ -12766,6 +12766,24 @@ export const WINDY_REGIONS = Object.freeze({
   bandarabbas: Object.freeze({ lat: 27.18, lon: 56.27, radius: 50 }),
   zanjan: Object.freeze({ lat: 36.68, lon: 48.48, radius: 50 }),
   sanandaj: Object.freeze({ lat: 35.31, lon: 47.0, radius: 50 }),
+  // Worldwide batch 706 (2026-12-27, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  prizren: Object.freeze({ lat: 42.21, lon: 20.74, radius: 50 }),
+  gjakova: Object.freeze({ lat: 42.38, lon: 20.43, radius: 50 }),
+  mikkeli: Object.freeze({ lat: 61.69, lon: 27.27, radius: 50 }),
+  kotka: Object.freeze({ lat: 60.47, lon: 26.95, radius: 50 }),
+  santiagodeloscaballeros: Object.freeze({ lat: 19.45, lon: -70.7, radius: 50 }),
+  laromana: Object.freeze({ lat: 18.43, lon: -68.97, radius: 50 }),
+  sanpedrodemacoris: Object.freeze({ lat: 18.45, lon: -69.31, radius: 50 }),
+  portauprince: Object.freeze({ lat: 18.54, lon: -72.34, radius: 50 }),
+  barisal: Object.freeze({ lat: 22.7, lon: 90.35, radius: 50 }),
+  rawalpindi: Object.freeze({ lat: 33.6, lon: 73.04, radius: 50 }),
+  multan: Object.freeze({ lat: 30.16, lon: 71.52, radius: 50 }),
+  gujranwala: Object.freeze({ lat: 32.16, lon: 74.19, radius: 50 }),
+  mosul: Object.freeze({ lat: 36.34, lon: 43.13, radius: 50 }),
+  erbil: Object.freeze({ lat: 36.19, lon: 44.01, radius: 50 }),
+  kirkuk: Object.freeze({ lat: 35.47, lon: 44.39, radius: 50 }),
+  najaf: Object.freeze({ lat: 32.0, lon: 44.33, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
