@@ -12604,6 +12604,24 @@ export const WINDY_REGIONS = Object.freeze({
   pibor: Object.freeze({ lat: 6.8, lon: 33.13, radius: 50 }),
   kapoeta: Object.freeze({ lat: 4.77, lon: 33.59, radius: 50 }),
   raja: Object.freeze({ lat: 8.47, lon: 25.68, radius: 50 }),
+  // Worldwide batch 697 (2026-12-27, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  newportwales: Object.freeze({ lat: 51.58, lon: -3.0, radius: 50 }),
+  wrexham: Object.freeze({ lat: 53.05, lon: -3.0, radius: 50 }),
+  llanelli: Object.freeze({ lat: 51.68, lon: -4.16, radius: 50 }),
+  bridgend: Object.freeze({ lat: 51.51, lon: -3.58, radius: 50 }),
+  aguaslindasdegoias: Object.freeze({ lat: -15.76, lon: -48.28, radius: 50 }),
+  luziania: Object.freeze({ lat: -16.25, lon: -47.95, radius: 50 }),
+  valparaisodegoias: Object.freeze({ lat: -16.07, lon: -47.98, radius: 50 }),
+  trindadegoias: Object.freeze({ lat: -16.65, lon: -49.49, radius: 50 }),
+  lhasa: Object.freeze({ lat: 29.65, lon: 91.1, radius: 50 }),
+  shigatse: Object.freeze({ lat: 29.27, lon: 88.88, radius: 50 }),
+  qamdo: Object.freeze({ lat: 31.14, lon: 97.17, radius: 50 }),
+  nyingchi: Object.freeze({ lat: 29.65, lon: 94.36, radius: 50 }),
+  elfashir: Object.freeze({ lat: 13.62, lon: 25.35, radius: 50 }),
+  gedaref: Object.freeze({ lat: 14.04, lon: 35.38, radius: 50 }),
+  kosti: Object.freeze({ lat: 13.16, lon: 32.67, radius: 50 }),
+  atbara: Object.freeze({ lat: 17.7, lon: 33.98, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
