@@ -12640,6 +12640,24 @@ export const WINDY_REGIONS = Object.freeze({
   teseney: Object.freeze({ lat: 15.11, lon: 36.66, radius: 50 }),
   adikeyh: Object.freeze({ lat: 14.84, lon: 39.37, radius: 50 }),
   dekemhare: Object.freeze({ lat: 15.07, lon: 39.04, radius: 50 }),
+  // Worldwide batch 699 (2026-12-27, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  kopavogur: Object.freeze({ lat: 64.11, lon: -21.91, radius: 50 }),
+  hafnarfjordur: Object.freeze({ lat: 64.07, lon: -21.96, radius: 50 }),
+  reykjanesbaer: Object.freeze({ lat: 63.99, lon: -22.56, radius: 50 }),
+  akureyri: Object.freeze({ lat: 65.68, lon: -18.09, radius: 50 }),
+  boavista: Object.freeze({ lat: 2.82, lon: -60.67, radius: 50 }),
+  cruzeirodosul: Object.freeze({ lat: -7.63, lon: -72.67, radius: 50 }),
+  tarauaca: Object.freeze({ lat: -8.16, lon: -70.77, radius: 50 }),
+  senamadureira: Object.freeze({ lat: -9.07, lon: -68.66, radius: 50 }),
+  astana: Object.freeze({ lat: 51.13, lon: 71.43, radius: 50 }),
+  shymkent: Object.freeze({ lat: 42.34, lon: 69.59, radius: 50 }),
+  karaganda: Object.freeze({ lat: 49.8, lon: 73.09, radius: 50 }),
+  aktobe: Object.freeze({ lat: 50.28, lon: 57.17, radius: 50 }),
+  taiz: Object.freeze({ lat: 13.58, lon: 44.02, radius: 50 }),
+  hodeidah: Object.freeze({ lat: 14.8, lon: 42.95, radius: 50 }),
+  ibb: Object.freeze({ lat: 13.97, lon: 44.18, radius: 50 }),
+  dhamar: Object.freeze({ lat: 14.54, lon: 44.41, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
