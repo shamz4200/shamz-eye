@@ -10968,6 +10968,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   morgenster: { lat: -20.18, lon: 30.83 },
   mangwe: { lat: -20.75, lon: 27.9 },
   mahuwe: { lat: -16.55, lon: 30.92 },
+  fontmellmagna: { lat: 50.95, lon: -2.2 },
+  ashmore: { lat: 50.97, lon: -2.13 },
+  eastknoyle: { lat: 51.09, lon: -2.18 },
+  wiltonwiltshire: { lat: 51.08, lon: -1.87 },
+  felixlandia: { lat: -18.75, lon: -44.87 },
+  corintomg: { lat: -18.37, lon: -44.45 },
+  buenopolis: { lat: -17.87, lon: -44.18 },
+  engenheironavarro: { lat: -17.28, lon: -43.95 },
+  fengxin: { lat: 28.7, lon: 115.39 },
+  jinganjiangxi: { lat: 28.86, lon: 115.37 },
+  duchang: { lat: 29.27, lon: 116.2 },
+  xiushui: { lat: 29.03, lon: 114.57 },
+  antelopemine: { lat: -21.07, lon: 28.43 },
+  jerera: { lat: -20.05, lon: 31.52 },
+  arcturus: { lat: -17.78, lon: 31.32 },
+  umguza: { lat: -19.85, lon: 28.35 },
 });
 
 function cartographicOf(position) {
