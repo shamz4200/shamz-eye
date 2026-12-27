@@ -11016,6 +11016,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mohembo: { lat: -18.28, lon: 21.79 },
   tsau: { lat: -20.17, lon: 22.45 },
   letlhakane: { lat: -21.42, lon: 25.59 },
+  dursley: { lat: 51.68, lon: -2.35 },
+  thornbury: { lat: 51.61, lon: -2.53 },
+  chippingsodbury: { lat: 51.54, lon: -2.4 },
+  corston: { lat: 51.39, lon: -2.44 },
+  guanambi: { lat: -14.22, lon: -42.78 },
+  brumado: { lat: -14.2, lon: -41.67 },
+  barreiras: { lat: -12.14, lon: -44.99 },
+  irece: { lat: -11.3, lon: -41.86 },
+  huangshan: { lat: 29.71, lon: 118.34 },
+  yongxiu: { lat: 29.04, lon: 115.81 },
+  wanan: { lat: 26.47, lon: 114.8 },
+  qingyanganhui: { lat: 30.64, lon: 117.85 },
+  tutume: { lat: -20.5, lon: 27.05 },
+  bobonong: { lat: -21.97, lon: 28.42 },
+  shoshong: { lat: -23.03, lon: 26.52 },
+  tlokweng: { lat: -24.67, lon: 25.98 },
 });
 
 function cartographicOf(position) {
