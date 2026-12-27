@@ -10936,6 +10936,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   mhondoro: { lat: -18.25, lon: 30.72 },
   selouszimbabwe: { lat: -18.1, lon: 30.45 },
   brunapeg: { lat: -21.25, lon: 27.85 },
+  corfemullen: { lat: 50.77, lon: -2.03 },
+  milbornestandrew: { lat: 50.78, lon: -2.27 },
+  overcompton: { lat: 50.93, lon: -2.55 },
+  witchampton: { lat: 50.88, lon: -2.06 },
+  candeiasmg: { lat: -20.77, lon: -45.28 },
+  santanadojacare: { lat: -20.9, lon: -45.13 },
+  saoroquedeminas: { lat: -20.25, lon: -46.36 },
+  moemamg: { lat: -19.85, lon: -45.42 },
+  deanjiangxi: { lat: 29.32, lon: 115.82 },
+  fenyi: { lat: 27.8, lon: 114.68 },
+  yongfengjiangxi: { lat: 27.32, lon: 115.74 },
+  lichuanjiangxi: { lat: 27.19, lon: 116.91 },
+  mbalabala: { lat: -20.45, lon: 29.02 },
+  tongogara: { lat: -19.85, lon: 30.35 },
+  zvimba: { lat: -17.58, lon: 30.35 },
+  nuanetsi: { lat: -21.42, lon: 30.55 },
 });
 
 function cartographicOf(position) {
