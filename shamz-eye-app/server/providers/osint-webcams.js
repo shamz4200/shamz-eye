@@ -12784,6 +12784,24 @@ export const WINDY_REGIONS = Object.freeze({
   erbil: Object.freeze({ lat: 36.19, lon: 44.01, radius: 50 }),
   kirkuk: Object.freeze({ lat: 35.47, lon: 44.39, radius: 50 }),
   najaf: Object.freeze({ lat: 32.0, lon: 44.33, radius: 50 }),
+  // Worldwide batch 707 (2026-12-27, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  geneva: Object.freeze({ lat: 46.2, lon: 6.14, radius: 50 }),
+  bern: Object.freeze({ lat: 46.95, lon: 7.45, radius: 50 }),
+  rotterdam: Object.freeze({ lat: 51.92, lon: 4.48, radius: 50 }),
+  utrecht: Object.freeze({ lat: 52.09, lon: 5.12, radius: 50 }),
+  nassau: Object.freeze({ lat: 25.04, lon: -77.35, radius: 50 }),
+  freeport: Object.freeze({ lat: 26.54, lon: -78.7, radius: 50 }),
+  marshharbour: Object.freeze({ lat: 26.54, lon: -77.06, radius: 50 }),
+  georgetownbahamas: Object.freeze({ lat: 23.51, lon: -75.77, radius: 50 }),
+  peshawar: Object.freeze({ lat: 34.01, lon: 71.58, radius: 50 }),
+  sialkot: Object.freeze({ lat: 32.49, lon: 74.53, radius: 50 }),
+  rangpur: Object.freeze({ lat: 25.74, lon: 89.25, radius: 50 }),
+  mymensingh: Object.freeze({ lat: 24.75, lon: 90.41, radius: 50 }),
+  nasiriyah: Object.freeze({ lat: 31.05, lon: 46.26, radius: 50 }),
+  amarah: Object.freeze({ lat: 31.84, lon: 47.14, radius: 50 }),
+  baqubah: Object.freeze({ lat: 33.74, lon: 44.64, radius: 50 }),
+  sulaymaniyah: Object.freeze({ lat: 35.56, lon: 45.43, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
