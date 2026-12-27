@@ -11128,6 +11128,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   lastoursville: { lat: -0.82, lon: 12.73 },
   mitzic: { lat: 0.78, lon: 11.56 },
   minvoul: { lat: 2.16, lon: 12.14 },
+  carlisle: { lat: 54.89, lon: -2.93 },
+  barrowinfurness: { lat: 54.11, lon: -3.23 },
+  huddersfield: { lat: 53.65, lon: -1.78 },
+  hull: { lat: 53.74, lon: -0.33 },
+  sobral: { lat: -3.69, lon: -40.35 },
+  juazeirodonorte: { lat: -7.21, lon: -39.32 },
+  aracati: { lat: -4.56, lon: -37.77 },
+  iguatu: { lat: -6.36, lon: -39.3 },
+  zhangye: { lat: 38.93, lon: 100.45 },
+  baiyin: { lat: 36.55, lon: 104.14 },
+  dunhuang: { lat: 40.14, lon: 94.66 },
+  hezuo: { lat: 34.98, lon: 102.91 },
+  bertoua: { lat: 4.58, lon: 13.68 },
+  ebolowa: { lat: 2.9, lon: 11.15 },
+  foumban: { lat: 5.73, lon: 10.9 },
+  batouri: { lat: 4.43, lon: 14.37 },
 });
 
 function cartographicOf(position) {
