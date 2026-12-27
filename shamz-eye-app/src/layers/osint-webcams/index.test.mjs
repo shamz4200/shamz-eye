@@ -11032,6 +11032,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bobonong: { lat: -21.97, lon: 28.42 },
   shoshong: { lat: -23.03, lon: 26.52 },
   tlokweng: { lat: -24.67, lon: 25.98 },
+  quedgeley: { lat: 51.82, lon: -2.28 },
+  winchcombe: { lat: 51.95, lon: -1.97 },
+  almondsbury: { lat: 51.55, lon: -2.57 },
+  maidenbradley: { lat: 51.16, lon: -2.28 },
+  alagoinhas: { lat: -12.14, lon: -38.42 },
+  ilheus: { lat: -14.79, lon: -39.05 },
+  portoseguro: { lat: -16.45, lon: -39.06 },
+  jacobina: { lat: -11.18, lon: -40.51 },
+  zhoushan: { lat: 30.01, lon: 122.21 },
+  yiwu: { lat: 29.31, lon: 120.08 },
+  longquan: { lat: 28.07, lon: 119.14 },
+  anji: { lat: 30.64, lon: 119.68 },
+  ghanzi: { lat: -21.7, lon: 21.65 },
+  tsabong: { lat: -26.02, lon: 22.4 },
+  lerala: { lat: -22.76, lon: 27.75 },
+  kamanjab: { lat: -19.63, lon: 14.85 },
 });
 
 function cartographicOf(position) {
