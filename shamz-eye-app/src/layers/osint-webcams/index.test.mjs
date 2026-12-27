@@ -11208,6 +11208,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   teseney: { lat: 15.11, lon: 36.66 },
   adikeyh: { lat: 14.84, lon: 39.37 },
   dekemhare: { lat: 15.07, lon: 39.04 },
+  kopavogur: { lat: 64.11, lon: -21.91 },
+  hafnarfjordur: { lat: 64.07, lon: -21.96 },
+  reykjanesbaer: { lat: 63.99, lon: -22.56 },
+  akureyri: { lat: 65.68, lon: -18.09 },
+  boavista: { lat: 2.82, lon: -60.67 },
+  cruzeirodosul: { lat: -7.63, lon: -72.67 },
+  tarauaca: { lat: -8.16, lon: -70.77 },
+  senamadureira: { lat: -9.07, lon: -68.66 },
+  astana: { lat: 51.13, lon: 71.43 },
+  shymkent: { lat: 42.34, lon: 69.59 },
+  karaganda: { lat: 49.8, lon: 73.09 },
+  aktobe: { lat: 50.28, lon: 57.17 },
+  taiz: { lat: 13.58, lon: 44.02 },
+  hodeidah: { lat: 14.8, lon: 42.95 },
+  ibb: { lat: 13.97, lon: 44.18 },
+  dhamar: { lat: 14.54, lon: 44.41 },
 });
 
 function cartographicOf(position) {
