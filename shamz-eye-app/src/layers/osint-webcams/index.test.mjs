@@ -11112,6 +11112,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   sibiti: { lat: -3.69, lon: 13.35 },
   djambala: { lat: -2.54, lon: 14.75 },
   ewo: { lat: -0.87, lon: 14.82 },
+  wigan: { lat: 53.55, lon: -2.63 },
+  rochdale: { lat: 53.61, lon: -2.16 },
+  southport: { lat: 53.65, lon: -3.01 },
+  wallasey: { lat: 53.43, lon: -3.05 },
+  natal: { lat: -5.79, lon: -35.21 },
+  mossoro: { lat: -5.19, lon: -37.34 },
+  curraisnovos: { lat: -6.26, lon: -36.52 },
+  paudosferros: { lat: -6.11, lon: -38.21 },
+  shangluo: { lat: 33.87, lon: 109.94 },
+  shenmu: { lat: 38.83, lon: 110.49 },
+  fuping: { lat: 34.76, lon: 109.19 },
+  gaochun: { lat: 31.33, lon: 118.88 },
+  tchibanga: { lat: -2.86, lon: 11.03 },
+  lastoursville: { lat: -0.82, lon: 12.73 },
+  mitzic: { lat: 0.78, lon: 11.56 },
+  minvoul: { lat: 2.16, lon: 12.14 },
 });
 
 function cartographicOf(position) {
