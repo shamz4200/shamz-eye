@@ -11320,6 +11320,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   bandarabbas: { lat: 27.18, lon: 56.27 },
   zanjan: { lat: 36.68, lon: 48.48 },
   sanandaj: { lat: 35.31, lon: 47.0 },
+  prizren: { lat: 42.21, lon: 20.74 },
+  gjakova: { lat: 42.38, lon: 20.43 },
+  mikkeli: { lat: 61.69, lon: 27.27 },
+  kotka: { lat: 60.47, lon: 26.95 },
+  santiagodeloscaballeros: { lat: 19.45, lon: -70.7 },
+  laromana: { lat: 18.43, lon: -68.97 },
+  sanpedrodemacoris: { lat: 18.45, lon: -69.31 },
+  portauprince: { lat: 18.54, lon: -72.34 },
+  barisal: { lat: 22.7, lon: 90.35 },
+  rawalpindi: { lat: 33.6, lon: 73.04 },
+  multan: { lat: 30.16, lon: 71.52 },
+  gujranwala: { lat: 32.16, lon: 74.19 },
+  mosul: { lat: 36.34, lon: 43.13 },
+  erbil: { lat: 36.19, lon: 44.01 },
+  kirkuk: { lat: 35.47, lon: 44.39 },
+  najaf: { lat: 32.0, lon: 44.33 },
 });
 
 function cartographicOf(position) {
