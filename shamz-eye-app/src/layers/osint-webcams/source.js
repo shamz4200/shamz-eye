@@ -2681,7 +2681,15 @@ export function createOsintWebcamsSource({
      * mazarisharif, jalalabad,
      * kunduz, faisalabad,
      * rasht, zahedan,
-     * hamadan, yazd).
+     * hamadan, yazd,
+     * lappeenranta, hameenlinna,
+     * rovaniemi, seinajoki,
+     * quetzaltenango, escuintla,
+     * managua, leonnicaragua,
+     * chittagong, khulna,
+     * rajshahi, sylhet,
+     * ardabil, bandarabbas,
+     * zanjan, sanandaj).
      * Every call re-hits the Windy API server-side — free-tier image
      * URLs expire after 10 minutes, so nothing here is cached.
      * `offset` pages through the region 50 at a time (default 0);
