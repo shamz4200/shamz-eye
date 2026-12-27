@@ -12658,6 +12658,24 @@ export const WINDY_REGIONS = Object.freeze({
   hodeidah: Object.freeze({ lat: 14.8, lon: 42.95, radius: 50 }),
   ibb: Object.freeze({ lat: 13.97, lon: 44.18, radius: 50 }),
   dhamar: Object.freeze({ lat: 14.54, lon: 44.41, radius: 50 }),
+  // Worldwide batch 700 (2026-12-27, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  alesund: Object.freeze({ lat: 62.47, lon: 6.15, radius: 50 }),
+  tonsberg: Object.freeze({ lat: 59.27, lon: 10.41, radius: 50 }),
+  haugesund: Object.freeze({ lat: 59.41, lon: 5.27, radius: 50 }),
+  arendal: Object.freeze({ lat: 58.46, lon: 8.77, radius: 50 }),
+  saojosedospinhais: Object.freeze({ lat: -25.53, lon: -49.21, radius: 50 }),
+  guarapuava: Object.freeze({ lat: -25.39, lon: -51.46, radius: 50 }),
+  paranagua: Object.freeze({ lat: -25.52, lon: -48.51, radius: 50 }),
+  apucarana: Object.freeze({ lat: -23.55, lon: -51.46, radius: 50 }),
+  yakutsk: Object.freeze({ lat: 62.03, lon: 129.73, radius: 50 }),
+  vladivostok: Object.freeze({ lat: 43.12, lon: 131.89, radius: 50 }),
+  khabarovsk: Object.freeze({ lat: 48.48, lon: 135.07, radius: 50 }),
+  irkutsk: Object.freeze({ lat: 52.29, lon: 104.3, radius: 50 }),
+  ibri: Object.freeze({ lat: 23.22, lon: 56.52, radius: 50 }),
+  rustaq: Object.freeze({ lat: 23.39, lon: 57.42, radius: 50 }),
+  damascus: Object.freeze({ lat: 33.51, lon: 36.29, radius: 50 }),
+  aleppo: Object.freeze({ lat: 36.2, lon: 37.13, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
