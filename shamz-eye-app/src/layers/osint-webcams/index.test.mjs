@@ -11272,6 +11272,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   isfahan: { lat: 32.65, lon: 51.67 },
   shiraz: { lat: 29.59, lon: 52.58 },
   tabriz: { lat: 38.08, lon: 46.29 },
+  lodz: { lat: 51.76, lon: 19.46 },
+  bydgoszcz: { lat: 53.12, lon: 18.01 },
+  gdynia: { lat: 54.52, lon: 18.53 },
+  czestochowa: { lat: 50.81, lon: 19.12 },
+  pucallpa: { lat: -8.38, lon: -74.55 },
+  riocuarto: { lat: -33.13, lon: -64.35 },
+  concordia: { lat: -31.39, lon: -58.02 },
+  tandil: { lat: -37.32, lon: -59.13 },
+  samarkand: { lat: 39.65, lon: 66.96 },
+  namangan: { lat: 41.0, lon: 71.67 },
+  andijan: { lat: 40.78, lon: 72.34 },
+  bukhara: { lat: 39.77, lon: 64.43 },
+  qom: { lat: 34.64, lon: 50.88 },
+  ahvaz: { lat: 31.32, lon: 48.67 },
+  kermanshah: { lat: 34.31, lon: 47.07 },
+  urmia: { lat: 37.55, lon: 45.07 },
 });
 
 function cartographicOf(position) {
