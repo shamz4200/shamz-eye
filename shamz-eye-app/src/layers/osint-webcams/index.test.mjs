@@ -11384,6 +11384,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   dohuk: { lat: 36.86, lon: 42.99 },
   diwaniyah: { lat: 31.99, lon: 44.92 },
   samarra: { lat: 34.2, lon: 43.87 },
+  valladolid: { lat: 41.65, lon: -4.72 },
+  lille: { lat: 50.63, lon: 3.06 },
+  girona: { lat: 41.98, lon: 2.82 },
+  brescia: { lat: 45.54, lon: 10.21 },
+  philadelphia: { lat: 39.95, lon: -75.17 },
+  bridgetown: { lat: 13.1, lon: -59.6 },
+  annaregina: { lat: 7.27, lon: -58.52 },
+  lelydorp: { lat: 5.7, lon: -55.23 },
+  kushtia: { lat: 23.91, lon: 89.12 },
+  pekanbaru: { lat: 0.51, lon: 101.45 },
+  banjarmasin: { lat: -3.32, lon: 114.59 },
+  samarinda: { lat: -0.5, lon: 117.15 },
+  tikrit: { lat: 34.6, lon: 43.68 },
+  khamismushait: { lat: 18.3, lon: 42.73 },
+  jubail: { lat: 27.0, lon: 49.65 },
+  alhofuf: { lat: 25.43, lon: 49.59 },
 });
 
 function cartographicOf(position) {
