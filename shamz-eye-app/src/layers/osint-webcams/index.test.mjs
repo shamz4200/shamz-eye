@@ -11176,6 +11176,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   pibor: { lat: 6.8, lon: 33.13 },
   kapoeta: { lat: 4.77, lon: 33.59 },
   raja: { lat: 8.47, lon: 25.68 },
+  newportwales: { lat: 51.58, lon: -3.0 },
+  wrexham: { lat: 53.05, lon: -3.0 },
+  llanelli: { lat: 51.68, lon: -4.16 },
+  bridgend: { lat: 51.51, lon: -3.58 },
+  aguaslindasdegoias: { lat: -15.76, lon: -48.28 },
+  luziania: { lat: -16.25, lon: -47.95 },
+  valparaisodegoias: { lat: -16.07, lon: -47.98 },
+  trindadegoias: { lat: -16.65, lon: -49.49 },
+  lhasa: { lat: 29.65, lon: 91.1 },
+  shigatse: { lat: 29.27, lon: 88.88 },
+  qamdo: { lat: 31.14, lon: 97.17 },
+  nyingchi: { lat: 29.65, lon: 94.36 },
+  elfashir: { lat: 13.62, lon: 25.35 },
+  gedaref: { lat: 14.04, lon: 35.38 },
+  kosti: { lat: 13.16, lon: 32.67 },
+  atbara: { lat: 17.7, lon: 33.98 },
 });
 
 function cartographicOf(position) {
