@@ -2505,7 +2505,15 @@ export function createOsintWebcamsSource({
      * deanjiangxi, fenyi,
      * yongfengjiangxi, lichuanjiangxi,
      * mbalabala, tongogara,
-     * zvimba, nuanetsi).
+     * zvimba, nuanetsi,
+     * winterbornestickland, childokeford,
+     * chideock, evershot,
+     * pedradoindaia, pompeu,
+     * moradanovademinas, santanadavargem,
+     * gaoan, taihejiangxi,
+     * yushan, jinggangshan,
+     * christonbank, morgenster,
+     * mangwe, mahuwe).
      * Every call re-hits the Windy API server-side — free-tier image
      * URLs expire after 10 minutes, so nothing here is cached.
      * `offset` pages through the region 50 at a time (default 0);
