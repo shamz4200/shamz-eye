@@ -11240,6 +11240,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   rustaq: { lat: 23.39, lon: 57.42 },
   damascus: { lat: 33.51, lon: 36.29 },
   aleppo: { lat: 36.2, lon: 37.13 },
+  vasteras: { lat: 59.61, lon: 16.54 },
+  orebro: { lat: 59.27, lon: 15.21 },
+  linkoping: { lat: 58.41, lon: 15.62 },
+  helsingborg: { lat: 56.05, lon: 12.69 },
+  santafeargentina: { lat: -31.63, lon: -60.7 },
+  santiagodelestero: { lat: -27.78, lon: -64.27 },
+  sansalvadordejujuy: { lat: -24.19, lon: -65.3 },
+  catamarca: { lat: -28.47, lon: -65.79 },
+  yekaterinburg: { lat: 56.84, lon: 60.65 },
+  chelyabinsk: { lat: 55.16, lon: 61.44 },
+  ufa: { lat: 54.74, lon: 55.97 },
+  nizhnynovgorod: { lat: 56.3, lon: 44.0 },
+  tripolilebanon: { lat: 34.44, lon: 35.85 },
+  tyre: { lat: 33.27, lon: 35.2 },
+  byblos: { lat: 34.12, lon: 35.65 },
+  zahle: { lat: 33.85, lon: 35.9 },
 });
 
 function cartographicOf(position) {
