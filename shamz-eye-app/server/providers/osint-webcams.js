@@ -12586,6 +12586,24 @@ export const WINDY_REGIONS = Object.freeze({
   bossembele: Object.freeze({ lat: 5.27, lon: 17.63, radius: 50 }),
   yaloke: Object.freeze({ lat: 5.32, lon: 17.05, radius: 50 }),
   markounda: Object.freeze({ lat: 7.35, lon: 17.2, radius: 50 }),
+  // Worldwide batch 696 (2026-12-27, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  limerick: Object.freeze({ lat: 52.66, lon: -8.63, radius: 50 }),
+  galway: Object.freeze({ lat: 53.27, lon: -9.05, radius: 50 }),
+  waterford: Object.freeze({ lat: 52.26, lon: -7.11, radius: 50 }),
+  kilkenny: Object.freeze({ lat: 52.65, lon: -7.24, radius: 50 }),
+  santarem: Object.freeze({ lat: -2.44, lon: -54.71, radius: 50 }),
+  maraba: Object.freeze({ lat: -5.37, lon: -49.12, radius: 50 }),
+  parauapebas: Object.freeze({ lat: -6.07, lon: -49.9, radius: 50 }),
+  castanhal: Object.freeze({ lat: -1.3, lon: -47.93, radius: 50 }),
+  urumqi: Object.freeze({ lat: 43.83, lon: 87.62, radius: 50 }),
+  karamay: Object.freeze({ lat: 45.58, lon: 84.87, radius: 50 }),
+  aksu: Object.freeze({ lat: 41.17, lon: 80.26, radius: 50 }),
+  hotan: Object.freeze({ lat: 37.11, lon: 79.92, radius: 50 }),
+  kuajok: Object.freeze({ lat: 8.31, lon: 27.99, radius: 50 }),
+  pibor: Object.freeze({ lat: 6.8, lon: 33.13, radius: 50 }),
+  kapoeta: Object.freeze({ lat: 4.77, lon: 33.59, radius: 50 }),
+  raja: Object.freeze({ lat: 8.47, lon: 25.68, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
