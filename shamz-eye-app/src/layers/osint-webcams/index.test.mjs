@@ -10984,6 +10984,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   jerera: { lat: -20.05, lon: 31.52 },
   arcturus: { lat: -17.78, lon: 31.32 },
   umguza: { lat: -19.85, lon: 28.35 },
+  merewiltshire: { lat: 51.09, lon: -2.27 },
+  pewsey: { lat: 51.34, lon: -1.76 },
+  aldbourne: { lat: 51.46, lon: -1.64 },
+  wroughton: { lat: 51.52, lon: -1.8 },
+  lassance: { lat: -17.88, lon: -44.58 },
+  pontochique: { lat: -16.87, lon: -45.09 },
+  montalvania: { lat: -14.42, lon: -44.37 },
+  mangamg: { lat: -14.75, lon: -43.93 },
+  yixiananhui: { lat: 29.92, lon: 117.94 },
+  guangde: { lat: 30.9, lon: 119.42 },
+  dongzhi: { lat: 30.1, lon: 117.24 },
+  jingde: { lat: 30.3, lon: 118.54 },
+  somabhula: { lat: -19.73, lon: 29.63 },
+  lonelymine: { lat: -19.42, lon: 28.7 },
+  insukamini: { lat: -19.05, lon: 29.35 },
+  mukumbura: { lat: -16.22, lon: 30.68 },
 });
 
 function cartographicOf(position) {
