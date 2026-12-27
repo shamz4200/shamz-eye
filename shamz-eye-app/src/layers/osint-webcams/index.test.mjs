@@ -11000,6 +11000,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   lonelymine: { lat: -19.42, lon: 28.7 },
   insukamini: { lat: -19.05, lon: 29.35 },
   mukumbura: { lat: -16.22, lon: 30.68 },
+  tetbury: { lat: 51.64, lon: -2.16 },
+  painswick: { lat: 51.79, lon: -2.2 },
+  purton: { lat: 51.58, lon: -1.87 },
+  tisbury: { lat: 51.07, lon: -2.08 },
+  pedrasdemariadacruz: { lat: -15.6, lon: -44.39 },
+  verdelandia: { lat: -15.99, lon: -43.61 },
+  gameleiras: { lat: -15.08, lon: -43.12 },
+  ninheira: { lat: -15.31, lon: -41.76 },
+  yuexianhui: { lat: 30.85, lon: 116.36 },
+  susong: { lat: 30.15, lon: 116.12 },
+  wuweianhui: { lat: 31.27, lon: 117.87 },
+  quanjiao: { lat: 32.09, lon: 118.25 },
+  gweta: { lat: -20.21, lon: 25.27 },
+  mohembo: { lat: -18.28, lon: 21.79 },
+  tsau: { lat: -20.17, lon: 22.45 },
+  letlhakane: { lat: -21.42, lon: 25.59 },
 });
 
 function cartographicOf(position) {
