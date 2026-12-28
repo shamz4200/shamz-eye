@@ -12982,6 +12982,24 @@ export const WINDY_REGIONS = Object.freeze({
   aqaba: Object.freeze({ lat: 29.53, lon: 35.01, radius: 50 }),
   safed: Object.freeze({ lat: 32.97, lon: 35.5, radius: 50 }),
   nahariya: Object.freeze({ lat: 33.01, lon: 35.09, radius: 50 }),
+  // Worldwide batch 718 (2026-12-28, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  caceres: Object.freeze({ lat: 39.48, lon: -6.37, radius: 50 }),
+  meridaspain: Object.freeze({ lat: 38.92, lon: -6.34, radius: 50 }),
+  toledospain: Object.freeze({ lat: 39.86, lon: -4.02, radius: 50 }),
+  borlange: Object.freeze({ lat: 60.49, lon: 15.43, radius: 50 }),
+  guaynabo: Object.freeze({ lat: 18.36, lon: -66.11, radius: 50 }),
+  falmouthjamaica: Object.freeze({ lat: 18.49, lon: -77.66, radius: 50 }),
+  higuey: Object.freeze({ lat: 18.62, lon: -68.71, radius: 50 }),
+  bartica: Object.freeze({ lat: 6.4, lon: -58.62, radius: 50 }),
+  kostroma: Object.freeze({ lat: 57.77, lon: 40.93, radius: 50 }),
+  kaluga: Object.freeze({ lat: 54.51, lon: 36.27, radius: 50 }),
+  krasnoyarsk: Object.freeze({ lat: 56.02, lon: 92.85, radius: 50 }),
+  barnaul: Object.freeze({ lat: 53.35, lon: 83.76, radius: 50 }),
+  ramla: Object.freeze({ lat: 31.93, lon: 34.87, radius: 50 }),
+  afula: Object.freeze({ lat: 32.61, lon: 35.29, radius: 50 }),
+  jerash: Object.freeze({ lat: 32.27, lon: 35.9, radius: 50 }),
+  tafilah: Object.freeze({ lat: 30.84, lon: 35.6, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
