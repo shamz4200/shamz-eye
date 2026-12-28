@@ -11800,6 +11800,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   daliyat: { lat: 32.69, lon: 35.05 },
   karneishomron: { lat: 32.17, lon: 35.1 },
   givatzeev: { lat: 31.86, lon: 35.17 },
+  fuenlabrada: { lat: 40.28, lon: -3.79 },
+  santcugat: { lat: 41.47, lon: 2.08 },
+  granollers: { lat: 41.61, lon: 2.29 },
+  middelfart: { lat: 55.51, lon: 9.73 },
+  monteplata: { lat: 18.81, lon: -69.78 },
+  guayama: { lat: 17.98, lon: -66.11 },
+  sanjuandelamaguana: { lat: 18.81, lon: -71.23 },
+  dajabon: { lat: 19.55, lon: -71.71 },
+  lyubertsy: { lat: 55.68, lon: 37.89 },
+  ishimbay: { lat: 53.45, lon: 56.04 },
+  sharypovo: { lat: 55.54, lon: 89.21 },
+  aldan: { lat: 58.6, lon: 125.39 },
+  raanana: { lat: 32.18, lon: 34.87 },
+  tiratcarmel: { lat: 32.76, lon: 34.97 },
+  tzofim: { lat: 32.2, lon: 35.02 },
+  zikhronyaakov: { lat: 32.57, lon: 34.95 },
 });
 
 function cartographicOf(position) {
