@@ -11640,6 +11640,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   modiin: { lat: 31.9, lon: 35.01 },
   beitshemesh: { lat: 31.75, lon: 34.99 },
   kiryatgat: { lat: 31.61, lon: 34.76 },
+  huelva: { lat: 37.26, lon: -6.95 },
+  ostersund: { lat: 63.18, lon: 14.64 },
+  lulea: { lat: 65.58, lon: 22.15 },
+  skelleftea: { lat: 64.75, lon: 20.95 },
+  adjuntas: { lat: 18.16, lon: -66.72 },
+  juanadiaz: { lat: 18.05, lon: -66.5 },
+  brownstown: { lat: 18.4, lon: -77.37 },
+  cotui: { lat: 19.05, lon: -70.15 },
+  petropavlovskkamchatsky: { lat: 53.02, lon: 158.65 },
+  velikieluki: { lat: 56.34, lon: 30.53 },
+  kovrov: { lat: 56.36, lon: 41.32 },
+  murom: { lat: 55.58, lon: 42.05 },
+  shefaram: { lat: 32.8, lon: 35.17 },
+  baqaalgharbiyye: { lat: 32.42, lon: 35.04 },
+  fuheis: { lat: 32.02, lon: 35.77 },
+  idhna: { lat: 31.55, lon: 34.98 },
 });
 
 function cartographicOf(position) {
