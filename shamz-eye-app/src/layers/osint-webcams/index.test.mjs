@@ -11560,6 +11560,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ramtha: { lat: 32.56, lon: 36.01 },
   wadimusa: { lat: 30.32, lon: 35.48 },
   rehovot: { lat: 31.89, lon: 34.81 },
+  benidorm: { lat: 38.54, lon: -0.13 },
+  manresa: { lat: 41.73, lon: 1.82 },
+  mataro: { lat: 41.54, lon: 2.44 },
+  falun: { lat: 60.61, lon: 15.63 },
+  aibonito: { lat: 18.14, lon: -66.27 },
+  cayey: { lat: 18.11, lon: -66.17 },
+  linstead: { lat: 18.14, lon: -77.03 },
+  maodr: { lat: 19.55, lon: -71.08 },
+  ussuriysk: { lat: 43.8, lon: 131.95 },
+  severodvinsk: { lat: 64.56, lon: 39.83 },
+  syktyvkar: { lat: 61.67, lon: 50.83 },
+  petrozavodsk: { lat: 61.79, lon: 34.35 },
+  akko: { lat: 32.93, lon: 35.08 },
+  ummalfahm: { lat: 32.52, lon: 35.15 },
+  rishonlezion: { lat: 31.97, lon: 34.79 },
+  tamra: { lat: 32.85, lon: 35.2 },
 });
 
 function cartographicOf(position) {
