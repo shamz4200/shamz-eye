@@ -12946,6 +12946,24 @@ export const WINDY_REGIONS = Object.freeze({
   ashkelon: Object.freeze({ lat: 31.67, lon: 34.57, radius: 50 }),
   zarqa: Object.freeze({ lat: 32.07, lon: 36.09, radius: 50 }),
   irbid: Object.freeze({ lat: 32.56, lon: 35.85, radius: 50 }),
+  // Worldwide batch 716 (2026-12-28, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  acoruna: Object.freeze({ lat: 43.37, lon: -8.4, radius: 50 }),
+  leonspain: Object.freeze({ lat: 42.6, lon: -5.57, radius: 50 }),
+  roskilde: Object.freeze({ lat: 55.64, lon: 12.08, radius: 50 }),
+  silkeborg: Object.freeze({ lat: 56.17, lon: 9.55, radius: 50 }),
+  carolinapr: Object.freeze({ lat: 18.38, lon: -65.96, radius: 50 }),
+  negril: Object.freeze({ lat: 18.27, lon: -78.35, radius: 50 }),
+  puntacana: Object.freeze({ lat: 18.58, lon: -68.4, radius: 50 }),
+  scarboroughtobago: Object.freeze({ lat: 11.18, lon: -60.74, radius: 50 }),
+  smolensk: Object.freeze({ lat: 54.78, lon: 32.05, radius: 50 }),
+  lipetsk: Object.freeze({ lat: 52.61, lon: 39.59, radius: 50 }),
+  tambov: Object.freeze({ lat: 52.72, lon: 41.45, radius: 50 }),
+  pskov: Object.freeze({ lat: 57.82, lon: 28.33, radius: 50 }),
+  jenin: Object.freeze({ lat: 32.46, lon: 35.3, radius: 50 }),
+  tulkarm: Object.freeze({ lat: 32.31, lon: 35.03, radius: 50 }),
+  qalqilya: Object.freeze({ lat: 32.19, lon: 34.97, radius: 50 }),
+  mafraq: Object.freeze({ lat: 32.34, lon: 36.21, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
