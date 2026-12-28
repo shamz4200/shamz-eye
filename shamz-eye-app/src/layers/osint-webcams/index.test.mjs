@@ -11592,6 +11592,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   salfit: { lat: 32.08, lon: 35.18 },
   kiryatshmona: { lat: 33.21, lon: 35.57 },
   ajloun: { lat: 32.33, lon: 35.75 },
+  skovde: { lat: 58.39, lon: 13.85 },
+  viborg: { lat: 56.45, lon: 9.4 },
+  herning: { lat: 56.14, lon: 8.98 },
+  holstebro: { lat: 56.36, lon: 8.62 },
+  speyside: { lat: 11.3, lon: -60.54 },
+  barahona: { lat: 18.21, lon: -71.1 },
+  coamo: { lat: 18.08, lon: -66.36 },
+  hatillo: { lat: 18.49, lon: -66.82 },
+  izhevsk: { lat: 56.85, lon: 53.2 },
+  yoshkarola: { lat: 56.63, lon: 47.89 },
+  naberezhnyechelny: { lat: 55.74, lon: 52.4 },
+  magnitogorsk: { lat: 53.41, lon: 58.98 },
+  petahtikva: { lat: 32.09, lon: 34.89 },
+  holon: { lat: 32.01, lon: 34.78 },
+  herzliya: { lat: 32.17, lon: 34.84 },
+  kfarsaba: { lat: 32.18, lon: 34.91 },
 });
 
 function cartographicOf(position) {
