@@ -11576,6 +11576,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   ummalfahm: { lat: 32.52, lon: 35.15 },
   rishonlezion: { lat: 31.97, lon: 34.79 },
   tamra: { lat: 32.85, lon: 35.2 },
+  karlskrona: { lat: 56.16, lon: 15.59 },
+  kalmar: { lat: 56.66, lon: 16.36 },
+  kristianstad: { lat: 56.03, lon: 14.16 },
+  trollhattan: { lat: 58.28, lon: 12.29 },
+  bavaro: { lat: 18.68, lon: -68.43 },
+  samana: { lat: 19.21, lon: -69.34 },
+  roxborough: { lat: 11.25, lon: -60.58 },
+  blackriverjamaica: { lat: 18.03, lon: -77.85 },
+  tyumen: { lat: 57.15, lon: 65.53 },
+  novosibirsk: { lat: 55.01, lon: 82.93 },
+  saransk: { lat: 54.18, lon: 45.18 },
+  ulyanovsk: { lat: 54.31, lon: 48.4 },
+  yatta: { lat: 31.45, lon: 35.09 },
+  salfit: { lat: 32.08, lon: 35.18 },
+  kiryatshmona: { lat: 33.21, lon: 35.57 },
+  ajloun: { lat: 32.33, lon: 35.75 },
 });
 
 function cartographicOf(position) {
