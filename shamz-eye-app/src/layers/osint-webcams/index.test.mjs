@@ -11416,6 +11416,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   jounieh: { lat: 33.98, lon: 35.62 },
   baalbek: { lat: 34.01, lon: 36.21 },
   nabatieh: { lat: 33.38, lon: 35.48 },
+  reims: { lat: 49.26, lon: 4.03 },
+  grenoble: { lat: 45.19, lon: 5.72 },
+  nuremberg: { lat: 49.45, lon: 11.08 },
+  mannheim: { lat: 49.49, lon: 8.47 },
+  cayenne: { lat: 4.92, lon: -52.31 },
+  roseau: { lat: 15.3, lon: -61.39 },
+  willemstad: { lat: 12.12, lon: -68.93 },
+  oranjestad: { lat: 12.52, lon: -70.03 },
+  rostovondon: { lat: 47.24, lon: 39.71 },
+  stavropol: { lat: 45.04, lon: 41.97 },
+  astrakhan: { lat: 46.35, lon: 48.04 },
+  ryazan: { lat: 54.63, lon: 39.69 },
+  aley: { lat: 33.81, lon: 35.6 },
+  jerusalem: { lat: 31.77, lon: 35.21 },
+  haifa: { lat: 32.79, lon: 34.99 },
+  bethlehem: { lat: 31.71, lon: 35.2 },
 });
 
 function cartographicOf(position) {
