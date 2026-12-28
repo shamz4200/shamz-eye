@@ -11448,6 +11448,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   nablus: { lat: 32.22, lon: 35.26 },
   hebron: { lat: 31.53, lon: 35.09 },
   ashdod: { lat: 31.8, lon: 34.64 },
+  logrono: { lat: 42.47, lon: -2.45 },
+  karlstad: { lat: 59.38, lon: 13.5 },
+  horsens: { lat: 55.86, lon: 9.84 },
+  vejle: { lat: 55.71, lon: 9.54 },
+  gustavia: { lat: 17.9, lon: -62.85 },
+  sanjuan: { lat: 18.47, lon: -66.11 },
+  mayaguez: { lat: 18.2, lon: -67.15 },
+  ochorios: { lat: 18.4, lon: -77.1 },
+  yaroslavl: { lat: 57.63, lon: 39.87 },
+  ivanovo: { lat: 57.0, lon: 40.97 },
+  bryansk: { lat: 53.24, lon: 34.36 },
+  kursk: { lat: 51.73, lon: 36.19 },
+  netanya: { lat: 32.32, lon: 34.85 },
+  beersheba: { lat: 31.25, lon: 34.79 },
+  tiberias: { lat: 32.79, lon: 35.53 },
+  eilat: { lat: 29.56, lon: 34.95 },
 });
 
 function cartographicOf(position) {
