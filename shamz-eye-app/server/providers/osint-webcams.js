@@ -13288,6 +13288,24 @@ export const WINDY_REGIONS = Object.freeze({
   lakiya: Object.freeze({ lat: 31.32, lon: 34.86, radius: 50 }),
   beitarillit: Object.freeze({ lat: 31.69, lon: 35.12, radius: 50 }),
   harish: Object.freeze({ lat: 32.46, lon: 35.05, radius: 50 }),
+  // Worldwide batch 735 (2026-12-28, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  sabadell: Object.freeze({ lat: 41.55, lon: 2.11, radius: 50 }),
+  leganes: Object.freeze({ lat: 40.33, lon: -3.76, radius: 50 }),
+  assens: Object.freeze({ lat: 55.27, lon: 9.9, radius: 50 }),
+  falkenberg: Object.freeze({ lat: 56.9, lon: 12.49, radius: 50 }),
+  jamaoalnorte: Object.freeze({ lat: 19.65, lon: -70.45, radius: 50 }),
+  yabucoa: Object.freeze({ lat: 18.05, lon: -65.88, radius: 50 }),
+  bayaguana: Object.freeze({ lat: 18.76, lon: -69.63, radius: 50 }),
+  pedrobrand: Object.freeze({ lat: 18.57, lon: -70.1, radius: 50 }),
+  elektrostal: Object.freeze({ lat: 55.79, lon: 38.44, radius: 50 }),
+  novotroitsk: Object.freeze({ lat: 51.2, lon: 58.33, radius: 50 }),
+  bogotol: Object.freeze({ lat: 56.21, lon: 89.52, radius: 50 }),
+  mirny: Object.freeze({ lat: 62.53, lon: 113.0, radius: 50 }),
+  kiryatbialik: Object.freeze({ lat: 32.83, lon: 35.08, radius: 50 }),
+  daliyat: Object.freeze({ lat: 32.69, lon: 35.05, radius: 50 }),
+  karneishomron: Object.freeze({ lat: 32.17, lon: 35.1, radius: 50 }),
+  givatzeev: Object.freeze({ lat: 31.86, lon: 35.17, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
