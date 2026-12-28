@@ -13000,6 +13000,24 @@ export const WINDY_REGIONS = Object.freeze({
   afula: Object.freeze({ lat: 32.61, lon: 35.29, radius: 50 }),
   jerash: Object.freeze({ lat: 32.27, lon: 35.9, radius: 50 }),
   tafilah: Object.freeze({ lat: 30.84, lon: 35.6, radius: 50 }),
+  // Worldwide batch 719 (2026-12-28, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  plasencia: Object.freeze({ lat: 40.03, lon: -6.09, radius: 50 }),
+  segovia: Object.freeze({ lat: 40.95, lon: -4.11, radius: 50 }),
+  avila: Object.freeze({ lat: 40.66, lon: -4.7, radius: 50 }),
+  uddevalla: Object.freeze({ lat: 58.35, lon: 11.94, radius: 50 }),
+  dorado: Object.freeze({ lat: 18.46, lon: -66.27, radius: 50 }),
+  christiana: Object.freeze({ lat: 18.17, lon: -77.49, radius: 50 }),
+  bocachica: Object.freeze({ lat: 18.45, lon: -69.61, radius: 50 }),
+  corriverton: Object.freeze({ lat: 5.9, lon: -57.13, radius: 50 }),
+  blagoveshchensk: Object.freeze({ lat: 50.29, lon: 127.54, radius: 50 }),
+  yuzhnosakhalinsk: Object.freeze({ lat: 46.96, lon: 142.74, radius: 50 }),
+  abakan: Object.freeze({ lat: 53.72, lon: 91.43, radius: 50 }),
+  kyzyl: Object.freeze({ lat: 51.72, lon: 94.45, radius: 50 }),
+  karmiel: Object.freeze({ lat: 32.91, lon: 35.3, radius: 50 }),
+  maaleadumim: Object.freeze({ lat: 31.78, lon: 35.3, radius: 50 }),
+  ariel: Object.freeze({ lat: 32.11, lon: 35.19, radius: 50 }),
+  sahab: Object.freeze({ lat: 31.87, lon: 36.0, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
