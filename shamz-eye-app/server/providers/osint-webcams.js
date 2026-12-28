@@ -12856,6 +12856,24 @@ export const WINDY_REGIONS = Object.freeze({
   khamismushait: Object.freeze({ lat: 18.3, lon: 42.73, radius: 50 }),
   jubail: Object.freeze({ lat: 27.0, lon: 49.65, radius: 50 }),
   alhofuf: Object.freeze({ lat: 25.43, lon: 49.59, radius: 50 }),
+  // Worldwide batch 711 (2026-12-27, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  jonkoping: Object.freeze({ lat: 57.78, lon: 14.16, radius: 50 }),
+  norrkoping: Object.freeze({ lat: 58.59, lon: 16.19, radius: 50 }),
+  umea: Object.freeze({ lat: 63.83, lon: 20.26, radius: 50 }),
+  boras: Object.freeze({ lat: 57.72, lon: 12.94, radius: 50 }),
+  speightstown: Object.freeze({ lat: 13.25, lon: -59.64, radius: 50 }),
+  oistins: Object.freeze({ lat: 13.07, lon: -59.54, radius: 50 }),
+  nieuwnickerie: Object.freeze({ lat: 5.95, lon: -56.99, radius: 50 }),
+  albina: Object.freeze({ lat: 5.5, lon: -54.05, radius: 50 }),
+  voronezh: Object.freeze({ lat: 51.67, lon: 39.21, radius: 50 }),
+  saratov: Object.freeze({ lat: 51.53, lon: 46.03, radius: 50 }),
+  volgograd: Object.freeze({ lat: 48.71, lon: 44.51, radius: 50 }),
+  krasnodar: Object.freeze({ lat: 45.04, lon: 38.98, radius: 50 }),
+  hillah: Object.freeze({ lat: 32.48, lon: 44.43, radius: 50 }),
+  jounieh: Object.freeze({ lat: 33.98, lon: 35.62, radius: 50 }),
+  baalbek: Object.freeze({ lat: 34.01, lon: 36.21, radius: 50 }),
+  nabatieh: Object.freeze({ lat: 33.38, lon: 35.48, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
