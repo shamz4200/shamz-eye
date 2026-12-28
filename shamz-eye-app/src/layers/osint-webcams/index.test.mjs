@@ -11496,6 +11496,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   tulkarm: { lat: 32.31, lon: 35.03 },
   qalqilya: { lat: 32.19, lon: 34.97 },
   mafraq: { lat: 32.34, lon: 36.21 },
+  cadiz: { lat: 36.53, lon: -6.29 },
+  teruel: { lat: 40.35, lon: -1.11 },
+  guadalajaraspain: { lat: 40.63, lon: -3.17 },
+  badajoz: { lat: 38.88, lon: -6.97 },
+  fajardo: { lat: 18.33, lon: -65.65 },
+  humacao: { lat: 18.15, lon: -65.83 },
+  savannalamar: { lat: 18.22, lon: -78.13 },
+  portantonio: { lat: 18.18, lon: -76.45 },
+  velikynovgorod: { lat: 58.52, lon: 31.27 },
+  arkhangelsk: { lat: 64.54, lon: 40.52 },
+  murmansk: { lat: 68.97, lon: 33.07 },
+  vologda: { lat: 59.22, lon: 39.89 },
+  saltjordan: { lat: 32.04, lon: 35.73 },
+  aqaba: { lat: 29.53, lon: 35.01 },
+  safed: { lat: 32.97, lon: 35.5 },
+  nahariya: { lat: 33.01, lon: 35.09 },
 });
 
 function cartographicOf(position) {
