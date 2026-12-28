@@ -11688,6 +11688,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   kiryatata: { lat: 32.81, lon: 35.11 },
   gedera: { lat: 31.81, lon: 34.78 },
   yeruham: { lat: 30.99, lon: 34.93 },
+  vastervik: { lat: 57.76, lon: 16.64 },
+  nybro: { lat: 56.74, lon: 15.9 },
+  harnosand: { lat: 62.63, lon: 17.94 },
+  aabenraa: { lat: 55.04, lon: 9.42 },
+  larespr: { lat: 18.29, lon: -66.89 },
+  sansebastianpr: { lat: 18.34, lon: -66.99 },
+  caborojo: { lat: 18.09, lon: -67.15 },
+  riosanjuan: { lat: 19.64, lon: -70.08 },
+  neftekamsk: { lat: 56.09, lon: 54.25 },
+  rubtsovsk: { lat: 51.5, lon: 81.2 },
+  biysk: { lat: 52.54, lon: 85.22 },
+  mezhdurechensk: { lat: 53.68, lon: 88.07 },
+  tayibe: { lat: 32.27, lon: 35.0 },
+  nesher: { lat: 32.77, lon: 35.04 },
+  halhul: { lat: 31.58, lon: 35.1 },
+  mitzperamon: { lat: 30.61, lon: 34.8 },
 });
 
 function cartographicOf(position) {
