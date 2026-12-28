@@ -13252,6 +13252,24 @@ export const WINDY_REGIONS = Object.freeze({
   naur: Object.freeze({ lat: 31.88, lon: 35.83, radius: 50 }),
   kufranjah: Object.freeze({ lat: 32.29, lon: 35.71, radius: 50 }),
   hura: Object.freeze({ lat: 31.3, lon: 34.94, radius: 50 }),
+  // Worldwide batch 733 (2026-12-28, CCTV rolling programme):
+  // 16 more world cities, same fixed 50 km circle.
+  almhult: Object.freeze({ lat: 56.55, lon: 14.14, radius: 50 }),
+  ljungby: Object.freeze({ lat: 56.83, lon: 13.94, radius: 50 }),
+  falkoping: Object.freeze({ lat: 58.17, lon: 13.55, radius: 50 }),
+  mariestad: Object.freeze({ lat: 58.71, lon: 13.82, radius: 50 }),
+  rinconpuertorico: Object.freeze({ lat: 18.34, lon: -67.25, radius: 50 }),
+  cabrera: Object.freeze({ lat: 19.64, lon: -69.9, radius: 50 }),
+  sanjosedelasmatas: Object.freeze({ lat: 19.34, lon: -70.93, radius: 50 }),
+  jarabacoa: Object.freeze({ lat: 19.12, lon: -70.63, radius: 50 }),
+  beloretsk: Object.freeze({ lat: 53.97, lon: 58.41, radius: 50 }),
+  kumertau: Object.freeze({ lat: 52.77, lon: 55.78, radius: 50 }),
+  uchaly: Object.freeze({ lat: 54.32, lon: 59.39, radius: 50 }),
+  neryungri: Object.freeze({ lat: 56.66, lon: 124.72, radius: 50 }),
+  maghar: Object.freeze({ lat: 32.89, lon: 35.42, radius: 50 }),
+  ummqais: Object.freeze({ lat: 32.65, lon: 35.68, radius: 50 }),
+  dhiban: Object.freeze({ lat: 31.5, lon: 35.78, radius: 50 }),
+  husn: Object.freeze({ lat: 32.5, lon: 35.9, radius: 50 }),
 });
 
 const WINDY_API_URL = 'https://api.windy.com/webcams/api/v3/webcams';
