@@ -11512,6 +11512,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   aqaba: { lat: 29.53, lon: 35.01 },
   safed: { lat: 32.97, lon: 35.5 },
   nahariya: { lat: 33.01, lon: 35.09 },
+  caceres: { lat: 39.48, lon: -6.37 },
+  meridaspain: { lat: 38.92, lon: -6.34 },
+  toledospain: { lat: 39.86, lon: -4.02 },
+  borlange: { lat: 60.49, lon: 15.43 },
+  guaynabo: { lat: 18.36, lon: -66.11 },
+  falmouthjamaica: { lat: 18.49, lon: -77.66 },
+  higuey: { lat: 18.62, lon: -68.71 },
+  bartica: { lat: 6.4, lon: -58.62 },
+  kostroma: { lat: 57.77, lon: 40.93 },
+  kaluga: { lat: 54.51, lon: 36.27 },
+  krasnoyarsk: { lat: 56.02, lon: 92.85 },
+  barnaul: { lat: 53.35, lon: 83.76 },
+  ramla: { lat: 31.93, lon: 34.87 },
+  afula: { lat: 32.61, lon: 35.29 },
+  jerash: { lat: 32.27, lon: 35.9 },
+  tafilah: { lat: 30.84, lon: 35.6 },
 });
 
 function cartographicOf(position) {
