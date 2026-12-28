@@ -2881,7 +2881,15 @@ export function createOsintWebcamsSource({
      * neftekamsk, rubtsovsk,
      * biysk, mezhdurechensk,
      * tayibe, nesher,
-     * halhul, mitzperamon).
+     * halhul, mitzperamon,
+     * svendborg, ringsted,
+     * trelleborg, karlshamn,
+     * stannsbay, morantbay,
+     * lasterrenas, sosua,
+     * achinsk, kansk,
+     * minusinsk, lesosibirsk,
+     * azraq, shobak,
+     * deiralla, alsafi).
      * Every call re-hits the Windy API server-side — free-tier image
      * URLs expire after 10 minutes, so nothing here is cached.
      * `offset` pages through the region 50 at a time (default 0);
