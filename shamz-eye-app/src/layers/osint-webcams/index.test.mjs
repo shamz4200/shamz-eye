@@ -11544,6 +11544,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   maaleadumim: { lat: 31.78, lon: 35.3 },
   ariel: { lat: 32.11, lon: 35.19 },
   sahab: { lat: 31.87, lon: 36.0 },
+  talavera: { lat: 39.96, lon: -4.83 },
+  algeciras: { lat: 36.13, lon: -5.45 },
+  marbella: { lat: 36.51, lon: -4.88 },
+  torrevieja: { lat: 37.98, lon: -0.68 },
+  vegabaja: { lat: 18.45, lon: -66.39 },
+  aguadilla: { lat: 18.43, lon: -67.15 },
+  maypen: { lat: 17.97, lon: -77.25 },
+  trujilloalto: { lat: 18.35, lon: -66.01 },
+  kemerovo: { lat: 55.35, lon: 86.09 },
+  novokuznetsk: { lat: 53.76, lon: 87.11 },
+  birobidzhan: { lat: 48.79, lon: 132.92 },
+  nakhodka: { lat: 42.82, lon: 132.87 },
+  beitshean: { lat: 32.5, lon: 35.5 },
+  ramtha: { lat: 32.56, lon: 36.01 },
+  wadimusa: { lat: 30.32, lon: 35.48 },
+  rehovot: { lat: 31.89, lon: 34.81 },
 });
 
 function cartographicOf(position) {
