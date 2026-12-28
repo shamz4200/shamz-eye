@@ -11752,6 +11752,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   naur: { lat: 31.88, lon: 35.83 },
   kufranjah: { lat: 32.29, lon: 35.71 },
   hura: { lat: 31.3, lon: 34.94 },
+  almhult: { lat: 56.55, lon: 14.14 },
+  ljungby: { lat: 56.83, lon: 13.94 },
+  falkoping: { lat: 58.17, lon: 13.55 },
+  mariestad: { lat: 58.71, lon: 13.82 },
+  rinconpuertorico: { lat: 18.34, lon: -67.25 },
+  cabrera: { lat: 19.64, lon: -69.9 },
+  sanjosedelasmatas: { lat: 19.34, lon: -70.93 },
+  jarabacoa: { lat: 19.12, lon: -70.63 },
+  beloretsk: { lat: 53.97, lon: 58.41 },
+  kumertau: { lat: 52.77, lon: 55.78 },
+  uchaly: { lat: 54.32, lon: 59.39 },
+  neryungri: { lat: 56.66, lon: 124.72 },
+  maghar: { lat: 32.89, lon: 35.42 },
+  ummqais: { lat: 32.65, lon: 35.68 },
+  dhiban: { lat: 31.5, lon: 35.78 },
+  husn: { lat: 32.5, lon: 35.9 },
 });
 
 function cartographicOf(position) {
