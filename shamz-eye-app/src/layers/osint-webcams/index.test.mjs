@@ -11624,6 +11624,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   dimona: { lat: 31.07, lon: 35.03 },
   sderot: { lat: 31.52, lon: 34.6 },
   ofakim: { lat: 31.31, lon: 34.62 },
+  sundsvall: { lat: 62.39, lon: 17.31 },
+  pontevedra: { lat: 42.43, lon: -8.64 },
+  ourense: { lat: 42.34, lon: -7.86 },
+  lugospain: { lat: 43.01, lon: -7.56 },
+  esperanzadr: { lat: 19.58, lon: -71.02 },
+  yauco: { lat: 18.03, lon: -66.85 },
+  lavegadominican: { lat: 19.22, lon: -70.53 },
+  sanfranciscodemacoris: { lat: 19.3, lon: -70.25 },
+  bratsk: { lat: 56.13, lon: 101.61 },
+  angarsk: { lat: 52.54, lon: 103.89 },
+  norilsk: { lat: 69.35, lon: 88.2 },
+  magadan: { lat: 59.56, lon: 150.83 },
+  netivot: { lat: 31.42, lon: 34.59 },
+  modiin: { lat: 31.9, lon: 35.01 },
+  beitshemesh: { lat: 31.75, lon: 34.99 },
+  kiryatgat: { lat: 31.61, lon: 34.76 },
 });
 
 function cartographicOf(position) {
