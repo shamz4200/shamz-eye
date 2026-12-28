@@ -11528,6 +11528,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   afula: { lat: 32.61, lon: 35.29 },
   jerash: { lat: 32.27, lon: 35.9 },
   tafilah: { lat: 30.84, lon: 35.6 },
+  plasencia: { lat: 40.03, lon: -6.09 },
+  segovia: { lat: 40.95, lon: -4.11 },
+  avila: { lat: 40.66, lon: -4.7 },
+  uddevalla: { lat: 58.35, lon: 11.94 },
+  dorado: { lat: 18.46, lon: -66.27 },
+  christiana: { lat: 18.17, lon: -77.49 },
+  bocachica: { lat: 18.45, lon: -69.61 },
+  corriverton: { lat: 5.9, lon: -57.13 },
+  blagoveshchensk: { lat: 50.29, lon: 127.54 },
+  yuzhnosakhalinsk: { lat: 46.96, lon: 142.74 },
+  abakan: { lat: 53.72, lon: 91.43 },
+  kyzyl: { lat: 51.72, lon: 94.45 },
+  karmiel: { lat: 32.91, lon: 35.3 },
+  maaleadumim: { lat: 31.78, lon: 35.3 },
+  ariel: { lat: 32.11, lon: 35.19 },
+  sahab: { lat: 31.87, lon: 36.0 },
 });
 
 function cartographicOf(position) {
