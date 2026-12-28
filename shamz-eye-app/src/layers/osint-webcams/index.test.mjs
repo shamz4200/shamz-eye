@@ -11720,6 +11720,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   shobak: { lat: 30.53, lon: 35.56 },
   deiralla: { lat: 32.2, lon: 35.62 },
   alsafi: { lat: 31.03, lon: 35.57 },
+  hjorring: { lat: 57.46, lon: 9.98 },
+  holbaek: { lat: 55.72, lon: 11.72 },
+  terrassa: { lat: 41.56, lon: 2.01 },
+  getafe: { lat: 40.3, lon: -3.73 },
+  aguada: { lat: 18.38, lon: -67.19 },
+  isabelapr: { lat: 18.5, lon: -67.02 },
+  lioneltown: { lat: 17.87, lon: -77.24 },
+  oldharbour: { lat: 17.94, lon: -77.11 },
+  prokopyevsk: { lat: 53.91, lon: 86.72 },
+  novocheboksarsk: { lat: 56.12, lon: 47.48 },
+  yelets: { lat: 52.62, lon: 38.5 },
+  serpukhov: { lat: 54.92, lon: 37.41 },
+  wadirum: { lat: 29.58, lon: 35.42 },
+  aradisrael: { lat: 31.26, lon: 35.21 },
+  efrat: { lat: 31.65, lon: 35.15 },
+  maalottarshiha: { lat: 33.02, lon: 35.27 },
 });
 
 function cartographicOf(position) {
