@@ -11432,6 +11432,22 @@ const SERVER_REGION_COORDS = Object.freeze({
   jerusalem: { lat: 31.77, lon: 35.21 },
   haifa: { lat: 32.79, lon: 34.99 },
   bethlehem: { lat: 31.71, lon: 35.2 },
+  santander: { lat: 43.46, lon: -3.81 },
+  pamplona: { lat: 42.82, lon: -1.64 },
+  eskilstuna: { lat: 59.37, lon: 16.51 },
+  kolding: { lat: 55.49, lon: 9.47 },
+  kralendijk: { lat: 12.15, lon: -68.27 },
+  kourou: { lat: 5.16, lon: -52.65 },
+  stgeorgesgrenada: { lat: 12.06, lon: -61.75 },
+  roadtown: { lat: 18.43, lon: -64.62 },
+  kirov: { lat: 58.6, lon: 49.66 },
+  cheboksary: { lat: 56.14, lon: 47.25 },
+  kaliningrad: { lat: 54.71, lon: 20.51 },
+  tver: { lat: 56.86, lon: 35.91 },
+  ramallah: { lat: 31.9, lon: 35.2 },
+  nablus: { lat: 32.22, lon: 35.26 },
+  hebron: { lat: 31.53, lon: 35.09 },
+  ashdod: { lat: 31.8, lon: 34.64 },
 });
 
 function cartographicOf(position) {
