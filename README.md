@@ -60,3 +60,6 @@ Private preservation and community backup legal framework:
 
 Narrow scope: lawful owner/user necessary personal or archival backup; genuine transfer of a particular lawfully acquired copy or qualifying perpetual licence; GPLv3 terms for software actually covered by GPLv3 only. This does not relicense this repository, grant immunity, or create any third-party commercial game redistribution right. Private non-commercial membership creates no copyright permission.
 
+## Legal framework
+
+Expanded developer-rights and preservation memoranda: [legal framework summary](docs/legal/LEGAL-FRAMEWORK-EXPANDED-MEMORANDA.md), [game preservation memorandum](docs/legal/International_Game_Preservation_Legal_Memorandum.pdf), and [software developer rights memorandum](docs/legal/International_Software_Developer_Rights_and_Digital_Preservation_Memorandum.pdf). Narrow scope: independent software/GPL, qualifying personal backup/interoperability/research/preservation, authorised downloads and genuine transfer; no blanket pooled commercial-game redistribution and no immunity.
