@@ -49,3 +49,14 @@ Want to support? Buy and hodl $SHAMZ — contract address: `MCWHtuSiPHvMkLL8sJWJ
 https://pump.fun/coin/MCWHtuSiPHvMkLL8sJWJthsafJk8EEyCUQEHJXbpxBA
 
 Hold the Bullish Clouds NFTs — utility gets built into them once they mint out. Rock one as your PFP to show love. Come join the cult: https://print.world/app/pre-order?collectionId=9fe5fc96-0a44-48da-a604-389a8245cb4d
+
+## Legal
+
+Private preservation and community backup legal framework:
+
+- [Private Preservation Charter](docs/legal/PRIVATE-PRESERVATION-CHARTER.md)
+- [Legal Framework: Community Backups](docs/legal/LEGAL-FRAMEWORK-COMMUNITY-BACKUPS.md)
+- [GNU General Public License v3.0](docs/legal/GPL-3.0.txt)
+
+Narrow scope: lawful owner/user necessary personal or archival backup; genuine transfer of a particular lawfully acquired copy or qualifying perpetual licence; GPLv3 terms for software actually covered by GPLv3 only. This does not relicense this repository, grant immunity, or create any third-party commercial game redistribution right. Private non-commercial membership creates no copyright permission.
+
